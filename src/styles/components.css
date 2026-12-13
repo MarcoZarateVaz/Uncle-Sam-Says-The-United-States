@@ -985,3 +985,157 @@ dd {
 .level-card {
   text-align: center;
 }
+
+/* Fase 3 · voz: karaoke, micrófono, práctica y diccionario (S22, S23, S25). */
+.listen-row {
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.karaoke {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s2);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  margin: 0;
+}
+.karaoke__word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 0 var(--s1);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  min-height: 32px;
+}
+button.karaoke__word {
+  cursor: pointer;
+}
+button.karaoke__word:hover {
+  background: var(--paper-2);
+}
+button.karaoke__word:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.karaoke__mark {
+  font-size: var(--text-note);
+  font-weight: 800;
+}
+.karaoke__word[data-state='match'] {
+  color: var(--ok);
+  background: var(--ok-fill);
+}
+.karaoke__word[data-state='different'] {
+  color: var(--bad);
+  background: var(--bad-fill);
+  border-bottom-color: var(--bad);
+}
+.karaoke__word[data-state='partial'],
+.karaoke__word[data-state='uncertain'] {
+  color: var(--unsure);
+  background: var(--unsure-fill);
+  border-bottom-style: dashed;
+  border-bottom-color: var(--unsure);
+}
+.karaoke__word[data-state='omitted'] {
+  color: var(--omit);
+  text-decoration: line-through;
+}
+.karaoke__word[data-state='extra'] {
+  color: var(--extra);
+  font-style: normal;
+  border-bottom-style: dotted;
+  border-bottom-color: var(--extra);
+}
+.karaoke__word[data-state='pending'] {
+  color: var(--muted);
+}
+.mic__status {
+  align-items: center;
+  gap: var(--s3);
+}
+.mic__text {
+  margin: 0;
+  font-weight: 700;
+}
+.mic__dot {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--omit);
+}
+.mic__dot[data-on='true'] {
+  background: var(--brand-red);
+  animation: mic-pulse 1.2s var(--ease-snap) infinite;
+}
+@keyframes mic-pulse {
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mic__dot[data-on='true'] {
+    animation: none;
+    outline: 3px solid var(--bad-fill);
+  }
+}
+.mic__actions {
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.practice-list,
+.practice-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.practice-words {
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.dict-filters {
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: end;
+}
+.dict-filters > .field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.word__head {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+}
+.word__title {
+  margin: 0;
+  font-size: var(--text-h2);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.word__skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2) var(--s4);
+  margin: 0;
+}
+.word__skills dt {
+  color: var(--muted);
+  font-size: var(--text-note);
+}
+.word__skills dd {
+  margin: 0;
+  font-weight: 700;
+}
+input[type='range'] {
+  inline-size: 100%;
+  min-block-size: var(--tap);
+  accent-color: var(--ink);
+}

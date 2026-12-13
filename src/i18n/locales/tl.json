@@ -128,7 +128,16 @@
       "written_answer_many": "Sumulat ng {{count}} magkakaibang sagot sa Ingles.",
       "word_order": "Ayusin ang mga salita para mabuo ang tanong.",
       "profile_needed": "Nakadepende sa profile mo ang sagot na ito.",
-      "fill_blank": "Piliin ang salitang bubuo sa tanong."
+      "fill_blank": "Piliin ang salitang bubuo sa tanong.",
+      "listen_select": "Makinig at piliin ang narinig mo.",
+      "listen_write": "Makinig at isulat sa Ingles ang naririnig mo.",
+      "listen_repeat": "Makinig at ulitin nang malakas.",
+      "read_aloud": "Basahin nang malakas ang tanong.",
+      "speak_answer": "Sumagot nang malakas sa Ingles.",
+      "listen_missing": "Makinig at piliin ang nawawalang salita.",
+      "translate": "Piliin ang katugmang tanong sa Ingles.",
+      "pronunciation_pick": "Makinig at piliin ang salitang narinig mo.",
+      "audio_match": "Pakinggan ang tanong at piliin ang sagot."
     },
     "proposed": "Iminungkahing sagot:",
     "true": "Tama",
@@ -508,6 +517,159 @@
       "medal": "Bagong medalya: {{name}}",
       "protector": "Nakakuha ka ng protektor ng streak.",
       "chest": "Bagong kahon: {{kind}}. Buksan ito sa Mga kahon."
+    }
+  },
+  "voice": {
+    "listen": "Pakinggan",
+    "slow": "Pakinggan nang mabagal",
+    "playing": "Nagpe-play…",
+    "noTts": "Walang boses sa Ingles ang device na ito. Basahin na lang ang teksto.",
+    "showText": "Ipakita ang teksto",
+    "hideText": "Itago ang teksto",
+    "speak": "Magsalita",
+    "again": "Subukan muli",
+    "stop": "Ihinto",
+    "cancel": "Kanselahin",
+    "typeInstead": "Sumagot sa pag-type",
+    "skipVoice": "Magpatuloy nang walang boses",
+    "skipNote": "Walang problema. Hindi ito bibilangin laban sa iyo at puwede mo itong sanayin mamaya.",
+    "privacy": "Ang boses mo ay pinoproseso ng speech service ng browser mo. Hindi nagre-record o nag-iimbak ng audio ang app.",
+    "heard": "Narinig namin:",
+    "hearing": "Naririnig:",
+    "heardAs": "narinig bilang {{word}}",
+    "deniedHelp": "Naka-block ang mikropono. Puwede mo itong payagan sa site settings ng browser mo, o magpatuloy sa pag-type.",
+    "unsupportedHelp": "Hindi kayang kilalanin ng browser na ito ang boses. Puwede kang magsanay sa pag-type; karaniwang suportado ito ng Chrome, Edge at Safari.",
+    "errorHelp": "Hindi gumana. Subukan muli o sumagot sa pag-type; hindi ito bibilanging mali.",
+    "state": {
+      "available": "Handa nang magsimula ang mikropono",
+      "unsupported": "Hindi available ang speech recognition",
+      "requesting": "Humihingi ng pahintulot sa mikropono…",
+      "denied": "Tinanggihan ang pahintulot sa mikropono",
+      "ready": "Handa na: magsimulang magsalita",
+      "listening": "Nakikinig…",
+      "processing": "Pinoproseso…",
+      "result": "Handa na ang resulta",
+      "error": "May nangyaring mali",
+      "cancelled": "Kinansela"
+    },
+    "error": {
+      "denied": "Hindi pinapayagan ang mikropono.",
+      "no-speech": "Wala kaming narinig.",
+      "network": "Kailangan ng koneksyon ng speech service.",
+      "aborted": "Naantala ang pakikinig.",
+      "audio-capture": "Walang nakitang mikropono.",
+      "other": "Pumalya ang speech service."
+    },
+    "word": {
+      "match": "tama",
+      "different": "iba",
+      "partial": "malapit",
+      "uncertain": "hindi malinaw",
+      "omitted": "nawawala",
+      "extra": "sobra",
+      "pending": "hinihintay"
+    },
+    "settings": {
+      "tts": "Sinasalitang Ingles",
+      "voice": "Boses",
+      "auto": "Awtomatiko (pinakamahusay na boses sa Ingles)",
+      "online": "online",
+      "rate": "Bilis: {{rate}}x",
+      "asr": "Mga ehersisyo sa pagsasalita",
+      "practice": "Gamitin ang mikropono sa mga aralin",
+      "practiceHelp": "Kapag pinatay, mga nakasulat na ehersisyo ang gagamitin. Walang mawawala.",
+      "volume": "Lakas ng boses: {{pct}}%",
+      "audioHelp": "Sinusunod ng effects at vibration ang settings ng device mo."
+    },
+    "diag": {
+      "title": "Ang device na ito",
+      "tts": "Sinasalitang Ingles",
+      "voices": "Mga boses sa Ingles",
+      "otherLangs": "Ibang mga boses",
+      "asr": "Speech recognition",
+      "permission": "Pahintulot sa mikropono",
+      "online": "Nakakonekta",
+      "installed": "Naka-install na app",
+      "yes": "Oo",
+      "no": "Hindi",
+      "perm": {
+        "granted": "Pinayagan",
+        "denied": "Naka-block",
+        "prompt": "Magtatanong",
+        "unknown": "Hindi alam"
+      },
+      "help": "Ito ang iniuulat ng browser mo ngayon. Kadalasang kailangan ng koneksyon ang speech recognition."
+    }
+  },
+  "practice": {
+    "free": "Malayang pagsasanay: walang buhay, walang grado, at hindi nagbabago ang progreso mo sa aralin.",
+    "more": "Darating sa susunod na mga yugto ang pagrepaso ng mali, isahang tanong at interview simulator.",
+    "desc": {
+      "pronunciation": "Makinig at ulitin na may feedback bawat salita.",
+      "words": "Magbasa nang malakas at sundan ang bawat salita.",
+      "listening": "Pakinggan ang mga tanong at sagot sa normal o mabagal na bilis.",
+      "dictionary": "Ang mga salita mo: maghanap, makinig at markahan ang mahihirap."
+    },
+    "repeatHelp": "Pakinggan ang parirala, saka sabihin. I-tap ang anumang salita para marinig nang mabagal.",
+    "readHelp": "Basahin nang malakas ang parirala. Mamarkahan ang bawat salitang marinig namin.",
+    "phrase": "Parirala",
+    "tapWord": "I-tap ang salita para marinig nang mabagal.",
+    "noVoice": "Magsanay nang walang boses",
+    "hideText": "Bumalik sa boses",
+    "noVoiceHelp": "Basahin ang parirala at ang salin nito, at pakinggan ang bawat salita. Walang grado rito.",
+    "score": "Tumugma ang transcription sa {{matched}} sa {{total}} na salita.",
+    "honest": "Ikinukumpara nito ang isinulat ng speech service sa parirala. Hindi ito marka ng pagbigkas.",
+    "toPractice": "Mga salitang sasanayin",
+    "save": "I-save",
+    "saved": "Na-save",
+    "next": "Susunod na parirala",
+    "listenHelp": "Makinig hangga't gusto mo. Ipakita ang teksto kapag kailangan.",
+    "listenQuestion": "Tanong",
+    "listenAnswer": "Sagot"
+  },
+  "dict": {
+    "search": "Maghanap ng salita",
+    "filter": "Ipakita",
+    "category": "Paksa",
+    "filters": {
+      "all": "Lahat",
+      "pending": "Rerepasuhin ngayon",
+      "difficult": "Mahirap",
+      "favorite": "Mga paborito",
+      "mastered": "Kabisado"
+    },
+    "categories": {
+      "geography": "Heograpiya",
+      "government": "Pamahalaan",
+      "history": "Kasaysayan",
+      "holidays": "Mga holiday",
+      "rights": "Mga karapatan",
+      "general": "Pangkalahatan"
+    },
+    "count": "Mga salitang ipinapakita: {{count}}",
+    "empty": "Napupuno ang diksyunaryo mo habang nagsasanay. Lalabas dito ang mga salita mula sa aralin at ang mga sine-save mo.",
+    "favorite": "Paborito",
+    "difficult": "Mahirap",
+    "example": "Halimbawa:",
+    "skills": {
+      "meaning": "Kahulugan",
+      "listening": "Pakikinig",
+      "writing": "Pagsusulat",
+      "speaking": "Pagsasalita"
+    },
+    "skillStat": "{{correct}} tama, {{errors}} mali",
+    "history": "Nakita nang {{seen}} beses: {{correct}} tama, {{errors}} mali.",
+    "last": "Huling pagsasanay: {{date}}.",
+    "never": "hindi pa",
+    "review": "Susunod na repaso: {{date}}.",
+    "noTranslation": "Hindi pa ipinapakita ang salin ng isahang salita; ipinapakita ng mga halimbawa ang buong parirala sa wika mo.",
+    "states": {
+      "new": "Bago",
+      "learning": "Inaaral",
+      "needs_practice": "Kailangang sanayin",
+      "familiar": "Pamilyar",
+      "competent": "Sanay",
+      "mastered": "Kabisado"
     }
   }
 }

@@ -4,9 +4,43 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 ## Estado actual · 13 dic 2026
 
-- **Alcance vigente**: Fase 2 (gamificación) autorizada por el propietario e implementada en la rama `claude/fase-2-gamificacion`. Fases 0 y 1 fusionadas en `main` y publicadas en GitHub Pages.
-- **Implementación**: 50 requisitos «Implementada y probada», 35 «Implementada parcialmente», 2 «Demostración», 158 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
+- **Alcance vigente**: Fase 3 (voz y vocabulario) autorizada por el propietario e implementada en la rama `claude/fase-3`. Fases 0, 1 y 2 fusionadas en `main` y publicadas en GitHub Pages.
+- **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: 10 preguntas de **demostración** (no oficiales, marcadas en pantalla).
+
+## Sesión 4 · Fase 3 (voz y vocabulario)
+
+**Qué hay**: proveedores de voz intercambiables con Web Speech y detección real de capacidades (ADR-023); máquina de 10 estados del micrófono; alineación palabra a palabra con 7 estados (karaoke); cola de síntesis con exclusión mutua; 9 formatos de audio en las lecciones con alternativa escrita automática; nueva lección de demostración «Escuchar y hablar»; vocabulario personal con dominio por habilidad (Dexie v3, ADR-024). Pantallas: Práctica, Pronunciación, Seguimiento de palabras, Comprensión auditiva, Diccionario personal, Configuración de voz (voz, velocidad, micrófono en lecciones, diagnóstico del dispositivo) y de audio. Textos en los 5 idiomas.
+
+**Comprobaciones ejecutadas** (13 dic 2026, en este contenedor):
+
+| Comprobación | Resultado |
+| --- | --- |
+| `npm run lint` | 0 errores |
+| `npm run typecheck` | 0 errores |
+| `npm test` (Vitest) | 97/97 (20 nuevas: alineación, estados del micrófono, vocabulario, fallback, V08 a nivel de servicio, cola y exclusión, detección de capacidades) |
+| `npm run i18n:check` | 557 claves × 5 idiomas, OK |
+| `npm run content:check` | OK |
+| `npm run build` | OK · JS inicial 161,2 KB gzip (límite 170) |
+| `npx playwright test` (Pixel 7 y escritorio) | 64/64: lo anterior más V08 (micrófono denegado → texto → repaso del error; la práctica no cambia nota ni ruta), karaoke y diccionario, lección sin Web Speech, axe WCAG 2.2 AA en 7 pantallas nuevas |
+| Hallmark `sloplint --scope app` | 0 FAIL, los mismos 2 avisos de acabado |
+| Grafo | 0 ciclos, 0 saltos de capa |
+| `docs/` sin cambios | huella 5b4ce909…91d3 |
+
+En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e/voice.spec.ts`): las pruebas no demuestran el comportamiento con voces y micrófonos reales.
+
+**Matriz de compatibilidad (S24-R02)**: pendiente en dispositivos reales. La pantalla Configuración > Voz muestra lo que detecta cada dispositivo para rellenarla.
+
+| Entorno | Síntesis | Reconocimiento | Estado |
+| --- | --- | --- | --- |
+| Chrome / Edge escritorio | por verificar | por verificar | pendiente |
+| Safari macOS / iOS | por verificar | por verificar | pendiente |
+| Firefox | por verificar | no esperado | pendiente |
+| Chrome Android | por verificar | por verificar | pendiente |
+| PWA instalada (Android, iOS) | por verificar | por verificar | pendiente |
+| Chromium sin cabeza (CI) | sin voces | sin servicio | comprobado: lecciones en formatos escritos |
+
+**Sin hacer en F3**: matriz real en dispositivos, evaluación fonética (sin proveedor), traducción de palabras sueltas, ejercicios desde el diccionario, voces por personaje, conversación (F5).
 
 ## Sesión 3 · Fase 2 (gamificación)
 
@@ -87,7 +121,7 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 ## Siguiente acción
 
-Revisión del propietario de la Fase 2 (PR a `main`). Después, Fase 3 según [PLAN.md](PLAN.md), previa autorización.
+Revisión del propietario de la Fase 3 (PR a `main`) y prueba de voz y micrófono en su móvil para empezar la matriz de compatibilidad. Después, Fase 4 según [PLAN.md](PLAN.md), previa autorización.
 
 ## Cómo mantener este archivo
 

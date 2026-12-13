@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 654,
-   "links": 2134,
+   "nodes": 669,
+   "links": 2243,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 11,
-    "archivo": 75
+    "prueba": 14,
+    "archivo": 87
    },
    "by_origin": {
-    "explícito": 917,
-    "inferido": 727,
+    "explícito": 1011,
+    "inferido": 742,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 86,
-   "tests": 11,
-   "imports": 253,
-   "loc": 13348,
-   "implements": 88,
+   "files": 101,
+   "tests": 14,
+   "imports": 316,
+   "loc": 17031,
+   "implements": 110,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5507,7 +5507,7 @@
    "label": "gamification.spec.ts",
    "file": "e2e/gamification.spec.ts",
    "layer": "e2e",
-   "loc": 147,
+   "loc": 146,
    "exports": []
   },
   {
@@ -5541,6 +5541,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/voice.spec.ts",
+   "type": "prueba",
+   "label": "voice.spec.ts",
+   "file": "e2e/voice.spec.ts",
+   "layer": "e2e",
+   "loc": 229,
+   "exports": []
+  },
+  {
    "id": "F:index.html",
    "type": "archivo",
    "label": "index.html",
@@ -5564,8 +5573,55 @@
    "label": "validate.ts",
    "file": "scripts/content-validation/validate.ts",
    "layer": "scripts",
-   "loc": 122,
+   "loc": 126,
    "exports": []
+  },
+  {
+   "id": "F:src/adapters/speech/capabilities.ts",
+   "type": "archivo",
+   "label": "capabilities.ts",
+   "file": "src/adapters/speech/capabilities.ts",
+   "layer": "adapters",
+   "loc": 63,
+   "exports": [
+    "VoiceCapabilities",
+    "detectVoiceCapabilities"
+   ]
+  },
+  {
+   "id": "F:src/adapters/speech/types.ts",
+   "type": "archivo",
+   "label": "types.ts",
+   "file": "src/adapters/speech/types.ts",
+   "layer": "adapters",
+   "loc": 70,
+   "exports": [
+    "RecognitionErrorKind",
+    "RecognitionHandlers",
+    "RecognitionSession",
+    "SpeechRecognitionProvider",
+    "VoiceInfo",
+    "SpeakOptions",
+    "TextToSpeechProvider",
+    "PronunciationAssessmentProvider",
+    "AudioRecorderProvider",
+    "ConversationProvider"
+   ]
+  },
+  {
+   "id": "F:src/adapters/speech/webSpeech.ts",
+   "type": "archivo",
+   "label": "webSpeech.ts",
+   "file": "src/adapters/speech/webSpeech.ts",
+   "layer": "adapters",
+   "loc": 157,
+   "exports": [
+    "webSpeechRecognition",
+    "webSpeechSynthesis",
+    "noPronunciationAssessment",
+    "noAudioRecorder",
+    "noConversation"
+   ]
   },
   {
    "id": "F:src/app/App.tsx",
@@ -5573,7 +5629,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 180,
+   "loc": 195,
    "exports": [
     "AppRoutes",
     "App"
@@ -5640,7 +5696,7 @@
    "label": "routes.ts",
    "file": "src/app/routes.ts",
    "layer": "app",
-   "loc": 25,
+   "loc": 18,
    "exports": [
     "COMING_SOON"
    ]
@@ -5684,7 +5740,7 @@
    "label": "Icons.tsx",
    "file": "src/components/Icons.tsx",
    "layer": "components",
-   "loc": 162,
+   "loc": 177,
    "exports": [
     "IconLearn",
     "IconPractice",
@@ -5731,6 +5787,17 @@
    "exports": [
     "DemoNotice",
     "StatusBanners"
+   ]
+  },
+  {
+   "id": "F:src/components/Radio.tsx",
+   "type": "archivo",
+   "label": "Radio.tsx",
+   "file": "src/components/Radio.tsx",
+   "layer": "components",
+   "loc": 29,
+   "exports": [
+    "Radio"
    ]
   },
   {
@@ -5795,7 +5862,7 @@
    "label": "course.demo.json",
    "file": "src/content/course.demo.json",
    "layer": "content",
-   "loc": 385,
+   "loc": 414,
    "exports": []
   },
   {
@@ -5864,7 +5931,7 @@
    "label": "schema.ts",
    "file": "src/content/schema.ts",
    "layer": "content",
-   "loc": 129,
+   "loc": 138,
    "exports": [
     "LocaleSchema",
     "ValidationStatus",
@@ -5894,7 +5961,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 262,
+   "loc": 306,
    "exports": [
     "Profile",
     "Preferences",
@@ -5913,9 +5980,9 @@
     "Chest",
     "UserQuest",
     "UserAchievement",
+    "VocabularyEntry",
     "SCHEMA_VERSION",
-    "UssDatabase",
-    "db"
+    "UssDatabase"
    ]
   },
   {
@@ -5964,7 +6031,7 @@
    "label": "types.ts",
    "file": "src/engines/assessment/types.ts",
    "layer": "engines",
-   "loc": 35,
+   "loc": 36,
    "exports": [
     "Outcome",
     "Policy",
@@ -6108,9 +6175,15 @@
    "label": "exercises.ts",
    "file": "src/engines/learning/exercises.ts",
    "layer": "engines",
-   "loc": 193,
+   "loc": 308,
    "exports": [
+    "TextKind",
+    "AudioKind",
     "ExerciseKind",
+    "GeneratedKind",
+    "Capabilities",
+    "KIND_NEEDS",
+    "isAudioKind",
     "Option",
     "ExerciseInstance",
     "ResolvedQuestion",
@@ -6142,6 +6215,26 @@
     "PathNode",
     "computePath",
     "accuracy"
+   ]
+  },
+  {
+   "id": "F:src/engines/learning/vocabulary.ts",
+   "type": "archivo",
+   "label": "vocabulary.ts",
+   "file": "src/engines/learning/vocabulary.ts",
+   "layer": "engines",
+   "loc": 75,
+   "exports": [
+    "VocabSkill",
+    "VocabState",
+    "VOCAB_STATES",
+    "SkillStats",
+    "SkillMap",
+    "emptySkills",
+    "recordSkill",
+    "skillMastered",
+    "vocabState",
+    "nextReview"
    ]
   },
   {
@@ -6187,6 +6280,49 @@
    ]
   },
   {
+   "id": "F:src/engines/speech/align.ts",
+   "type": "archivo",
+   "label": "align.ts",
+   "file": "src/engines/speech/align.ts",
+   "layer": "engines",
+   "loc": 157,
+   "exports": [
+    "WordState",
+    "AlignedWord",
+    "Alignment",
+    "AlignOptions",
+    "displayTokens",
+    "normalizeWord",
+    "levenshtein",
+    "similarity",
+    "alignWords"
+   ]
+  },
+  {
+   "id": "F:src/engines/speech/micState.ts",
+   "type": "archivo",
+   "label": "micState.ts",
+   "file": "src/engines/speech/micState.ts",
+   "layer": "engines",
+   "loc": 59,
+   "exports": [
+    "MicState",
+    "MicEvent",
+    "MIC_OPEN",
+    "micReducer",
+    "isTechnicalFailure"
+   ]
+  },
+  {
+   "id": "F:src/engines/speech/speech.test.ts",
+   "type": "prueba",
+   "label": "speech.test.ts",
+   "file": "src/engines/speech/speech.test.ts",
+   "layer": "engines",
+   "loc": 79,
+   "exports": []
+  },
+  {
    "id": "F:src/features/coming/ComingSoon.tsx",
    "type": "archivo",
    "label": "ComingSoon.tsx",
@@ -6203,7 +6339,7 @@
    "label": "Exercises.tsx",
    "file": "src/features/lesson/Exercises.tsx",
    "layer": "features",
-   "loc": 178,
+   "loc": 282,
    "exports": [
     "Draft",
     "draftToAnswer",
@@ -6216,7 +6352,7 @@
    "label": "LessonScreen.tsx",
    "file": "src/features/lesson/LessonScreen.tsx",
    "layer": "features",
-   "loc": 347,
+   "loc": 485,
    "exports": [
     "LessonScreen"
    ]
@@ -6252,6 +6388,24 @@
    "loc": 41,
    "exports": [
     "SectionsScreen"
+   ]
+  },
+  {
+   "id": "F:src/features/practice/PracticeScreens.tsx",
+   "type": "archivo",
+   "label": "PracticeScreens.tsx",
+   "file": "src/features/practice/PracticeScreens.tsx",
+   "layer": "features",
+   "loc": 512,
+   "exports": [
+    "PracticeHub",
+    "PronunciationScreen",
+    "ListeningScreen",
+    "DictionaryScreen",
+    "VoiceSettingsScreen",
+    "AudioSettingsScreen",
+    "RepeatScreen",
+    "ReadAloudScreen"
    ]
   },
   {
@@ -6295,7 +6449,7 @@
    "label": "SettingsScreen.tsx",
    "file": "src/features/profile/SettingsScreen.tsx",
    "layer": "features",
-   "loc": 172,
+   "loc": 153,
    "exports": [
     "SettingsScreen",
     "DataScreen"
@@ -6339,6 +6493,32 @@
    ]
   },
   {
+   "id": "F:src/features/voice/VoiceControls.tsx",
+   "type": "archivo",
+   "label": "VoiceControls.tsx",
+   "file": "src/features/voice/VoiceControls.tsx",
+   "layer": "features",
+   "loc": 179,
+   "exports": [
+    "ListenButtons",
+    "KaraokeWords",
+    "useAlignment",
+    "MicPanel"
+   ]
+  },
+  {
+   "id": "F:src/features/voice/useMic.ts",
+   "type": "archivo",
+   "label": "useMic.ts",
+   "file": "src/features/voice/useMic.ts",
+   "layer": "features",
+   "loc": 88,
+   "exports": [
+    "Heard",
+    "useMic"
+   ]
+  },
+  {
    "id": "F:src/i18n/index.ts",
    "type": "archivo",
    "label": "index.ts",
@@ -6362,7 +6542,7 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 514,
+   "loc": 676,
    "exports": []
   },
   {
@@ -6371,7 +6551,7 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 514,
+   "loc": 676,
    "exports": []
   },
   {
@@ -6380,7 +6560,7 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 514,
+   "loc": 676,
    "exports": []
   },
   {
@@ -6389,7 +6569,7 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 514,
+   "loc": 676,
    "exports": []
   },
   {
@@ -6398,7 +6578,7 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 514,
+   "loc": 676,
    "exports": []
   },
   {
@@ -6416,7 +6596,7 @@
    "label": "backup.ts",
    "file": "src/services/backup.ts",
    "layer": "services",
-   "loc": 147,
+   "loc": 149,
    "exports": [
     "BACKUP_FORMAT",
     "APP_VERSION",
@@ -6494,7 +6674,7 @@
    "label": "lessonSession.ts",
    "file": "src/services/lessonSession.ts",
    "layer": "services",
-   "loc": 283,
+   "loc": 299,
    "exports": [
     "startOrResume",
     "currentExercise",
@@ -6531,7 +6711,7 @@
    "label": "questions.ts",
    "file": "src/services/questions.ts",
    "layer": "services",
-   "loc": 115,
+   "loc": 182,
    "exports": [
     "ProfileContext",
     "resolveQuestion",
@@ -6546,11 +6726,59 @@
    "label": "testHelpers.ts",
    "file": "src/services/testHelpers.ts",
    "layer": "services",
-   "loc": 79,
+   "loc": 114,
    "exports": [
     "correctAnswer",
     "wrongAnswer",
     "playLesson"
+   ]
+  },
+  {
+   "id": "F:src/services/vocabulary.ts",
+   "type": "archivo",
+   "label": "vocabulary.ts",
+   "file": "src/services/vocabulary.ts",
+   "layer": "services",
+   "loc": 140,
+   "exports": [
+    "WordResult",
+    "wordResults",
+    "speakingResults",
+    "recordWords",
+    "saveWord",
+    "toggleFlag"
+   ]
+  },
+  {
+   "id": "F:src/services/voice.test.ts",
+   "type": "prueba",
+   "label": "voice.test.ts",
+   "file": "src/services/voice.test.ts",
+   "layer": "services",
+   "loc": 162,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/voice.ts",
+   "type": "archivo",
+   "label": "voice.ts",
+   "file": "src/services/voice.ts",
+   "layer": "services",
+   "loc": 153,
+   "exports": [
+    "SLOW_RATE",
+    "PRACTICE_LANG",
+    "setVoiceProviders",
+    "onVoiceChange",
+    "voiceStatus",
+    "speak",
+    "cancelSpeech",
+    "listen",
+    "stopAllVoice",
+    "asrSupported",
+    "ttsSupported",
+    "detectCapabilities",
+    "lessonCapabilities"
    ]
   },
   {
@@ -6582,7 +6810,7 @@
    "label": "components.css",
    "file": "src/styles/components.css",
    "layer": "styles",
-   "loc": 988,
+   "loc": 1142,
    "exports": []
   },
   {
@@ -18326,6 +18554,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/voice.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:scripts/content-validation/i18n-keys.ts",
    "target": "M-i18n",
    "rel": "pertenece a",
@@ -18335,6 +18570,27 @@
   {
    "source": "F:scripts/content-validation/validate.ts",
    "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/adapters/speech/capabilities.ts",
+   "target": "M-voice-providers",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/adapters/speech/types.ts",
+   "target": "M-voice-providers",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/adapters/speech/webSpeech.ts",
+   "target": "M-voice-providers",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18411,6 +18667,13 @@
   },
   {
    "source": "F:src/components/Notices.tsx",
+   "target": "M-design-system",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/components/Radio.tsx",
    "target": "M-design-system",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -18620,6 +18883,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/learning/vocabulary.ts",
+   "target": "M-vocabulary",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/progress/streak.test.ts",
    "target": "M-streaks",
    "rel": "pertenece a",
@@ -18636,6 +18906,27 @@
   {
    "source": "F:src/engines/random.ts",
    "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/speech/align.ts",
+   "target": "M-alignment",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/speech/micState.ts",
+   "target": "M-speech",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/speech/speech.test.ts",
+   "target": "M-speech",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18678,6 +18969,13 @@
   {
    "source": "F:src/features/path/SectionsScreen.tsx",
    "target": "M-learning",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "M-vocabulary",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18727,6 +19025,20 @@
   {
    "source": "F:src/features/rewards/RewardsPanel.tsx",
    "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "M-speech",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/voice/useMic.ts",
+   "target": "M-speech",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18851,6 +19163,27 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "M-vocabulary",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "M-speech",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "M-speech",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/wallet.ts",
    "target": "M-coins",
    "rel": "pertenece a",
@@ -18914,11 +19247,39 @@
    "evidence": "e2e/v01.spec.ts"
   },
   {
+   "source": "F:e2e/voice.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/voice.spec.ts"
+  },
+  {
    "source": "F:scripts/content-validation/validate.ts",
    "target": "F:src/content/schema.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "scripts/content-validation/validate.ts"
+  },
+  {
+   "source": "F:scripts/content-validation/validate.ts",
+   "target": "F:src/engines/learning/exercises.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "scripts/content-validation/validate.ts"
+  },
+  {
+   "source": "F:src/adapters/speech/capabilities.ts",
+   "target": "F:src/adapters/speech/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/adapters/speech/capabilities.ts"
+  },
+  {
+   "source": "F:src/adapters/speech/webSpeech.ts",
+   "target": "F:src/adapters/speech/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/adapters/speech/webSpeech.ts"
   },
   {
    "source": "F:src/app/App.tsx",
@@ -18972,6 +19333,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/features/path/SectionsScreen.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/practice/PracticeScreens.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -19411,6 +19779,13 @@
    "evidence": "src/database/db.ts"
   },
   {
+   "source": "F:src/database/db.ts",
+   "target": "F:src/engines/learning/vocabulary.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/database/db.ts"
+  },
+  {
    "source": "F:src/engines/assessment/evaluate.test.ts",
    "target": "F:src/engines/assessment/evaluate.ts",
    "rel": "prueba",
@@ -19614,11 +19989,46 @@
    "evidence": "src/engines/learning/learning.test.ts"
   },
   {
+   "source": "F:src/engines/learning/vocabulary.ts",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/learning/vocabulary.ts"
+  },
+  {
    "source": "F:src/engines/progress/streak.test.ts",
    "target": "F:src/engines/progress/streak.ts",
    "rel": "prueba",
    "origin": "explícito",
    "evidence": "src/engines/progress/streak.test.ts"
+  },
+  {
+   "source": "F:src/engines/speech/align.ts",
+   "target": "F:src/engines/assessment/normalize.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/speech/align.ts"
+  },
+  {
+   "source": "F:src/engines/speech/speech.test.ts",
+   "target": "F:src/engines/learning/vocabulary.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/speech/speech.test.ts"
+  },
+  {
+   "source": "F:src/engines/speech/speech.test.ts",
+   "target": "F:src/engines/speech/align.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/speech/speech.test.ts"
+  },
+  {
+   "source": "F:src/engines/speech/speech.test.ts",
+   "target": "F:src/engines/speech/micState.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/speech/speech.test.ts"
   },
   {
    "source": "F:src/features/coming/ComingSoon.tsx",
@@ -19630,6 +20040,20 @@
   {
    "source": "F:src/features/lesson/Exercises.tsx",
    "target": "F:src/engines/learning/exercises.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/Exercises.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/Exercises.tsx",
+   "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/Exercises.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/Exercises.tsx",
+   "target": "F:src/features/voice/useMic.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/lesson/Exercises.tsx"
@@ -19720,6 +20144,13 @@
   },
   {
    "source": "F:src/features/lesson/LessonScreen.tsx",
+   "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/LessonScreen.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/LessonScreen.tsx",
    "target": "F:src/services/clock.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -19742,6 +20173,13 @@
   {
    "source": "F:src/features/lesson/LessonScreen.tsx",
    "target": "F:src/services/questions.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/LessonScreen.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/LessonScreen.tsx",
+   "target": "F:src/services/voice.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/lesson/LessonScreen.tsx"
@@ -19901,6 +20339,97 @@
    "evidence": "src/features/path/SectionsScreen.tsx"
   },
   {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/components/Icons.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/components/Radio.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/engines/learning/vocabulary.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/engines/speech/align.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/features/voice/useMic.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/services/profile.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/services/vocabulary.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/services/voice.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
    "source": "F:src/features/profile/InfoScreens.tsx",
    "target": "F:src/app/pwa.ts",
    "rel": "importa",
@@ -19980,6 +20509,13 @@
   {
    "source": "F:src/features/profile/SettingsScreen.tsx",
    "target": "F:src/components/LanguageSwitcher.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/SettingsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/profile/SettingsScreen.tsx",
+   "target": "F:src/components/Radio.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/profile/SettingsScreen.tsx"
@@ -20165,6 +20701,69 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceControls.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "F:src/components/Icons.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceControls.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "F:src/engines/speech/align.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceControls.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "F:src/engines/speech/micState.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceControls.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "F:src/features/voice/useMic.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceControls.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "F:src/services/voice.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceControls.tsx"
+  },
+  {
+   "source": "F:src/features/voice/useMic.ts",
+   "target": "F:src/adapters/speech/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/useMic.ts"
+  },
+  {
+   "source": "F:src/features/voice/useMic.ts",
+   "target": "F:src/engines/speech/micState.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/useMic.ts"
+  },
+  {
+   "source": "F:src/features/voice/useMic.ts",
+   "target": "F:src/services/voice.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/useMic.ts"
   },
   {
    "source": "F:src/i18n/index.ts",
@@ -20552,6 +21151,13 @@
    "evidence": "src/services/lessonSession.ts"
   },
   {
+   "source": "F:src/services/lessonSession.ts",
+   "target": "F:src/services/vocabulary.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/lessonSession.ts"
+  },
+  {
    "source": "F:src/services/profile.ts",
    "target": "F:src/content/schema.ts",
    "rel": "importa",
@@ -20615,6 +21221,13 @@
    "evidence": "src/services/questions.ts"
   },
   {
+   "source": "F:src/services/questions.ts",
+   "target": "F:src/engines/speech/align.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/questions.ts"
+  },
+  {
    "source": "F:src/services/testHelpers.ts",
    "target": "F:src/engines/clock.ts",
    "rel": "importa",
@@ -20641,6 +21254,167 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/testHelpers.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/engines/learning/exercises.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/engines/learning/vocabulary.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/engines/speech/align.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabulary.ts",
+   "target": "F:src/services/questions.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/adapters/speech/capabilities.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/adapters/speech/types.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/engines/learning/exercises.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/services/lessonSession.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/services/testHelpers.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.test.ts",
+   "target": "F:src/services/voice.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/voice.test.ts"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "F:src/adapters/speech/capabilities.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/voice.ts"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "F:src/adapters/speech/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/voice.ts"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "F:src/adapters/speech/webSpeech.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/voice.ts"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/voice.ts"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "F:src/engines/learning/exercises.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/voice.ts"
   },
   {
    "source": "F:src/services/wallet.ts",
@@ -20867,6 +21641,55 @@
    "evidence": "src/features/rewards/RewardsPanel.tsx"
   },
   {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC15",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC16",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC17",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC22",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC23",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC39",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "SC40",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
    "source": "F:src/components/Notices.tsx",
    "target": "SC49",
    "rel": "implementa pantalla",
@@ -20935,6 +21758,20 @@
    "rel": "verifica",
    "origin": "explícito",
    "evidence": "e2e/gamification.spec.ts"
+  },
+  {
+   "source": "F:e2e/voice.spec.ts",
+   "target": "V08",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/voice.spec.ts"
+  },
+  {
+   "source": "F:e2e/voice.spec.ts",
+   "target": "V09",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/voice.spec.ts"
   },
   {
    "source": "F:src/content/questions.demo.json",
@@ -21551,6 +22388,160 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/voice/useMic.ts",
+   "target": "S21-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/speech/micState.ts",
+   "target": "S21-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "S21-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/questions.ts",
+   "target": "S21-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/speech/align.ts",
+   "target": "S22-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/speech/align.ts",
+   "target": "S22-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "S22-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/speech/align.ts",
+   "target": "S22-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "S22-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/adapters/speech/types.ts",
+   "target": "S22-R06",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "S23-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "S23-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/voice.ts",
+   "target": "S23-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/adapters/speech/capabilities.ts",
+   "target": "S23-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/adapters/speech/types.ts",
+   "target": "S24-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/adapters/speech/capabilities.ts",
+   "target": "S24-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/learning/exercises.ts",
+   "target": "S24-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/adapters/speech/webSpeech.ts",
+   "target": "S24-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/database/db.ts",
+   "target": "S25-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/learning/vocabulary.ts",
+   "target": "S25-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "S25-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/voice/VoiceControls.tsx",
+   "target": "S53-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   }
  ]
 }

@@ -128,7 +128,16 @@
       "written_answer_many": "Type {{count}} different answers in English.",
       "word_order": "Put the words in order to form the question.",
       "profile_needed": "This answer depends on your profile.",
-      "fill_blank": "Choose the word that completes the question."
+      "fill_blank": "Choose the word that completes the question.",
+      "listen_select": "Listen and choose what you heard.",
+      "listen_write": "Listen and write what you hear in English.",
+      "listen_repeat": "Listen and repeat out loud.",
+      "read_aloud": "Read the question out loud.",
+      "speak_answer": "Answer out loud in English.",
+      "listen_missing": "Listen and choose the missing word.",
+      "translate": "Choose the English question that matches.",
+      "pronunciation_pick": "Listen and choose the word you heard.",
+      "audio_match": "Listen to the question and choose its answer."
     },
     "proposed": "Proposed answer:",
     "true": "True",
@@ -508,6 +517,159 @@
       "medal": "New medal: {{name}}",
       "protector": "You earned a streak protector.",
       "chest": "New chest: {{kind}}. Open it in Chests."
+    }
+  },
+  "voice": {
+    "listen": "Listen",
+    "slow": "Listen slowly",
+    "playing": "Playing…",
+    "noTts": "This device has no English voice. Read the text instead.",
+    "showText": "Show text",
+    "hideText": "Hide text",
+    "speak": "Speak",
+    "again": "Try again",
+    "stop": "Stop",
+    "cancel": "Cancel",
+    "typeInstead": "Answer by typing",
+    "skipVoice": "Continue without voice",
+    "skipNote": "No problem. This exercise does not count against you and you can practice it later.",
+    "privacy": "Your voice is processed by your browser's speech service. The app does not record or store audio.",
+    "heard": "We heard:",
+    "hearing": "Hearing:",
+    "heardAs": "heard as {{word}}",
+    "deniedHelp": "The microphone is blocked. You can allow it in your browser's site settings, or keep going by typing.",
+    "unsupportedHelp": "This browser cannot recognize speech. You can practice by typing; Chrome, Edge and Safari usually support it.",
+    "errorHelp": "That did not work. Try again or answer by typing; it does not count as a mistake.",
+    "state": {
+      "available": "Microphone ready to start",
+      "unsupported": "Speech recognition not available",
+      "requesting": "Asking for microphone permission…",
+      "denied": "Microphone permission denied",
+      "ready": "Ready: start speaking",
+      "listening": "Listening…",
+      "processing": "Processing…",
+      "result": "Result ready",
+      "error": "Something went wrong",
+      "cancelled": "Cancelled"
+    },
+    "error": {
+      "denied": "The microphone is not allowed.",
+      "no-speech": "We did not hear anything.",
+      "network": "The speech service needs a connection.",
+      "aborted": "Listening was interrupted.",
+      "audio-capture": "No microphone was found.",
+      "other": "The speech service failed."
+    },
+    "word": {
+      "match": "correct",
+      "different": "different",
+      "partial": "close",
+      "uncertain": "unclear",
+      "omitted": "missing",
+      "extra": "extra",
+      "pending": "pending"
+    },
+    "settings": {
+      "tts": "Spoken English",
+      "voice": "Voice",
+      "auto": "Automatic (best English voice)",
+      "online": "online",
+      "rate": "Speed: {{rate}}x",
+      "asr": "Speaking exercises",
+      "practice": "Use the microphone in lessons",
+      "practiceHelp": "If you turn it off, lessons use written exercises instead. Nothing is lost.",
+      "volume": "Voice volume: {{pct}}%",
+      "audioHelp": "Effects and vibration follow your device settings."
+    },
+    "diag": {
+      "title": "This device",
+      "tts": "Spoken English",
+      "voices": "English voices",
+      "otherLangs": "Other voices",
+      "asr": "Speech recognition",
+      "permission": "Microphone permission",
+      "online": "Connected",
+      "installed": "Installed app",
+      "yes": "Yes",
+      "no": "No",
+      "perm": {
+        "granted": "Allowed",
+        "denied": "Blocked",
+        "prompt": "Will ask",
+        "unknown": "Unknown"
+      },
+      "help": "This is what your browser reports right now. Speech recognition often needs a connection."
+    }
+  },
+  "practice": {
+    "free": "Free practice: no lives, no grade, and your lesson progress does not change.",
+    "more": "Mistake review, single questions and the interview simulator arrive in later phases.",
+    "desc": {
+      "pronunciation": "Listen and repeat with word-by-word feedback.",
+      "words": "Read out loud and follow each word.",
+      "listening": "Hear questions and answers at normal or slow speed.",
+      "dictionary": "Your words: search, listen and mark the hard ones."
+    },
+    "repeatHelp": "Listen to the phrase, then say it. Tap any word to hear it slowly.",
+    "readHelp": "Read the phrase out loud. Each word lights up as we hear it.",
+    "phrase": "Phrase",
+    "tapWord": "Tap a word to hear it slowly.",
+    "noVoice": "Practice without voice",
+    "hideText": "Back to voice",
+    "noVoiceHelp": "Read the phrase and its translation, and listen to each word. Nothing is graded here.",
+    "score": "Transcription matched {{matched}} of {{total}} words.",
+    "honest": "This compares what the speech service wrote down with the phrase. It is not a pronunciation score.",
+    "toPractice": "Words to practice",
+    "save": "Save",
+    "saved": "Saved",
+    "next": "Next phrase",
+    "listenHelp": "Listen as many times as you want. Show the text when you need it.",
+    "listenQuestion": "Question",
+    "listenAnswer": "Answer"
+  },
+  "dict": {
+    "search": "Search a word",
+    "filter": "Show",
+    "category": "Topic",
+    "filters": {
+      "all": "All",
+      "pending": "To review today",
+      "difficult": "Hard",
+      "favorite": "Favorites",
+      "mastered": "Mastered"
+    },
+    "categories": {
+      "geography": "Geography",
+      "government": "Government",
+      "history": "History",
+      "holidays": "Holidays",
+      "rights": "Rights",
+      "general": "General"
+    },
+    "count": "Words shown: {{count}}",
+    "empty": "Your dictionary fills up as you practice. Words from lessons and the ones you save appear here.",
+    "favorite": "Favorite",
+    "difficult": "Hard",
+    "example": "Example:",
+    "skills": {
+      "meaning": "Meaning",
+      "listening": "Listening",
+      "writing": "Writing",
+      "speaking": "Speaking"
+    },
+    "skillStat": "{{correct}} right, {{errors}} wrong",
+    "history": "Seen: {{seen}} ({{correct}} right, {{errors}} wrong).",
+    "last": "Last practice: {{date}}.",
+    "never": "never",
+    "review": "Next review: {{date}}.",
+    "noTranslation": "Single-word translations are not shown yet; the examples show the full phrase in your language.",
+    "states": {
+      "new": "New",
+      "learning": "Learning",
+      "needs_practice": "Needs practice",
+      "familiar": "Familiar",
+      "competent": "Competent",
+      "mastered": "Mastered"
     }
   }
 }

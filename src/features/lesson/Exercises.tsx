@@ -1,16 +1,41 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ExerciseInstance } from '../../engines/learning/exercises.ts';
 import type { Answer } from '../../services/questions.ts';
+import { useMic } from '../voice/useMic.ts';
+import { KaraokeWords, MicPanel, useAlignment } from '../voice/VoiceControls.tsx';
 
 /** Respuesta en curso; null = aún incompleta (el botón Comprobar sigue desactivado). */
-export type Draft = { option?: string; bool?: boolean; options?: string[]; text?: string; order?: string[] };
+export type Draft = {
+  option?: string;
+  bool?: boolean;
+  options?: string[];
+  text?: string;
+  order?: string[];
+  speech?: { transcript: string; confidence: number | null };
+  /** La persona eligió no usar la voz: se salta sin penalización (S24). */
+  noVoice?: boolean;
+};
 
 export function draftToAnswer(ex: ExerciseInstance, d: Draft): Answer | null {
   switch (ex.kind) {
     case 'multiple_choice':
     case 'fill_blank':
+    case 'listen_select':
+    case 'listen_missing':
+    case 'pronunciation_pick':
+    case 'translate':
+    case 'audio_match':
       return d.option ? { kind: 'option', optionId: d.option } : null;
+    case 'listen_write':
+      return d.text && d.text.trim() ? { kind: 'text', text: d.text } : null;
+    case 'listen_repeat':
+    case 'read_aloud':
+      if (d.noVoice) return { kind: 'skip', reason: 'speech_unavailable' };
+      return d.speech ? { kind: 'speech', ...d.speech } : null;
+    case 'speak_answer':
+      if (d.speech) return { kind: 'speech', ...d.speech };
+      return d.text && d.text.trim() ? { kind: 'text', text: d.text } : null;
     case 'true_false':
       return d.bool === undefined ? null : { kind: 'bool', value: d.bool };
     case 'multi_select':
@@ -39,6 +64,11 @@ export function ExerciseView({ ex, draft, setDraft, locked, onSubmit }: Props) {
   switch (ex.kind) {
     case 'multiple_choice':
     case 'fill_blank':
+    case 'listen_select':
+    case 'listen_missing':
+    case 'pronunciation_pick':
+    case 'translate':
+    case 'audio_match':
       return (
         <fieldset className="choice-grid" disabled={locked}>
           <legend className="visually-hidden">{t(`lesson.instructions.${ex.kind}`)}</legend>
@@ -101,7 +131,14 @@ export function ExerciseView({ ex, draft, setDraft, locked, onSubmit }: Props) {
         </fieldset>
       );
     }
+    case 'listen_repeat':
+    case 'read_aloud':
+    case 'speak_answer':
+      return (
+        <SpeechExercise key={ex.id} ex={ex} draft={draft} setDraft={setDraft} locked={locked} onSubmit={onSubmit} />
+      );
     case 'written_answer':
+    case 'listen_write':
       return (
         <div className="field">
           <label htmlFor={name}>{t('lesson.typeHere')}</label>
@@ -174,4 +211,71 @@ export function ExerciseView({ ex, draft, setDraft, locked, onSubmit }: Props) {
     case 'profile_needed':
       return null;
   }
+}
+
+type SpeechEx = Extract<ExerciseInstance, { kind: 'listen_repeat' | 'read_aloud' | 'speak_answer' }>;
+
+/** Ejercicios orales: micrófono solo al pulsar, karaoke cuando hay frase y alternativa sin voz (S21, S22, S24). */
+function SpeechExercise({ ex, draft, setDraft, locked, onSubmit }: Omit<Props, 'ex'> & { ex: SpeechEx }) {
+  const { t } = useTranslation();
+  const mic = useMic();
+  const [typing, setTyping] = useState(false);
+  const name = useId();
+  const target = ex.kind === 'speak_answer' ? null : ex.target;
+  const alignment = useAlignment(target, mic.heard);
+  const { state, heard } = mic;
+  useEffect(() => {
+    if (state === 'result' && heard?.final)
+      setDraft({ speech: { transcript: heard.transcript, confidence: heard.confidence } });
+    // setDraft es estable para este ejercicio; solo reacciona a un resultado nuevo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, heard]);
+  useEffect(() => {
+    if (locked) mic.cancel();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locked]);
+  if (ex.kind === 'speak_answer' && typing) {
+    return (
+      <div className="field">
+        <label htmlFor={name}>{t('lesson.typeHere')}</label>
+        <input
+          id={name}
+          className="input"
+          lang="en"
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          value={draft.text ?? ''}
+          readOnly={locked}
+          onChange={(e) => setDraft({ text: e.target.value })}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !locked && draft.text?.trim()) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
+        />
+      </div>
+    );
+  }
+  return (
+    <fieldset className="stack" disabled={locked}>
+      <legend className="visually-hidden">{t(`lesson.instructions.${ex.kind}`)}</legend>
+      {target && <KaraokeWords alignment={alignment} target={target} />}
+      <MicPanel
+        mic={mic}
+        alternative={ex.kind === 'speak_answer' ? t('voice.typeInstead') : t('voice.skipVoice')}
+        onAlternative={() => {
+          mic.cancel();
+          if (ex.kind === 'speak_answer') {
+            setTyping(true);
+            setDraft({});
+          } else {
+            setDraft({ noVoice: true });
+          }
+        }}
+      />
+      {draft.noVoice && <p className="note">{t('voice.skipNote')}</p>}
+    </fieldset>
+  );
 }

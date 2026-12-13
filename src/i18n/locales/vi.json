@@ -128,7 +128,16 @@
       "written_answer_many": "Viết {{count}} câu trả lời khác nhau bằng tiếng Anh.",
       "word_order": "Sắp xếp các từ để tạo thành câu hỏi.",
       "profile_needed": "Câu trả lời này phụ thuộc vào hồ sơ của bạn.",
-      "fill_blank": "Chọn từ hoàn thành câu hỏi."
+      "fill_blank": "Chọn từ hoàn thành câu hỏi.",
+      "listen_select": "Nghe và chọn điều bạn đã nghe.",
+      "listen_write": "Nghe và viết bằng tiếng Anh điều bạn nghe.",
+      "listen_repeat": "Nghe và lặp lại thành tiếng.",
+      "read_aloud": "Đọc to câu hỏi.",
+      "speak_answer": "Trả lời thành tiếng bằng tiếng Anh.",
+      "listen_missing": "Nghe và chọn từ còn thiếu.",
+      "translate": "Chọn câu hỏi tiếng Anh phù hợp.",
+      "pronunciation_pick": "Nghe và chọn từ bạn đã nghe.",
+      "audio_match": "Nghe câu hỏi và chọn câu trả lời."
     },
     "proposed": "Câu trả lời đề xuất:",
     "true": "Đúng",
@@ -508,6 +517,159 @@
       "medal": "Huy chương mới: {{name}}",
       "protector": "Bạn nhận được một khiên bảo vệ chuỗi ngày.",
       "chest": "Rương mới: {{kind}}. Mở trong mục Rương."
+    }
+  },
+  "voice": {
+    "listen": "Nghe",
+    "slow": "Nghe chậm",
+    "playing": "Đang phát…",
+    "noTts": "Thiết bị này không có giọng tiếng Anh. Hãy đọc văn bản.",
+    "showText": "Hiện văn bản",
+    "hideText": "Ẩn văn bản",
+    "speak": "Nói",
+    "again": "Thử lại",
+    "stop": "Dừng",
+    "cancel": "Hủy",
+    "typeInstead": "Trả lời bằng cách gõ",
+    "skipVoice": "Tiếp tục không dùng giọng nói",
+    "skipNote": "Không sao. Bài này không bị tính điểm trừ và bạn có thể luyện sau.",
+    "privacy": "Giọng nói của bạn do dịch vụ giọng nói của trình duyệt xử lý. Ứng dụng không ghi âm hay lưu âm thanh.",
+    "heard": "Chúng tôi nghe được:",
+    "hearing": "Đang nghe:",
+    "heardAs": "nghe thành {{word}}",
+    "deniedHelp": "Micro đang bị chặn. Bạn có thể cho phép trong cài đặt trang của trình duyệt, hoặc tiếp tục bằng cách gõ.",
+    "unsupportedHelp": "Trình duyệt này không nhận dạng được giọng nói. Bạn có thể luyện bằng cách gõ; Chrome, Edge và Safari thường hỗ trợ.",
+    "errorHelp": "Không thành công. Hãy thử lại hoặc trả lời bằng cách gõ; điều này không bị tính là lỗi.",
+    "state": {
+      "available": "Micro sẵn sàng để bắt đầu",
+      "unsupported": "Không có nhận dạng giọng nói",
+      "requesting": "Đang xin quyền dùng micro…",
+      "denied": "Quyền micro bị từ chối",
+      "ready": "Sẵn sàng: hãy bắt đầu nói",
+      "listening": "Đang nghe…",
+      "processing": "Đang xử lý…",
+      "result": "Đã có kết quả",
+      "error": "Đã xảy ra lỗi",
+      "cancelled": "Đã hủy"
+    },
+    "error": {
+      "denied": "Micro không được phép.",
+      "no-speech": "Chúng tôi không nghe thấy gì.",
+      "network": "Dịch vụ giọng nói cần kết nối mạng.",
+      "aborted": "Việc nghe bị gián đoạn.",
+      "audio-capture": "Không tìm thấy micro.",
+      "other": "Dịch vụ giọng nói bị lỗi."
+    },
+    "word": {
+      "match": "đúng",
+      "different": "khác",
+      "partial": "gần đúng",
+      "uncertain": "chưa rõ",
+      "omitted": "bị bỏ sót",
+      "extra": "thừa",
+      "pending": "đang chờ"
+    },
+    "settings": {
+      "tts": "Tiếng Anh đọc",
+      "voice": "Giọng",
+      "auto": "Tự động (giọng tiếng Anh tốt nhất)",
+      "online": "trực tuyến",
+      "rate": "Tốc độ: {{rate}}x",
+      "asr": "Bài tập nói",
+      "practice": "Dùng micro trong bài học",
+      "practiceHelp": "Nếu tắt, bài học sẽ dùng bài tập viết. Không mất gì cả.",
+      "volume": "Âm lượng giọng: {{pct}}%",
+      "audioHelp": "Hiệu ứng và rung tuân theo cài đặt thiết bị."
+    },
+    "diag": {
+      "title": "Thiết bị này",
+      "tts": "Tiếng Anh đọc",
+      "voices": "Giọng tiếng Anh",
+      "otherLangs": "Giọng khác",
+      "asr": "Nhận dạng giọng nói",
+      "permission": "Quyền micro",
+      "online": "Có kết nối",
+      "installed": "Ứng dụng đã cài",
+      "yes": "Có",
+      "no": "Không",
+      "perm": {
+        "granted": "Đã cho phép",
+        "denied": "Bị chặn",
+        "prompt": "Sẽ hỏi",
+        "unknown": "Không rõ"
+      },
+      "help": "Đây là những gì trình duyệt báo cáo lúc này. Nhận dạng giọng nói thường cần kết nối mạng."
+    }
+  },
+  "practice": {
+    "free": "Luyện tập tự do: không mất mạng, không chấm điểm và không thay đổi tiến độ bài học.",
+    "more": "Ôn lỗi sai, câu hỏi riêng lẻ và mô phỏng phỏng vấn sẽ có ở các giai đoạn sau.",
+    "desc": {
+      "pronunciation": "Nghe và lặp lại với phản hồi từng từ.",
+      "words": "Đọc to và theo dõi từng từ.",
+      "listening": "Nghe câu hỏi và câu trả lời ở tốc độ thường hoặc chậm.",
+      "dictionary": "Từ của bạn: tìm, nghe và đánh dấu từ khó."
+    },
+    "repeatHelp": "Nghe câu rồi nói lại. Chạm vào từ bất kỳ để nghe chậm.",
+    "readHelp": "Đọc to câu. Mỗi từ sẽ được đánh dấu khi chúng tôi nghe thấy.",
+    "phrase": "Câu",
+    "tapWord": "Chạm vào từ để nghe chậm.",
+    "noVoice": "Luyện không dùng giọng nói",
+    "hideText": "Quay lại giọng nói",
+    "noVoiceHelp": "Đọc câu và bản dịch, và nghe từng từ. Ở đây không chấm điểm.",
+    "score": "Bản chép khớp {{matched}} trên {{total}} từ.",
+    "honest": "Đây là so sánh nội dung dịch vụ giọng nói ghi lại với câu. Không phải điểm phát âm.",
+    "toPractice": "Từ cần luyện",
+    "save": "Lưu",
+    "saved": "Đã lưu",
+    "next": "Câu tiếp theo",
+    "listenHelp": "Nghe bao nhiêu lần tùy thích. Hiện văn bản khi cần.",
+    "listenQuestion": "Câu hỏi",
+    "listenAnswer": "Câu trả lời"
+  },
+  "dict": {
+    "search": "Tìm một từ",
+    "filter": "Hiển thị",
+    "category": "Chủ đề",
+    "filters": {
+      "all": "Tất cả",
+      "pending": "Cần ôn hôm nay",
+      "difficult": "Khó",
+      "favorite": "Yêu thích",
+      "mastered": "Đã thành thạo"
+    },
+    "categories": {
+      "geography": "Địa lý",
+      "government": "Chính phủ",
+      "history": "Lịch sử",
+      "holidays": "Ngày lễ",
+      "rights": "Quyền",
+      "general": "Chung"
+    },
+    "count": "Số từ hiển thị: {{count}}",
+    "empty": "Từ điển của bạn sẽ đầy dần khi luyện tập. Từ trong bài học và từ bạn lưu sẽ xuất hiện ở đây.",
+    "favorite": "Yêu thích",
+    "difficult": "Khó",
+    "example": "Ví dụ:",
+    "skills": {
+      "meaning": "Nghĩa",
+      "listening": "Nghe",
+      "writing": "Viết",
+      "speaking": "Nói"
+    },
+    "skillStat": "{{correct}} đúng, {{errors}} sai",
+    "history": "Đã gặp {{seen}} lần: {{correct}} đúng, {{errors}} sai.",
+    "last": "Lần luyện gần nhất: {{date}}.",
+    "never": "chưa bao giờ",
+    "review": "Lần ôn tiếp theo: {{date}}.",
+    "noTranslation": "Chưa hiển thị bản dịch từng từ; ví dụ hiển thị cả câu bằng ngôn ngữ của bạn.",
+    "states": {
+      "new": "Mới",
+      "learning": "Đang học",
+      "needs_practice": "Cần luyện",
+      "familiar": "Quen thuộc",
+      "competent": "Khá vững",
+      "mastered": "Thành thạo"
     }
   }
 }

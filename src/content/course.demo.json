@@ -79,6 +79,35 @@
        ],
        "exerciseCount": 5,
        "stage": 3
+      },
+      {
+       "id": "lesson.welcome.3",
+       "title": {
+        "en": "Listen and speak",
+        "es": "Escucha y habla",
+        "zh": "听和说",
+        "tl": "Makinig at magsalita",
+        "vi": "Nghe và nói"
+       },
+       "kind": "normal",
+       "targetMinutes": 4,
+       "questionIds": [
+        "q.demo.capital-us",
+        "q.demo.independence-day"
+       ],
+       "exerciseTypes": [
+        "listen_select",
+        "listen_write",
+        "listen_missing",
+        "pronunciation_pick",
+        "audio_match",
+        "translate",
+        "speak_answer",
+        "read_aloud",
+        "listen_repeat"
+       ],
+       "exerciseCount": 6,
+       "stage": 3
       }
      ]
     }

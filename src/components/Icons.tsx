@@ -159,3 +159,18 @@ export const IconFlag = (p: IconProps) => (
     <path d="M5 4h11l-2 4 2 4H5" />
   </Svg>
 );
+
+export const IconMic = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" />
+    <path d="M5 11a7 7 0 0 0 14 0" />
+    <path d="M12 18v3" />
+  </Svg>
+);
+
+export const IconSpeaker = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M4 9h4l5-4v14l-5-4H4z" />
+    <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+  </Svg>
+);

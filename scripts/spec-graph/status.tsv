@@ -32,7 +32,7 @@ S16-R03	Demostración	src/content/course.demo.json	4 secciones de demostración 
 S18-R02	Implementada y probada	src/engines/learning/path.ts	7 estados con icono y texto, no solo color; learning.test.ts
 S18-R05	Implementada y probada	src/engines/learning/path.ts	computePath solo usa progreso académico
 S19-R01	Implementada y probada	src/content/schema.ts	targetMinutes 2–7 validado
-S19-R02	Implementada parcialmente	src/engines/learning/exercises.ts	6 de 25 formatos (opción, V/F, multiselección, completar, ordenar, escrita)
+S19-R02	Implementada parcialmente	src/engines/learning/exercises.ts	15 de 25 formatos: 6 escritos + 9 de audio (escuchar y elegir, dictado, repetir, leer, responder oral, palabra que falta, traducir, pronunciación, emparejar audio) con alternativa escrita
 S19-R04	Implementada y probada	src/engines/learning/exercises.ts	Generación desde conceptos con semilla; learning.test.ts
 S20-R03	Implementada y probada	src/engines/assessment/types.ts	Siete resultados; evaluate.test.ts
 S20-R04	Implementada parcialmente	src/engines/assessment/evaluate.ts	Políticas civismo y escritura activas; dictado, traducción y pronunciación en F3
@@ -87,3 +87,25 @@ S36-R02	Implementada y probada	src/services/gamification.ts	earnedKeys solo con 
 S36-R03	Implementada y probada	src/features/rewards/RewardScreens.tsx	Colección única desde Misiones y Perfil; V05 E2E tras recargar
 S47-R02	Implementada y probada	src/config/flags.ts	social desactivada; sin usuarios falsos
 S50-R01	Implementada parcialmente	src/services/feedback.ts	Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen
+S21-R01	Implementada parcialmente	src/features/voice/useMic.ts	permiso, inicio, cancelación, parciales, finales, silencio, errores y alternativa escrita (speech.test.ts, voice.spec.ts); sin detección de ruido ni actividad vocal propia
+S21-R02	Implementada y probada	src/engines/speech/micState.ts	10 estados y transiciones (speech.test.ts)
+S21-R03	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	pregunta, estado del micrófono, reconocido, resultado y alternativas (voice.spec.ts karaoke); sin explicación por palabra
+S21-R04	Implementada y probada	src/services/questions.ts	V08: denegado → texto sin penalización, skip no cuenta ni vuelve (voice.test.ts, voice.spec.ts); micrófono se corta al salir o cambiar de ejercicio
+S22-R01	Implementada y probada	src/engines/speech/align.ts	normalización, Levenshtein y DP con inserciones, omisiones y sustituciones (speech.test.ts)
+S22-R02	Implementada y probada	src/engines/speech/align.ts	lives/live como sustitución parcial (speech.test.ts)
+S22-R03	Implementada y probada	src/features/voice/VoiceControls.tsx	7 estados con color, símbolo y texto oculto; axe sin infracciones (voice.spec.ts)
+S22-R04	Implementada y probada	src/engines/speech/align.ts	parciales quedan «pendiente» y no recomiendan nada (speech.test.ts)
+S22-R05	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	escuchar palabra y frase, guardar en vocabulario (voice.spec.ts); sin significado de palabra suelta
+S22-R06	Implementada parcialmente	src/adapters/speech/types.ts	solo precisión de transcripción, rotulada como tal; interfaz PronunciationAssessmentProvider sin proveedor (nulo)
+S23-R01	Implementada parcialmente	src/services/voice.ts	TTS de preguntas, respuestas, palabras y frases; conversaciones y entrevistas llegan en F5
+S23-R02	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	en-US, selección de voz, normal/lenta/configurable, repetir, cancelar, cola; sin voces por personaje
+S23-R03	Implementada y probada	src/services/voice.ts	exclusión mutua y cancelación (voice.test.ts); stopAllVoice al cambiar de ejercicio o pantalla
+S23-R04	Implementada y probada	src/adapters/speech/capabilities.ts	sin voz en inglés se avisa y se usan formatos escritos (voice.test.ts)
+S24-R01	Implementada y probada	src/adapters/speech/types.ts	5 interfaces; Web Speech y proveedores nulos intercambiables con setVoiceProviders (voice.test.ts)
+S24-R03	Implementada y probada	src/adapters/speech/capabilities.ts	detección por API real, voces, permiso, conexión y PWA (voice.test.ts); diagnóstico en /settings/voice
+S24-R04	Implementada y probada	src/engines/learning/exercises.ts	fallback a formatos escritos sin bloqueo ni fallo (voice.test.ts; voice.spec.ts «sin Web Speech»)
+S24-R05	Implementada y probada	src/adapters/speech/webSpeech.ts	revisión: solo APIs del navegador, sin claves ni servicios de pago
+S25-R01	Implementada y probada	src/database/db.ts	VocabularyEntry con los 20 campos, Dexie v3 (voice.test.ts)
+S25-R02	Implementada y probada	src/engines/learning/vocabulary.ts	6 estados y dominio por habilidad; un acierto nunca domina (speech.test.ts)
+S25-R03	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	buscador, filtros, categorías, audio, ejemplos con traducción, historial, favorita y difícil (voice.spec.ts); sin traducción de palabra suelta ni ejercicios desde el diccionario
+S53-R03	Implementada y probada	src/features/voice/VoiceControls.tsx	micrófono solo al pulsar, indicador visible, sin grabar audio (voice.spec.ts V08)

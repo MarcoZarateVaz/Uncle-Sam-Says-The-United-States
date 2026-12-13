@@ -4,6 +4,7 @@ import type { ExerciseInstance } from '../engines/learning/exercises.ts';
 import type { Outcome } from '../engines/assessment/types.ts';
 import type { RewardEntry } from '../engines/gamification/rewards.ts';
 import type { ChestRarity } from '../config/gamification.ts';
+import type { SkillMap, VocabState } from '../engines/learning/vocabulary.ts';
 
 /** Perfil local único en F1 (S07). Nunca guarda dirección ni datos sensibles. */
 export interface Profile {
@@ -34,6 +35,12 @@ export interface Preferences {
   sound?: boolean;
   /** Vibración opcional en móviles compatibles. */
   haptics?: boolean;
+  /** Ejercicios con micrófono en las lecciones (S35: nunca obligatorios). Por defecto, activados si hay soporte. */
+  voicePractice?: boolean;
+  /** Voz y velocidad de la síntesis (S23). */
+  ttsVoiceUri?: string | null;
+  ttsRate?: number;
+  ttsVolume?: number;
 }
 
 /** Ubicación mínima (S13): estado y representante escrito por la persona. */
@@ -178,7 +185,35 @@ export interface UserAchievement {
   sourceRef: string;
 }
 
-export const SCHEMA_VERSION = 2;
+/** Historial de una palabra (S25-R01): 20 campos, dominio separado por habilidad. */
+export interface VocabularyEntry {
+  /** Palabra normalizada en minúsculas. */
+  id: string;
+  word: string;
+  language: 'en';
+  /** Traducción de la palabra: null hasta tener una fuente revisada (no se inventa). */
+  translation: string | null;
+  meaning: string | null;
+  category: string;
+  conceptIds: string[];
+  /** Preguntas donde aparece (ejemplos de uso). */
+  examples: string[];
+  /** Audio disponible: síntesis del dispositivo. Nunca grabaciones del usuario (S53). */
+  audio: 'tts';
+  seen: number;
+  correct: number;
+  errors: number;
+  lastPracticedAt: number | null;
+  avgResponseMs: number | null;
+  skills: SkillMap;
+  state: VocabState;
+  nextReviewOn: string;
+  favorite: boolean;
+  difficult: boolean;
+  savedAt: number;
+}
+
+export const SCHEMA_VERSION = 3;
 
 export class UssDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
@@ -197,6 +232,7 @@ export class UssDatabase extends Dexie {
   chests!: EntityTable<Chest, 'id'>;
   userQuests!: EntityTable<UserQuest, 'id'>;
   userAchievements!: EntityTable<UserAchievement, 'id'>;
+  vocabulary!: EntityTable<VocabularyEntry, 'id'>;
 
   constructor(name = 'uss-user') {
     super(name);
@@ -228,10 +264,17 @@ export class UssDatabase extends Dexie {
           .table('migrations')
           .put({ id: 2, appliedAt: 0, description: 'Gamificación F2: ledgers, misiones y medallas' });
       });
+    // Versión 3 (F3): vocabulario personal.
+    this.version(3)
+      .stores({ vocabulary: 'id, state, nextReviewOn, category' })
+      .upgrade(async (tx) => {
+        await tx.table('migrations').put({ id: 3, appliedAt: 0, description: 'Voz F3: vocabulario personal' });
+      });
     this.on('populate', (tx) => {
       void tx.table('migrations').bulkAdd([
         { id: 1, appliedAt: 0, description: 'Esquema inicial F1' },
         { id: 2, appliedAt: 0, description: 'Gamificación F2: ledgers, misiones y medallas' },
+        { id: 3, appliedAt: 0, description: 'Voz F3: vocabulario personal' },
       ]);
     });
   }
@@ -255,6 +298,7 @@ export const USER_TABLES = [
   'chests',
   'userQuests',
   'userAchievements',
+  'vocabulary',
 ] as const;
 export type UserTable = (typeof USER_TABLES)[number];
 

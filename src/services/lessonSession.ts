@@ -5,11 +5,17 @@ import { countsAsAcademicError } from '../engines/assessment/evaluate.ts';
 import type { EvaluationResult, Outcome } from '../engines/assessment/types.ts';
 import type { Clock } from '../engines/clock.ts';
 import { localDate } from '../engines/clock.ts';
-import { blankCandidates, generateExercises, type ExerciseInstance } from '../engines/learning/exercises.ts';
+import {
+  blankCandidates,
+  generateExercises,
+  type Capabilities,
+  type ExerciseInstance,
+} from '../engines/learning/exercises.ts';
 import { accuracy } from '../engines/learning/path.ts';
 import { createRandom } from '../engines/random.ts';
 import { newId, systemClock } from './clock.ts';
 import { evaluateExercise, resolveById, type Answer, type ProfileContext } from './questions.ts';
+import { recordWords, wordResults } from './vocabulary.ts';
 import { grantLessonRewards, REWARD_TABLES, withRewardsLock } from './gamification.ts';
 import { isPerfect, type RewardEntry } from '../engines/gamification/rewards.ts';
 
@@ -21,6 +27,7 @@ export async function startOrResume(
   lessonId: string,
   ctx: ProfileContext,
   clock: Clock = systemClock,
+  capabilities: Capabilities = { tts: false, asr: false },
 ): Promise<{ attempt: LessonAttempt; resumed: boolean }> {
   const flat = lessonById.get(lessonId);
   if (!flat) throw new Error(`Lección desconocida: ${lessonId}`);
@@ -44,6 +51,8 @@ export async function startOrResume(
         multipleChoiceOptions: learningConfig.multipleChoiceOptions,
         wordOrderMaxWords: learningConfig.wordOrderMaxWords,
         vocabulary: questions.flatMap((q) => blankCandidates(q.text)),
+        capabilities,
+        otherQuestions: questions.filter((q) => !q.dynamicAnswer).map((q) => q.text),
       },
       createRandom(seed),
     );
@@ -91,9 +100,11 @@ export function currentExercise(attempt: LessonAttempt): { exercise: ExerciseIns
 function answerText(ex: ExerciseInstance, answer: Answer): string {
   switch (answer.kind) {
     case 'option':
-      return ex.kind === 'multiple_choice' || ex.kind === 'fill_blank'
+      return 'options' in ex && ex.kind !== 'multi_select'
         ? (ex.options.find((o) => o.id === answer.optionId)?.text ?? '')
         : '';
+    case 'speech':
+      return answer.transcript;
     case 'options':
       return ex.kind === 'multi_select'
         ? answer.optionIds.map((id) => ex.options.find((o) => o.id === id)?.text ?? '').join(' | ')
@@ -131,7 +142,7 @@ export async function submitAnswer(
   ctx: ProfileContext,
   clock: Clock = systemClock,
 ): Promise<AnswerOutcome> {
-  return db.transaction('rw', db.lessonAttempts, db.exerciseAttempts, async () => {
+  return db.transaction('rw', db.lessonAttempts, db.exerciseAttempts, db.vocabulary, async () => {
     const attempt = await db.lessonAttempts.get(attemptId);
     if (!attempt) throw new Error('Intento de lección no encontrado');
     const previous = await db.exerciseAttempts.get(idempotencyKey);
@@ -171,6 +182,11 @@ export async function submitAnswer(
       mode: 'learn',
     };
     await db.exerciseAttempts.add(record);
+    await recordWords(wordResults(exercise, answer, result), {
+      questionId: exercise.questionId,
+      now,
+      today: record.localDate,
+    });
 
     let advanced = true;
     if (result.outcome === 'ambiguous') {

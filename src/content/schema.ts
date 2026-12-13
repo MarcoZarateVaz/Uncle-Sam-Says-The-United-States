@@ -26,6 +26,15 @@ export const ExerciseType = z.enum([
   'fill_blank',
   'written_answer',
   'word_order',
+  'listen_select',
+  'listen_write',
+  'listen_repeat',
+  'read_aloud',
+  'speak_answer',
+  'listen_missing',
+  'translate',
+  'pronunciation_pick',
+  'audio_match',
 ]);
 export type ExerciseType = z.infer<typeof ExerciseType>;
 

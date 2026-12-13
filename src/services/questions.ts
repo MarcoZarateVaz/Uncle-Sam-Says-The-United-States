@@ -2,10 +2,14 @@ import { government, questionById } from '../content/index.ts';
 import type { Question } from '../content/schema.ts';
 import { evaluate, evaluateSelection } from '../engines/assessment/evaluate.ts';
 import type { EvaluationResult } from '../engines/assessment/types.ts';
-import type { ExerciseInstance, ResolvedQuestion } from '../engines/learning/exercises.ts';
+import type { ExerciseInstance, ResolvedQuestion, TextKind } from '../engines/learning/exercises.ts';
+import { alignWords } from '../engines/speech/align.ts';
+import type { Locale } from '../content/schema.ts';
 
 export interface ProfileContext {
   stateId: string | null;
+  /** Idioma de la interfaz: da la traducción para el formato «traducir». */
+  locale?: Locale;
 }
 
 /** Resuelve respuestas dinámicas con el perfil (S13). Nunca inventa un funcionario. */
@@ -16,9 +20,13 @@ export function resolveQuestion(q: Question, ctx: ProfileContext): ResolvedQuest
     requiredCount: q.requiredAnswerCount,
     concepts: q.concepts.map((c) => ({ id: c.id, answers: [c.official, ...c.variants] })),
     distractors: q.distractors,
-    allowedKinds: q.compatibleExerciseTypes,
+    allowedKinds: q.compatibleExerciseTypes.filter((k): k is TextKind =>
+      ['multiple_choice', 'true_false', 'multi_select', 'fill_blank', 'written_answer', 'word_order'].includes(k),
+    ),
     missingProfileData: null,
   };
+  const tr = ctx.locale && ctx.locale !== 'en' ? q.translations[ctx.locale]?.text : undefined;
+  if (tr) base.translation = tr;
   if (!q.dynamicAnswer) return base;
   const state = ctx.stateId ? government.states.find((s) => s.id === ctx.stateId) : undefined;
   if (!state) return { ...base, missingProfileData: 'state' };
@@ -57,12 +65,40 @@ export type Answer =
   | { kind: 'options'; optionIds: string[] }
   | { kind: 'text'; text: string }
   | { kind: 'order'; tileIds: string[] }
-  | { kind: 'skip' };
+  /** Transcripción final del reconocimiento de voz; nunca se guarda audio (S53). */
+  | { kind: 'speech'; transcript: string; confidence: number | null }
+  /** Saltar: sin dato del perfil o sin voz disponible. Nunca es un fallo académico. */
+  | { kind: 'skip'; reason?: 'speech_unavailable' };
+
+/** Exactitud mínima de transcripción para dar por buena una lectura o repetición. */
+const SPEECH_PARTIAL_AT = 0.6;
+
+function pronunciationResult(target: string, transcript: string, confidence: number | null): EvaluationResult {
+  if (!transcript.trim()) return { outcome: 'not_evaluable', matchedConceptIds: [], reason: 'empty' };
+  const a = alignWords(target, transcript, { final: true, confidence });
+  if (a.transcriptionAccuracy === 1) return { outcome: 'correct', matchedConceptIds: [] };
+  // Un reconocimiento de baja confianza no permite afirmar un fallo (S22): se pide otro intento.
+  if (a.words.some((w) => w.state === 'uncertain')) return { outcome: 'ambiguous', matchedConceptIds: [] };
+  if (a.transcriptionAccuracy >= SPEECH_PARTIAL_AT)
+    return { outcome: 'partial', matchedConceptIds: [], reason: 'partial_overlap' };
+  return { outcome: 'incorrect', matchedConceptIds: [], reason: 'no_match' };
+}
+
+function optionResult(options: { id: string; conceptId: string | null }[], optionId: string): EvaluationResult {
+  const opt = options.find((o) => o.id === optionId);
+  return opt?.conceptId
+    ? { outcome: 'correct', matchedConceptIds: [opt.conceptId] }
+    : { outcome: 'incorrect', matchedConceptIds: [], reason: 'no_match' };
+}
 
 /** Evalúa un ejercicio con la política que corresponde a su modalidad (S20). */
 export function evaluateExercise(ex: ExerciseInstance, answer: Answer, q: ResolvedQuestion): EvaluationResult {
   if (answer.kind === 'skip' || ex.kind === 'profile_needed') {
-    return { outcome: 'not_evaluable', matchedConceptIds: [], reason: 'profile_data_missing' };
+    return {
+      outcome: 'not_evaluable',
+      matchedConceptIds: [],
+      reason: answer.kind === 'skip' && answer.reason ? answer.reason : 'profile_data_missing',
+    };
   }
   switch (ex.kind) {
     case 'multiple_choice': {
@@ -107,6 +143,37 @@ export function evaluateExercise(ex: ExerciseInstance, answer: Answer, q: Resolv
         answer: text,
         concepts: [{ id: 'sentence', answers: [ex.target] }],
         requiredCount: 1,
+      });
+    }
+    case 'listen_select':
+    case 'listen_missing':
+    case 'pronunciation_pick':
+    case 'translate':
+    case 'audio_match':
+      if (answer.kind !== 'option') break;
+      return optionResult(ex.options, answer.optionId);
+    case 'listen_write':
+      if (answer.kind !== 'text') break;
+      return evaluate({
+        policy: 'dictation',
+        answer: answer.text,
+        concepts: [{ id: 'dictation', answers: [ex.target] }],
+        requiredCount: 1,
+      });
+    case 'listen_repeat':
+    case 'read_aloud':
+      if (answer.kind !== 'speech') break;
+      return pronunciationResult(ex.target, answer.transcript, answer.confidence);
+    case 'speak_answer': {
+      // Hablado o escrito, la respuesta se evalúa con la política de civismo (S20).
+      const text = answer.kind === 'speech' ? answer.transcript : answer.kind === 'text' ? answer.text : null;
+      if (text === null) break;
+      return evaluate({
+        policy: 'civics',
+        answer: text,
+        concepts: q.concepts,
+        requiredCount: q.requiredCount,
+        knownWrong: q.distractors,
       });
     }
   }
