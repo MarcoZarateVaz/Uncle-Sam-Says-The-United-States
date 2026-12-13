@@ -1,73 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { db, LOCAL_PROFILE_ID } from '../database/db.ts';
 import type { Clock } from '../engines/clock.ts';
-import type { ExerciseInstance } from '../engines/learning/exercises.ts';
+import { correctAnswer, wrongAnswer } from './testHelpers.ts';
 import { completeLesson, currentExercise, startOrResume, submitAnswer, summarize } from './lessonSession.ts';
-import { resolveById, type Answer } from './questions.ts';
 import { backupFileName, deleteAllData, exportBackup, importBackup } from './backup.ts';
 import { flatLessons } from '../content/index.ts';
 
 const ctx = { stateId: 'CA' };
 let t = Date.UTC(2026, 11, 13, 18, 0, 0);
 const clock: Clock = { now: () => (t += 1000), timeZone: () => 'America/Los_Angeles' };
-
-export function correctAnswer(ex: ExerciseInstance): Answer {
-  switch (ex.kind) {
-    case 'multiple_choice':
-      return { kind: 'option', optionId: ex.options.find((o) => o.conceptId)!.id };
-    case 'fill_blank':
-      return { kind: 'option', optionId: ex.options.find((o) => o.conceptId)!.id };
-    case 'true_false':
-      return { kind: 'bool', value: ex.isTrue };
-    case 'multi_select':
-      return {
-        kind: 'options',
-        optionIds: ex.options
-          .filter((o) => o.conceptId)
-          .slice(0, ex.requiredCount)
-          .map((o) => o.id),
-      };
-    case 'written_answer': {
-      const q = resolveById(ex.questionId, ctx);
-      return {
-        kind: 'text',
-        text: q.concepts
-          .slice(0, ex.requiredCount)
-          .map((c) => c.answers[0])
-          .join(' and '),
-      };
-    }
-    case 'word_order': {
-      const left = [...ex.tiles];
-      const ids = ex.target.split(/\s+/).map((w) => {
-        const i = left.findIndex((tile) => tile.text === w);
-        return left.splice(i, 1)[0]!.id;
-      });
-      return { kind: 'order', tileIds: ids };
-    }
-    case 'profile_needed':
-      return { kind: 'skip' };
-  }
-}
-
-function wrongAnswer(ex: ExerciseInstance): Answer {
-  switch (ex.kind) {
-    case 'multiple_choice':
-      return { kind: 'option', optionId: ex.options.find((o) => !o.conceptId)!.id };
-    case 'fill_blank':
-      return { kind: 'option', optionId: ex.options.find((o) => !o.conceptId)!.id };
-    case 'true_false':
-      return { kind: 'bool', value: !ex.isTrue };
-    case 'multi_select':
-      return { kind: 'options', optionIds: ex.options.filter((o) => !o.conceptId).map((o) => o.id) };
-    case 'written_answer':
-      return { kind: 'text', text: 'banana' };
-    case 'word_order':
-      return { kind: 'order', tileIds: [...ex.tiles].reverse().map((x) => x.id) };
-    case 'profile_needed':
-      return { kind: 'skip' };
-  }
-}
 
 const lessonId = flatLessons[0]!.lesson.id;
 

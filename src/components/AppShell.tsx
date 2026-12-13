@@ -1,11 +1,20 @@
 import { NavLink, Outlet, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Suspense, type ComponentType } from 'react';
-import { IconFlame, IconLearn, IconMissions, IconPractice, IconProfile, IconStore } from './Icons.tsx';
+import { Suspense, useEffect, type ComponentType } from 'react';
+import {
+  IconCoin,
+  IconCrown,
+  IconFlame,
+  IconLearn,
+  IconMissions,
+  IconPractice,
+  IconProfile,
+  IconStore,
+} from './Icons.tsx';
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 import { Eagle } from './Eagle.tsx';
 import { StatusBanners } from './Notices.tsx';
-import { useProfile, useStreak, useStudyDayCount } from '../app/data.ts';
+import { useProfile, useStreak, useStudyDayCount, useWallet } from '../app/data.ts';
 import { Avatar } from './Avatar.tsx';
 
 const NAV: { to: string; key: string; Icon: ComponentType<{ size?: number }> }[] = [
@@ -45,11 +54,45 @@ function StreakChip() {
   );
 }
 
+function WalletChips() {
+  const { t } = useTranslation();
+  const wallet = useWallet();
+  const level = wallet?.level.level ?? 1;
+  const coins = wallet?.coins ?? 0;
+  return (
+    <>
+      <Link to="/level-up" className="chip" aria-label={t('gam.levelChip', { level })}>
+        <IconCrown size={20} />
+        <span aria-hidden="true">{level}</span>
+      </Link>
+      <Link to="/store" className="chip" aria-label={t('gam.coinsChip', { count: coins })}>
+        <IconCoin size={20} />
+        <span aria-hidden="true">{coins}</span>
+      </Link>
+    </>
+  );
+}
+
 /** Estructura común (DESIGN_SYSTEM § 4): barra superior y navegación inferior en móvil; tres columnas desde 1024 px. */
+/** Al abrir la app o volver a ella (p. ej. tras medianoche) se aplican protectores pendientes (S31, V04). */
+function useReconcileOnOpen() {
+  useEffect(() => {
+    const run = () => {
+      if (document.visibilityState === 'visible') {
+        void import('../services/gamification.ts').then((m) => m.reconcile()).catch(() => undefined);
+      }
+    };
+    run();
+    document.addEventListener('visibilitychange', run);
+    return () => document.removeEventListener('visibilitychange', run);
+  }, []);
+}
+
 export function AppShell() {
   const { t } = useTranslation();
   const profile = useProfile();
   const days = useStudyDayCount();
+  useReconcileOnOpen();
   return (
     <div className="shell">
       <a className="skip-link" href="#main">
@@ -59,6 +102,7 @@ export function AppShell() {
         <LanguageSwitcher compact />
         <span className="topbar__spacer" />
         <StreakChip />
+        <WalletChips />
       </header>
       <nav className="sidenav" aria-label={t('nav.main')}>
         <Link to="/learn" className="brand">
@@ -79,6 +123,7 @@ export function AppShell() {
         <div className="row">
           <LanguageSwitcher />
           <StreakChip />
+          <WalletChips />
         </div>
         {profile && (
           <Link to="/profile" className="card row card-link">

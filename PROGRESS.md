@@ -4,10 +4,30 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 ## Estado actual · 13 dic 2026
 
-- **Alcance vigente**: Fase 1 (fundamentos) autorizada por el propietario e implementada en la rama. Pendiente de revisión.
-- **Implementación**: 28 requisitos «Implementada y probada», 28 «Implementada parcialmente», 2 «Demostración», 187 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
-- **Contenido**: 10 preguntas de **demostración** (no oficiales, marcadas en pantalla). Datos gubernamentales sin nombres hasta verificarlos.
-- **Rama**: `claude/project-thread-oce305` · PR 1 contra `main`.
+- **Alcance vigente**: Fase 2 (gamificación) autorizada por el propietario e implementada en la rama `claude/fase-2-gamificacion`. Fases 0 y 1 fusionadas en `main` y publicadas en GitHub Pages.
+- **Implementación**: 50 requisitos «Implementada y probada», 35 «Implementada parcialmente», 2 «Demostración», 158 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
+- **Contenido**: 10 preguntas de **demostración** (no oficiales, marcadas en pantalla).
+
+## Sesión 3 · Fase 2 (gamificación)
+
+**Qué hay**: Dexie v2 con ledgers de XP, monedas, inventario (protectores), cofres, misiones y medallas, con clave de idempotencia única (ADR-021). Motores puros en `src/engines/gamification/` (recompensas con antifarmeo, 100 niveles y 10 rangos, misiones diarias y semanales por día local, medallas progresivas, cofres con contenido fijado por clave, vidas detrás de bandera) y rachas con días protegidos, hitos y calendario. Pantallas: premios en Resultados con celebración de nivel, calendario de rachas (desde la barra superior y Perfil), Misiones, Medallas (desde Misiones y Perfil), Cofres y Nivel. Chips de nivel y monedas en la barra superior. Sonido (Web Audio, tonos propios) y vibración opcionales en Configuración. Textos en los 5 idiomas.
+
+**Comprobaciones ejecutadas** (13 dic 2026, en este contenedor):
+
+| Comprobación | Resultado |
+| --- | --- |
+| `npm run lint` | 0 errores |
+| `npm run typecheck` | 0 errores |
+| `npm test` (Vitest) | 77/77 (35 nuevas: ledger, V02–V05 a nivel de servicio, DST, zona horaria, motores) |
+| `npm run i18n:check` | 423 claves × 5 idiomas, OK |
+| `npm run content:check` | OK (40 avisos: traducciones automáticas) |
+| `npm run build` | OK · JS inicial 158,9 KB gzip (límite 170) |
+| `npx playwright test` (Pixel 7 y escritorio) | 44/44: V01, V02 premio único (recarga y segunda pestaña), V03 día local (23:50 y día siguiente), V04 protección (barra superior y Perfil), V05 medalla, cofre, axe WCAG 2.2 AA en 11 pantallas |
+| Hallmark `sloplint --scope app` | 0 FAIL, 2 avisos de acabado (iconos en círculo, píldoras en barras) |
+| Grafo | 0 ciclos, 0 saltos de capa |
+| `docs/` sin cambios | huella 5b4ce909…91d3 |
+
+**Sin hacer en F2**: historial de ascensos y desbloqueos cosméticos (F4), misiones mensuales y especiales, interfaz de vidas, control de volumen, lector de pantalla y dispositivos reales.
 
 ## Sesión 2 · Fase 1 (fundamentos)
 
@@ -64,11 +84,10 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 2. Revisión humana de las traducciones es, zh, tl y vi.
 3. Archivos de v16: confirmar si `MarcoZarateVaz/Uncle-Sam-Says` es la v16 y autorizar una copia de consulta (ADR-016).
 4. Nombres del águila, la moneda y los rangos (ADR-015).
-5. Activar GitHub Pages (Settings → Pages → GitHub Actions) y poner `main` como rama por defecto; la sesión no puede cambiar ajustes del repositorio.
 
 ## Siguiente acción
 
-Revisión del propietario de la Fase 1. Después, Fase 2 (gamificación: ledger, XP, niveles, rachas con calendario y protectores, monedas, misiones, medallas) según [PLAN.md](PLAN.md).
+Revisión del propietario de la Fase 2 (PR a `main`). Después, Fase 3 según [PLAN.md](PLAN.md), previa autorización.
 
 ## Cómo mantener este archivo
 

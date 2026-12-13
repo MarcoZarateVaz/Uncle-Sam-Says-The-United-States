@@ -10,6 +10,8 @@ import { accuracy } from '../engines/learning/path.ts';
 import { createRandom } from '../engines/random.ts';
 import { newId, systemClock } from './clock.ts';
 import { evaluateExercise, resolveById, type Answer, type ProfileContext } from './questions.ts';
+import { grantLessonRewards, REWARD_TABLES, withRewardsLock } from './gamification.ts';
+import { isPerfect, type RewardEntry } from '../engines/gamification/rewards.ts';
 
 /** Máximo de reintentos por respuesta ambigua antes de seguir (S20: nunca un bucle). */
 const MAX_AMBIGUOUS_RETRIES = 1;
@@ -233,33 +235,48 @@ export async function summarize(attemptId: string): Promise<LessonSummary | null
 }
 
 /** Cierra la lección una sola vez: progreso, día de estudio y estado de la ruta (S18, S31). */
-export async function completeLesson(attemptId: string, clock: Clock = systemClock): Promise<LessonSummary> {
-  await db.transaction('rw', [db.lessonAttempts, db.exerciseAttempts, db.userProgress, db.studyDays], async () => {
-    const attempt = await db.lessonAttempts.get(attemptId);
-    if (!attempt) throw new Error('Intento de lección no encontrado');
-    if (attempt.completedAt !== null) return;
-    if (attempt.position < attempt.queue.length) throw new Error('La lección aún tiene ejercicios');
-    const now = clock.now();
-    await db.lessonAttempts.put({ ...attempt, completedAt: now });
-    const summary = (await summarize(attemptId)) as LessonSummary;
-    const key: [string, string] = [LOCAL_PROFILE_ID, attempt.lessonId];
-    const prev = await db.userProgress.get(key);
-    await db.userProgress.put({
-      profileId: LOCAL_PROFILE_ID,
-      lessonId: attempt.lessonId,
-      status: 'completed',
-      completedCount: (prev?.completedCount ?? 0) + 1,
-      bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, summary.accuracy),
-      lastAccuracy: summary.accuracy,
-      lastCompletedAt: now,
-    });
-    const day = localDate(now, clock.timeZone());
-    const existing = await db.studyDays.get(day);
-    await db.studyDays.put({
-      localDate: day,
-      lessonsCompleted: (existing?.lessonsCompleted ?? 0) + 1,
-      exercisesAnswered: (existing?.exercisesAnswered ?? 0) + summary.total,
-    });
-  });
-  return (await summarize(attemptId)) as LessonSummary;
+export interface CompletionResult extends LessonSummary {
+  /** Premios aplicados en esta llamada (vacío si ya se había completado: V02). */
+  rewards: RewardEntry[];
+}
+
+export async function completeLesson(attemptId: string, clock: Clock = systemClock): Promise<CompletionResult> {
+  const rewards = await withRewardsLock(() =>
+    db.transaction('rw', [...REWARD_TABLES.map((t) => db.table(t)), db.userProgress], async () => {
+      const attempt = await db.lessonAttempts.get(attemptId);
+      if (!attempt) throw new Error('Intento de lección no encontrado');
+      if (attempt.completedAt !== null) return [];
+      if (attempt.position < attempt.queue.length) throw new Error('La lección aún tiene ejercicios');
+      const now = clock.now();
+      const day = localDate(now, clock.timeZone());
+      const pre = (await summarize(attemptId)) as LessonSummary;
+      const closed = {
+        ...attempt,
+        completedAt: now,
+        completedLocalDate: day,
+        perfect: isPerfect(pre.evaluable, pre.errors),
+      };
+      await db.lessonAttempts.put(closed);
+      const summary = (await summarize(attemptId)) as LessonSummary;
+      const key: [string, string] = [LOCAL_PROFILE_ID, attempt.lessonId];
+      const prev = await db.userProgress.get(key);
+      await db.userProgress.put({
+        profileId: LOCAL_PROFILE_ID,
+        lessonId: attempt.lessonId,
+        status: 'completed',
+        completedCount: (prev?.completedCount ?? 0) + 1,
+        bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, summary.accuracy),
+        lastAccuracy: summary.accuracy,
+        lastCompletedAt: now,
+      });
+      const existing = await db.studyDays.get(day);
+      await db.studyDays.put({
+        localDate: day,
+        lessonsCompleted: (existing?.lessonsCompleted ?? 0) + 1,
+        exercisesAnswered: (existing?.exercisesAnswered ?? 0) + summary.total,
+      });
+      return grantLessonRewards(closed, summary, existing?.lessonsCompleted ?? 0, { now, day });
+    }),
+  );
+  return { ...((await summarize(attemptId)) as LessonSummary), rewards };
 }

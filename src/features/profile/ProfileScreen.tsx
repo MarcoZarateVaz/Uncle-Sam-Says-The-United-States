@@ -9,6 +9,8 @@ const LINKS = [
   { to: '/my-state', key: 'profile.myState' },
   { to: '/streak', key: 'profile.streak' },
   { to: '/medals', key: 'profile.medals' },
+  { to: '/level-up', key: 'gam.level.title' },
+  { to: '/chest', key: 'gam.chests.title' },
   { to: '/inventory', key: 'profile.inventory' },
   { to: '/settings', key: 'profile.settings' },
   { to: '/settings/data', key: 'profile.data' },

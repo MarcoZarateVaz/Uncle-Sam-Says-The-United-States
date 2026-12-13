@@ -785,3 +785,203 @@ dd {
   flex: none;
   margin-top: 2px;
 }
+
+/* ---------- Gamificación (F2) ---------- */
+.cal-head {
+  justify-content: space-between;
+}
+.cal-head h2 {
+  margin: 0;
+}
+.calendar {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: var(--s1);
+  table-layout: fixed;
+}
+.calendar th {
+  font-size: var(--text-note);
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+}
+.calendar td {
+  position: relative;
+  height: 44px;
+  text-align: center;
+  vertical-align: middle;
+  border-radius: var(--radius-input);
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+.calendar td[data-in-month='false'] {
+  color: var(--muted);
+  font-weight: 500;
+}
+.calendar td[data-state='studied'] {
+  background: var(--ok-fill);
+  color: var(--ok);
+}
+.calendar td[data-state='protected'] {
+  background: var(--paper-2);
+  border-color: var(--focus);
+  color: var(--focus);
+}
+.calendar td[data-state='missed'] {
+  border-color: var(--rule);
+}
+.calendar td[data-state='future'] {
+  color: var(--muted);
+}
+.calendar td[data-state='today'] {
+  border: 2px solid var(--ink);
+}
+.calendar td[data-studied='true'] {
+  background: var(--ok-fill);
+  color: var(--ok);
+}
+.calendar__day {
+  display: block;
+  line-height: 1.1;
+}
+.calendar__mark {
+  display: block;
+  height: 14px;
+  line-height: 0;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-note);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.legend__swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+}
+.legend [data-state='today'] .legend__swatch {
+  border: 2px solid var(--ink);
+}
+.legend [data-state='studied'] .legend__swatch {
+  background: var(--ok-fill);
+  color: var(--ok);
+}
+.legend [data-state='protected'] .legend__swatch {
+  background: var(--paper-2);
+  border-color: var(--focus);
+  color: var(--focus);
+}
+.legend [data-state='future'] .legend__swatch {
+  opacity: 0.45;
+}
+.quest-list,
+.medal-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quest .progress,
+.medal .progress {
+  flex: none;
+}
+.quest__icon,
+.medal__icon,
+.chest__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.quest[data-done='true'] .quest__icon {
+  background: var(--ok-fill);
+  color: var(--ok);
+}
+.medal-grid {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+.medal__name {
+  margin: 0;
+  font-size: var(--text-lg);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.medal[data-state='pending'] .medal__icon {
+  color: var(--muted);
+}
+.medal[data-state='earned'] .medal__icon {
+  background: var(--action);
+  color: var(--action-ink);
+}
+.medal[data-rarity='legendary'][data-state='earned'] .medal__icon {
+  background: var(--legendary);
+  color: var(--on-cat);
+}
+.chest {
+  align-items: center;
+}
+.chest__text {
+  flex: 1;
+  min-width: 0;
+}
+.chest[data-rarity='epic'] .chest__icon,
+.chest[data-rarity='special'] .chest__icon {
+  background: var(--action);
+  color: var(--action-ink);
+}
+.chest[data-rarity='legendary'] .chest__icon {
+  background: var(--legendary);
+  color: var(--on-cat);
+}
+.chest-open {
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink);
+}
+.chest-open[data-animating='true'] {
+  animation: chest-pop 900ms var(--ease-spring) both;
+}
+@keyframes chest-pop {
+  0% {
+    transform: scale(0.6) rotate(-6deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chest-open[data-animating='true'] {
+    animation: none;
+  }
+}
+.rewards__list li[data-kind='xp'] strong,
+.rewards__list li[data-kind='coins'] strong {
+  color: var(--ok);
+}
+.level-card {
+  text-align: center;
+}

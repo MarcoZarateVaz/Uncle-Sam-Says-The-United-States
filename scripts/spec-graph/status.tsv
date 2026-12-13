@@ -58,3 +58,32 @@ S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, númer
 S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
 S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
 S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta
+S04-R03	Implementada y probada	DECISIONS.md	ADR-021: revisión anti-manipulación de F2 (sin culpa, sin urgencia falsa, sin pago, cofres no comprables)
+S29-R01	Implementada y probada	src/config/gamification.ts	Tabla de XP de S29 y bonificaciones (combo, perfecta, objetivo diario); gamification.test.ts
+S29-R02	Implementada y probada	src/database/db.ts	XpTransaction con id, perfil, origen, cantidad, fecha, motivo, sourceRef (sesión) e idempotencyKey único
+S29-R03	Implementada y probada	src/engines/gamification/rewards.ts	Antifarmeo (repetición mismo día, mínimo evaluable, sin aciertos sin XP), sin XP por recarga; V02 unitario y E2E
+S30-R01	Implementada y probada	src/engines/gamification/levels.ts	Curva configurable de 100 niveles y 10 rangos provisionales; gamification.test.ts
+S30-R02	Implementada parcialmente	src/features/rewards/RewardScreens.tsx	Nivel, XP total y necesario, barra, próximas recompensas y celebración; sin historial ni desbloqueos cosméticos (F4)
+S30-R03	Implementada y probada	src/engines/learning/path.ts	El nivel no interviene en computePath; texto en la pantalla de nivel
+S31-R01	Implementada y probada	src/features/rewards/RewardScreens.tsx	Racha, récord, calendario, objetivo, protectores e hitos 3–365; e2e/gamification.spec.ts
+S31-R02	Implementada y probada	src/engines/progress/streak.ts	planProtections con protector de bienvenida y por hitos; minLessonsPerDay configurable; V04
+S31-R03	Implementada y probada	src/engines/progress/streak.ts	Día local con Intl: 23:30, DST, cambio de zona; gamification.test.ts V03 y E2E
+S31-R04	Implementada y probada	src/i18n/locales/es.json	Mensajes sin culpa (gam.cal.rest, suggest); revisado en ADR-021
+S31-R05	Implementada y probada	src/features/rewards/RewardScreens.tsx	Calendario con 5 estados, leyenda, símbolos y texto accesible; axe en /streak
+S32-R01	Implementada parcialmente	src/engines/gamification/energy.ts	Motor de vidas (máx. 5, recuperación) detrás de la bandera energy; sin interfaz aún
+S32-R03	Implementada y probada	src/engines/gamification/energy.ts	Solo errores académicos restan; gamification.test.ts
+S32-R04	Implementada y probada	src/config/flags.ts	energy desactivada por defecto; sin indicador superior
+S33-R01	Implementada parcialmente	src/services/wallet.ts	Moneda provisional «Estrellas» por lecciones, rachas, misiones, logros, niveles y cofres; usos en F4
+S33-R02	Implementada y probada	src/services/gamification.ts	CoinTransaction con balanceAfter, sourceRef e idempotencyKey; nunca negativo; gamification.test.ts
+S33-R03	Implementada y probada	src/engines/gamification/chests.ts	Sin dinero real; cofres no comprables, contenido fijado por clave
+S34-R01	Implementada parcialmente	src/services/gamification.ts	Cofres por objetivo diario, misiones, hitos de racha y niveles; contenido: monedas y protectores
+S34-R02	Implementada y probada	src/features/rewards/RewardScreens.tsx	Animación omitible, sonido opcional, rareza, vista previa honesta; E2E cofre
+S34-R03	Implementada y probada	src/engines/gamification/chests.ts	Cofres educativos, no comprables, nada indispensable para estudiar
+S35-R01	Implementada parcialmente	src/config/gamification.ts	Misiones diarias y semanales con sus campos; mensuales y especiales en fases posteriores
+S35-R02	Implementada y probada	src/engines/gamification/quests.ts	selectQuests filtra por capacidades; ninguna exige micrófono; gamification.test.ts
+S35-R03	Implementada y probada	src/engines/gamification/quests.ts	Periodo por día local (lunes para semanas); progreso recalculado desde datos locales
+S36-R01	Implementada parcialmente	src/config/gamification.ts	7 logros progresivos en 5 categorías; catálogo extensible por configuración
+S36-R02	Implementada y probada	src/services/gamification.ts	earnedKeys solo con métricas recalculadas; V05 unitario y E2E
+S36-R03	Implementada y probada	src/features/rewards/RewardScreens.tsx	Colección única desde Misiones y Perfil; V05 E2E tras recargar
+S47-R02	Implementada y probada	src/config/flags.ts	social desactivada; sin usuarios falsos
+S50-R01	Implementada parcialmente	src/services/feedback.ts	Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen

@@ -340,7 +340,7 @@ R.append("1. Edita `requirements.tsv` o `curated.py` (nunca `graph.json` a mano)
          "3. Revisa en este informe la cobertura (57/57), la huella y los recorridos.\n"
          "4. Cuando exista código, añade a cada requisito su archivo y prueba en `REQUIREMENTS_MATRIX.md` "
          "y conecta el repositorio al servicio Graphify para el grafo de código.")
-R += ["\n## Código (Fase 1)\n",
+R += ["\n## Código\n",
       f"Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. "
       f"{code['files']} archivos ({code['tests']} de pruebas), {code['loc']} líneas, {code['imports']} importaciones internas, "
       f"{code['implements']} enlaces archivo → requisito tomados de `status.tsv`.\n",

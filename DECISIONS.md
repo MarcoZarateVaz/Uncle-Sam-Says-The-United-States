@@ -100,3 +100,17 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 ## ADR-020 · Formato «completar» sobre la pregunta en inglés
 
 **Decisión.** El formato 4 de S19 oculta una palabra de contenido de la pregunta y ofrece palabras de otras preguntas como distractores. Practica comprensión del inglés de la pregunta sin inventar frases de respuesta. Las frases de respuesta completas llegan con el contenido verificado.
+
+## ADR-021 · Ledger de premios y revisión anti-manipulación de la Fase 2
+
+**Decisión.** XP, monedas, protectores y cofres se guardan en tablas de solo-añadir (`xpLedger`, `coinLedger`, `inventoryLedger`, `chests`) con índice único `&idempotencyKey`. La clave sale del hecho premiado (`xp:lesson:<intento>`, `xp:goal:<día local>`, `coins:streak:<inicio>:<hito>`, `coins:quest:<misión>:<periodo>`), nunca de la hora. XP total, nivel y saldo son la suma del ledger; no hay contadores sueltos que puedan divergir. La entrega ocurre en la misma transacción Dexie que cierra la lección y, si existe, bajo `navigator.locks` (otra pestaña espera y no duplica). La reconciliación al abrir la app solo aplica protectores y medallas cuya condición ya se cumple: recargar nunca da XP.
+
+**Reglas contra el farmeo (S29).** Repetir la misma lección el mismo día: la primera vez da todo, las dos siguientes la mitad, después nada. Una lección con menos de 3 respuestas evaluables o sin ningún acierto no da XP ni monedas. El XP de misiones no cuenta para misiones de XP (C04). El XP no toca el dominio académico ni el nivel bloquea lecciones (S30).
+
+**Revisión anti-manipulación (S04-R03).** Sin mensajes de culpa (el calendario dice que descansar es parte de aprender), sin cuentas atrás ni urgencia falsa, sin pago, cofres no comprables con contenido fijado al concederse y vista previa honesta (rango de monedas y probabilidad de protector), animación omitible, sonido y vibración desactivados por defecto. Los protectores se aplican solos solo si cubren todo el hueco; si no, la racha termina sin gastar nada.
+
+**Pendiente.** Nombres de la moneda («Estrellas»), rangos y águila siguen siendo provisionales (ADR-015). Vidas: motor listo detrás de la bandera `energy`, sin interfaz.
+
+## ADR-022 · Tipos de configuración en la capa de motores
+
+**Decisión.** Los tipos de la configuración de gamificación viven en `src/engines/gamification/types.ts` y los valores en `src/config/gamification.ts`. Así los motores no importan nada fuera de `engines/` (regla del grafo de código) y la configuración sigue centralizada (S54). Los cofres tienen su propia tabla con el contenido derivado de su clave, en lugar del inventario genérico de DATA_MODEL, hasta que la Tienda y el Inventario lleguen en la Fase 4. El chip de monedas abre la Tienda, como pide DESIGN_SYSTEM; los cofres se abren desde Misiones, Perfil y Resultados.

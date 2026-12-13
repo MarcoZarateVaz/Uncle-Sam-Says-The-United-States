@@ -18,7 +18,12 @@ const SettingsScreen = named(() => import('../features/profile/SettingsScreen.ts
 const DataScreen = named(() => import('../features/profile/SettingsScreen.tsx'), 'DataScreen');
 const SourcesScreen = named(() => import('../features/profile/InfoScreens.tsx'), 'SourcesScreen');
 const InstallScreen = named(() => import('../features/profile/InfoScreens.tsx'), 'InstallScreen');
-const StreakScreen = named(() => import('../features/profile/InfoScreens.tsx'), 'StreakScreen');
+const rewards = () => import('../features/rewards/RewardScreens.tsx');
+const CalendarScreen = named(rewards, 'CalendarScreen');
+const MissionsScreen = named(rewards, 'MissionsScreen');
+const MedalsScreen = named(rewards, 'MedalsScreen');
+const ChestScreen = named(rewards, 'ChestScreen');
+const LevelScreen = named(rewards, 'LevelScreen');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
@@ -140,7 +145,11 @@ export function AppRoutes() {
         <Route path="/settings/data" element={<DataScreen />} />
         <Route path="/sources" element={<SourcesScreen />} />
         <Route path="/install" element={<InstallScreen />} />
-        <Route path="/streak" element={<StreakScreen />} />
+        <Route path="/streak" element={<CalendarScreen />} />
+        <Route path="/missions" element={<MissionsScreen />} />
+        <Route path="/medals" element={<MedalsScreen />} />
+        <Route path="/chest" element={<ChestScreen />} />
+        <Route path="/level-up" element={<LevelScreen />} />
         {COMING_SOON.map((c) => (
           <Route
             key={c.path}

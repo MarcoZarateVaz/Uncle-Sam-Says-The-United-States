@@ -21,8 +21,8 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | Tipo de nodo | Cantidad |
 | --- | ---: |
 | requisito | 245 |
+| archivo | 75 |
 | entidad | 74 |
-| archivo | 60 |
 | apartado | 57 |
 | módulo | 53 |
 | pantalla | 50 |
@@ -30,12 +30,12 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | documento | 15 |
 | fusión v16 | 14 |
 | evento | 12 |
+| prueba | 11 |
 | recorrido | 9 |
 | fase | 8 |
-| prueba | 8 |
 | navegación | 7 |
 
-Relaciones: **1995** · explícitas 796 · derivadas 490 · inferidas 709.
+Relaciones: **2134** · explícitas 917 · derivadas 490 · inferidas 727.
 
 Explícita = está escrita en el paquete (marcadores, cruces del índice, «Consultar también», recorridos, pantallas y entidades). Derivada = desglose S##-R## de este análisis. Inferida = criterio del análisis (dependencias, módulo responsable, flujo de eventos, incidencias); revísala antes de tratarla como requisito.
 
@@ -50,16 +50,16 @@ Grado sin contar pertenencias (contiene, desglosa, planificado en, define).
 | S11 · Banco cívico y versiones | 27 |
 | S20 · Evaluación de respuestas | 26 |
 | S48 · Diseño y navegación | 25 |
+| data.ts | 25 |
 | Onboarding.tsx | 25 |
 | S31 · Rachas, calendario y protectores | 23 |
+| db.ts | 23 |
+| RewardScreens.tsx | 23 |
+| index.ts | 22 |
 | S28 · Dominio y preparación | 21 |
 | S09 · Bienvenida y perfil inicial | 21 |
 | Motor educativo y ruta | 21 |
-| data.ts | 21 |
-| index.ts | 21 |
-| S38 · Tienda e inventario | 20 |
-| Fase 1 · Fundamentos | 20 |
-| S52 · Modelo de datos | 19 |
+| LessonScreen.tsx | 21 |
 
 ## Recorridos verificados en el grafo
 
@@ -109,18 +109,18 @@ Todos los enlaces relativos y sus anclas resuelven.
 3. Revisa en este informe la cobertura (57/57), la huella y los recorridos.
 4. Cuando exista código, añade a cada requisito su archivo y prueba en `REQUIREMENTS_MATRIX.md` y conecta el repositorio al servicio Graphify para el grafo de código.
 
-## Código (Fase 1)
+## Código
 
-Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 68 archivos (8 de pruebas), 9477 líneas, 171 importaciones internas, 60 enlaces archivo → requisito tomados de `status.tsv`.
+Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 86 archivos (11 de pruebas), 13348 líneas, 253 importaciones internas, 88 enlaces archivo → requisito tomados de `status.tsv`.
 
 | Comprobación | Resultado |
 | --- | --- |
 | Ciclos de importación | ninguno |
 | Saltos de capa (motores → otras capas; servicios o base de datos → interfaz) | ninguno |
 | Archivos sin importar | `src/config/flags.ts` |
-| Por carpeta | app 4, components 7, config 2, content 8, database 1, e2e 3, engines 11, features 11, i18n 6, raíz 3, scripts 2, services 6, styles 3, tests 1 |
+| Por carpeta | app 5, components 7, config 3, content 8, database 1, e2e 4, engines 19, features 13, i18n 6, raíz 3, scripts 2, services 11, styles 3, tests 1 |
 
-**Más importados**: `src/content/index.ts` (15), `src/app/data.ts` (12), `src/components/Icons.tsx` (9), `src/engines/learning/exercises.ts` (8), `src/content/schema.ts` (7), `src/database/db.ts` (7), `src/components/Eagle.tsx` (6), `src/engines/assessment/types.ts` (6), `src/services/clock.ts` (5), `src/services/questions.ts` (5).
+**Más importados**: `src/content/index.ts` (16), `src/app/data.ts` (13), `src/database/db.ts` (12), `src/components/Icons.tsx` (10), `src/config/gamification.ts` (8), `src/engines/learning/exercises.ts` (8), `src/engines/clock.ts` (8), `src/content/schema.ts` (7), `src/engines/progress/streak.ts` (7), `src/services/clock.ts` (7).
 
 Tipos de nodo nuevos: *archivo* y *prueba*. Relaciones: *importa*, *prueba*, *pertenece a* (módulo), *implementa* (requisito), *implementa pantalla* (S49) y *verifica* (recorrido V01–V09).
 

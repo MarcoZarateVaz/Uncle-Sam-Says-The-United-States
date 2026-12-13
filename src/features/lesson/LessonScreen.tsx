@@ -8,6 +8,8 @@ import type { ExerciseInstance } from '../../engines/learning/exercises.ts';
 import { completeLesson, currentExercise, startOrResume, submitAnswer } from '../../services/lessonSession.ts';
 import { resolveById, type ProfileContext } from '../../services/questions.ts';
 import { newId } from '../../services/clock.ts';
+import { cue } from '../../services/feedback.ts';
+import { countsAsAcademicError } from '../../engines/assessment/evaluate.ts';
 import { db, LOCAL_PROFILE_ID } from '../../database/db.ts';
 import { loc, useLocale, usePreferences } from '../../app/data.ts';
 import { usePwa } from '../../app/pwa.ts';
@@ -164,6 +166,8 @@ export function LessonScreen() {
     setBusy(true);
     try {
       const out = await submitAnswer(attempt.id, ex.id, a, `${attempt.id}:${attempt.position}:${nonce.current}`, ctx);
+      if (out.result.outcome === 'correct') cue('correct', prefs);
+      else if (countsAsAcademicError(out.result.outcome)) cue('incorrect', prefs);
       setFeedback({
         result: out.result,
         requeued: out.requeued,

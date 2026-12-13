@@ -2,9 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { course, government, examVersions } from '../../content/index.ts';
 import { useInstall } from '../../app/pwa.ts';
-import { useStreak } from '../../app/data.ts';
 import { DemoNotice } from '../../components/Notices.tsx';
-import { ComingSoon } from '../coming/ComingSoon.tsx';
 
 export function SourcesScreen() {
   const { t } = useTranslation();
@@ -60,27 +58,6 @@ export function InstallScreen() {
         <p className="card">{ios ? t('settings.installIos') : t('settings.installOther')}</p>
       )}
     </div>
-  );
-}
-
-export function StreakScreen() {
-  const { t } = useTranslation();
-  const streak = useStreak();
-  return (
-    <ComingSoon title={t('profile.streak')} feature="streak" phase={2}>
-      {streak && (
-        <dl className="stat-grid">
-          <div className="stat">
-            <dt>{t('streak.current')}</dt>
-            <dd className="stat__value">{streak.current}</dd>
-          </div>
-          <div className="stat">
-            <dt>{t('streak.record')}</dt>
-            <dd className="stat__value">{streak.record}</dd>
-          </div>
-        </dl>
-      )}
-    </ComingSoon>
   );
 }
 
