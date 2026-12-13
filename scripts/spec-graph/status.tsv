@@ -1,0 +1,60 @@
+# id	estado (S55)	archivo	evidencia
+S02-R04	Implementada y probada	src/content/questions.demo.json	content.test.ts; validate.ts (demo marcado, nunca «official»)
+S04-R02	Implementada y probada	src/services/lessonSession.ts	technical_error no cuenta como fallo (summarize); lessonSession.test.ts
+S05-R03	Implementada parcialmente	eslint.config.js	ESLint impide a engines/ importar UI, servicios o BD; sin comprobación de ciclos aún
+S05-R04	Implementada parcialmente	src/config/learning.ts	Sin credenciales ni servicios de pago; parámetros centralizados solo del motor educativo
+S05-R05	Implementada y probada	vite.config.ts	Build con base /Uncle-Sam-Says-The-United-States/, 404.html; E2E sobre vite preview
+S06-R05	Implementada y probada	src/i18n/locales/*.json	Aviso de app independiente en bienvenida, barra lateral, perfil y fuentes; axe E2E
+S09-R01	Implementada y probada	src/i18n/index.ts	E2E: cambio a chino, html lang zh-Hans; persistencia en preferencias
+S09-R02	Implementada parcialmente	src/features/onboarding/Onboarding.tsx	Nivel de inglés, comodidad oral y fecha de entrevista; faltan otras preguntas de S09
+S09-R03	Demostración	src/content/exam-versions.json	Elección por fecha probada (content.test.ts); reglas oficiales pendientes de verificación
+S09-R04	Implementada y probada	src/features/onboarding/Onboarding.tsx	E2E V01 con estado CA
+S09-R05	Implementada parcialmente	src/services/profile.ts	5, 10, 15, 20, 30 min; falta valor personalizado
+S09-R06	Implementada y probada	src/components/Avatar.tsx	Seis avatares prediseñados; E2E onboarding
+S09-R07	Implementada parcialmente	src/features/onboarding/Onboarding.tsx	Diagnóstico cívico opcional y omitible (placementIndex, learning.test.ts); faltan vocabulario, lectura, escucha y oral
+S09-R08	Implementada y probada	src/database/db.ts	El perfil no tiene campos migratorios sensibles; todo es opcional
+S10-R01	Implementada parcialmente	src/i18n/locales	Interfaz completa en 5 idiomas (borradores automáticos pendientes de revisión humana); E2E de lección en 5 idiomas
+S10-R03	Implementada y probada	src/features/lesson/LessonScreen.tsx	Pregunta en inglés con lang="en"; traducción como ayuda ocultable
+S10-R04	Implementada parcialmente	src/i18n/index.ts	Detección, persistencia, plurales, fuentes Nunito (incl. vietnamita); fuente china del sistema
+S10-R05	Implementada y probada	scripts/content-validation/i18n-keys.ts	npm run i18n:check en CI
+S10-R06	Implementada y probada	src/content/locales.ts	Añadir un idioma = un JSON y una entrada en LOCALES
+S11-R01	Pendiente	—	Banco 2025 sin verificar; solo 10 preguntas de demostración
+S11-R05	Implementada parcialmente	scripts/content-validation/validate.ts	Duplicados, referencias, distractores válidos, formatos sin contenido, gobierno sin verificar
+S11-R06	Implementada y probada	src/content/schema.ts	Zod en CI y content.test.ts
+S11-R07	Implementada y probada	scripts/content-validation/validate.ts	Una pregunta demo no puede declararse oficial
+S12-R03	Implementada y probada	src/engines/learning/exercises.ts	learning.test.ts (una válida, ningún distractor válido)
+S12-R04	Implementada y probada	src/engines/assessment/evaluate.ts	evaluateSelection; evaluate.test.ts
+S12-R05	Implementada parcialmente	src/engines/assessment/evaluate.ts	Negaciones, números, ambigüedad; evaluate.test.ts; faltan sinónimos verificados
+S13-R03	Implementada parcialmente	src/features/profile/MyStateScreen.tsx	Elegir estado, representante manual, enlaces oficiales; datos sin verificar
+S13-R04	Implementada y probada	src/features/profile/MyStateScreen.tsx	Sin dirección; representante escrito por la persona
+S13-R06	Implementada y probada	src/services/questions.ts	Ejercicio profile_needed, no evaluable; learning.test.ts
+S16-R03	Demostración	src/content/course.demo.json	4 secciones de demostración marcadas como propuesta no oficial
+S18-R02	Implementada y probada	src/engines/learning/path.ts	7 estados con icono y texto, no solo color; learning.test.ts
+S18-R05	Implementada y probada	src/engines/learning/path.ts	computePath solo usa progreso académico
+S19-R01	Implementada y probada	src/content/schema.ts	targetMinutes 2–7 validado
+S19-R02	Implementada parcialmente	src/engines/learning/exercises.ts	6 de 25 formatos (opción, V/F, multiselección, completar, ordenar, escrita)
+S19-R04	Implementada y probada	src/engines/learning/exercises.ts	Generación desde conceptos con semilla; learning.test.ts
+S20-R03	Implementada y probada	src/engines/assessment/types.ts	Siete resultados; evaluate.test.ts
+S20-R04	Implementada parcialmente	src/engines/assessment/evaluate.ts	Políticas civismo y escritura activas; dictado, traducción y pronunciación en F3
+S48-R02	Implementada parcialmente	src/styles/components.css	Claro/oscuro, responsive, objetivos ≥ 24 px (axe), áreas seguras
+S48-R03	Implementada y probada	src/components/AppShell.tsx	E2E móvil
+S48-R04	Implementada parcialmente	src/components/AppShell.tsx	Racha real → calendario; monedas, vidas y XP en F2
+S48-R05	Implementada parcialmente	src/components/AppShell.tsx	Barra lateral y panel derecho desde 1024 px
+S49-R01	Implementada parcialmente	src/app/routes.ts	Las 50 pantallas tienen ruta; 25 son «Próximamente» honesto
+S49-R02	Implementada parcialmente	src/features/lesson/LessonScreen.tsx	Progreso, salida, instrucción, comprobar, feedback; sin vidas (flag) ni personaje animado
+S49-R03	Implementada parcialmente	src/features/lesson/LessonScreen.tsx	Respuesta válida, explicación, repetición; sonido y reportar en fases posteriores
+S49-R04	Implementada parcialmente	src/features/results/ResultsScreen.tsx	Precisión, tiempo, aciertos, errores, repaso; XP y recompensas en F2
+S50-R02	Implementada parcialmente	e2e/v01.spec.ts	axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real
+S50-R03	Implementada parcialmente	src/app/App.tsx	Carga diferida por pantalla e idioma
+S50-R04	Implementada parcialmente	PLAN.md	JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI
+S51-R01	Implementada parcialmente	vite.config.ts	Manifest, SW, iconos, splash, conectividad, instalación; E2E offline
+S51-R02	Implementada parcialmente	e2e/offline.spec.ts	Ruta y lección completas sin conexión
+S51-R04	Implementada parcialmente	src/app/pwa.ts	La actualización espera y no se ofrece durante la lección; sin prueba automática
+S51-R05	Implementada parcialmente	src/database/db.ts	IndexedDB (Dexie); localStorage solo para el idioma
+S51-R06	Implementada y probada	src/services/backup.ts	Exportar, importar validado, borrar; lessonSession.test.ts
+S51-R07	Implementada y probada	src/database/db.ts	Sin cuenta; sin migración de v16
+S53-R02	Implementada parcialmente	vite.config.ts	CSP en producción, validación de copias; sin HTML de usuario
+S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, números ni dirección
+S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
+S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
+S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta

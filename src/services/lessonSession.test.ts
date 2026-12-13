@@ -20,10 +20,22 @@ export function correctAnswer(ex: ExerciseInstance): Answer {
     case 'true_false':
       return { kind: 'bool', value: ex.isTrue };
     case 'multi_select':
-      return { kind: 'options', optionIds: ex.options.filter((o) => o.conceptId).slice(0, ex.requiredCount).map((o) => o.id) };
+      return {
+        kind: 'options',
+        optionIds: ex.options
+          .filter((o) => o.conceptId)
+          .slice(0, ex.requiredCount)
+          .map((o) => o.id),
+      };
     case 'written_answer': {
       const q = resolveById(ex.questionId, ctx);
-      return { kind: 'text', text: q.concepts.slice(0, ex.requiredCount).map((c) => c.answers[0]).join(' and ') };
+      return {
+        kind: 'text',
+        text: q.concepts
+          .slice(0, ex.requiredCount)
+          .map((c) => c.answers[0])
+          .join(' and '),
+      };
     }
     case 'word_order': {
       const left = [...ex.tiles];
@@ -90,7 +102,12 @@ describe('sesión de lección', () => {
     let n = 0;
     for (let cur = currentExercise(attempt); cur; cur = currentExercise(attempt)) {
       const first = n === 0;
-      const ans = first || cur.retry ? (cur.retry ? correctAnswer(cur.exercise) : wrongAnswer(cur.exercise)) : correctAnswer(cur.exercise);
+      const ans =
+        first || cur.retry
+          ? cur.retry
+            ? correctAnswer(cur.exercise)
+            : wrongAnswer(cur.exercise)
+          : correctAnswer(cur.exercise);
       const out = await submitAnswer(attempt.id, cur.exercise.id, ans, `k${n++}`, ctx, clock);
       attempt = out.attempt;
     }
@@ -108,7 +125,8 @@ describe('sesión de lección', () => {
     let { attempt } = await startOrResume(lessonId, ctx, clock);
     let n = 0;
     for (let cur = currentExercise(attempt); cur; cur = currentExercise(attempt)) {
-      attempt = (await submitAnswer(attempt.id, cur.exercise.id, correctAnswer(cur.exercise), `c${n++}`, ctx, clock)).attempt;
+      attempt = (await submitAnswer(attempt.id, cur.exercise.id, correctAnswer(cur.exercise), `c${n++}`, ctx, clock))
+        .attempt;
     }
     await completeLesson(attempt.id, clock);
     await completeLesson(attempt.id, clock);

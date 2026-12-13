@@ -106,7 +106,9 @@ export function evaluateSelection(
 ): EvaluationResult {
   if (selected.length === 0) return { outcome: 'not_evaluable', matchedConceptIds: [], reason: 'empty' };
   const wrong = selected.filter((s) => !(s in correctOptionConcepts));
-  const concepts = [...new Set(selected.filter((s) => s in correctOptionConcepts).map((s) => correctOptionConcepts[s] as string))];
+  const concepts = [
+    ...new Set(selected.filter((s) => s in correctOptionConcepts).map((s) => correctOptionConcepts[s] as string)),
+  ];
   if (wrong.length > 0) return { outcome: 'incorrect', matchedConceptIds: concepts, reason: 'contains_wrong_answer' };
   if (concepts.length >= requiredCount) return { outcome: 'correct', matchedConceptIds: concepts };
   return { outcome: 'incomplete', matchedConceptIds: concepts, reason: 'too_few_concepts' };

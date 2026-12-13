@@ -11,7 +11,13 @@ export function Sheet({ title, onClose, children }: { title: string; onClose: ()
     const opener = document.activeElement as HTMLElement | null;
     const el = ref.current;
     const focusables = () =>
-      el ? [...el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter((n) => !n.hasAttribute('disabled')) : [];
+      el
+        ? [
+            ...el.querySelectorAll<HTMLElement>(
+              'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+            ),
+          ].filter((n) => !n.hasAttribute('disabled'))
+        : [];
     focusables()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

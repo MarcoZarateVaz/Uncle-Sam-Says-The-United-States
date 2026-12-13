@@ -1,5 +1,6 @@
 /** Siete estados de nodo de la ruta (S18). */
-export type NodeState = 'locked' | 'available' | 'in_progress' | 'completed' | 'needs_review' | 'mastered' | 'legendary';
+export type NodeState =
+  'locked' | 'available' | 'in_progress' | 'completed' | 'needs_review' | 'mastered' | 'legendary';
 
 export interface LessonProgress {
   completedCount: number;
@@ -40,14 +41,17 @@ export function computePath(
     if (p && p.completedCount > 0) {
       if (l.kind === 'legendary') state = 'legendary';
       else if (p.lastAccuracy < rules.reviewBelowAccuracy) state = 'needs_review';
-      else if (p.completedCount >= rules.masteredMinCompletions && p.bestAccuracy >= rules.masteredMinAccuracy) state = 'mastered';
+      else if (p.completedCount >= rules.masteredMinCompletions && p.bestAccuracy >= rules.masteredMinAccuracy)
+        state = 'mastered';
       else state = 'completed';
       if (p.inProgress) state = 'in_progress';
     } else if (p?.inProgress) state = 'in_progress';
     else state = prevDone || i <= placementIndex ? 'available' : 'locked';
     return { lessonId: l.id, kind: l.kind, state, blockedBy: state === 'locked' && prev ? prev.id : null };
   });
-  const firstOpen = nodes.findIndex((n, i) => i >= placementIndex && (n.state === 'in_progress' || n.state === 'available'));
+  const firstOpen = nodes.findIndex(
+    (n, i) => i >= placementIndex && (n.state === 'in_progress' || n.state === 'available'),
+  );
   let currentIndex = nodes.findIndex((n) => n.state === 'in_progress');
   if (currentIndex < 0) currentIndex = firstOpen >= 0 ? firstOpen : nodes.findIndex((n) => n.state === 'available');
   if (currentIndex < 0) currentIndex = Math.max(0, nodes.length - 1);

@@ -26,7 +26,13 @@ describe('normalización (S20)', () => {
 });
 
 describe('verdaderos positivos', () => {
-  it.each(['The Constitution', 'constitution', 'the U.S. Constitution.', '  THE constitution  ', 'It is the Constitution'])('acepta «%s»', (a) => {
+  it.each([
+    'The Constitution',
+    'constitution',
+    'the U.S. Constitution.',
+    '  THE constitution  ',
+    'It is the Constitution',
+  ])('acepta «%s»', (a) => {
     expect(civ(a).outcome).toBe('correct');
   });
   it('acepta cualquiera de las alternativas válidas', () => {
@@ -51,7 +57,9 @@ describe('falsos positivos que deben rechazarse (S12)', () => {
     expect(civ('democracy', gov).outcome).not.toBe('correct');
   });
   it('mezclar una válida con una incorrecta conocida es ambiguo', () => {
-    const r = civ('the Constitution or the Declaration of Independence', supreme, 1, ['the Declaration of Independence']);
+    const r = civ('the Constitution or the Declaration of Independence', supreme, 1, [
+      'the Declaration of Independence',
+    ]);
     expect(r.outcome).toBe('ambiguous');
   });
   it('vacío no es evaluable', () => {
@@ -79,8 +87,14 @@ describe('conceptos distintos (S12)', () => {
 describe('políticas distintas por modalidad (S20)', () => {
   it('escritura exige la frase exacta salvo mayúsculas y punto final', () => {
     const c = [{ id: 's', answers: ['The President lives in the White House.'] }];
-    expect(evaluate({ policy: 'writing', answer: 'the president lives in the white house', concepts: c, requiredCount: 1 }).outcome).toBe('correct');
-    expect(evaluate({ policy: 'writing', answer: 'The President live in the White House', concepts: c, requiredCount: 1 }).outcome).toBe('incorrect');
+    expect(
+      evaluate({ policy: 'writing', answer: 'the president lives in the white house', concepts: c, requiredCount: 1 })
+        .outcome,
+    ).toBe('correct');
+    expect(
+      evaluate({ policy: 'writing', answer: 'The President live in the White House', concepts: c, requiredCount: 1 })
+        .outcome,
+    ).toBe('incorrect');
   });
 });
 

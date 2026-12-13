@@ -1,6 +1,30 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
+
+/** CSP estricta solo en producción: el servidor de desarrollo necesita scripts en línea (S51, ADR-014). */
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "manifest-src 'self'",
+  "worker-src 'self'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "object-src 'none'",
+].join('; ');
+
+function cspPlugin(): Plugin {
+  return {
+    name: 'uss-csp',
+    apply: 'build',
+    transformIndexHtml: (html) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
+  };
+}
 
 // GitHub Pages sirve el proyecto en /<repo>/ (S05, S51). Se puede cambiar con BASE_PATH.
 const base = process.env.BASE_PATH ?? '/Uncle-Sam-Says-The-United-States/';
@@ -9,6 +33,7 @@ export default defineConfig({
   base,
   plugins: [
     react(),
+    cspPlugin(),
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',
@@ -30,10 +55,13 @@ export default defineConfig({
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icons/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
       },
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,webmanifest}'],
+        // Subconjuntos de fuente que ningún idioma de la app usa (S10).
+        globIgnores: ['**/*cyrillic*', '**/*greek*', '404.html'],
       },
       devOptions: { enabled: false },
     }),

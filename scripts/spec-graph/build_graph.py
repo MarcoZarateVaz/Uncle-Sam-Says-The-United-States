@@ -328,12 +328,24 @@ with open(os.path.join(OUT, "GRAPH_REPORT.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(R) + "\n")
 
 # 15. Matriz de requisitos
+STATUS = {}
+_st = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.tsv")
+if os.path.exists(_st):
+    with open(_st, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            rid_, est, arch, evid = (line.rstrip("\n").split("\t") + ["", "", ""])[:4]
+            STATUS[rid_] = (est, arch, evid)
 TEST = dict(U="Unitaria", I="Integración", E="E2E", A="Accesibilidad", C="Validación de contenido",
             D="Revisión documental", M="Manual en dispositivo")
 M = ["# REQUIREMENTS_MATRIX · Uncle Sam Says v0.1\n",
      "Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la edites a mano: edita el TSV y regenera.\n",
-     "**Estado** según [S55](docs/13-TESTING.md#s55): todas las filas están en **Pendiente** porque no existe código. "
-     "La cobertura documental es completa (57/57). Las columnas *Archivo* y *Evidencia* se rellenan al implementar.\n",
+     "**Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); "
+     "el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).\n",
+     "**Estados** · " + " · ".join(f"{k} {v}" for k, v in sorted(
+         {e: sum(1 for r in reqs if STATUS.get(r[0], ("Pendiente",))[0] == e) for e in
+          {STATUS.get(r[0], ("Pendiente",))[0] for r in reqs}}.items())) + "\n",
      f"**Totales** · {len(reqs)} requisitos · " + " · ".join(
          f"{ph} {sum(1 for r in reqs if r[2] == ph)}" for ph in C.PHASES) + "\n",
      "Pruebas: " + " · ".join(f"{k} {v}" for k, v in TEST.items()) + ".\n"]
@@ -356,7 +368,9 @@ for rid, mod, ph, test, text in reqs:
         if extra:
             M.append(" · ".join(extra) + "\n")
         M.append("| ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |\n| --- | --- | --- | --- | --- | --- | --- | --- |")
-    M.append(f"| {rid} | {text} | {C.MODULES[mod][0]} | {ph} | {TEST[test]} | Pendiente | — | — |")
+    est, arch, evid = STATUS.get(rid, ("Pendiente", "—", "—"))
+    arch_md = f"`{arch}`" if arch and arch != "—" else "—"
+    M.append(f"| {rid} | {text} | {C.MODULES[mod][0]} | {ph} | {TEST[test]} | {est} | {arch_md} | {evid or '—'} |")
 with open(os.path.join(ROOT, "REQUIREMENTS_MATRIX.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(M) + "\n")
 

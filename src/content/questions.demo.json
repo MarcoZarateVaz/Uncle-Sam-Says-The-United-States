@@ -11,7 +11,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "government",
    "subcategory": "principles",
    "text": "What is the supreme law of the land?",
@@ -65,7 +65,7 @@
    ],
    "difficulty": 1,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -85,7 +85,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "government",
    "subcategory": "principles",
    "text": "What is the form of government of the United States?",
@@ -146,7 +146,7 @@
    ],
    "difficulty": 2,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -166,7 +166,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "rights",
    "subcategory": "first-amendment",
    "text": "What is one right or freedom from the First Amendment?",
@@ -247,7 +247,7 @@
    ],
    "difficulty": 2,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -267,7 +267,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "history",
    "subcategory": "independence",
    "text": "What are two rights in the Declaration of Independence?",
@@ -330,7 +330,7 @@
    ],
    "difficulty": 3,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -349,7 +349,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "geography",
    "subcategory": "capitals",
    "text": "What is the capital of the United States?",
@@ -403,7 +403,7 @@
    ],
    "difficulty": 1,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -423,7 +423,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "government",
    "subcategory": "system",
    "text": "Name one branch or part of the government.",
@@ -496,7 +496,7 @@
    ],
    "difficulty": 2,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -516,7 +516,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "government",
    "subcategory": "constitution",
    "text": "How many amendments does the U.S. Constitution have?",
@@ -570,7 +570,7 @@
    ],
    "difficulty": 3,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -590,7 +590,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "holidays",
    "subcategory": "holidays",
    "text": "When do we celebrate Independence Day?",
@@ -645,7 +645,7 @@
    ],
    "difficulty": 1,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -665,7 +665,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "my-state",
    "subcategory": "state",
    "text": "What is the capital of your state?",
@@ -706,7 +706,7 @@
    ],
    "difficulty": 2,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,
@@ -723,7 +723,7 @@
     "civics-2025",
     "civics-2008"
    ],
-   "origin": "official",
+   "origin": "derived",
    "category": "my-state",
    "subcategory": "state",
    "text": "Who is one of your state's U.S. Senators now?",
@@ -764,7 +764,7 @@
    ],
    "difficulty": 3,
    "source": {
-    "id": "SRC-USCIS-2025",
+    "id": "SRC-DEMO",
     "url": null
    },
    "lastVerifiedAt": null,

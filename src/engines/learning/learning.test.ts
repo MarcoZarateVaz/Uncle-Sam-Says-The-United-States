@@ -38,7 +38,10 @@ describe('generación de ejercicios (S19, S41)', () => {
     }
   });
   it('si falta un dato del perfil no inventa la respuesta (S13)', () => {
-    const ex = generateExercises({ ...plan, questions: [q('s', { missingProfileData: 'senators', concepts: [] })] }, createRandom(2));
+    const ex = generateExercises(
+      { ...plan, questions: [q('s', { missingProfileData: 'senators', concepts: [] })] },
+      createRandom(2),
+    );
     expect(ex.every((e) => e.kind === 'profile_needed')).toBe(true);
   });
   it('no repite el mismo tipo dos veces seguidas si hay alternativas', () => {
@@ -64,15 +67,25 @@ describe('completar (S19, formato 4)', () => {
     expect(ex).toHaveLength(3);
     for (const e of ex) {
       if (e.kind !== 'fill_blank') throw new Error('tipo');
-      expect(`${e.before} ${e.answer}${e.after.startsWith('?') ? '' : ' '}${e.after}`.replace(/\s+/g, ' ').trim()).toBe(q('a').text);
+      expect(`${e.before} ${e.answer}${e.after.startsWith('?') ? '' : ' '}${e.after}`.replace(/\s+/g, ' ').trim()).toBe(
+        q('a').text,
+      );
       expect(e.options.filter((o) => o.conceptId)).toHaveLength(1);
-      for (const o of e.options.filter((x) => !x.conceptId)) expect(q('a').text.toLowerCase()).not.toContain(o.text.toLowerCase());
+      for (const o of e.options.filter((x) => !x.conceptId))
+        expect(q('a').text.toLowerCase()).not.toContain(o.text.toLowerCase());
       expect(blankCandidates(q('a').text)).toContain(e.answer);
     }
   });
   it('sin vocabulario suficiente no genera «completar»', () => {
     const ex = generateExercises(
-      { questions: [q('a', { allowedKinds: ['fill_blank'] })], kinds: ['fill_blank'], count: 2, attemptId: 'g', multipleChoiceOptions: 4, wordOrderMaxWords: 10 },
+      {
+        questions: [q('a', { allowedKinds: ['fill_blank'] })],
+        kinds: ['fill_blank'],
+        count: 2,
+        attemptId: 'g',
+        multipleChoiceOptions: 4,
+        wordOrderMaxWords: 10,
+      },
       createRandom(1),
     );
     expect(ex).toHaveLength(0);

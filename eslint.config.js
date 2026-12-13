@@ -16,6 +16,12 @@ export default tseslint.config(
     },
   },
   {
+    // Pruebas y scripts de Node: se permiten aserciones no nulas y globales de Node.
+    files: ['**/*.test.{ts,tsx}', 'scripts/**/*.{ts,mjs}', 'e2e/**/*.ts', '*.config.{ts,js}'],
+    languageOptions: { globals: { URL: 'readonly', console: 'readonly', process: 'readonly' } },
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  {
     files: ['src/engines/**/*.ts'],
     rules: {
       'no-restricted-imports': [

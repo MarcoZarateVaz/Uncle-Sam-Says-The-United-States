@@ -77,7 +77,9 @@
   "diagnosticBody": "测试是可选的。它会建议一个起点，你可以随时更改。",
   "diagnosticSkip": "从头开始",
   "diagnosticTake": "做简短测试",
-  "finish": "开始学习"
+  "finish": "开始学习",
+  "diagnosticResult": "建议你从这里开始：{{title}}",
+  "diagnosticChange": "你仍然可以在学习路径中打开之前的任何课程。"
  },
  "path": {
   "title": "学习",
@@ -125,9 +127,10 @@
    "written_answer": "用英语写出你的答案。",
    "written_answer_many": "用英语写出 {{count}} 个不同的答案。",
    "word_order": "将单词排序组成问题。",
-   "profile_needed": "这个答案取决于你的个人资料。"
+   "profile_needed": "这个答案取决于你的个人资料。",
+   "fill_blank": "选择能补全问题的单词。"
   },
-  "proposed": "给出的答案：{{answer}}",
+  "proposed": "给出的答案：",
   "true": "正确",
   "false": "错误",
   "typeHere": "你的答案",
@@ -142,8 +145,8 @@
    "not_evaluable": "不计分",
    "technical_error": "技术问题：不会计为错误"
   },
-  "validAnswer": "一个有效答案：{{answer}}",
-  "yourAnswer": "你的答案：{{answer}}",
+  "validAnswer": "一个有效答案：",
+  "yourAnswer": "你的答案：",
   "explanation": "原因",
   "retryLater": "结束前你会再次看到这道题。",
   "report": "报告此练习",
@@ -189,7 +192,27 @@
    "medals": "你的奖章收藏：已获得、进行中和待获得。",
    "store": "头像物品和连续学习保护商店，只使用虚拟金币。",
    "inventory": "你的物品库存，可装备和搭配。",
-   "streak": "连续学习日历，显示有效天数、受保护的天数和下一个里程碑。"
+   "streak": "连续学习日历，显示有效天数、受保护的天数和下一个里程碑。",
+   "dictionary": "你保存的单词，包括意思、发音和例句。",
+   "errors": "你答错的每道题，随时可以再练习。",
+   "individual": "选择任意问题，用所有题型练习。",
+   "pronunciation": "大声说出答案，查看哪些单词被识别。",
+   "listening": "听问题，然后选择或写下你听到的内容。",
+   "words": "朗读或说出时，每个单词会依次亮起。",
+   "conversation": "与面试类似的简短引导式对话。",
+   "interview": "包含移民官问题的完整模拟面试。",
+   "interviewResults": "按部分显示的面试成绩和需要复习的内容。",
+   "levelUp": "达到新等级时的庆祝。",
+   "chest": "学习获得的宝箱，内容清楚明确。",
+   "avatar": "更改头像的外观、服装和配饰。",
+   "stats": "按主题和技能显示你随时间的进步。",
+   "audio": "音量、音效和朗读速度。",
+   "voice": "口语练习的麦克风和语音选项。",
+   "report": "告诉我们应用的问题。",
+   "reportExercise": "练习看起来有误时告诉我们。",
+   "reports": "你发送的报告及其状态。",
+   "help": "常见问题解答和获取帮助的方法。",
+   "updates": "问题和政府数据的变化。"
   }
  },
  "profile": {
@@ -276,5 +299,33 @@
   "title": "出了点问题",
   "body": "你的进度是安全的。返回学习路径再试一次。",
   "notFound": "找不到该页面。"
+ },
+ "screens": {
+  "dictionary": "个人词典",
+  "errors": "错题记录",
+  "individual": "练习单个问题",
+  "pronunciation": "发音",
+  "listening": "听力",
+  "words": "单词跟读",
+  "conversation": "对话",
+  "interview": "面试模拟",
+  "interviewResults": "面试结果",
+  "levelUp": "升级",
+  "chest": "打开宝箱",
+  "avatar": "自定义头像",
+  "stats": "统计",
+  "audio": "音频设置",
+  "voice": "语音设置",
+  "report": "报告问题",
+  "reports": "报告记录",
+  "help": "帮助与支持",
+  "updates": "内容更新",
+  "sections": "选择部分",
+  "accessibility": "无障碍",
+  "sectionsBody": "跳到学习路径的任意部分。"
+ },
+ "streak": {
+  "current": "当前连续天数",
+  "record": "最佳连续天数"
  }
 }

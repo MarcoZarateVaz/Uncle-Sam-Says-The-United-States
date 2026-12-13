@@ -2,7 +2,9 @@
 
 Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la edites a mano: edita el TSV y regenera.
 
-**Estado** según [S55](docs/13-TESTING.md#s55): todas las filas están en **Pendiente** porque no existe código. La cobertura documental es completa (57/57). Las columnas *Archivo* y *Evidencia* se rellenan al implementar.
+**Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
+
+**Estados** · Demostración 2 · Implementada parcialmente 28 · Implementada y probada 28 · Pendiente 187
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -28,7 +30,7 @@ Incidencias G01 · Límite: La referencia histórica requiere revisión.
 | S02-R01 | No reutilizar arquitectura, interfaz, HTML monolítico, CSS, mapa de niveles, algoritmos de evaluación ni código de v16; proyecto nuevo. | Gestión de contenido | F0 | Revisión documental | Pendiente | — | — |
 | S02-R02 | Extraer de v16 solo los 14 elementos autorizados (banco 128, respuestas, multirrespuesta, categorías, traducciones, explicaciones, estados, reglas estatales, dificultad, rotación, repaso de errores, reportes, offline, identidad/águila). | Gestión de contenido | F0 | Validación de contenido | Pendiente | — | — |
 | S02-R03 | Normalizar, verificar y adaptar al nuevo modelo todo lo extraído, con registro archivo/versión/elemento/fuente/fecha/estado. | Gestión de contenido | F0 | Validación de contenido | Pendiente | — | — |
-| S02-R04 | Si faltan archivos de v16: no inventar; documentar importaciones pendientes y usar datos de demostración identificados. | Gestión de contenido | F1 | Validación de contenido | Pendiente | — | — |
+| S02-R04 | Si faltan archivos de v16: no inventar; documentar importaciones pendientes y usar datos de demostración identificados. | Gestión de contenido | F1 | Validación de contenido | Implementada y probada | `src/content/questions.demo.json` | content.test.ts; validate.ts (demo marcado, nunca «official») |
 
 ### [S03 · Objetivo y visión](docs/00-PROJECT.md#s03)
 
@@ -47,7 +49,7 @@ Incidencias C06, C07 · Límite: La estimación académica tiene límites.
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S04-R01 | Los 20 principios se registran como criterios de revisión en cada fase (diversión, progreso, móvil primero, error como oportunidad, adaptación, recompensas al servicio del aprendizaje, separación académico/juego, adultos mayores, baja exigencia tecnológica, ritmo propio, sin bloqueo económico, sin penalización técnica, métricas reales, offline, privacidad, crecimiento, identidad original, verificación periódica, sin manipulación, sin garantía de aprobado). | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
-| S04-R02 | Un error técnico no penaliza ni impide seguir estudiando. | Motor de evaluación | F1 | E2E | Pendiente | — | — |
+| S04-R02 | Un error técnico no penaliza ni impide seguir estudiando. | Motor de evaluación | F1 | E2E | Implementada y probada | `src/services/lessonSession.ts` | technical_error no cuenta como fallo (summarize); lessonSession.test.ts |
 | S04-R03 | Revisión anti-patrones manipuladores (culpa, urgencia falsa, pago para avanzar) antes de cerrar cada fase de gamificación. | Gobierno del proyecto | F2 | Revisión documental | Pendiente | — | — |
 | S04-R04 | Ninguna puntuación interna se presenta como garantía de aprobación. | Dominio y Readiness | F5 | Unitaria | Pendiente | — | — |
 
@@ -59,9 +61,9 @@ Incidencias C13 · Límite: Alojamiento estático y dependencias compatibles.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S05-R01 | Stack de partida: React, TypeScript estricto, Vite, Tailwind, Motion, Rive/Lottie, Zustand, Dexie/IndexedDB, Zod, Workbox, i18next, Web Speech, Web Audio, Vitest, RTL, Playwright, ESLint, Prettier, GitHub Actions; verificar mantenimiento, licencia y compatibilidad antes de fijar. | Arquitectura y estructura | F0 | Revisión documental | Pendiente | — | — |
 | S05-R02 | 25 motores/gestores como módulos independientes (educativo, ejercicios, evaluación, gamificación, recompensas, niveles, adaptativo, repetición espaciada, voz, pronunciación, vocabulario, conversaciones, entrevistas, personajes, avatares, perfiles, contenido, gobierno, traducciones, progreso, reportes, estadísticas, notificaciones, persistencia, sincronización futura). | Arquitectura y estructura | F1 | Revisión documental | Pendiente | — | — |
-| S05-R03 | Lógica de negocio separada de componentes; sin dependencias circulares (verificado en CI). | Arquitectura y estructura | F1 | Unitaria | Pendiente | — | — |
-| S05-R04 | Sin valores importantes en componentes; sin credenciales en el frontend; sin dependencia obligatoria de servicios de pago. | Arquitectura y estructura | F1 | Unitaria | Pendiente | — | — |
-| S05-R05 | Compatible con hosting estático y GitHub Pages (subdirectorio). | PWA y offline | F1 | E2E | Pendiente | — | — |
+| S05-R03 | Lógica de negocio separada de componentes; sin dependencias circulares (verificado en CI). | Arquitectura y estructura | F1 | Unitaria | Implementada parcialmente | `eslint.config.js` | ESLint impide a engines/ importar UI, servicios o BD; sin comprobación de ciclos aún |
+| S05-R04 | Sin valores importantes en componentes; sin credenciales en el frontend; sin dependencia obligatoria de servicios de pago. | Arquitectura y estructura | F1 | Unitaria | Implementada parcialmente | `src/config/learning.ts` | Sin credenciales ni servicios de pago; parámetros centralizados solo del motor educativo |
+| S05-R05 | Compatible con hosting estático y GitHub Pages (subdirectorio). | PWA y offline | F1 | E2E | Implementada y probada | `vite.config.ts` | Build con base /Uncle-Sam-Says-The-United-States/, 404.html; E2E sobre vite preview |
 | S05-R06 | Servicios con backend aislados tras interfaces y adaptadores. | Arquitectura y estructura | F1 | Unitaria | Pendiente | — | — |
 
 ### [S06 · Identidad y dirección visual](docs/02-DESIGN.md#s06)
@@ -74,7 +76,7 @@ Incidencias C02 · Límite: Evitar confusión con organismos oficiales.
 | S06-R02 | Identidad nueva que transmite amabilidad, confianza, motivación, diversión, profesionalismo, claridad, progreso e identidad estadounidense. | Sistema de diseño | F0 | Revisión documental | Pendiente | — | — |
 | S06-R03 | Paleta complementaria derivada de #0A3161, #B31942, #FFFFFF, #D9AE4E: fondos claros/oscuros, secundarios, progreso, recompensas, estados, personajes, categorías. | Sistema de diseño | F0 | Revisión documental | Pendiente | — | — |
 | S06-R04 | Aspecto adulto (no exclusivamente infantil): ilustración, formas suaves, botones táctiles, tipografía legible, jerarquía moderna. | Sistema de diseño | F1 | Accesibilidad | Pendiente | — | — |
-| S06-R05 | Sin sellos oficiales ni elementos que sugieran pertenencia a USCIS o al Gobierno; aviso de producto independiente. | Sistema de diseño | F1 | Revisión documental | Pendiente | — | — |
+| S06-R05 | Sin sellos oficiales ni elementos que sugieran pertenencia a USCIS o al Gobierno; aviso de producto independiente. | Sistema de diseño | F1 | Revisión documental | Implementada y probada | `src/i18n/locales/*.json` | Aviso de app independiente en bienvenida, barra lateral, perfil y fuentes; axe E2E |
 
 ### [S07 · Águila y personajes](docs/07-CHARACTERS.md#s07)
 
@@ -105,14 +107,14 @@ Depende de S10, S13, S37 · Límite: Datos personales opcionales cuando proceda.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S09-R01 | Detectar idioma del dispositivo, permitir cambiarlo, persistir la elección y mantener visible el botón «Language». | Onboarding | F1 | E2E | Pendiente | — | — |
-| S09-R02 | Preguntas de perfil educativo (idioma principal, nivel de inglés, conocimiento de EE. UU., habilidades, comodidad oral, proceso iniciado, fecha de entrevista), opcionales cuando no sean necesarias. | Onboarding | F1 | E2E | Pendiente | — | — |
-| S09-R03 | Determinar versión del examen por fecha de presentación de la solicitud con reglas oficiales verificadas; nunca asumir una versión única. | Onboarding | F1 | Unitaria | Pendiente | — | — |
-| S09-R04 | Pedir estado de residencia para personalizar el contenido gubernamental. | Onboarding | F1 | E2E | Pendiente | — | — |
-| S09-R05 | Meta diaria: 5, 10, 15, 20, 30 minutos o personalizada. | Onboarding | F1 | Unitaria | Pendiente | — | — |
-| S09-R06 | Avatar inicial creado o prediseñado. | Onboarding | F1 | E2E | Pendiente | — | — |
-| S09-R07 | Diagnóstico opcional (cívico, vocabulario, lectura, escucha, formulación, oral si hay compatibilidad), omitible; recomienda ruta modificable. | Onboarding | F1 | E2E | Pendiente | — | — |
-| S09-R08 | Nunca obligar a compartir información migratoria sensible. | Privacidad | F1 | Revisión documental | Pendiente | — | — |
+| S09-R01 | Detectar idioma del dispositivo, permitir cambiarlo, persistir la elección y mantener visible el botón «Language». | Onboarding | F1 | E2E | Implementada y probada | `src/i18n/index.ts` | E2E: cambio a chino, html lang zh-Hans; persistencia en preferencias |
+| S09-R02 | Preguntas de perfil educativo (idioma principal, nivel de inglés, conocimiento de EE. UU., habilidades, comodidad oral, proceso iniciado, fecha de entrevista), opcionales cuando no sean necesarias. | Onboarding | F1 | E2E | Implementada parcialmente | `src/features/onboarding/Onboarding.tsx` | Nivel de inglés, comodidad oral y fecha de entrevista; faltan otras preguntas de S09 |
+| S09-R03 | Determinar versión del examen por fecha de presentación de la solicitud con reglas oficiales verificadas; nunca asumir una versión única. | Onboarding | F1 | Unitaria | Demostración | `src/content/exam-versions.json` | Elección por fecha probada (content.test.ts); reglas oficiales pendientes de verificación |
+| S09-R04 | Pedir estado de residencia para personalizar el contenido gubernamental. | Onboarding | F1 | E2E | Implementada y probada | `src/features/onboarding/Onboarding.tsx` | E2E V01 con estado CA |
+| S09-R05 | Meta diaria: 5, 10, 15, 20, 30 minutos o personalizada. | Onboarding | F1 | Unitaria | Implementada parcialmente | `src/services/profile.ts` | 5, 10, 15, 20, 30 min; falta valor personalizado |
+| S09-R06 | Avatar inicial creado o prediseñado. | Onboarding | F1 | E2E | Implementada y probada | `src/components/Avatar.tsx` | Seis avatares prediseñados; E2E onboarding |
+| S09-R07 | Diagnóstico opcional (cívico, vocabulario, lectura, escucha, formulación, oral si hay compatibilidad), omitible; recomienda ruta modificable. | Onboarding | F1 | E2E | Implementada parcialmente | `src/features/onboarding/Onboarding.tsx` | Diagnóstico cívico opcional y omitible (placementIndex, learning.test.ts); faltan vocabulario, lectura, escucha y oral |
+| S09-R08 | Nunca obligar a compartir información migratoria sensible. | Privacidad | F1 | Revisión documental | Implementada y probada | `src/database/db.ts` | El perfil no tiene campos migratorios sensibles; todo es opcional |
 
 ### [S10 · Cinco idiomas](docs/01-ARCHITECTURE.md#s10)
 
@@ -120,12 +122,12 @@ Depende de S54 · Incidencias G07 · Límite: Distinguir traducciones de formula
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S10-R01 | Inglés, español, chino simplificado, tagalo y vietnamita completos (no solo la navegación). | Traducciones e idiomas | F1 | E2E | Pendiente | — | — |
+| S10-R01 | Inglés, español, chino simplificado, tagalo y vietnamita completos (no solo la navegación). | Traducciones e idiomas | F1 | E2E | Implementada parcialmente | `src/i18n/locales` | Interfaz completa en 5 idiomas (borradores automáticos pendientes de revisión humana); E2E de lección en 5 idiomas |
 | S10-R02 | Doce idiomas separables: interfaz, instrucciones, preguntas originales, traducciones, explicaciones, conversaciones, personajes, TTS, ASR, notificaciones, reportes, contenido. | Traducciones e idiomas | F1 | Unitaria | Pendiente | — | — |
-| S10-R03 | Contenido oficial en inglés conservado; traducciones marcadas como ayuda, nunca como formulación oficial. | Traducciones e idiomas | F1 | Validación de contenido | Pendiente | — | — |
-| S10-R04 | Detección inicial, persistencia, selector, fallbacks controlados, fechas locales, pluralización, caracteres internacionales y fuentes adecuadas. | Traducciones e idiomas | F1 | Unitaria | Pendiente | — | — |
-| S10-R05 | Validación de claves y detección de traducciones faltantes en CI. | Traducciones e idiomas | F1 | Unitaria | Pendiente | — | — |
-| S10-R06 | Arquitectura preparada para nuevos idiomas. | Traducciones e idiomas | F1 | Revisión documental | Pendiente | — | — |
+| S10-R03 | Contenido oficial en inglés conservado; traducciones marcadas como ayuda, nunca como formulación oficial. | Traducciones e idiomas | F1 | Validación de contenido | Implementada y probada | `src/features/lesson/LessonScreen.tsx` | Pregunta en inglés con lang="en"; traducción como ayuda ocultable |
+| S10-R04 | Detección inicial, persistencia, selector, fallbacks controlados, fechas locales, pluralización, caracteres internacionales y fuentes adecuadas. | Traducciones e idiomas | F1 | Unitaria | Implementada parcialmente | `src/i18n/index.ts` | Detección, persistencia, plurales, fuentes Nunito (incl. vietnamita); fuente china del sistema |
+| S10-R05 | Validación de claves y detección de traducciones faltantes en CI. | Traducciones e idiomas | F1 | Unitaria | Implementada y probada | `scripts/content-validation/i18n-keys.ts` | npm run i18n:check en CI |
+| S10-R06 | Arquitectura preparada para nuevos idiomas. | Traducciones e idiomas | F1 | Revisión documental | Implementada y probada | `src/content/locales.ts` | Añadir un idioma = un JSON y una entrada en LOCALES |
 
 ### [S11 · Banco cívico y versiones](docs/04-CITIZENSHIP.md#s11)
 
@@ -133,13 +135,13 @@ Depende de S52, S02 · Incidencias G01, G02, G06 · Límite: Validación de cont
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S11-R01 | Banco de 128 preguntas (versión 2025) verificado contra USCIS; no asumir completitud de v16. | Gestión de contenido | F1 | Validación de contenido | Pendiente | — | — |
+| S11-R01 | Banco de 128 preguntas (versión 2025) verificado contra USCIS; no asumir completitud de v16. | Gestión de contenido | F1 | Validación de contenido | Pendiente | — | Banco 2025 sin verificar; solo 10 preguntas de demostración |
 | S11-R02 | Esquema de pregunta con los 23 campos mínimos (id interno, id oficial, versión, categoría, subcategoría, original, traducciones, respuestas oficiales/alternativas, cantidad requerida, conceptos, explicaciones, palabras clave, dificultad, fuente, URL, fecha verificación, vigencia, estado validación, dependencias ubicación/temporales, multimedia, tipos de ejercicio). | Gestión de contenido | F1 | Unitaria | Pendiente | — | — |
 | S11-R03 | Múltiples versiones de examen coexistentes sin sobrescritura (100 previas, 128, transición, edad/residencia, exenciones, requisitos de inglés, modalidades) tras validación oficial. | Gestión de contenido | F1 | Unitaria | Pendiente | — | — |
 | S11-R04 | Cambiar contenido no altera automáticamente el progreso. | Gestión de contenido | F1 | Unitaria | Pendiente | — | — |
-| S11-R05 | Importador que detecta duplicados, faltantes, respuestas vacías, traducciones incompletas, referencias inválidas, cantidades incoherentes, versiones erróneas y datos gubernamentales sin verificar. | Gestión de contenido | F1 | Unitaria | Pendiente | — | — |
-| S11-R06 | Contenido en JSON con esquemas validados; preparado para CMS/BD remota. | Gestión de contenido | F1 | Validación de contenido | Pendiente | — | — |
-| S11-R07 | Nunca inventar preguntas oficiales; ejercicios derivados marcados y separados del banco. | Gestión de contenido | F1 | Validación de contenido | Pendiente | — | — |
+| S11-R05 | Importador que detecta duplicados, faltantes, respuestas vacías, traducciones incompletas, referencias inválidas, cantidades incoherentes, versiones erróneas y datos gubernamentales sin verificar. | Gestión de contenido | F1 | Unitaria | Implementada parcialmente | `scripts/content-validation/validate.ts` | Duplicados, referencias, distractores válidos, formatos sin contenido, gobierno sin verificar |
+| S11-R06 | Contenido en JSON con esquemas validados; preparado para CMS/BD remota. | Gestión de contenido | F1 | Validación de contenido | Implementada y probada | `src/content/schema.ts` | Zod en CI y content.test.ts |
+| S11-R07 | Nunca inventar preguntas oficiales; ejercicios derivados marcados y separados del banco. | Gestión de contenido | F1 | Validación de contenido | Implementada y probada | `scripts/content-validation/validate.ts` | Una pregunta demo no puede declararse oficial |
 
 ### [S12 · Respuestas válidas y conceptos](docs/04-CITIZENSHIP.md#s12)
 
@@ -149,9 +151,9 @@ Depende de S11 · Incidencias G01 · Límite: Variantes admitidas según la fuen
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S12-R01 | Grupos semánticos de respuesta: id de concepto, oficial, variantes, sinónimos verificados, palabras esenciales, condiciones, dependencias de perfil. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
 | S12-R02 | Distinguir una-de-varias, dos, tres o más respuestas distintas; dos formulaciones del mismo concepto cuentan una vez. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
-| S12-R03 | Opción múltiple: una válida aleatoria, distractores incorrectos, ninguna otra válida como distractor, orden y respuesta correcta variados. | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
-| S12-R04 | Selección múltiple: indica cuántas, conceptos distintos, valida cada una, explica faltantes. | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
-| S12-R05 | Respuestas abiertas sin coincidencia parcial ingenua: negaciones, contradicciones, números, nombres propios, incompletas; ambigua → revisión o nuevo intento. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
+| S12-R03 | Opción múltiple: una válida aleatoria, distractores incorrectos, ninguna otra válida como distractor, orden y respuesta correcta variados. | Motor de ejercicios | F1 | Unitaria | Implementada y probada | `src/engines/learning/exercises.ts` | learning.test.ts (una válida, ningún distractor válido) |
+| S12-R04 | Selección múltiple: indica cuántas, conceptos distintos, valida cada una, explica faltantes. | Motor de ejercicios | F1 | Unitaria | Implementada y probada | `src/engines/assessment/evaluate.ts` | evaluateSelection; evaluate.test.ts |
+| S12-R05 | Respuestas abiertas sin coincidencia parcial ingenua: negaciones, contradicciones, números, nombres propios, incompletas; ambigua → revisión o nuevo intento. | Motor de evaluación | F1 | Unitaria | Implementada parcialmente | `src/engines/assessment/evaluate.ts` | Negaciones, números, ambigüedad; evaluate.test.ts; faltan sinónimos verificados |
 
 ### [S13 · Mi estado](docs/04-CITIZENSHIP.md#s13)
 
@@ -161,10 +163,10 @@ Depende de S14 · Incidencias G02, G10 · Límite: Puede faltar el representante
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S13-R01 | Módulo central My State con 50 estados y jurisdicciones adicionales según reglas oficiales. | Mi estado | F1 | E2E | Pendiente | — | — |
 | S13-R02 | Estado: id, nombre, abreviatura, capital, gobernador, senadores, representantes, fecha actualización, fuente, estado de validación. | Mi estado | F1 | Unitaria | Pendiente | — | — |
-| S13-R03 | Seleccionar/cambiar estado, consultar datos, introducir representante manualmente, enlace a herramienta oficial, ver fecha de verificación. | Mi estado | F1 | E2E | Pendiente | — | — |
-| S13-R04 | No pedir dirección completa; el representante no se deduce solo del estado. | Privacidad | F1 | Revisión documental | Pendiente | — | — |
+| S13-R03 | Seleccionar/cambiar estado, consultar datos, introducir representante manualmente, enlace a herramienta oficial, ver fecha de verificación. | Mi estado | F1 | E2E | Implementada parcialmente | `src/features/profile/MyStateScreen.tsx` | Elegir estado, representante manual, enlaces oficiales; datos sin verificar |
+| S13-R04 | No pedir dirección completa; el representante no se deduce solo del estado. | Privacidad | F1 | Revisión documental | Implementada y probada | `src/features/profile/MyStateScreen.tsx` | Sin dirección; representante escrito por la persona |
 | S13-R05 | Respuestas dinámicas por perfil en lecciones, opción múltiple, escritura, voz, tarjetas, repasos, simulaciones y conversaciones. | Mi estado | F1 | Unitaria | Pendiente | — | — |
-| S13-R06 | Dato ausente: nunca funcionario inventado ni respuesta genérica como correcta; completar, omitir o verificar. | Mi estado | F1 | Unitaria | Pendiente | — | — |
+| S13-R06 | Dato ausente: nunca funcionario inventado ni respuesta genérica como correcta; completar, omitir o verificar. | Mi estado | F1 | Unitaria | Implementada y probada | `src/services/questions.ts` | Ejercicio profile_needed, no evaluable; learning.test.ts |
 
 ### [S14 · Información gubernamental](docs/04-CITIZENSHIP.md#s14)
 
@@ -197,7 +199,7 @@ Depende de S52 · Incidencias C14 · Límite: La estructura debe admitir otros c
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S16-R01 | Jerarquía Curso→Sección→Unidad→Nivel→Lección→Ejercicio→Concepto/vocabulario. | Motor educativo y ruta | F1 | Unitaria | Pendiente | — | — |
 | S16-R02 | Curso con id, nombre, descripción, idioma objetivo, versión, requisitos, secciones y objetivos. | Motor educativo y ruta | F1 | Unitaria | Pendiente | — | — |
-| S16-R03 | 12 secciones provisionales (Welcome … Final Preparation), marcadas como propuesta no oficial; unidades definitivas tras analizar dependencias. | Gestión de contenido | F1 | Validación de contenido | Pendiente | — | — |
+| S16-R03 | 12 secciones provisionales (Welcome … Final Preparation), marcadas como propuesta no oficial; unidades definitivas tras analizar dependencias. | Gestión de contenido | F1 | Validación de contenido | Demostración | `src/content/course.demo.json` | 4 secciones de demostración marcadas como propuesta no oficial |
 | S16-R04 | Crear, reordenar y ampliar secciones sin tocar el motor. | Motor educativo y ruta | F1 | Unitaria | Pendiente | — | — |
 
 ### [S17 · Dificultad progresiva](docs/03-LEARNING.md#s17)
@@ -218,10 +220,10 @@ Depende de S16, S17, S28 · Límite: El progreso académico determina el desbloq
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S18-R01 | Pantalla principal: ruta vertical con nodos, unidades, personajes, caminos, controles, cofres, desafíos, evaluaciones, recompensas, misiones especiales, legendarias e indicadores de dominio. | Motor educativo y ruta | F1 | E2E | Pendiente | — | — |
-| S18-R02 | Siete estados de nodo (bloqueado, disponible, en progreso, completado, necesita repaso, dominado, legendario) distinguibles sin color. | Motor educativo y ruta | F1 | Accesibilidad | Pendiente | — | — |
+| S18-R02 | Siete estados de nodo (bloqueado, disponible, en progreso, completado, necesita repaso, dominado, legendario) distinguibles sin color. | Motor educativo y ruta | F1 | Accesibilidad | Implementada y probada | `src/engines/learning/path.ts` | 7 estados con icono y texto, no solo color; learning.test.ts |
 | S18-R03 | Auto-desplazamiento a la actividad actual al abrir y al volver de una lección. | Motor educativo y ruta | F1 | E2E | Pendiente | — | — |
 | S18-R04 | Selector de secciones, acceso a unidades, resumen de objetivos, progreso, vista previa, repaso y lecciones anteriores. | Motor educativo y ruta | F1 | E2E | Pendiente | — | — |
-| S18-R05 | Desbloqueo por progreso académico y dependencias; nunca por monedas, vidas o accesorios. | Motor educativo y ruta | F1 | Unitaria | Pendiente | — | — |
+| S18-R05 | Desbloqueo por progreso académico y dependencias; nunca por monedas, vidas o accesorios. | Motor educativo y ruta | F1 | Unitaria | Implementada y probada | `src/engines/learning/path.ts` | computePath solo usa progreso académico |
 
 ### [S19 · Lecciones y ejercicios](docs/03-LEARNING.md#s19)
 
@@ -229,10 +231,10 @@ Depende de S11, S12, S15 · Incidencias C11 · Límite: Algunos formatos depende
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S19-R01 | Lecciones de 2–7 minutos combinando tipos. | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
-| S19-R02 | Motor extensible con los 25 formatos listados. | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
+| S19-R01 | Lecciones de 2–7 minutos combinando tipos. | Motor de ejercicios | F1 | Unitaria | Implementada y probada | `src/content/schema.ts` | targetMinutes 2–7 validado |
+| S19-R02 | Motor extensible con los 25 formatos listados. | Motor de ejercicios | F1 | Unitaria | Implementada parcialmente | `src/engines/learning/exercises.ts` | 6 de 25 formatos (opción, V/F, multiselección, completar, ordenar, escrita) |
 | S19-R03 | Contrato de ejercicio con 16 campos (id, tipo, instrucciones, pregunta, recursos, válidas, distractores, dificultad, método, explicación, pistas, habilidad, requisitos técnicos, alternativas, recompensas, finalización). | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
-| S19-R04 | Ejercicios generados desde contenido estructurado y componentes reutilizables; varias actividades por concepto. | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
+| S19-R04 | Ejercicios generados desde contenido estructurado y componentes reutilizables; varias actividades por concepto. | Motor de ejercicios | F1 | Unitaria | Implementada y probada | `src/engines/learning/exercises.ts` | Generación desde conceptos con semilla; learning.test.ts |
 | S19-R05 | Oficial vs complementario marcado en cada ejercicio. | Gestión de contenido | F1 | Unitaria | Pendiente | — | — |
 
 ### [S20 · Evaluación de respuestas](docs/03-LEARNING.md#s20)
@@ -243,8 +245,8 @@ Depende de S12 · Límite: Las reglas dependen de la habilidad evaluada.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S20-R01 | Evaluadores por modalidad: opción, multiselección, texto, orden, asociación, voz, abierta, conversación, simulación. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
 | S20-R02 | Normalización de mayúsculas, puntuación, contracciones, sinónimos, espacios, números, nombres propios; detección de conceptos, contradicciones, incompletas y multiconcepto. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
-| S20-R03 | Siete resultados: correcto, parcial, incorrecto, incompleto, ambiguo, no evaluable, error técnico. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
-| S20-R04 | Reglas distintas para civismo, traducción, dictado y pronunciación. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
+| S20-R03 | Siete resultados: correcto, parcial, incorrecto, incompleto, ambiguo, no evaluable, error técnico. | Motor de evaluación | F1 | Unitaria | Implementada y probada | `src/engines/assessment/types.ts` | Siete resultados; evaluate.test.ts |
+| S20-R04 | Reglas distintas para civismo, traducción, dictado y pronunciación. | Motor de evaluación | F1 | Unitaria | Implementada parcialmente | `src/engines/assessment/evaluate.ts` | Políticas civismo y escritura activas; dictado, traducción y pronunciación en F3 |
 | S20-R05 | El usuario puede reportar una evaluación que considere errónea. | Reportes | F1 | E2E | Pendiente | — | — |
 | S20-R06 | Suite de falsos positivos y falsos negativos; coincidencia parcial nunca equivale a correcto. | Motor de evaluación | F1 | Unitaria | Pendiente | — | — |
 
@@ -544,10 +546,10 @@ Depende de S06 · Incidencias C03 · Límite: Respetar las áreas seguras y ambo
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S48-R01 | Sistema de diseño con tokens, paleta, tipografía, espaciado, radios, sombras, iconografía, componentes, estados, animaciones, ilustraciones y variantes. | Sistema de diseño | F0 | Revisión documental | Pendiente | — | — |
-| S48-R02 | Modo claro y oscuro, responsive, botones grandes, tarjetas, barras, indicadores, microinteracciones, áreas seguras, estados táctiles y teclado. | Sistema de diseño | F1 | Accesibilidad | Pendiente | — | — |
-| S48-R03 | Barra inferior móvil con Aprender, Practicar, Misiones, Tienda y Perfil. | Navegación | F1 | E2E | Pendiente | — | — |
-| S48-R04 | Barra superior con sección, racha, monedas, vidas y XP/nivel interactivos (racha→calendario, monedas→tienda). | Navegación | F1 | E2E | Pendiente | — | — |
-| S48-R05 | Escritorio con barra lateral y paneles (ruta, misiones, estadísticas, personajes, recomendaciones, accesos), sin estirar el móvil. | Navegación | F1 | E2E | Pendiente | — | — |
+| S48-R02 | Modo claro y oscuro, responsive, botones grandes, tarjetas, barras, indicadores, microinteracciones, áreas seguras, estados táctiles y teclado. | Sistema de diseño | F1 | Accesibilidad | Implementada parcialmente | `src/styles/components.css` | Claro/oscuro, responsive, objetivos ≥ 24 px (axe), áreas seguras |
+| S48-R03 | Barra inferior móvil con Aprender, Practicar, Misiones, Tienda y Perfil. | Navegación | F1 | E2E | Implementada y probada | `src/components/AppShell.tsx` | E2E móvil |
+| S48-R04 | Barra superior con sección, racha, monedas, vidas y XP/nivel interactivos (racha→calendario, monedas→tienda). | Navegación | F1 | E2E | Implementada parcialmente | `src/components/AppShell.tsx` | Racha real → calendario; monedas, vidas y XP en F2 |
+| S48-R05 | Escritorio con barra lateral y paneles (ruta, misiones, estadísticas, personajes, recomendaciones, accesos), sin estirar el móvil. | Navegación | F1 | E2E | Implementada parcialmente | `src/components/AppShell.tsx` | Barra lateral y panel derecho desde 1024 px |
 | S48-R06 | Mapa de navegación con accesos propios a Tienda, Inventario, Calendario y Medallas (refuerzo F0). | Navegación | F0 | Revisión documental | Pendiente | — | — |
 
 ### [S49 · Pantallas y flujo de lección](docs/02-DESIGN.md#s49)
@@ -556,10 +558,10 @@ Depende de S48 · Incidencias C08, C09, C10 · Límite: Aplicar incompatibilidad
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S49-R01 | Las 50 pantallas obligatorias existen con sus 7 estados (normal, cargando, vacío, error, sin conexión, incompatible, permiso denegado). | Sistema de diseño | F1 | E2E | Pendiente | — | — |
-| S49-R02 | Lección: progreso, salida, vidas si aplica, instrucción, área, personaje, comprobar, feedback y continuar. | Motor de ejercicios | F1 | E2E | Pendiente | — | — |
-| S49-R03 | Correcta: confirmación, sonido opcional, reacción, progreso. Incorrecta: explicación, respuesta válida, repetir, registro y reportar. | Motor de ejercicios | F1 | E2E | Pendiente | — | — |
-| S49-R04 | Resultados: XP, precisión, tiempo, aciertos, errores, palabras, progreso, recompensas, misiones, próxima actividad y práctica de incorrectas. | Motor de ejercicios | F1 | E2E | Pendiente | — | — |
+| S49-R01 | Las 50 pantallas obligatorias existen con sus 7 estados (normal, cargando, vacío, error, sin conexión, incompatible, permiso denegado). | Sistema de diseño | F1 | E2E | Implementada parcialmente | `src/app/routes.ts` | Las 50 pantallas tienen ruta; 25 son «Próximamente» honesto |
+| S49-R02 | Lección: progreso, salida, vidas si aplica, instrucción, área, personaje, comprobar, feedback y continuar. | Motor de ejercicios | F1 | E2E | Implementada parcialmente | `src/features/lesson/LessonScreen.tsx` | Progreso, salida, instrucción, comprobar, feedback; sin vidas (flag) ni personaje animado |
+| S49-R03 | Correcta: confirmación, sonido opcional, reacción, progreso. Incorrecta: explicación, respuesta válida, repetir, registro y reportar. | Motor de ejercicios | F1 | E2E | Implementada parcialmente | `src/features/lesson/LessonScreen.tsx` | Respuesta válida, explicación, repetición; sonido y reportar en fases posteriores |
+| S49-R04 | Resultados: XP, precisión, tiempo, aciertos, errores, palabras, progreso, recompensas, misiones, próxima actividad y práctica de incorrectas. | Motor de ejercicios | F1 | E2E | Implementada parcialmente | `src/features/results/ResultsScreen.tsx` | Precisión, tiempo, aciertos, errores, repaso; XP y recompensas en F2 |
 
 ### [S50 · Sonido, accesibilidad y rendimiento](docs/02-DESIGN.md#s50)
 
@@ -568,9 +570,9 @@ Incidencias C11, C13, G04 · Límite: Objetivo de accesibilidad WCAG 2.2 AA.
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S50-R01 | Sonidos originales o licenciados para 9 eventos; vibración opcional; volúmenes de voz/efectos, música, vibración y animaciones configurables. | Sonido y háptica | F2 | E2E | Pendiente | — | — |
-| S50-R02 | WCAG 2.2 AA: lector, teclado, contraste, texto configurable, objetivos táctiles, subtítulos, alternativas, no solo color, movimiento reducido, alternativas para quien no oye o no habla, sin temporizadores innecesarios, instrucciones, foco, zoom. | Accesibilidad | F1 | Accesibilidad | Pendiente | — | — |
-| S50-R03 | Lazy loading, code splitting, imágenes, compresión, SVG, animaciones diferidas, caché, renders, memoria, liberación de audio, cancelación de ASR, gama baja. | Rendimiento | F1 | Integración | Pendiente | — | — |
-| S50-R04 | Presupuesto de rendimiento medible en CI (ver PLAN) sin sacrificar estabilidad por animaciones. | Rendimiento | F1 | Integración | Pendiente | — | — |
+| S50-R02 | WCAG 2.2 AA: lector, teclado, contraste, texto configurable, objetivos táctiles, subtítulos, alternativas, no solo color, movimiento reducido, alternativas para quien no oye o no habla, sin temporizadores innecesarios, instrucciones, foco, zoom. | Accesibilidad | F1 | Accesibilidad | Implementada parcialmente | `e2e/v01.spec.ts` | axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real |
+| S50-R03 | Lazy loading, code splitting, imágenes, compresión, SVG, animaciones diferidas, caché, renders, memoria, liberación de audio, cancelación de ASR, gama baja. | Rendimiento | F1 | Integración | Implementada parcialmente | `src/app/App.tsx` | Carga diferida por pantalla e idioma |
+| S50-R04 | Presupuesto de rendimiento medible en CI (ver PLAN) sin sacrificar estabilidad por animaciones. | Rendimiento | F1 | Integración | Implementada parcialmente | `PLAN.md` | JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI |
 
 ### [S51 · Instalación, uso offline y persistencia](docs/10-PWA.md#s51)
 
@@ -578,13 +580,13 @@ Depende de S52 · Límite: Requiere recursos locales previos y alternativas a fu
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S51-R01 | Manifest, SW, iconos adaptativos, splash, instalación con botón explícito e instrucciones por navegador, detección de conectividad, actualizaciones, recuperación de sesión. | PWA y offline | F1 | E2E | Pendiente | — | — |
-| S51-R02 | Offline tras la descarga: 19 elementos (ruta … reportes pendientes); funciones de voz en línea señalizadas con alternativa. | PWA y offline | F1 | E2E | Pendiente | — | — |
+| S51-R01 | Manifest, SW, iconos adaptativos, splash, instalación con botón explícito e instrucciones por navegador, detección de conectividad, actualizaciones, recuperación de sesión. | PWA y offline | F1 | E2E | Implementada parcialmente | `vite.config.ts` | Manifest, SW, iconos, splash, conectividad, instalación; E2E offline |
+| S51-R02 | Offline tras la descarga: 19 elementos (ruta … reportes pendientes); funciones de voz en línea señalizadas con alternativa. | PWA y offline | F1 | E2E | Implementada parcialmente | `e2e/offline.spec.ts` | Ruta y lección completas sin conexión |
 | S51-R03 | SW nuevo: caché versionada, actualización segura, esenciales/opcionales/multimedia, limpieza de cachés propias, subdirectorio, fallbacks por tipo (nunca HTML para JSON/imagen). | PWA y offline | F1 | Unitaria | Pendiente | — | — |
-| S51-R04 | No actualizar durante una lección de forma que se pierda progreso. | PWA y offline | F1 | E2E | Pendiente | — | — |
-| S51-R05 | IndexedDB principal (19 dominios); localStorage solo para preferencias pequeñas justificadas. | Persistencia local | F1 | Unitaria | Pendiente | — | — |
-| S51-R06 | Autoguardado, exportar, importar, respaldos, validación, migraciones, recuperación, borrado, restablecimiento; aviso sobre borrar datos del navegador. | Persistencia local | F1 | E2E | Pendiente | — | — |
-| S51-R07 | Sin cuenta obligatoria; sincronización futura preparada; sin migración automática de v16 sin autorización. | Persistencia local | F1 | Revisión documental | Pendiente | — | — |
+| S51-R04 | No actualizar durante una lección de forma que se pierda progreso. | PWA y offline | F1 | E2E | Implementada parcialmente | `src/app/pwa.ts` | La actualización espera y no se ofrece durante la lección; sin prueba automática |
+| S51-R05 | IndexedDB principal (19 dominios); localStorage solo para preferencias pequeñas justificadas. | Persistencia local | F1 | Unitaria | Implementada parcialmente | `src/database/db.ts` | IndexedDB (Dexie); localStorage solo para el idioma |
+| S51-R06 | Autoguardado, exportar, importar, respaldos, validación, migraciones, recuperación, borrado, restablecimiento; aviso sobre borrar datos del navegador. | Persistencia local | F1 | E2E | Implementada y probada | `src/services/backup.ts` | Exportar, importar validado, borrar; lessonSession.test.ts |
+| S51-R07 | Sin cuenta obligatoria; sincronización futura preparada; sin migración automática de v16 sin autorización. | Persistencia local | F1 | Revisión documental | Implementada y probada | `src/database/db.ts` | Sin cuenta; sin migración de v16 |
 
 ### [S52 · Modelo de datos](docs/01-ARCHITECTURE.md#s52)
 
@@ -603,10 +605,10 @@ Depende de S21 · Límite: Informar del procesamiento remoto y proteger secretos
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S53-R01 | Módulo de IA independiente para 10 usos; nunca modifica respuestas oficiales; contenido IA distinguido; incertidumbre y revisión; producto funcional sin IA. | IA | F7 | Revisión documental | Pendiente | — | — |
-| S53-R02 | Validación de entradas, XSS, sanitización, CSP, validación de archivos, dependencias seguras, credenciales, permisos, reportes seguros, errores responsables, inyección CSV, límites. | Seguridad | F1 | Unitaria | Pendiente | — | — |
+| S53-R02 | Validación de entradas, XSS, sanitización, CSP, validación de archivos, dependencias seguras, credenciales, permisos, reportes seguros, errores responsables, inyección CSV, límites. | Seguridad | F1 | Unitaria | Implementada parcialmente | `vite.config.ts` | CSP en producción, validación de copias; sin HTML de usuario |
 | S53-R03 | Micrófono solo con autorización e indicador activo; sin almacenamiento permanente de audio por defecto. | Privacidad | F3 | E2E | Pendiente | — | — |
 | S53-R04 | Eliminar historial de voz, transcripciones, reportes, perfil, progreso e información personal. | Privacidad | F1 | E2E | Pendiente | — | — |
-| S53-R05 | Informar procesamiento remoto; no recopilar documentos, A-Number, SSN, pasaporte, finanzas, dirección completa ni información legal; explicación honesta del almacenamiento local. | Privacidad | F1 | Revisión documental | Pendiente | — | — |
+| S53-R05 | Informar procesamiento remoto; no recopilar documentos, A-Number, SSN, pasaporte, finanzas, dirección completa ni información legal; explicación honesta del almacenamiento local. | Privacidad | F1 | Revisión documental | Implementada y probada | `src/database/db.ts` | No se piden documentos, números ni dirección |
 
 ### [S54 · Estructura y configuración](docs/01-ARCHITECTURE.md#s54)
 
@@ -616,7 +618,7 @@ Límite: Documentar las decisiones y sus motivos.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S54-R01 | Estructura modular de referencia (features/, engines/, content/, database/, i18n/ en/es/zh/tl/vi, scripts/, integrations/) reorganizable con justificación. | Arquitectura y estructura | F1 | Revisión documental | Pendiente | — | — |
 | S54-R02 | Configuración central de 19 parámetros (XP … reportes) validada por esquema. | Configuración y feature flags | F1 | Unitaria | Pendiente | — | — |
-| S54-R03 | Feature flags que desactivan módulos sin eliminar su arquitectura. | Configuración y feature flags | F1 | Unitaria | Pendiente | — | — |
+| S54-R03 | Feature flags que desactivan módulos sin eliminar su arquitectura. | Configuración y feature flags | F1 | Unitaria | Implementada parcialmente | `src/config/flags.ts` | Flags definidos; aún sin módulos que desactivar |
 | S54-R04 | Registro de decisiones (ADR). | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
 
 ### [S55 · Pruebas y aceptación](docs/13-TESTING.md#s55)
@@ -629,7 +631,7 @@ Incidencias C05 · Límite: Una pantalla visible por sí sola aporta evidencia p
 | S55-R02 | Los 20 escenarios especiales automatizados o documentados como manuales. | Calidad y pruebas | F6 | E2E | Pendiente | — | — |
 | S55-R03 | Estados de funcionalidad: implementada y probada, parcial, demostración, pendiente, requiere servicio externo, requiere validación de contenido. | Calidad y pruebas | F0 | Revisión documental | Pendiente | — | — |
 | S55-R04 | Matriz requisito→módulo, archivo, estado, prueba, dependencia, limitación (este documento). | Calidad y pruebas | F0 | Revisión documental | Pendiente | — | — |
-| S55-R05 | Cierre de fase: pruebas, lint, tipos, build, correcciones y documentación; nunca reportar pruebas no ejecutadas. | Calidad y pruebas | F1 | Integración | Pendiente | — | — |
+| S55-R05 | Cierre de fase: pruebas, lint, tipos, build, correcciones y documentación; nunca reportar pruebas no ejecutadas. | Calidad y pruebas | F1 | Integración | Implementada y probada | `.github/workflows/ci.yml` | Lint, tipos, unitarias, i18n, contenido, build y E2E |
 
 ### [S56 · Fases y expansión](docs/14-ROADMAP.md#s56)
 
@@ -650,5 +652,5 @@ Incidencias C01 · Límite: La sesión de preparación se limita al alcance soli
 | S57-R01 | Documentos iniciales: PLAN, ARCHITECTURE, REQUIREMENTS_MATRIX, DATA_MODEL, DESIGN_SYSTEM, ROADMAP, CONTENT_SOURCES. | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
 | S57-R02 | 33 entregables finales (código, PWA, README, CHANGELOG, guías, privacidad, pruebas, licencias, limitaciones, decisiones, expansión). | Gobierno del proyecto | F6 | Revisión documental | Pendiente | — | — |
 | S57-R03 | Quince pasos previos a programar completados y documentados. | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
-| S57-R04 | Sin datos ficticios aparentando operación; demos identificadas; sin eliminar requisitos; Git con historial claro; sin servicios de pago ni herramientas sin revisar. | Gobierno del proyecto | F1 | Revisión documental | Pendiente | — | — |
+| S57-R04 | Sin datos ficticios aparentando operación; demos identificadas; sin eliminar requisitos; Git con historial claro; sin servicios de pago ni herramientas sin revisar. | Gobierno del proyecto | F1 | Revisión documental | Implementada y probada | `src/components/Notices.tsx` | Aviso de demostración visible en la ruta |
 | S57-R05 | Decisión indefinida → opción razonable, reversible y documentada. | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |

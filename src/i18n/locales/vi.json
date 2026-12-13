@@ -77,7 +77,9 @@
   "diagnosticBody": "Bài kiểm tra là không bắt buộc. Nó gợi ý điểm bắt đầu mà bạn có thể thay đổi.",
   "diagnosticSkip": "Bắt đầu từ đầu",
   "diagnosticTake": "Làm bài kiểm tra ngắn",
-  "finish": "Bắt đầu học"
+  "finish": "Bắt đầu học",
+  "diagnosticResult": "Chúng tôi gợi ý bắt đầu tại: {{title}}",
+  "diagnosticChange": "Bạn vẫn có thể mở bất kỳ bài học trước đó từ lộ trình."
  },
  "path": {
   "title": "Học",
@@ -125,9 +127,10 @@
    "written_answer": "Viết câu trả lời bằng tiếng Anh.",
    "written_answer_many": "Viết {{count}} câu trả lời khác nhau bằng tiếng Anh.",
    "word_order": "Sắp xếp các từ để tạo thành câu hỏi.",
-   "profile_needed": "Câu trả lời này phụ thuộc vào hồ sơ của bạn."
+   "profile_needed": "Câu trả lời này phụ thuộc vào hồ sơ của bạn.",
+   "fill_blank": "Chọn từ hoàn thành câu hỏi."
   },
-  "proposed": "Câu trả lời đề xuất: {{answer}}",
+  "proposed": "Câu trả lời đề xuất:",
   "true": "Đúng",
   "false": "Sai",
   "typeHere": "Câu trả lời của bạn",
@@ -142,8 +145,8 @@
    "not_evaluable": "Không tính",
    "technical_error": "Sự cố kỹ thuật: không bị tính là sai"
   },
-  "validAnswer": "Một câu trả lời hợp lệ: {{answer}}",
-  "yourAnswer": "Câu trả lời của bạn: {{answer}}",
+  "validAnswer": "Một câu trả lời hợp lệ:",
+  "yourAnswer": "Câu trả lời của bạn:",
   "explanation": "Vì sao",
   "retryLater": "Bạn sẽ gặp lại câu này trước khi kết thúc.",
   "report": "Báo cáo bài tập này",
@@ -189,7 +192,27 @@
    "medals": "Bộ sưu tập huy chương: đã đạt, đang tiến hành và còn chờ.",
    "store": "Cửa hàng vật phẩm cho hình đại diện và bảo vệ chuỗi ngày học, chỉ dùng xu ảo.",
    "inventory": "Kho vật phẩm của bạn, để trang bị và phối hợp.",
-   "streak": "Lịch chuỗi ngày học với ngày hợp lệ, ngày được bảo vệ và mốc tiếp theo."
+   "streak": "Lịch chuỗi ngày học với ngày hợp lệ, ngày được bảo vệ và mốc tiếp theo.",
+   "dictionary": "Những từ bạn lưu, kèm nghĩa, phát âm và ví dụ.",
+   "errors": "Mọi câu bạn trả lời sai, sẵn sàng để luyện lại.",
+   "individual": "Chọn bất kỳ câu hỏi nào và luyện ở mọi dạng bài.",
+   "pronunciation": "Nói to câu trả lời và xem những từ nào được nhận ra.",
+   "listening": "Nghe câu hỏi rồi chọn hoặc gõ những gì bạn nghe được.",
+   "words": "Mỗi từ sáng lên khi được đọc hoặc khi bạn nói.",
+   "conversation": "Các đoạn hội thoại ngắn có hướng dẫn, giống trong buổi phỏng vấn.",
+   "interview": "Buổi phỏng vấn thử hoàn chỉnh với câu hỏi của viên chức.",
+   "interviewResults": "Điểm phỏng vấn theo từng phần và những gì cần ôn.",
+   "levelUp": "Lời chúc mừng khi bạn đạt cấp mới.",
+   "chest": "Rương nhận được nhờ học tập, nội dung rõ ràng.",
+   "avatar": "Thay đổi diện mạo, trang phục và phụ kiện của hình đại diện.",
+   "stats": "Tiến bộ của bạn theo thời gian, theo chủ đề và kỹ năng.",
+   "audio": "Âm lượng, hiệu ứng âm thanh và tốc độ đọc.",
+   "voice": "Micrô và tùy chọn giọng nói cho bài luyện nói.",
+   "report": "Cho chúng tôi biết sự cố với ứng dụng.",
+   "reportExercise": "Cho chúng tôi biết khi một bài tập có vẻ sai.",
+   "reports": "Các báo cáo bạn đã gửi và trạng thái của chúng.",
+   "help": "Câu trả lời cho câu hỏi thường gặp và cách nhận trợ giúp.",
+   "updates": "Những thay đổi trong câu hỏi và dữ liệu chính phủ."
   }
  },
  "profile": {
@@ -276,5 +299,33 @@
   "title": "Đã xảy ra lỗi",
   "body": "Tiến độ của bạn vẫn an toàn. Hãy quay lại lộ trình và thử lại.",
   "notFound": "Không tìm thấy trang đó."
+ },
+ "screens": {
+  "dictionary": "Từ điển cá nhân",
+  "errors": "Lịch sử lỗi",
+  "individual": "Luyện một câu hỏi",
+  "pronunciation": "Phát âm",
+  "listening": "Nghe hiểu",
+  "words": "Theo dõi từ",
+  "conversation": "Hội thoại",
+  "interview": "Mô phỏng phỏng vấn",
+  "interviewResults": "Kết quả phỏng vấn",
+  "levelUp": "Lên cấp",
+  "chest": "Mở rương",
+  "avatar": "Tùy chỉnh hình đại diện",
+  "stats": "Thống kê",
+  "audio": "Cài đặt âm thanh",
+  "voice": "Cài đặt giọng nói",
+  "report": "Báo cáo sự cố",
+  "reports": "Lịch sử báo cáo",
+  "help": "Trợ giúp và hỗ trợ",
+  "updates": "Cập nhật nội dung",
+  "sections": "Chọn phần",
+  "accessibility": "Trợ năng",
+  "sectionsBody": "Chuyển đến bất kỳ phần nào của lộ trình."
+ },
+ "streak": {
+  "current": "Chuỗi hiện tại",
+  "record": "Chuỗi dài nhất"
  }
 }

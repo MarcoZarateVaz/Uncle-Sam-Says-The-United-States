@@ -1,7 +1,14 @@
 /** Seis avatares prediseñados (S16). La personalización completa llega en F4. */
 const SKINS = ['var(--avatar-skin-1)', 'var(--avatar-skin-2)', 'var(--avatar-skin-3)', 'var(--avatar-skin-4)'];
 const HAIRS = ['var(--avatar-hair-1)', 'var(--avatar-hair-2)', 'var(--avatar-hair-3)'];
-const SHIRTS = ['var(--brand-navy)', 'var(--brand-red)', 'var(--grow)', 'var(--cat-rights)', 'var(--cat-geography)', 'var(--cat-holidays)'];
+const SHIRTS = [
+  'var(--brand-navy)',
+  'var(--brand-red)',
+  'var(--grow)',
+  'var(--cat-rights)',
+  'var(--cat-geography)',
+  'var(--cat-holidays)',
+];
 
 const PRESETS = [
   { skin: 0, hair: 0, shirt: 0, style: 'short' },

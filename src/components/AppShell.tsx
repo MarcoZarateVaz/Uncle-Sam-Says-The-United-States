@@ -1,10 +1,10 @@
 import { NavLink, Outlet, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import type { ComponentType } from 'react';
+import { Suspense, type ComponentType } from 'react';
 import { IconFlame, IconLearn, IconMissions, IconPractice, IconProfile, IconStore } from './Icons.tsx';
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 import { Eagle } from './Eagle.tsx';
-import { DemoNotice, StatusBanners } from './Notices.tsx';
+import { StatusBanners } from './Notices.tsx';
 import { useProfile, useStreak, useStudyDayCount } from '../app/data.ts';
 import { Avatar } from './Avatar.tsx';
 
@@ -33,7 +33,12 @@ function StreakChip() {
   const streak = useStreak();
   const count = streak?.current ?? 0;
   return (
-    <Link to="/streak" className="chip" aria-label={t('nav.streakChip', { count })} data-active={streak?.studiedToday ? 'true' : 'false'}>
+    <Link
+      to="/streak"
+      className="chip"
+      aria-label={t('nav.streakChip', { count })}
+      data-active={streak?.studiedToday ? 'true' : 'false'}
+    >
       <IconFlame size={20} />
       <span aria-hidden="true">{count}</span>
     </Link>
@@ -62,9 +67,13 @@ export function AppShell() {
         </Link>
         <NavItems />
       </nav>
-      <main id="main" className="main" tabIndex={-1}>
-        <StatusBanners />
-        <Outlet />
+      <main id="main" className="scroller" tabIndex={-1}>
+        <div className="main">
+          <StatusBanners />
+          <Suspense fallback={<p className="muted">{t('app.loading')}</p>}>
+            <Outlet />
+          </Suspense>
+        </div>
       </main>
       <aside className="aside" aria-label={t('profile.title')}>
         <div className="row">
@@ -80,7 +89,6 @@ export function AppShell() {
             </span>
           </Link>
         )}
-        <DemoNotice />
         <p className="note">{t('app.independent')}</p>
       </aside>
       <nav className="bottomnav" aria-label={t('nav.main')}>

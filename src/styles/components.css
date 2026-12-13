@@ -90,13 +90,18 @@
 
 /* ---------- Estructura ---------- */
 .shell {
-  min-height: 100dvh;
+  height: 100dvh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
+/* El contenido se desplaza dentro de su propia zona: nunca queda tapado por la navegación inferior (WCAG 2.5.8). */
+.scroller {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
 .topbar {
-  position: sticky;
-  top: 0;
+  /* Fila fija de la rejilla: el contenido se desplaza en .scroller, así que no hace falta sticky. */
   z-index: 20;
   display: flex;
   align-items: center;
@@ -135,8 +140,6 @@
   padding: var(--s4) var(--s4) var(--s7);
 }
 .bottomnav {
-  position: sticky;
-  bottom: 0;
   z-index: 20;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -181,6 +184,10 @@
     grid-template-columns: 240px minmax(0, 1fr) 320px;
     grid-template-rows: minmax(0, 1fr);
   }
+  .scroller {
+    grid-row: 1;
+    grid-column: 2;
+  }
   .topbar,
   .bottomnav {
     display: none;
@@ -189,9 +196,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--s1);
-    position: sticky;
-    top: 0;
-    height: 100dvh;
+    min-height: 0;
+    overflow-y: auto;
     padding: var(--s5) var(--s3);
     border-right: 1px solid var(--rule);
     background: var(--paper-2);
@@ -208,9 +214,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--s4);
-    position: sticky;
-    top: 0;
-    height: 100dvh;
+    min-height: 0;
     overflow-y: auto;
     padding: var(--s5) var(--s4);
     border-left: 1px solid var(--rule);
@@ -233,6 +237,7 @@
 /* ---------- Superficies ---------- */
 .card {
   background: var(--card);
+  color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: var(--radius-sheet);
   padding: var(--s4);
@@ -355,8 +360,9 @@ fieldset {
   background: var(--paper-2);
 }
 .choice input {
-  width: 22px;
-  height: 22px;
+  flex: none;
+  width: 24px;
+  height: 24px;
   accent-color: var(--ink);
 }
 .choice__mark {
@@ -367,21 +373,13 @@ fieldset {
 /* ---------- Ruta (S18) ---------- */
 .unit-head {
   position: sticky;
-  top: 61px;
+  top: 0;
   z-index: 5;
   margin: var(--s5) 0 var(--s4);
   padding: var(--s3) var(--s4);
   border-radius: var(--radius-stock);
-  color: var(--card);
+  color: var(--on-cat);
   background: var(--cat, var(--brand-navy));
-}
-:root[data-theme='dark'] .unit-head {
-  color: var(--paper);
-}
-@media (min-width: 1024px) {
-  .unit-head {
-    top: var(--s3);
-  }
 }
 .unit-head p {
   margin: 0;
@@ -454,8 +452,8 @@ fieldset {
   box-shadow: 0 var(--e) 0 0 color-mix(in oklab, var(--grow) 65%, var(--ink));
 }
 .node--legendary {
-  background: var(--brand-red);
-  color: var(--brand-gold);
+  background: var(--legendary);
+  color: var(--on-cat);
   box-shadow:
     inset 0 0 0 3px var(--brand-gold),
     0 var(--e) 0 0 var(--edge);
@@ -492,7 +490,7 @@ fieldset {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgb(10 26 46 / 0.45);
+  background: var(--scrim);
   display: grid;
   align-items: end;
 }
@@ -660,4 +658,130 @@ fieldset {
 }
 .center {
   text-align: center;
+}
+
+/* ---------- Piezas de F1 ---------- */
+.splash {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s3);
+  font-weight: 900;
+  font-size: var(--text-h2);
+  color: var(--ink);
+}
+.display {
+  font-size: var(--text-display);
+  font-weight: 900;
+  line-height: 1.15;
+}
+.h3 {
+  font-size: var(--text-lg);
+}
+.hero-eagle {
+  display: flex;
+  justify-content: center;
+}
+.onboarding {
+  padding-top: calc(var(--s4) + env(safe-area-inset-top));
+}
+.onboarding legend {
+  padding: 0;
+}
+.stack--tight {
+  gap: var(--s1);
+}
+.card-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+.banners {
+  display: grid;
+  gap: var(--s2);
+}
+.banners:not(:empty) {
+  margin-bottom: var(--s3);
+}
+.notice--info {
+  background: var(--paper-2);
+  border-color: var(--rule);
+  align-items: center;
+}
+.btn--inline {
+  justify-self: start;
+  padding: 0;
+  min-height: var(--tap);
+}
+.blank {
+  display: inline-block;
+  min-width: 4ch;
+  padding: 0 var(--s1);
+  border-bottom: 3px solid var(--ink);
+  color: var(--focus);
+}
+.proposed {
+  margin: 0;
+}
+.choice-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sheet__title {
+  margin: 0;
+}
+.feedback__title {
+  margin: 0;
+}
+.lesson__foot.feedback {
+  margin-inline: calc(var(--s4) * -1);
+  padding-inline: var(--s4);
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+}
+.avatar-option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--s2);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-stock);
+  background: var(--card);
+  cursor: pointer;
+}
+.avatar-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.avatar-option:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--paper-2);
+}
+.avatar-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.chip[data-active='true'] {
+  border-color: var(--brand-red);
+  color: var(--brand-red);
+}
+.results .speech {
+  justify-self: center;
+}
+dl,
+dd {
+  margin: 0;
+}
+.stat dt {
+  font-size: var(--text-note);
+  color: var(--muted);
+  font-weight: 700;
+}
+.notice svg {
+  flex: none;
+  margin-top: 2px;
 }

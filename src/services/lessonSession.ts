@@ -89,15 +89,21 @@ export function currentExercise(attempt: LessonAttempt): { exercise: ExerciseIns
 function answerText(ex: ExerciseInstance, answer: Answer): string {
   switch (answer.kind) {
     case 'option':
-      return ex.kind === 'multiple_choice' || ex.kind === 'fill_blank' ? (ex.options.find((o) => o.id === answer.optionId)?.text ?? '') : '';
+      return ex.kind === 'multiple_choice' || ex.kind === 'fill_blank'
+        ? (ex.options.find((o) => o.id === answer.optionId)?.text ?? '')
+        : '';
     case 'options':
-      return ex.kind === 'multi_select' ? answer.optionIds.map((id) => ex.options.find((o) => o.id === id)?.text ?? '').join(' | ') : '';
+      return ex.kind === 'multi_select'
+        ? answer.optionIds.map((id) => ex.options.find((o) => o.id === id)?.text ?? '').join(' | ')
+        : '';
     case 'bool':
       return String(answer.value);
     case 'text':
       return answer.text;
     case 'order':
-      return ex.kind === 'word_order' ? answer.tileIds.map((id) => ex.tiles.find((t) => t.id === id)?.text ?? '').join(' ') : '';
+      return ex.kind === 'word_order'
+        ? answer.tileIds.map((id) => ex.tiles.find((t) => t.id === id)?.text ?? '').join(' ')
+        : '';
     case 'skip':
       return '';
   }

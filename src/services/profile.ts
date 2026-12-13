@@ -33,7 +33,14 @@ export function defaultProfile(clock: Clock = systemClock): Profile {
 }
 
 export function defaultPreferences(locale: Locale): Preferences {
-  return { profileId: LOCAL_PROFILE_ID, locale, theme: 'system', textSize: 'normal', motion: 'system', showTranslations: true };
+  return {
+    profileId: LOCAL_PROFILE_ID,
+    locale,
+    theme: 'system',
+    textSize: 'normal',
+    motion: 'system',
+    showTranslations: true,
+  };
 }
 
 export async function getProfile(): Promise<Profile | undefined> {
@@ -49,7 +56,10 @@ export async function saveProfile(patch: Partial<Omit<Profile, 'id'>>, clock: Cl
   });
 }
 
-export async function savePreferences(patch: Partial<Omit<Preferences, 'profileId'>>, locale: Locale): Promise<Preferences> {
+export async function savePreferences(
+  patch: Partial<Omit<Preferences, 'profileId'>>,
+  locale: Locale,
+): Promise<Preferences> {
   return db.transaction('rw', db.preferences, async () => {
     const current = (await db.preferences.get(LOCAL_PROFILE_ID)) ?? defaultPreferences(locale);
     const next = { ...current, ...patch, profileId: LOCAL_PROFILE_ID };
@@ -58,9 +68,17 @@ export async function savePreferences(patch: Partial<Omit<Preferences, 'profileI
   });
 }
 
-export async function saveLocation(patch: Partial<Omit<LocationProfile, 'profileId' | 'updatedAt'>>, clock: Clock = systemClock): Promise<LocationProfile> {
+export async function saveLocation(
+  patch: Partial<Omit<LocationProfile, 'profileId' | 'updatedAt'>>,
+  clock: Clock = systemClock,
+): Promise<LocationProfile> {
   return db.transaction('rw', db.locationProfiles, async () => {
-    const current = (await db.locationProfiles.get(LOCAL_PROFILE_ID)) ?? { profileId: LOCAL_PROFILE_ID, stateId: null, representative: null, updatedAt: 0 };
+    const current = (await db.locationProfiles.get(LOCAL_PROFILE_ID)) ?? {
+      profileId: LOCAL_PROFILE_ID,
+      stateId: null,
+      representative: null,
+      updatedAt: 0,
+    };
     const next: LocationProfile = { ...current, ...patch, profileId: LOCAL_PROFILE_ID, updatedAt: clock.now() };
     await db.locationProfiles.put(next);
     return next;

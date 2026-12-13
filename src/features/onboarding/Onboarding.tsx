@@ -64,7 +64,14 @@ export function Onboarding() {
           <button type="button" className="icon-btn" onClick={back} aria-label={t('app.back')}>
             <IconBack />
           </button>
-          <div className="steps" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={step} aria-label={t('onboarding.step', { n: step, total })}>
+          <div
+            className="steps"
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={total}
+            aria-valuenow={step}
+            aria-label={t('onboarding.step', { n: step, total })}
+          >
             {Array.from({ length: total }, (_, i) => (
               <span key={i} data-done={i < step ? 'true' : 'false'} />
             ))}
@@ -124,20 +131,37 @@ export function Onboarding() {
             {examChoice === 'date' && (
               <div className="field">
                 <label htmlFor="filed">{t('onboarding.examFiled')}</label>
-                <input id="filed" className="input" type="date" value={filed} onChange={(e) => setFiled(e.target.value)} />
+                <input
+                  id="filed"
+                  className="input"
+                  type="date"
+                  value={filed}
+                  onChange={(e) => setFiled(e.target.value)}
+                />
                 {exam && (
                   <p className="note" aria-live="polite">
-                    {t('onboarding.examResult', { name: exam.name })} {exam.validationStatus !== 'verified' && t('onboarding.examPending')}
+                    {t('onboarding.examResult', { name: exam.name })}{' '}
+                    {exam.validationStatus !== 'verified' && t('onboarding.examPending')}
                   </p>
                 )}
               </div>
             )}
             <label className="choice">
-              <input type="radio" name="exam" checked={examChoice === 'not_filed'} onChange={() => setExamChoice('not_filed')} />
+              <input
+                type="radio"
+                name="exam"
+                checked={examChoice === 'not_filed'}
+                onChange={() => setExamChoice('not_filed')}
+              />
               <span>{t('onboarding.examNotYet')}</span>
             </label>
             <label className="choice">
-              <input type="radio" name="exam" checked={examChoice === 'unknown'} onChange={() => setExamChoice('unknown')} />
+              <input
+                type="radio"
+                name="exam"
+                checked={examChoice === 'unknown'}
+                onChange={() => setExamChoice('unknown')}
+              />
               <span>{t('onboarding.examUnknown')}</span>
             </label>
           </div>
@@ -178,7 +202,12 @@ export function Onboarding() {
           <h1 id="ob-about">{t('onboarding.aboutTitle')}</h1>
           <div className="field">
             <label htmlFor="level">{t('onboarding.englishLevel')}</label>
-            <select id="level" className="select" value={level} onChange={(e) => setLevel(e.target.value as typeof level)}>
+            <select
+              id="level"
+              className="select"
+              value={level}
+              onChange={(e) => setLevel(e.target.value as typeof level)}
+            >
               <option value="">—</option>
               {(['beginner', 'intermediate', 'advanced'] as const).map((l) => (
                 <option key={l} value={l}>
@@ -189,7 +218,12 @@ export function Onboarding() {
           </div>
           <div className="field">
             <label htmlFor="comfort">{t('onboarding.comfort')}</label>
-            <select id="comfort" className="select" value={comfort} onChange={(e) => setComfort(e.target.value as typeof comfort)}>
+            <select
+              id="comfort"
+              className="select"
+              value={comfort}
+              onChange={(e) => setComfort(e.target.value as typeof comfort)}
+            >
               <option value="">—</option>
               {(['low', 'medium', 'high'] as const).map((l) => (
                 <option key={l} value={l}>
@@ -200,7 +234,13 @@ export function Onboarding() {
           </div>
           <div className="field">
             <label htmlFor="interview">{t('onboarding.interviewDate')}</label>
-            <input id="interview" className="input" type="date" value={interview} onChange={(e) => setInterview(e.target.value)} />
+            <input
+              id="interview"
+              className="input"
+              type="date"
+              value={interview}
+              onChange={(e) => setInterview(e.target.value)}
+            />
           </div>
           <button type="button" className="btn btn--primary btn--block" onClick={next}>
             {t('app.continue')}
@@ -217,7 +257,13 @@ export function Onboarding() {
           <div className="avatar-grid">
             {AVATAR_IDS.map((id, i) => (
               <label key={id} className="avatar-option">
-                <input type="radio" name="avatar" checked={avatarId === id} onChange={() => setAvatarId(id)} aria-label={t('avatar.choose', { n: i + 1 })} />
+                <input
+                  type="radio"
+                  name="avatar"
+                  checked={avatarId === id}
+                  onChange={() => setAvatarId(id)}
+                  aria-label={t('avatar.choose', { n: i + 1 })}
+                />
                 <Avatar id={id} size={72} />
               </label>
             ))}
@@ -255,7 +301,11 @@ export function Onboarding() {
       {name === 'diagnostic' && diagnostic === 'done' && (
         <section className="stack" aria-labelledby="ob-diag-done">
           <Eagle size={80} />
-          <h1 id="ob-diag-done">{t('onboarding.diagnosticResult', { title: loc(flatLessons[placement]?.lesson.title ?? course.sections[0]!.title, locale) })}</h1>
+          <h1 id="ob-diag-done">
+            {t('onboarding.diagnosticResult', {
+              title: flatLessons[placement] ? loc(flatLessons[placement].lesson.title, locale) : '',
+            })}
+          </h1>
           <p>{t('onboarding.diagnosticChange')}</p>
           <button type="button" className="btn btn--primary btn--block" onClick={() => void finish(placement)}>
             {t('onboarding.finish')}
@@ -316,7 +366,15 @@ function Diagnostic({ stateId, onDone }: { stateId: string | null; onDone: (plac
       </h1>
       <div className="choice-grid" role="radiogroup" aria-labelledby="diag-q">
         {ex.options.map((o) => (
-          <button key={o.id} type="button" role="radio" className="choice" lang="en" aria-checked={selected === o.id} onClick={() => setSelected(o.id)}>
+          <button
+            key={o.id}
+            type="button"
+            role="radio"
+            className="choice"
+            lang="en"
+            aria-checked={selected === o.id}
+            onClick={() => setSelected(o.id)}
+          >
             {o.text}
           </button>
         ))}

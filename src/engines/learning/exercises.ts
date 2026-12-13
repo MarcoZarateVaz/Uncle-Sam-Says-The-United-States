@@ -2,13 +2,7 @@ import type { ConceptSpec } from '../assessment/types.ts';
 import type { Random } from '../random.ts';
 
 export type ExerciseKind =
-  | 'multiple_choice'
-  | 'true_false'
-  | 'multi_select'
-  | 'fill_blank'
-  | 'written_answer'
-  | 'word_order'
-  | 'profile_needed';
+  'multiple_choice' | 'true_false' | 'multi_select' | 'fill_blank' | 'written_answer' | 'word_order' | 'profile_needed';
 
 export interface Option {
   id: string;
@@ -46,7 +40,7 @@ export interface ResolvedQuestion {
 
 export interface LessonPlan {
   questions: ResolvedQuestion[];
-  kinds: Exclude<ExerciseKind, 'profile_needed'>[];
+  kinds: readonly Exclude<ExerciseKind, 'profile_needed'>[];
   count: number;
   attemptId: string;
   multipleChoiceOptions: number;
@@ -55,7 +49,31 @@ export interface LessonPlan {
   vocabulary?: string[];
 }
 
-const BLANK_STOPWORDS = new Set(['what', 'who', 'when', 'where', 'which', 'why', 'how', 'does', 'did', 'the', 'and', 'are', 'was', 'were', 'have', 'has', 'with', 'from', 'that', 'this', 'your', 'name', 'one']);
+const BLANK_STOPWORDS = new Set([
+  'what',
+  'who',
+  'when',
+  'where',
+  'which',
+  'why',
+  'how',
+  'does',
+  'did',
+  'the',
+  'and',
+  'are',
+  'was',
+  'were',
+  'have',
+  'has',
+  'with',
+  'from',
+  'that',
+  'this',
+  'your',
+  'name',
+  'one',
+]);
 
 /** Palabras candidatas para ocultar: de contenido, sin signos, de 4 letras o más. */
 export function blankCandidates(text: string): string[] {
@@ -107,7 +125,13 @@ function distinctVocab(plan: LessonPlan, text: string): string[] {
   return [...new Set((plan.vocabulary ?? []).filter((w) => !own.has(w.toLowerCase())))];
 }
 
-function build(kind: Exclude<ExerciseKind, 'profile_needed'>, q: ResolvedQuestion, id: string, plan: LessonPlan, rnd: Random): ExerciseInstance {
+function build(
+  kind: Exclude<ExerciseKind, 'profile_needed'>,
+  q: ResolvedQuestion,
+  id: string,
+  plan: LessonPlan,
+  rnd: Random,
+): ExerciseInstance {
   const base = { id, questionId: q.id, prompt: q.text };
   switch (kind) {
     case 'multiple_choice': {
@@ -158,7 +182,8 @@ function build(kind: Exclude<ExerciseKind, 'profile_needed'>, q: ResolvedQuestio
     case 'word_order': {
       const words = q.text.split(/\s+/).filter(Boolean);
       let tiles = words.map((text, n) => ({ id: `w${n}`, text, conceptId: null }));
-      for (let tries = 0; tries < 5 && tiles.map((t) => t.text).join(' ') === q.text; tries++) tiles = rnd.shuffle(tiles);
+      for (let tries = 0; tries < 5 && tiles.map((t) => t.text).join(' ') === q.text; tries++)
+        tiles = rnd.shuffle(tiles);
       return { ...base, kind, tiles, target: q.text };
     }
     case 'written_answer':

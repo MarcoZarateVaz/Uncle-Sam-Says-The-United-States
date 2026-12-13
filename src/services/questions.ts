@@ -92,11 +92,22 @@ export function evaluateExercise(ex: ExerciseInstance, answer: Answer, q: Resolv
     }
     case 'written_answer':
       if (answer.kind !== 'text') break;
-      return evaluate({ policy: 'civics', answer: answer.text, concepts: q.concepts, requiredCount: q.requiredCount, knownWrong: q.distractors });
+      return evaluate({
+        policy: 'civics',
+        answer: answer.text,
+        concepts: q.concepts,
+        requiredCount: q.requiredCount,
+        knownWrong: q.distractors,
+      });
     case 'word_order': {
       if (answer.kind !== 'order') break;
       const text = answer.tileIds.map((id) => ex.tiles.find((t) => t.id === id)?.text ?? '').join(' ');
-      return evaluate({ policy: 'writing', answer: text, concepts: [{ id: 'sentence', answers: [ex.target] }], requiredCount: 1 });
+      return evaluate({
+        policy: 'writing',
+        answer: text,
+        concepts: [{ id: 'sentence', answers: [ex.target] }],
+        requiredCount: 1,
+      });
     }
   }
   return { outcome: 'technical_error', matchedConceptIds: [] };

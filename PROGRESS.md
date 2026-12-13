@@ -4,10 +4,32 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 ## Estado actual · 13 dic 2026
 
-- **Alcance vigente**: solo análisis, grafo y diseño documental (ADR-001). **No hay código de la PWA.** Esperando autorización del propietario para la Fase 1.
-- **Cobertura documental**: 57 de 57 apartados revisados. **Implementación**: 0 de 245 requisitos (todos «Pendiente»).
-- **Último ID revisado**: S57 (revisión completa por bloques 01–10, 11–20, 21–28, 29–38, 39–47, 48–57).
-- **Rama**: `claude/project-thread-oce305` · PR de revisión abierto contra `main`.
+- **Alcance vigente**: Fase 1 (fundamentos) autorizada por el propietario e implementada en la rama. Pendiente de revisión.
+- **Implementación**: 28 requisitos «Implementada y probada», 28 «Implementada parcialmente», 2 «Demostración», 187 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
+- **Contenido**: 10 preguntas de **demostración** (no oficiales, marcadas en pantalla). Datos gubernamentales sin nombres hasta verificarlos.
+- **Rama**: `claude/project-thread-oce305` · PR 1 contra `main`.
+
+## Sesión 2 · Fase 1 (fundamentos)
+
+**Qué hay**: PWA Vite + React 19 + TypeScript estricto. Motores puros (evaluación con 7 resultados, generación de 6 formatos con semilla, ruta con 7 estados, racha por día local). Dexie `uss-user` v1 con perfil, preferencias, Mi estado, progreso, intentos de lección reanudables e idempotentes, días de estudio. Copias de seguridad validadas (suma SHA-256) y borrado. Onboarding completo con diagnóstico opcional. Ruta, hoja de nodo, lección, resultados, perfil, Mi estado, configuración, datos, fuentes, instalación. Las 50 pantallas de S49 tienen ruta; las de fases posteriores dicen qué serán y en qué fase, sin datos simulados. Service worker con precarga, actualización diferida durante la lección y modo sin conexión. CSP en producción. Interfaz en 5 idiomas (es, zh, tl, vi: borradores automáticos marcados para revisión humana).
+
+**Comprobaciones ejecutadas** (13 dic 2026, en este contenedor):
+
+| Comprobación | Resultado |
+| --- | --- |
+| `npm run lint` | 0 errores |
+| `npm run typecheck` | 0 errores |
+| `npm test` (Vitest) | 42/42 |
+| `npm run i18n:check` | 275 claves × 5 idiomas, OK |
+| `npm run content:check` | OK (40 avisos: traducciones automáticas) |
+| `npm run build` | OK · JS inicial 149 KB gzip (límite 170) |
+| `npx playwright test` (Pixel 7 y escritorio 1280×800) | 26/26: onboarding y lección en los 5 idiomas, reanudación, sin conexión, axe WCAG 2.2 AA en 7 pantallas |
+| Hallmark `sloplint --scope app` | limpio |
+| `docs/` sin cambios | `git diff 22c6c85 -- docs/` vacío; huella 5b4ce909…91d3 |
+
+**No ejecutado todavía**: el flujo de GitHub Actions (se ejecutará al subir), Lighthouse, lector de pantalla real, dispositivo Android/iOS real.
+
+**Cómo trabajar**: `npm ci`, `npm run dev`; antes de subir, `npm run check`, `npm run build` y `npx playwright test --trace off`. Iconos: `node scripts/make-icons.mjs`. Matriz y grafo: `npm run graph`.
 
 ## Sesión 1 · Análisis y planificación
 
@@ -38,14 +60,15 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 ## Bloqueos
 
-1. Autorización para iniciar la Fase 1 (programación).
-2. Archivos de v16: confirmar si `MarcoZarateVaz/Uncle-Sam-Says` es la v16 y autorizar una copia de consulta.
-3. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md).
-4. Nombres del águila, la moneda y los rangos.
+1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.
+2. Revisión humana de las traducciones es, zh, tl y vi.
+3. Archivos de v16: confirmar si `MarcoZarateVaz/Uncle-Sam-Says` es la v16 y autorizar una copia de consulta (ADR-016).
+4. Nombres del águila, la moneda y los rangos (ADR-015).
+5. Activar GitHub Pages (Settings → Pages → GitHub Actions) y poner `main` como rama por defecto; la sesión no puede cambiar ajustes del repositorio.
 
 ## Siguiente acción
 
-Cuando el propietario autorice: ejecutar el paso 1 de la Fase 1 de [PLAN.md](PLAN.md#fase-1--fundamentos) (proyecto Vite + React + TS, CI y despliegue a Pages) y, en paralelo, la verificación de fuentes de CONTENT_SOURCES.md § 1. Antes, si la skill Graphify está disponible, ejecutar `/graphify docs --mode deep` y contrastar con `graphify-out/`.
+Revisión del propietario de la Fase 1. Después, Fase 2 (gamificación: ledger, XP, niveles, rachas con calendario y protectores, monedas, misiones, medallas) según [PLAN.md](PLAN.md).
 
 ## Cómo mantener este archivo
 

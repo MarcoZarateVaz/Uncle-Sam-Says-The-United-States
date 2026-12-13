@@ -77,7 +77,9 @@
   "diagnosticBody": "The check is optional. It suggests a starting point that you can change.",
   "diagnosticSkip": "Start from the beginning",
   "diagnosticTake": "Take the short check",
-  "finish": "Start learning"
+  "finish": "Start learning",
+  "diagnosticResult": "We suggest starting at: {{title}}",
+  "diagnosticChange": "You can still open any earlier lesson from the path."
  },
  "path": {
   "title": "Learn",
@@ -125,9 +127,10 @@
    "written_answer": "Type your answer in English.",
    "written_answer_many": "Type {{count}} different answers in English.",
    "word_order": "Put the words in order to form the question.",
-   "profile_needed": "This answer depends on your profile."
+   "profile_needed": "This answer depends on your profile.",
+   "fill_blank": "Choose the word that completes the question."
   },
-  "proposed": "Proposed answer: {{answer}}",
+  "proposed": "Proposed answer:",
   "true": "True",
   "false": "False",
   "typeHere": "Your answer",
@@ -142,8 +145,8 @@
    "not_evaluable": "Not counted",
    "technical_error": "Technical problem: this does not count against you"
   },
-  "validAnswer": "A valid answer: {{answer}}",
-  "yourAnswer": "Your answer: {{answer}}",
+  "validAnswer": "A valid answer:",
+  "yourAnswer": "Your answer:",
   "explanation": "Why",
   "retryLater": "You will see this one again before the end.",
   "report": "Report this exercise",
@@ -189,7 +192,27 @@
    "medals": "Your medal collection: earned, in progress and pending.",
    "store": "Store with avatar items and streak protectors, paid only with virtual coins.",
    "inventory": "Inventory of your items, to equip and combine.",
-   "streak": "Streak calendar with valid days, protected days and next milestone."
+   "streak": "Streak calendar with valid days, protected days and next milestone.",
+   "dictionary": "Words you save, with meaning, pronunciation and examples.",
+   "errors": "Every question you missed, ready to practice again.",
+   "individual": "Pick any question and practice it in every format.",
+   "pronunciation": "Say the answer aloud and see which words were understood.",
+   "listening": "Hear the question and choose or type what you heard.",
+   "words": "Each word lights up as it is read or as you say it.",
+   "conversation": "Short guided conversations like the ones in the interview.",
+   "interview": "A full practice interview with the officer’s questions.",
+   "interviewResults": "Your interview score by part, with what to review.",
+   "levelUp": "A celebration when you reach a new level.",
+   "chest": "Open chests earned by studying, with clear contents.",
+   "avatar": "Change your avatar’s look, clothes and accessories.",
+   "stats": "Your progress over time by topic and skill.",
+   "audio": "Volume, sound effects and speech speed.",
+   "voice": "Microphone and voice options for speaking exercises.",
+   "report": "Tell us about a problem with the app.",
+   "reportExercise": "Tell us when an exercise looks wrong.",
+   "reports": "The reports you sent and their status.",
+   "help": "Answers to common questions and how to get help.",
+   "updates": "What changed in questions and government data."
   }
  },
  "profile": {
@@ -276,5 +299,33 @@
   "title": "Something went wrong",
   "body": "Your progress is safe. Go back to the path and try again.",
   "notFound": "We could not find that page."
+ },
+ "screens": {
+  "dictionary": "Personal dictionary",
+  "errors": "Mistake history",
+  "individual": "Practice one question",
+  "pronunciation": "Pronunciation",
+  "listening": "Listening",
+  "words": "Word tracking",
+  "conversation": "Conversation",
+  "interview": "Interview simulator",
+  "interviewResults": "Interview results",
+  "levelUp": "Level up",
+  "chest": "Open a chest",
+  "avatar": "Customize avatar",
+  "stats": "Statistics",
+  "audio": "Audio settings",
+  "voice": "Voice settings",
+  "report": "Report a problem",
+  "reports": "Report history",
+  "help": "Help and support",
+  "updates": "Content updates",
+  "sections": "Choose a section",
+  "accessibility": "Accessibility",
+  "sectionsBody": "Jump to any section of the path."
+ },
+ "streak": {
+  "current": "Current streak",
+  "record": "Best streak"
  }
 }

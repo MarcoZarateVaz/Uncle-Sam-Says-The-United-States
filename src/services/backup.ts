@@ -12,8 +12,18 @@ const TablesSchema = z.object({
   profiles: z.array(row('id')),
   preferences: z.array(row('profileId')),
   locationProfiles: z.array(row('profileId')),
-  userProgress: z.array(z.looseObject({ profileId: z.string(), lessonId: z.string(), completedCount: z.number().int().min(0) })),
-  lessonAttempts: z.array(z.looseObject({ id: z.string(), lessonId: z.string(), position: z.number().int().min(0), queue: z.array(z.unknown()), exercises: z.array(z.unknown()) })),
+  userProgress: z.array(
+    z.looseObject({ profileId: z.string(), lessonId: z.string(), completedCount: z.number().int().min(0) }),
+  ),
+  lessonAttempts: z.array(
+    z.looseObject({
+      id: z.string(),
+      lessonId: z.string(),
+      position: z.number().int().min(0),
+      queue: z.array(z.unknown()),
+      exercises: z.array(z.unknown()),
+    }),
+  ),
   exerciseAttempts: z.array(z.looseObject({ id: z.string(), lessonAttemptId: z.string(), outcome: z.string() })),
   studyDays: z.array(z.looseObject({ localDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })),
   settings: z.array(row('key')),
@@ -51,7 +61,8 @@ export async function exportBackup(clock: Clock = systemClock): Promise<Backup> 
   };
 }
 
-export type ImportResult = { ok: true } | { ok: false; reason: 'invalid_json' | 'invalid_format' | 'checksum' | 'newer_schema' };
+export type ImportResult =
+  { ok: true } | { ok: false; reason: 'invalid_json' | 'invalid_format' | 'checksum' | 'newer_schema' };
 
 /**
  * Valida todo en memoria antes de tocar la base de datos. Si algo falla, no cambia nada (S51).
@@ -69,21 +80,29 @@ export async function importBackup(text: string): Promise<ImportResult> {
   if (backup.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'newer_schema' };
   const rawTables = (raw as { tables: unknown }).tables;
   if ((await sha256(JSON.stringify(rawTables))) !== backup.checksum) return { ok: false, reason: 'checksum' };
-  await db.transaction('rw', USER_TABLES.map((n) => db.table(n)), async () => {
-    for (const name of USER_TABLES) {
-      const table = db.table(name);
-      await table.clear();
-      await table.bulkPut((rawTables as Record<string, unknown[]>)[name] ?? []);
-    }
-  });
+  await db.transaction(
+    'rw',
+    USER_TABLES.map((n) => db.table(n)),
+    async () => {
+      for (const name of USER_TABLES) {
+        const table = db.table(name);
+        await table.clear();
+        await table.bulkPut((rawTables as Record<string, unknown[]>)[name] ?? []);
+      }
+    },
+  );
   return { ok: true };
 }
 
 /** Borra todo el progreso y el perfil de este dispositivo (S53). */
 export async function deleteAllData(): Promise<void> {
-  await db.transaction('rw', USER_TABLES.map((n) => db.table(n)), async () => {
-    for (const name of USER_TABLES) await db.table(name).clear();
-  });
+  await db.transaction(
+    'rw',
+    USER_TABLES.map((n) => db.table(n)),
+    async () => {
+      for (const name of USER_TABLES) await db.table(name).clear();
+    },
+  );
   try {
     localStorage.removeItem('uss.locale');
   } catch {

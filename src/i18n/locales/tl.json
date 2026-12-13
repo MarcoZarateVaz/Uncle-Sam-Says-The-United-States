@@ -77,7 +77,9 @@
   "diagnosticBody": "Opsyonal ang pagsusulit. Nagmumungkahi ito ng panimulang punto na puwede mong baguhin.",
   "diagnosticSkip": "Magsimula sa umpisa",
   "diagnosticTake": "Kumuha ng maikling pagsusulit",
-  "finish": "Simulan ang pag-aaral"
+  "finish": "Simulan ang pag-aaral",
+  "diagnosticResult": "Iminumungkahi naming magsimula ka sa: {{title}}",
+  "diagnosticChange": "Puwede mo pa ring buksan ang anumang naunang aralin mula sa landas."
  },
  "path": {
   "title": "Matuto",
@@ -125,9 +127,10 @@
    "written_answer": "Isulat ang sagot mo sa Ingles.",
    "written_answer_many": "Sumulat ng {{count}} magkakaibang sagot sa Ingles.",
    "word_order": "Ayusin ang mga salita para mabuo ang tanong.",
-   "profile_needed": "Nakadepende sa profile mo ang sagot na ito."
+   "profile_needed": "Nakadepende sa profile mo ang sagot na ito.",
+   "fill_blank": "Piliin ang salitang bubuo sa tanong."
   },
-  "proposed": "Iminungkahing sagot: {{answer}}",
+  "proposed": "Iminungkahing sagot:",
   "true": "Tama",
   "false": "Mali",
   "typeHere": "Ang sagot mo",
@@ -142,8 +145,8 @@
    "not_evaluable": "Hindi binibilang",
    "technical_error": "Teknikal na problema: hindi ito ibibilang laban sa iyo"
   },
-  "validAnswer": "Isang tamang sagot: {{answer}}",
-  "yourAnswer": "Sagot mo: {{answer}}",
+  "validAnswer": "Isang tamang sagot:",
+  "yourAnswer": "Sagot mo:",
   "explanation": "Bakit",
   "retryLater": "Makikita mo ulit ito bago matapos.",
   "report": "I-report ang ehersisyong ito",
@@ -189,7 +192,27 @@
    "medals": "Ang koleksyon mo ng medalya: nakuha, kasalukuyan at hinihintay.",
    "store": "Tindahan ng gamit para sa avatar at proteksyon ng streak, gamit lang ang virtual na barya.",
    "inventory": "Imbentaryo ng iyong mga gamit, para isuot at pagsamahin.",
-   "streak": "Kalendaryo ng streak na may balidong araw, protektadong araw at susunod na milestone."
+   "streak": "Kalendaryo ng streak na may balidong araw, protektadong araw at susunod na milestone.",
+   "dictionary": "Mga salitang sine-save mo, may kahulugan, pagbigkas at halimbawa.",
+   "errors": "Bawat tanong na namali mo, handang sanayin muli.",
+   "individual": "Pumili ng anumang tanong at sanayin ito sa lahat ng format.",
+   "pronunciation": "Sabihin nang malakas ang sagot at tingnan kung aling salita ang naintindihan.",
+   "listening": "Pakinggan ang tanong at piliin o isulat ang narinig mo.",
+   "words": "Umiilaw ang bawat salita habang binabasa o sinasabi mo.",
+   "conversation": "Maiikling gabay na usapan, tulad ng sa interview.",
+   "interview": "Buong pagsasanay na interview na may mga tanong ng opisyal.",
+   "interviewResults": "Ang iskor mo ayon sa bahagi, at kung ano ang babalikan.",
+   "levelUp": "Pagdiriwang kapag umabot ka sa bagong level.",
+   "chest": "Mga chest na nakuha sa pag-aaral, malinaw ang laman.",
+   "avatar": "Baguhin ang hitsura, damit at aksesorya ng avatar mo.",
+   "stats": "Ang progreso mo sa paglipas ng panahon ayon sa paksa at kasanayan.",
+   "audio": "Volume, sound effect at bilis ng pagbasa.",
+   "voice": "Mikropono at mga opsyon sa boses para sa pagsasalita.",
+   "report": "Sabihin sa amin ang problema sa app.",
+   "reportExercise": "Sabihin sa amin kapag mukhang mali ang ehersisyo.",
+   "reports": "Ang mga report na ipinadala mo at ang status nila.",
+   "help": "Mga sagot sa karaniwang tanong at paano humingi ng tulong.",
+   "updates": "Ano ang nagbago sa mga tanong at datos ng pamahalaan."
   }
  },
  "profile": {
@@ -276,5 +299,33 @@
   "title": "May nangyaring mali",
   "body": "Ligtas ang progreso mo. Bumalik sa landas at subukang muli.",
   "notFound": "Hindi namin mahanap ang pahinang iyon."
+ },
+ "screens": {
+  "dictionary": "Personal na diksiyonaryo",
+  "errors": "Kasaysayan ng mga mali",
+  "individual": "Magsanay ng isang tanong",
+  "pronunciation": "Pagbigkas",
+  "listening": "Pakikinig",
+  "words": "Pagsubaybay sa salita",
+  "conversation": "Usapan",
+  "interview": "Simulator ng interview",
+  "interviewResults": "Resulta ng interview",
+  "levelUp": "Pag-akyat ng level",
+  "chest": "Magbukas ng chest",
+  "avatar": "I-customize ang avatar",
+  "stats": "Estadistika",
+  "audio": "Mga setting ng audio",
+  "voice": "Mga setting ng boses",
+  "report": "Mag-report ng problema",
+  "reports": "Kasaysayan ng mga report",
+  "help": "Tulong at suporta",
+  "updates": "Mga update sa nilalaman",
+  "sections": "Pumili ng seksyon",
+  "accessibility": "Accessibility",
+  "sectionsBody": "Pumunta sa anumang seksyon ng landas."
+ },
+ "streak": {
+  "current": "Kasalukuyang streak",
+  "record": "Pinakamahabang streak"
  }
 }

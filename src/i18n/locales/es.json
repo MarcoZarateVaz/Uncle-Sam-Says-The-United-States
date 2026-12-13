@@ -77,7 +77,9 @@
   "diagnosticBody": "La prueba es opcional. Sugiere un punto de partida que puedes cambiar.",
   "diagnosticSkip": "Empezar desde el principio",
   "diagnosticTake": "Hacer la prueba corta",
-  "finish": "Empezar a aprender"
+  "finish": "Empezar a aprender",
+  "diagnosticResult": "Te sugerimos empezar en: {{title}}",
+  "diagnosticChange": "Puedes abrir cualquier lección anterior desde la ruta."
  },
  "path": {
   "title": "Aprender",
@@ -125,9 +127,10 @@
    "written_answer": "Escribe tu respuesta en inglés.",
    "written_answer_many": "Escribe {{count}} respuestas distintas en inglés.",
    "word_order": "Ordena las palabras para formar la pregunta.",
-   "profile_needed": "Esta respuesta depende de tu perfil."
+   "profile_needed": "Esta respuesta depende de tu perfil.",
+   "fill_blank": "Elige la palabra que completa la pregunta."
   },
-  "proposed": "Respuesta propuesta: {{answer}}",
+  "proposed": "Respuesta propuesta:",
   "true": "Verdadero",
   "false": "Falso",
   "typeHere": "Tu respuesta",
@@ -142,8 +145,8 @@
    "not_evaluable": "No cuenta",
    "technical_error": "Problema técnico: no cuenta en tu contra"
   },
-  "validAnswer": "Una respuesta válida: {{answer}}",
-  "yourAnswer": "Tu respuesta: {{answer}}",
+  "validAnswer": "Una respuesta válida:",
+  "yourAnswer": "Tu respuesta:",
   "explanation": "Por qué",
   "retryLater": "Volverás a ver esta antes de terminar.",
   "report": "Reportar este ejercicio",
@@ -189,7 +192,27 @@
    "medals": "Tu colección de medallas: obtenidas, en progreso y pendientes.",
    "store": "Tienda de objetos para el avatar y protectores de racha, solo con monedas virtuales.",
    "inventory": "Inventario de tus objetos, para equiparlos y combinarlos.",
-   "streak": "Calendario de rachas con días válidos, días protegidos y próximo hito."
+   "streak": "Calendario de rachas con días válidos, días protegidos y próximo hito.",
+   "dictionary": "Las palabras que guardes, con significado, pronunciación y ejemplos.",
+   "errors": "Cada pregunta que fallaste, lista para practicarla otra vez.",
+   "individual": "Elige cualquier pregunta y practícala en todos los formatos.",
+   "pronunciation": "Di la respuesta en voz alta y mira qué palabras se entendieron.",
+   "listening": "Escucha la pregunta y elige o escribe lo que oíste.",
+   "words": "Cada palabra se ilumina al leerse o al decirla.",
+   "conversation": "Conversaciones guiadas cortas, como las de la entrevista.",
+   "interview": "Una entrevista de práctica completa con las preguntas del oficial.",
+   "interviewResults": "Tu resultado por partes, con lo que debes repasar.",
+   "levelUp": "Una celebración al alcanzar un nivel nuevo.",
+   "chest": "Cofres ganados estudiando, con contenido claro.",
+   "avatar": "Cambia el aspecto, la ropa y los accesorios de tu avatar.",
+   "stats": "Tu progreso en el tiempo por tema y habilidad.",
+   "audio": "Volumen, efectos de sonido y velocidad de lectura.",
+   "voice": "Micrófono y opciones de voz para los ejercicios orales.",
+   "report": "Cuéntanos un problema con la app.",
+   "reportExercise": "Avísanos si un ejercicio parece incorrecto.",
+   "reports": "Los reportes que enviaste y su estado.",
+   "help": "Respuestas a preguntas frecuentes y cómo pedir ayuda.",
+   "updates": "Qué cambió en las preguntas y en los datos de gobierno."
   }
  },
  "profile": {
@@ -276,5 +299,33 @@
   "title": "Algo salió mal",
   "body": "Tu progreso está a salvo. Vuelve a la ruta e inténtalo de nuevo.",
   "notFound": "No encontramos esa página."
+ },
+ "screens": {
+  "dictionary": "Diccionario personal",
+  "errors": "Historial de errores",
+  "individual": "Practicar una pregunta",
+  "pronunciation": "Pronunciación",
+  "listening": "Comprensión auditiva",
+  "words": "Seguimiento de palabras",
+  "conversation": "Conversación",
+  "interview": "Simulador de entrevista",
+  "interviewResults": "Resultados de la entrevista",
+  "levelUp": "Subida de nivel",
+  "chest": "Abrir un cofre",
+  "avatar": "Personalizar avatar",
+  "stats": "Estadísticas",
+  "audio": "Configuración de audio",
+  "voice": "Configuración de voz",
+  "report": "Reportar un problema",
+  "reports": "Historial de reportes",
+  "help": "Ayuda y soporte",
+  "updates": "Actualizaciones de contenido",
+  "sections": "Elige una sección",
+  "accessibility": "Accesibilidad",
+  "sectionsBody": "Salta a cualquier sección de la ruta."
+ },
+ "streak": {
+  "current": "Racha actual",
+  "record": "Mejor racha"
  }
 }

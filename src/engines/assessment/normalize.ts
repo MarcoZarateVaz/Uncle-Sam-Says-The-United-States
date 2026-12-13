@@ -13,13 +13,76 @@ const CONTRACTIONS: Record<string, string> = {
   "'d": ' would',
 };
 
-const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const TENS: Record<string, number> = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const UNITS = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'thirteen',
+  'fourteen',
+  'fifteen',
+  'sixteen',
+  'seventeen',
+  'eighteen',
+  'nineteen',
+];
+const TENS: Record<string, number> = {
+  twenty: 20,
+  thirty: 30,
+  forty: 40,
+  fifty: 50,
+  sixty: 60,
+  seventy: 70,
+  eighty: 80,
+  ninety: 90,
+};
 
-const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const MONTHS = [
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
+];
 
 /** Palabras que no cambian el significado de una respuesta cívica. */
-export const STOPWORDS = new Set(['the', 'a', 'an', 'of', 'to', 'and', 'or', 'in', 'on', 'is', 'are', 'it', 'its', 'our', 'we', 'that', 'by', 'for', 'be']);
+export const STOPWORDS = new Set([
+  'the',
+  'a',
+  'an',
+  'of',
+  'to',
+  'and',
+  'or',
+  'in',
+  'on',
+  'is',
+  'are',
+  'it',
+  'its',
+  'our',
+  'we',
+  'that',
+  'by',
+  'for',
+  'be',
+]);
 export const NEGATIONS = new Set(['not', 'no', 'never', 'none', 'neither', 'nor']);
 
 export function stripDiacritics(s: string): string {
@@ -74,5 +137,9 @@ export function tokenize(text: string, opts: { keepStopwords?: boolean } = {}): 
 
 /** Normalización para escritura y dictado: solo mayúsculas, espacios y puntuación final. */
 export function normalizeStrict(text: string): string {
-  return text.trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').toLowerCase();
+  return text
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/[.!?]+$/, '')
+    .toLowerCase();
 }

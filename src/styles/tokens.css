@@ -67,9 +67,13 @@
   --cat-government: #2e5e8c;
   --cat-rights: #7a4fb3;
   --cat-history: #a0522d;
-  --cat-geography: #1e7f8c;
-  --cat-holidays: #c27c0e;
-  --cat-my-state: #2f8f5b;
+  --cat-geography: #1d6b72;
+  --cat-holidays: #9a6206;
+  --cat-my-state: #23744a;
+  /* Texto sobre bandas de categoría: claro en ambos temas (contraste ≥ 5:1 medido) */
+  --on-cat: #fffdf7;
+  --scrim: rgb(10 26 46 / 0.45);
+  --legendary: #b31942;
 }
 
 :root[data-theme='dark'] {

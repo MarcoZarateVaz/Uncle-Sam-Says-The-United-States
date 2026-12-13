@@ -1,12 +1,6 @@
 /** Siete resultados de S20. */
 export type Outcome =
-  | 'correct'
-  | 'partial'
-  | 'incorrect'
-  | 'incomplete'
-  | 'ambiguous'
-  | 'not_evaluable'
-  | 'technical_error';
+  'correct' | 'partial' | 'incorrect' | 'incomplete' | 'ambiguous' | 'not_evaluable' | 'technical_error';
 
 /** Políticas por modalidad (S20: no se aplican las mismas reglas a todo). */
 export type Policy = 'civics' | 'writing' | 'dictation' | 'translation' | 'pronunciation';

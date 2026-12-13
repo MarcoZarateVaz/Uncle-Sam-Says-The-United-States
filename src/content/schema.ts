@@ -2,19 +2,31 @@ import { z } from 'zod';
 
 /** Esquemas de contenido compartidos por la app y el validador de CI (S11, S52). */
 
-export const LOCALES = ['en', 'es', 'zh', 'tl', 'vi'] as const;
+import { LOCALES } from './locales.ts';
+export { LOCALES, TRANSLATION_LOCALES, type Locale } from './locales.ts';
 export const LocaleSchema = z.enum(LOCALES);
-export type Locale = z.infer<typeof LocaleSchema>;
-export const TRANSLATION_LOCALES = ['es', 'zh', 'tl', 'vi'] as const;
 
 export const ValidationStatus = z.enum(['demo', 'pending', 'verified', 'obsolete']);
 export const TranslationStatus = z.enum(['machine', 'reviewed', 'verified']);
 
 const Translated = z.object({ text: z.string().min(1), status: TranslationStatus });
 const Translations = z.object({ es: Translated, zh: Translated, tl: Translated, vi: Translated });
-const LocalizedText = z.object({ en: z.string().min(1), es: z.string().min(1), zh: z.string().min(1), tl: z.string().min(1), vi: z.string().min(1) });
+const LocalizedText = z.object({
+  en: z.string().min(1),
+  es: z.string().min(1),
+  zh: z.string().min(1),
+  tl: z.string().min(1),
+  vi: z.string().min(1),
+});
 
-export const ExerciseType = z.enum(['multiple_choice', 'true_false', 'multi_select', 'fill_blank', 'written_answer', 'word_order']);
+export const ExerciseType = z.enum([
+  'multiple_choice',
+  'true_false',
+  'multi_select',
+  'fill_blank',
+  'written_answer',
+  'word_order',
+]);
 export type ExerciseType = z.infer<typeof ExerciseType>;
 
 export const ConceptSchema = z.object({

@@ -84,3 +84,19 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 ## ADR-016 · Uso del repositorio de v16
 
 **Contexto.** Graphify muestra un repositorio `MarcoZarateVaz/Uncle-Sam-Says` con `apps-script.gs`, `sw.js`, `standalone.html` y `manifest.webmanifest`, que parece la v16. No está en el alcance de esta sesión y no se ha leído su contenido. **Pendiente del propietario.** Confirmar si es la v16 y autorizar una copia de consulta en `legacy-reference/` para extraer solo los 14 elementos de S02.
+
+## ADR-017 · CSS con tokens, sin Tailwind
+
+**Decisión.** Hojas `tokens.css`, `base.css` y `components.css` con variables CSS derivadas de DESIGN_SYSTEM. Sin Tailwind ni CSS-in-JS: menos dependencias, CSP sin estilos en línea y tokens legibles por Hallmark (`sloplint` limpio). Solo se animan `transform` y `opacity`.
+
+## ADR-018 · Zod solo en CI y en importaciones
+
+**Decisión.** El contenido empaquetado se valida con Zod en `npm run content:check` y en `content.test.ts`; la app no carga Zod al arrancar. Zod sí se usa al importar una copia de seguridad (se carga con la pantalla de datos). El inglés va en el arranque y los otros cuatro idiomas se cargan al elegirlos. Resultado: JS inicial 149 KB comprimido (presupuesto 170 KB, PLAN § 5).
+
+## ADR-019 · Zona de desplazamiento propia
+
+**Decisión.** La estructura ocupa `100dvh` y el contenido se desplaza en `.scroller`, entre la barra superior y la inferior. Así la navegación nunca tapa un control (WCAG 2.5.8, detectado por axe) y los encabezados de unidad pueden ser `sticky` sin solaparse con la barra.
+
+## ADR-020 · Formato «completar» sobre la pregunta en inglés
+
+**Decisión.** El formato 4 de S19 oculta una palabra de contenido de la pregunta y ofrece palabras de otras preguntas como distractores. Practica comprensión del inglés de la pregunta sin inventar frases de respuesta. Las frases de respuesta completas llegan con el contenido verificado.
