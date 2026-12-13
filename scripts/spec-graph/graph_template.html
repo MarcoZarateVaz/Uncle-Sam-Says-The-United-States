@@ -10,6 +10,7 @@
   --focus: #1f5fbf; --hi: #d9ae4e;
   --c-apartado: #0a3161; --c-documento: #6b4f2a; --c-requisito: #9aa5b8; --c-pantalla: #2f8f5b;
   --c-navegacion: #d9ae4e; --c-modulo: #7a4fb3; --c-fase: #b31942; --c-entidad: #4f8fbf;
+  --c-archivo: #3d6b4f; --c-prueba: #c0567a;
   --c-recorrido: #e07a1f; --c-incidencia: #d11f3c; --c-evento: #1a9c9c; --c-fusion: #8a6d1f;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
 }
@@ -66,7 +67,7 @@ const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 let W, H, dpr = window.devicePixelRatio || 1, view = { x: 0, y: 0, k: 1 }, selected = null, highlight = new Set(), hiPath = [];
 function resize() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; draw(); }
 // Disposición inicial por tipo en anillos, luego fuerza
-const ring = { 'apartado': 0, 'documento': 1, 'fase': 1, 'módulo': 2, 'pantalla': 2, 'navegación': 1, 'recorrido': 1, 'incidencia': 2, 'evento': 2, 'fusión v16': 2, 'requisito': 3, 'entidad': 3 };
+const ring = { 'apartado': 0, 'documento': 1, 'fase': 1, 'módulo': 2, 'pantalla': 2, 'navegación': 1, 'recorrido': 1, 'incidencia': 2, 'evento': 2, 'fusión v16': 2, 'requisito': 3, 'entidad': 3, 'archivo': 4, 'prueba': 4 };
 G.nodes.forEach((n, i) => { const r = 150 + 170 * (ring[n.type] ?? 2), a = i * 2.399; n.x = r * Math.cos(a); n.y = r * Math.sin(a); n.vx = 0; n.vy = 0; n.deg = nbr.get(n.id).length; });
 function active(n) { return visible.has(n.type); }
 let alpha = 1;
@@ -123,6 +124,7 @@ function overview() {
   side.innerHTML = `<h2>Resumen</h2><p>${m.counts.nodes} nodos · ${m.counts.links} relaciones · ${m.counts.requirements} requisitos derivados.</p>
   <p class="${ok ? 'ok' : 'bad'}">Cobertura: ${cov.graph.length}/57 apartados ${ok ? '(coincide con el índice)' : '· faltan ' + cov.missing_in_graph.join(', ')}</p>
   <p class="${m.integrity.ok ? 'ok' : 'bad'}">Huella SHA-256 ${m.integrity.ok ? 'verificada' : 'distinta'} · ${m.integrity.chars} caracteres.</p>
+  ${m.code ? `<p class="${m.code.cycles.length || m.code.layer_violations.length ? 'bad' : 'ok'}">Código: ${m.code.files} archivos (${m.code.tests} de pruebas), ${m.code.imports} importaciones, ${m.code.implements} enlaces a requisitos · ${m.code.cycles.length} ciclos · ${m.code.layer_violations.length} saltos de capa.</p>` : ''}
   <p class="meta">Líneas continuas: relación explícita o derivada. Discontinuas: inferida por el análisis. Triángulos: incidencias. Cuadrados: módulos y fases. Requisitos y entidades se ocultan por defecto.</p>
   <div class="rel">Incidencias</div><ul>${G.nodes.filter(n => n.type === 'incidencia').map(n => `<li><a href="#" data-id="${n.id}">${esc(n.label)}</a> — ${esc(n.text)}</li>`).join('')}</ul>`;
 }

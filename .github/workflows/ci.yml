@@ -27,6 +27,8 @@ jobs:
       - run: npm ci
       - name: Integridad de la especificación (docs/ sin cambios)
         run: git diff --exit-code 22c6c85 -- docs/ legacy-reference/ START_PROMPT.md TRACEABILITY.md
+      - name: Grafo (integridad de la especificación, ciclos y capas del código)
+        run: npm run graph
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

@@ -197,6 +197,19 @@ for p in md_files:
         elif anc and dest.endswith(".md") and anc not in anchors.get(dest, set()):
             broken.append((os.path.relpath(p, ROOT), target, "ancla inexistente"))
 
+# 11b. Capa de código (desde la Fase 1)
+from code_layer import add_code_layer  # noqa: E402
+STATUS = {}
+_st = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.tsv")
+if os.path.exists(_st):
+    with open(_st, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            rid_, est, arch, evid = (line.rstrip("\n").split("\t") + ["", "", ""])[:4]
+            STATUS[rid_] = (est, arch, evid)
+code = add_code_layer(ROOT, node, link, nodes, STATUS)
+
 # Validación de extremos
 ids = set(nodes)
 bad = [l for l in links if l["source"] not in ids or l["target"] not in ids]
@@ -245,13 +258,16 @@ for l in links:
     if l["rel"] == "verifica":
         verified_by[l["target"]].append(l["source"])
 
-meta = dict(title="Uncle Sam Says v0.1 · grafo de la especificación", generator="scripts/spec-graph/build_graph.py",
+meta = dict(title="Uncle Sam Says v0.1 · grafo de la especificación y del código", generator="scripts/spec-graph/build_graph.py",
             integrity=integrity, coverage=dict(index=sorted(index_ids), graph=sorted(graph_secs),
                                                missing_in_graph=sorted(expected - graph_secs),
                                                missing_in_index=sorted(expected - index_ids),
                                                extra=sorted(graph_secs - expected)),
             counts=dict(nodes=len(nodes), links=len(links), by_type=type_count, by_origin=origin_count,
                         requirements=len(reqs)),
+            code=dict(files=code["files"], tests=code["tests"], imports=code["imports"], loc=code["loc"],
+                      implements=code["implements"], layer_violations=code["layer_violations"],
+                      cycles=code["cycles"], orphans=code["orphans"]),
             paths=[dict(label=lb, path=p) for lb, p in paths], broken_links=broken)
 os.makedirs(OUT, exist_ok=True)
 graph = dict(meta=meta, nodes=list(nodes.values()), links=links)
@@ -324,19 +340,22 @@ R.append("1. Edita `requirements.tsv` o `curated.py` (nunca `graph.json` a mano)
          "3. Revisa en este informe la cobertura (57/57), la huella y los recorridos.\n"
          "4. Cuando exista código, añade a cada requisito su archivo y prueba en `REQUIREMENTS_MATRIX.md` "
          "y conecta el repositorio al servicio Graphify para el grafo de código.")
+R += ["\n## Código (Fase 1)\n",
+      f"Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. "
+      f"{code['files']} archivos ({code['tests']} de pruebas), {code['loc']} líneas, {code['imports']} importaciones internas, "
+      f"{code['implements']} enlaces archivo → requisito tomados de `status.tsv`.\n",
+      "| Comprobación | Resultado |\n| --- | --- |",
+      f"| Ciclos de importación | {len(code['cycles']) or 'ninguno'} |",
+      f"| Saltos de capa (motores → otras capas; servicios o base de datos → interfaz) | {len(code['layer_violations']) or 'ninguno'} |",
+      f"| Archivos sin importar | {', '.join('`' + o + '`' for o in code['orphans']) or 'ninguno'} |",
+      "| Por carpeta | " + ", ".join(f"{k} {v}" for k, v in sorted(code['by_layer'].items())) + " |",
+      "\n**Más importados**: " + ", ".join(f"`{p}` ({n})" for p, n in code['top_fan_in']) + ".\n",
+      "Tipos de nodo nuevos: *archivo* y *prueba*. Relaciones: *importa*, *prueba*, *pertenece a* (módulo), "
+      "*implementa* (requisito), *implementa pantalla* (S49) y *verifica* (recorrido V01–V09).\n"]
 with open(os.path.join(OUT, "GRAPH_REPORT.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(R) + "\n")
 
 # 15. Matriz de requisitos
-STATUS = {}
-_st = os.path.join(os.path.dirname(os.path.abspath(__file__)), "status.tsv")
-if os.path.exists(_st):
-    with open(_st, encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("#") or not line.strip():
-                continue
-            rid_, est, arch, evid = (line.rstrip("\n").split("\t") + ["", "", ""])[:4]
-            STATUS[rid_] = (est, arch, evid)
 TEST = dict(U="Unitaria", I="Integración", E="E2E", A="Accesibilidad", C="Validación de contenido",
             D="Revisión documental", M="Manual en dispositivo")
 M = ["# REQUIREMENTS_MATRIX · Uncle Sam Says v0.1\n",
@@ -377,3 +396,5 @@ with open(os.path.join(ROOT, "REQUIREMENTS_MATRIX.md"), "w", encoding="utf-8") a
 print(json.dumps(dict(integrity=integrity, nodes=len(nodes), links=len(links), reqs=len(reqs),
                       missing=cov["missing_in_graph"], paths=[p for _, p in paths], broken=len(broken)),
                  ensure_ascii=False))
+if code["cycles"] or code["layer_violations"]:
+    sys.exit(f"Arquitectura: ciclos {code['cycles']} · saltos de capa {code['layer_violations']}")

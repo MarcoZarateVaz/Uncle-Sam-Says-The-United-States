@@ -72,4 +72,4 @@ Revisión del propietario de la Fase 1. Después, Fase 2 (gamificación: ledger,
 
 ## Cómo mantener este archivo
 
-Al final de cada sesión: alcance, IDs revisados, decisiones nuevas (con ADR), archivos tocados, pruebas **realmente ejecutadas** con su resultado, bloqueos y siguiente acción. Regenera el grafo y la matriz con `python3 -I scripts/spec-graph/build_graph.py`.
+Al final de cada sesión: alcance, IDs revisados, decisiones nuevas (con ADR), archivos tocados, pruebas **realmente ejecutadas** con su resultado, bloqueos y siguiente acción. Regenera el grafo (especificación + código) y la matriz con `python3 -I scripts/spec-graph/build_graph.py`.

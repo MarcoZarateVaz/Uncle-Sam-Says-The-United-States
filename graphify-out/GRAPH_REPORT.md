@@ -22,6 +22,7 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | --- | ---: |
 | requisito | 245 |
 | entidad | 74 |
+| archivo | 60 |
 | apartado | 57 |
 | módulo | 53 |
 | pantalla | 50 |
@@ -31,9 +32,10 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | evento | 12 |
 | recorrido | 9 |
 | fase | 8 |
+| prueba | 8 |
 | navegación | 7 |
 
-Relaciones: **1669** · explícitas 537 · derivadas 490 · inferidas 642.
+Relaciones: **1995** · explícitas 796 · derivadas 490 · inferidas 709.
 
 Explícita = está escrita en el paquete (marcadores, cruces del índice, «Consultar también», recorridos, pantallas y entidades). Derivada = desglose S##-R## de este análisis. Inferida = criterio del análisis (dependencias, módulo responsable, flujo de eventos, incidencias); revísala antes de tratarla como requisito.
 
@@ -43,21 +45,21 @@ Grado sin contar pertenencias (contiene, desglosa, planificado en, define).
 
 | Nodo | Grado |
 | --- | ---: |
+| Gestión de contenido | 37 |
 | S51 · Instalación, uso offline y persistencia | 30 |
-| Gestión de contenido | 29 |
 | S11 · Banco cívico y versiones | 27 |
 | S20 · Evaluación de respuestas | 26 |
 | S48 · Diseño y navegación | 25 |
+| Onboarding.tsx | 25 |
 | S31 · Rachas, calendario y protectores | 23 |
 | S28 · Dominio y preparación | 21 |
 | S09 · Bienvenida y perfil inicial | 21 |
+| Motor educativo y ruta | 21 |
+| data.ts | 21 |
+| index.ts | 21 |
 | S38 · Tienda e inventario | 20 |
 | Fase 1 · Fundamentos | 20 |
 | S52 · Modelo de datos | 19 |
-| S18 · Ruta visual de aprendizaje | 18 |
-| S21 · Reconocimiento de voz | 18 |
-| S29 · Experiencia y bonificaciones | 17 |
-| S33 · Monedas y movimientos | 17 |
 
 ## Recorridos verificados en el grafo
 
@@ -106,3 +108,19 @@ Todos los enlaces relativos y sus anclas resuelven.
 2. Ejecuta `python3 -I scripts/spec-graph/build_graph.py` desde la raíz.
 3. Revisa en este informe la cobertura (57/57), la huella y los recorridos.
 4. Cuando exista código, añade a cada requisito su archivo y prueba en `REQUIREMENTS_MATRIX.md` y conecta el repositorio al servicio Graphify para el grafo de código.
+
+## Código (Fase 1)
+
+Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 68 archivos (8 de pruebas), 9477 líneas, 171 importaciones internas, 60 enlaces archivo → requisito tomados de `status.tsv`.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Ciclos de importación | ninguno |
+| Saltos de capa (motores → otras capas; servicios o base de datos → interfaz) | ninguno |
+| Archivos sin importar | `src/config/flags.ts` |
+| Por carpeta | app 4, components 7, config 2, content 8, database 1, e2e 3, engines 11, features 11, i18n 6, raíz 3, scripts 2, services 6, styles 3, tests 1 |
+
+**Más importados**: `src/content/index.ts` (15), `src/app/data.ts` (12), `src/components/Icons.tsx` (9), `src/engines/learning/exercises.ts` (8), `src/content/schema.ts` (7), `src/database/db.ts` (7), `src/components/Eagle.tsx` (6), `src/engines/assessment/types.ts` (6), `src/services/clock.ts` (5), `src/services/questions.ts` (5).
+
+Tipos de nodo nuevos: *archivo* y *prueba*. Relaciones: *importa*, *prueba*, *pertenece a* (módulo), *implementa* (requisito), *implementa pantalla* (S49) y *verifica* (recorrido V01–V09).
+
