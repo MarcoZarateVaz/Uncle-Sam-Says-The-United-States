@@ -29,6 +29,8 @@ export function computePath(
   lessons: { id: string; kind: string }[],
   progress: Record<string, LessonProgress | undefined>,
   rules: PathRules,
+  /** Punto de partida sugerido por el diagnóstico opcional (S08): abre lecciones hasta ese índice, sin darlas por completadas. */
+  placementIndex = 0,
 ): { nodes: PathNode[]; currentIndex: number } {
   const nodes: PathNode[] = lessons.map((l, i) => {
     const p = progress[l.id];
@@ -42,10 +44,12 @@ export function computePath(
       else state = 'completed';
       if (p.inProgress) state = 'in_progress';
     } else if (p?.inProgress) state = 'in_progress';
-    else state = prevDone ? 'available' : 'locked';
+    else state = prevDone || i <= placementIndex ? 'available' : 'locked';
     return { lessonId: l.id, kind: l.kind, state, blockedBy: state === 'locked' && prev ? prev.id : null };
   });
-  let currentIndex = nodes.findIndex((n) => n.state === 'in_progress' || n.state === 'available');
+  const firstOpen = nodes.findIndex((n, i) => i >= placementIndex && (n.state === 'in_progress' || n.state === 'available'));
+  let currentIndex = nodes.findIndex((n) => n.state === 'in_progress');
+  if (currentIndex < 0) currentIndex = firstOpen >= 0 ? firstOpen : nodes.findIndex((n) => n.state === 'available');
   if (currentIndex < 0) currentIndex = Math.max(0, nodes.length - 1);
   return { nodes, currentIndex };
 }

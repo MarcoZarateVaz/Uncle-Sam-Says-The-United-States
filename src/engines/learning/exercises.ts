@@ -1,7 +1,14 @@
 import type { ConceptSpec } from '../assessment/types.ts';
 import type { Random } from '../random.ts';
 
-export type ExerciseKind = 'multiple_choice' | 'true_false' | 'multi_select' | 'written_answer' | 'word_order' | 'profile_needed';
+export type ExerciseKind =
+  | 'multiple_choice'
+  | 'true_false'
+  | 'multi_select'
+  | 'fill_blank'
+  | 'written_answer'
+  | 'word_order'
+  | 'profile_needed';
 
 export interface Option {
   id: string;
@@ -19,6 +26,8 @@ export type ExerciseInstance =
   | (Base & { kind: 'multiple_choice'; options: Option[] })
   | (Base & { kind: 'true_false'; proposed: string; isTrue: boolean })
   | (Base & { kind: 'multi_select'; options: Option[]; requiredCount: number })
+  /** Completar: la pregunta en inglés con una palabra oculta (S19, formato 4). */
+  | (Base & { kind: 'fill_blank'; before: string; after: string; options: Option[]; answer: string })
   | (Base & { kind: 'written_answer'; requiredCount: number })
   | (Base & { kind: 'word_order'; tiles: Option[]; target: string })
   | (Base & { kind: 'profile_needed'; missing: string });
@@ -42,6 +51,18 @@ export interface LessonPlan {
   attemptId: string;
   multipleChoiceOptions: number;
   wordOrderMaxWords: number;
+  /** Palabras de otras preguntas para los distractores de «completar». */
+  vocabulary?: string[];
+}
+
+const BLANK_STOPWORDS = new Set(['what', 'who', 'when', 'where', 'which', 'why', 'how', 'does', 'did', 'the', 'and', 'are', 'was', 'were', 'have', 'has', 'with', 'from', 'that', 'this', 'your', 'name', 'one']);
+
+/** Palabras candidatas para ocultar: de contenido, sin signos, de 4 letras o más. */
+export function blankCandidates(text: string): string[] {
+  return text
+    .split(/\s+/)
+    .map((w) => w.replace(/[^A-Za-z'-]/g, ''))
+    .filter((w) => w.length >= 4 && !BLANK_STOPWORDS.has(w.toLowerCase()));
 }
 
 function wordCount(s: string): number {
@@ -69,6 +90,7 @@ export function generateExercises(plan: LessonPlan, rnd: Random): ExerciseInstan
       if (k === 'multi_select') return q.concepts.length >= 2 && q.distractors.length >= 2;
       if (k === 'multiple_choice' || k === 'true_false') return q.distractors.length >= 1 && q.concepts.length >= 1;
       if (k === 'word_order') return wordCount(q.text) <= plan.wordOrderMaxWords;
+      if (k === 'fill_blank') return blankCandidates(q.text).length > 0 && distinctVocab(plan, q.text).length >= 2;
       return q.concepts.length >= 1;
     });
     if (kinds.length === 0) continue;
@@ -78,6 +100,11 @@ export function generateExercises(plan: LessonPlan, rnd: Random): ExerciseInstan
     out.push(build(kind, q, id, plan, rnd));
   }
   return out;
+}
+
+function distinctVocab(plan: LessonPlan, text: string): string[] {
+  const own = new Set(text.toLowerCase().split(/\W+/));
+  return [...new Set((plan.vocabulary ?? []).filter((w) => !own.has(w.toLowerCase())))];
 }
 
 function build(kind: Exclude<ExerciseKind, 'profile_needed'>, q: ResolvedQuestion, id: string, plan: LessonPlan, rnd: Random): ExerciseInstance {
@@ -107,6 +134,26 @@ function build(kind: Exclude<ExerciseKind, 'profile_needed'>, q: ResolvedQuestio
         ...wrong.map((text, n) => ({ id: `x${n}`, text, conceptId: null })),
       ];
       return { ...base, kind, options: rnd.shuffle(options), requiredCount: required };
+    }
+    case 'fill_blank': {
+      const words = q.text.split(/\s+/);
+      const answer = rnd.pick(blankCandidates(q.text));
+      const at = words.findIndex((w) => w.replace(/[^A-Za-z'-]/g, '') === answer);
+      const raw = words[at] as string;
+      const suffix = raw.slice(raw.indexOf(answer) + answer.length);
+      const prefix = raw.slice(0, raw.indexOf(answer));
+      const wrong = rnd
+        .shuffle(distinctVocab(plan, q.text))
+        .slice(0, Math.min(3, plan.multipleChoiceOptions - 1))
+        .map((text, n) => ({ id: `x${n}`, text, conceptId: null }));
+      return {
+        ...base,
+        kind,
+        before: [...words.slice(0, at), prefix].join(' ').trimEnd(),
+        after: [suffix, ...words.slice(at + 1)].join(' ').trim(),
+        options: rnd.shuffle([{ id: 'ok', text: answer, conceptId: 'blank' }, ...wrong]),
+        answer,
+      };
     }
     case 'word_order': {
       const words = q.text.split(/\s+/).filter(Boolean);

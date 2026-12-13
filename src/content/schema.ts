@@ -14,7 +14,7 @@ const Translated = z.object({ text: z.string().min(1), status: TranslationStatus
 const Translations = z.object({ es: Translated, zh: Translated, tl: Translated, vi: Translated });
 const LocalizedText = z.object({ en: z.string().min(1), es: z.string().min(1), zh: z.string().min(1), tl: z.string().min(1), vi: z.string().min(1) });
 
-export const ExerciseType = z.enum(['multiple_choice', 'true_false', 'multi_select', 'written_answer', 'word_order']);
+export const ExerciseType = z.enum(['multiple_choice', 'true_false', 'multi_select', 'fill_blank', 'written_answer', 'word_order']);
 export type ExerciseType = z.infer<typeof ExerciseType>;
 
 export const ConceptSchema = z.object({

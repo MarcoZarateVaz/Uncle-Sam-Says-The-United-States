@@ -74,7 +74,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "word_order"
+    "word_order",
+    "fill_blank"
    ]
   },
   {
@@ -154,7 +155,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "word_order"
+    "word_order",
+    "fill_blank"
    ]
   },
   {
@@ -254,7 +256,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "multi_select"
+    "multi_select",
+    "fill_blank"
    ]
   },
   {
@@ -335,7 +338,8 @@
    "compatibleExerciseTypes": [
     "multi_select",
     "written_answer",
-    "multiple_choice"
+    "multiple_choice",
+    "fill_blank"
    ]
   },
   {
@@ -408,7 +412,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "word_order"
+    "word_order",
+    "fill_blank"
    ]
   },
   {
@@ -500,7 +505,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "multi_select"
+    "multi_select",
+    "fill_blank"
    ]
   },
   {
@@ -573,7 +579,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "word_order"
+    "word_order",
+    "fill_blank"
    ]
   },
   {
@@ -647,7 +654,8 @@
     "multiple_choice",
     "true_false",
     "written_answer",
-    "word_order"
+    "word_order",
+    "fill_blank"
    ]
   },
   {

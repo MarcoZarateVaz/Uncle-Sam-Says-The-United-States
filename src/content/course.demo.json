@@ -73,6 +73,7 @@
        ],
        "exerciseTypes": [
         "multiple_choice",
+        "fill_blank",
         "word_order",
         "written_answer"
        ],
@@ -129,7 +130,8 @@
        ],
        "exerciseTypes": [
         "multiple_choice",
-        "true_false"
+        "true_false",
+        "fill_blank"
        ],
        "exerciseCount": 4,
        "stage": 2
@@ -151,6 +153,7 @@
        ],
        "exerciseTypes": [
         "multiple_choice",
+        "fill_blank",
         "word_order",
         "written_answer"
        ],

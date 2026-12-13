@@ -107,3 +107,20 @@
 :root[data-text='xlarge'] {
   font-size: 137.5%;
 }
+
+/* Personaje provisional (águila original, F4 la sustituye por la ilustración final) */
+:root {
+  --eagle-body: #5b3a1f;
+  --eagle-head: #fffdf7;
+  --eagle-beak: #e2a72e;
+  --eagle-eye: #0a3161;
+  --eagle-hat: #0a3161;
+  --eagle-band: #b31942;
+  --avatar-skin-1: #f3d2b3;
+  --avatar-skin-2: #d9a47c;
+  --avatar-skin-3: #a86f4c;
+  --avatar-skin-4: #6e4630;
+  --avatar-hair-1: #2b1d14;
+  --avatar-hair-2: #6b4423;
+  --avatar-hair-3: #c9c3b6;
+}

@@ -72,6 +72,13 @@ export function evaluateExercise(ex: ExerciseInstance, answer: Answer, q: Resolv
         ? { outcome: 'correct', matchedConceptIds: [opt.conceptId] }
         : { outcome: 'incorrect', matchedConceptIds: [], reason: 'no_match' };
     }
+    case 'fill_blank': {
+      if (answer.kind !== 'option') break;
+      const opt = ex.options.find((o) => o.id === answer.optionId);
+      return opt?.conceptId
+        ? { outcome: 'correct', matchedConceptIds: [opt.conceptId] }
+        : { outcome: 'incorrect', matchedConceptIds: [], reason: 'no_match' };
+    }
     case 'true_false':
       if (answer.kind !== 'bool') break;
       return answer.value === ex.isTrue
