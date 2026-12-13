@@ -27,6 +27,37 @@ const TablesSchema = z.object({
   exerciseAttempts: z.array(z.looseObject({ id: z.string(), lessonAttemptId: z.string(), outcome: z.string() })),
   studyDays: z.array(z.looseObject({ localDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })),
   settings: z.array(row('key')),
+  // F2: opcionales para aceptar copias de la versión 1 del esquema.
+  xpLedger: z
+    .array(z.looseObject({ id: z.string(), idempotencyKey: z.string(), amount: z.number().int() }))
+    .default([]),
+  coinLedger: z
+    .array(
+      z.looseObject({
+        id: z.string(),
+        idempotencyKey: z.string(),
+        amount: z.number().int(),
+        balanceAfter: z.number().int().min(0),
+      }),
+    )
+    .default([]),
+  inventoryLedger: z
+    .array(z.looseObject({ id: z.string(), idempotencyKey: z.string(), delta: z.number().int() }))
+    .default([]),
+  streakProtections: z
+    .array(z.looseObject({ localDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), idempotencyKey: z.string() }))
+    .default([]),
+  chests: z
+    .array(
+      z.looseObject({
+        id: z.string(),
+        idempotencyKey: z.string(),
+        rarity: z.enum(['common', 'special', 'epic', 'legendary']),
+      }),
+    )
+    .default([]),
+  userQuests: z.array(row('id')).default([]),
+  userAchievements: z.array(row('id')).default([]),
 });
 
 const BackupSchema = z.object({

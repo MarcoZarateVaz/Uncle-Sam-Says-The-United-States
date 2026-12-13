@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 28 · Implementada y probada 28 · Pendiente 187
+**Estados** · Demostración 2 · Implementada parcialmente 35 · Implementada y probada 50 · Pendiente 158
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -50,7 +50,7 @@ Incidencias C06, C07 · Límite: La estimación académica tiene límites.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S04-R01 | Los 20 principios se registran como criterios de revisión en cada fase (diversión, progreso, móvil primero, error como oportunidad, adaptación, recompensas al servicio del aprendizaje, separación académico/juego, adultos mayores, baja exigencia tecnológica, ritmo propio, sin bloqueo económico, sin penalización técnica, métricas reales, offline, privacidad, crecimiento, identidad original, verificación periódica, sin manipulación, sin garantía de aprobado). | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
 | S04-R02 | Un error técnico no penaliza ni impide seguir estudiando. | Motor de evaluación | F1 | E2E | Implementada y probada | `src/services/lessonSession.ts` | technical_error no cuenta como fallo (summarize); lessonSession.test.ts |
-| S04-R03 | Revisión anti-patrones manipuladores (culpa, urgencia falsa, pago para avanzar) antes de cerrar cada fase de gamificación. | Gobierno del proyecto | F2 | Revisión documental | Pendiente | — | — |
+| S04-R03 | Revisión anti-patrones manipuladores (culpa, urgencia falsa, pago para avanzar) antes de cerrar cada fase de gamificación. | Gobierno del proyecto | F2 | Revisión documental | Implementada y probada | `DECISIONS.md` | ADR-021: revisión anti-manipulación de F2 (sin culpa, sin urgencia falsa, sin pago, cofres no comprables) |
 | S04-R04 | Ninguna puntuación interna se presenta como garantía de aprobación. | Dominio y Readiness | F5 | Unitaria | Pendiente | — | — |
 
 ### [S05 · Arquitectura tecnológica](docs/01-ARCHITECTURE.md#s05)
@@ -345,9 +345,9 @@ Depende de S52, S54 · Incidencias C04, G09 · Límite: Los valores propuestos s
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S29-R01 | Tabla de XP configurable (10/15/10/15/25/50/75/40/20) y bonificaciones (consecutivas, perfecta, meta, dominio, superación, especiales, hitos). | Experiencia (XP) | F2 | Unitaria | Pendiente | — | — |
-| S29-R02 | ExperienceTransaction con id, usuario, actividad, cantidad, fecha, motivo, sesión, clave de idempotencia. | Experiencia (XP) | F2 | Unitaria | Pendiente | — | — |
-| S29-R03 | Sin duplicados, sin farmeo trivial, sin XP por recarga, XP no manipula dominio. | Experiencia (XP) | F2 | E2E | Pendiente | — | — |
+| S29-R01 | Tabla de XP configurable (10/15/10/15/25/50/75/40/20) y bonificaciones (consecutivas, perfecta, meta, dominio, superación, especiales, hitos). | Experiencia (XP) | F2 | Unitaria | Implementada y probada | `src/config/gamification.ts` | Tabla de XP de S29 y bonificaciones (combo, perfecta, objetivo diario); gamification.test.ts |
+| S29-R02 | ExperienceTransaction con id, usuario, actividad, cantidad, fecha, motivo, sesión, clave de idempotencia. | Experiencia (XP) | F2 | Unitaria | Implementada y probada | `src/database/db.ts` | XpTransaction con id, perfil, origen, cantidad, fecha, motivo, sourceRef (sesión) e idempotencyKey único |
+| S29-R03 | Sin duplicados, sin farmeo trivial, sin XP por recarga, XP no manipula dominio. | Experiencia (XP) | F2 | E2E | Implementada y probada | `src/engines/gamification/rewards.ts` | Antifarmeo (repetición mismo día, mínimo evaluable, sin aciertos sin XP), sin XP por recarga; V02 unitario y E2E |
 
 ### [S30 · Niveles y ascensos](docs/06-GAMIFICATION.md#s30)
 
@@ -355,9 +355,9 @@ Depende de S29 · Incidencias C14, G03 · Límite: El nivel general respeta el a
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S30-R01 | Curva configurable hasta 100 niveles y 10 rangos provisionales. | Niveles | F2 | Unitaria | Pendiente | — | — |
-| S30-R02 | Nivel, XP total/necesario, barra, historial de ascensos, próximas recompensas, animación; desbloqueos cosméticos. | Niveles | F2 | E2E | Pendiente | — | — |
-| S30-R03 | El nivel general nunca bloquea contenido académico esencial. | Niveles | F2 | Unitaria | Pendiente | — | — |
+| S30-R01 | Curva configurable hasta 100 niveles y 10 rangos provisionales. | Niveles | F2 | Unitaria | Implementada y probada | `src/engines/gamification/levels.ts` | Curva configurable de 100 niveles y 10 rangos provisionales; gamification.test.ts |
+| S30-R02 | Nivel, XP total/necesario, barra, historial de ascensos, próximas recompensas, animación; desbloqueos cosméticos. | Niveles | F2 | E2E | Implementada parcialmente | `src/features/rewards/RewardScreens.tsx` | Nivel, XP total y necesario, barra, próximas recompensas y celebración; sin historial ni desbloqueos cosméticos (F4) |
+| S30-R03 | El nivel general nunca bloquea contenido académico esencial. | Niveles | F2 | Unitaria | Implementada y probada | `src/engines/learning/path.ts` | El nivel no interviene en computePath; texto en la pantalla de nivel |
 
 ### [S31 · Rachas, calendario y protectores](docs/06-GAMIFICATION.md#s31)
 
@@ -365,11 +365,11 @@ Depende de S51, S54 · Incidencias C06, C09, G05 · Límite: Actividad mínima c
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S31-R01 | Racha actual, récord, días, calendario, actividad, objetivo, protegidos, historial, hitos (3,7,14,30,50,100,180,365). | Rachas y calendario | F2 | Unitaria | Pendiente | — | — |
-| S31-R02 | Protectores de racha; actividad mínima configurable. | Rachas y calendario | F2 | Unitaria | Pendiente | — | — |
-| S31-R03 | Día local (no UTC): medianoche, DST, sesiones cruzadas, reinicios, offline, cambio de dispositivo, sin duplicados. | Rachas y calendario | F2 | Unitaria | Pendiente | — | — |
-| S31-R04 | Mensajes sin culpa por descansar o perder la racha. | Rachas y calendario | F2 | Revisión documental | Pendiente | — | — |
-| S31-R05 | Calendario de rachas: hoy, válido, protegido, sin actividad, futuro, con leyenda, símbolos y descripción accesible (refuerzo). | Rachas y calendario | F2 | E2E | Pendiente | — | — |
+| S31-R01 | Racha actual, récord, días, calendario, actividad, objetivo, protegidos, historial, hitos (3,7,14,30,50,100,180,365). | Rachas y calendario | F2 | Unitaria | Implementada y probada | `src/features/rewards/RewardScreens.tsx` | Racha, récord, calendario, objetivo, protectores e hitos 3–365; e2e/gamification.spec.ts |
+| S31-R02 | Protectores de racha; actividad mínima configurable. | Rachas y calendario | F2 | Unitaria | Implementada y probada | `src/engines/progress/streak.ts` | planProtections con protector de bienvenida y por hitos; minLessonsPerDay configurable; V04 |
+| S31-R03 | Día local (no UTC): medianoche, DST, sesiones cruzadas, reinicios, offline, cambio de dispositivo, sin duplicados. | Rachas y calendario | F2 | Unitaria | Implementada y probada | `src/engines/progress/streak.ts` | Día local con Intl: 23:30, DST, cambio de zona; gamification.test.ts V03 y E2E |
+| S31-R04 | Mensajes sin culpa por descansar o perder la racha. | Rachas y calendario | F2 | Revisión documental | Implementada y probada | `src/i18n/locales/es.json` | Mensajes sin culpa (gam.cal.rest, suggest); revisado en ADR-021 |
+| S31-R05 | Calendario de rachas: hoy, válido, protegido, sin actividad, futuro, con leyenda, símbolos y descripción accesible (refuerzo). | Rachas y calendario | F2 | E2E | Implementada y probada | `src/features/rewards/RewardScreens.tsx` | Calendario con 5 estados, leyenda, símbolos y texto accesible; axe en /streak |
 
 ### [S32 · Vidas y práctica libre](docs/06-GAMIFICATION.md#s32)
 
@@ -377,10 +377,10 @@ Depende de S54 · Incidencias C03, G08 · Límite: Sistema opcional, con alterna
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S32-R01 | Vidas opcionales (máx. 5, consumo en modos determinados, recuperación gradual/práctica/recompensa, protección temporal), configurables. | Vidas | F2 | Unitaria | Pendiente | — | — |
+| S32-R01 | Vidas opcionales (máx. 5, consumo en modos determinados, recuperación gradual/práctica/recompensa, protección temporal), configurables. | Vidas | F2 | Unitaria | Implementada parcialmente | `src/engines/gamification/energy.ts` | Motor de vidas (máx. 5, recuperación) detrás de la bandera energy; sin interfaz aún |
 | S32-R02 | Sin vidas se sigue estudiando; modo práctica libre. | Vidas | F2 | E2E | Pendiente | — | — |
-| S32-R03 | No se consumen vidas por micrófono, conexión, reproducción, incompatibilidad, no evaluable o fallos técnicos. | Vidas | F2 | Unitaria | Pendiente | — | — |
-| S32-R04 | Desactivable por feature flag (oculta también el indicador superior). | Configuración y feature flags | F2 | Unitaria | Pendiente | — | — |
+| S32-R03 | No se consumen vidas por micrófono, conexión, reproducción, incompatibilidad, no evaluable o fallos técnicos. | Vidas | F2 | Unitaria | Implementada y probada | `src/engines/gamification/energy.ts` | Solo errores académicos restan; gamification.test.ts |
+| S32-R04 | Desactivable por feature flag (oculta también el indicador superior). | Configuración y feature flags | F2 | Unitaria | Implementada y probada | `src/config/flags.ts` | energy desactivada por defecto; sin indicador superior |
 
 ### [S33 · Monedas y movimientos](docs/06-GAMIFICATION.md#s33)
 
@@ -388,9 +388,9 @@ Depende de S52 · Incidencias C06, C07, G03 · Límite: Economía virtual en la 
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S33-R01 | Moneda propia (nombre por definir) con fuentes y usos listados. | Monedas | F2 | Unitaria | Pendiente | — | — |
-| S33-R02 | CurrencyTransaction con id, tipo, cantidad, fecha, actividad, motivo, saldo, referencia, idempotencia; sin saldo negativo ni compra duplicada; entrega atómica. | Monedas | F2 | Unitaria | Pendiente | — | — |
-| S33-R03 | Sin dinero real, sin apuestas, sin aleatorios comprados con dinero real. | Monedas | F2 | Revisión documental | Pendiente | — | — |
+| S33-R01 | Moneda propia (nombre por definir) con fuentes y usos listados. | Monedas | F2 | Unitaria | Implementada parcialmente | `src/services/wallet.ts` | Moneda provisional «Estrellas» por lecciones, rachas, misiones, logros, niveles y cofres; usos en F4 |
+| S33-R02 | CurrencyTransaction con id, tipo, cantidad, fecha, actividad, motivo, saldo, referencia, idempotencia; sin saldo negativo ni compra duplicada; entrega atómica. | Monedas | F2 | Unitaria | Implementada y probada | `src/services/gamification.ts` | CoinTransaction con balanceAfter, sourceRef e idempotencyKey; nunca negativo; gamification.test.ts |
+| S33-R03 | Sin dinero real, sin apuestas, sin aleatorios comprados con dinero real. | Monedas | F2 | Revisión documental | Implementada y probada | `src/engines/gamification/chests.ts` | Sin dinero real; cofres no comprables, contenido fijado por clave |
 
 ### [S34 · Cofres y recompensas](docs/06-GAMIFICATION.md#s34)
 
@@ -398,9 +398,9 @@ Depende de S33 · Incidencias C07 · Límite: Premios educativos ajenos a apuest
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S34-R01 | Cofres en ruta, hitos, misiones, desafíos, logros y niveles; tipos común/especial/épico/legendario; contenido listado. | Cofres y recompensas | F2 | Unitaria | Pendiente | — | — |
-| S34-R02 | Animación omitible, sonido opcional, rareza, vista previa, confirmación, historial. | Cofres y recompensas | F2 | Accesibilidad | Pendiente | — | — |
-| S34-R03 | Cofres educativos, no apuesta; ningún objeto aleatorio indispensable para avanzar; cofres no comprables. | Cofres y recompensas | F2 | Revisión documental | Pendiente | — | — |
+| S34-R01 | Cofres en ruta, hitos, misiones, desafíos, logros y niveles; tipos común/especial/épico/legendario; contenido listado. | Cofres y recompensas | F2 | Unitaria | Implementada parcialmente | `src/services/gamification.ts` | Cofres por objetivo diario, misiones, hitos de racha y niveles; contenido: monedas y protectores |
+| S34-R02 | Animación omitible, sonido opcional, rareza, vista previa, confirmación, historial. | Cofres y recompensas | F2 | Accesibilidad | Implementada y probada | `src/features/rewards/RewardScreens.tsx` | Animación omitible, sonido opcional, rareza, vista previa honesta; E2E cofre |
+| S34-R03 | Cofres educativos, no apuesta; ningún objeto aleatorio indispensable para avanzar; cofres no comprables. | Cofres y recompensas | F2 | Revisión documental | Implementada y probada | `src/engines/gamification/chests.ts` | Cofres educativos, no comprables, nada indispensable para estudiar |
 
 ### [S35 · Misiones y desafíos](docs/06-GAMIFICATION.md#s35)
 
@@ -408,9 +408,9 @@ Depende de S29, S31 · Incidencias C04 · Límite: Objetivos ajustados a las cap
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S35-R01 | Misiones diarias, semanales, mensuales, especiales, académicas y de habilidad con 11 campos. | Misiones | F2 | Unitaria | Pendiente | — | — |
-| S35-R02 | Adaptadas a usuario y dispositivo; ninguna de micrófono obligatoria si no se puede usar. | Misiones | F2 | Unitaria | Pendiente | — | — |
-| S35-R03 | Vencimiento por periodo local y progreso conservado offline. | Misiones | F2 | E2E | Pendiente | — | — |
+| S35-R01 | Misiones diarias, semanales, mensuales, especiales, académicas y de habilidad con 11 campos. | Misiones | F2 | Unitaria | Implementada parcialmente | `src/config/gamification.ts` | Misiones diarias y semanales con sus campos; mensuales y especiales en fases posteriores |
+| S35-R02 | Adaptadas a usuario y dispositivo; ninguna de micrófono obligatoria si no se puede usar. | Misiones | F2 | Unitaria | Implementada y probada | `src/engines/gamification/quests.ts` | selectQuests filtra por capacidades; ninguna exige micrófono; gamification.test.ts |
+| S35-R03 | Vencimiento por periodo local y progreso conservado offline. | Misiones | F2 | E2E | Implementada y probada | `src/engines/gamification/quests.ts` | Periodo por día local (lunes para semanas); progreso recalculado desde datos locales |
 
 ### [S36 · Logros, insignias y medallas](docs/06-GAMIFICATION.md#s36)
 
@@ -418,9 +418,9 @@ Depende de S35 · Incidencias C10 · Límite: La obtención requiere evidencia r
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S36-R01 | Catálogo extensible en 14 categorías; logro con 11 campos; logros progresivos. | Logros y medallas | F2 | Unitaria | Pendiente | — | — |
-| S36-R02 | Nunca marcado como obtenido antes de verificar la condición real. | Logros y medallas | F2 | Unitaria | Pendiente | — | — |
-| S36-R03 | Colección de Medallas única accesible desde Misiones y Perfil: obtenidas, en progreso, pendientes, ficha con motivo, condición, progreso, nivel, rareza, recompensa y fecha (refuerzo). | Logros y medallas | F2 | E2E | Pendiente | — | — |
+| S36-R01 | Catálogo extensible en 14 categorías; logro con 11 campos; logros progresivos. | Logros y medallas | F2 | Unitaria | Implementada parcialmente | `src/config/gamification.ts` | 7 logros progresivos en 5 categorías; catálogo extensible por configuración |
+| S36-R02 | Nunca marcado como obtenido antes de verificar la condición real. | Logros y medallas | F2 | Unitaria | Implementada y probada | `src/services/gamification.ts` | earnedKeys solo con métricas recalculadas; V05 unitario y E2E |
+| S36-R03 | Colección de Medallas única accesible desde Misiones y Perfil: obtenidas, en progreso, pendientes, ficha con motivo, condición, progreso, nivel, rareza, recompensa y fecha (refuerzo). | Logros y medallas | F2 | E2E | Implementada y probada | `src/features/rewards/RewardScreens.tsx` | Colección única desde Misiones y Perfil; V05 E2E tras recargar |
 
 ### [S37 · Avatar y equipamiento](docs/08-STORE.md#s37)
 
@@ -536,7 +536,7 @@ Depende de S53 · Límite: Expansión futura con infraestructura real.
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S47-R01 | Arquitectura preparada para clasificaciones, ligas, ascensos/descensos, amistades, grupos, cooperación, perfiles públicos, reacciones y compartir. | Ligas y social | F7 | Revisión documental | Pendiente | — | — |
-| S47-R02 | En versión local: funciones sociales desactivadas o demostraciones identificadas; sin usuarios falsos ni servidores simulados. | Ligas y social | F2 | E2E | Pendiente | — | — |
+| S47-R02 | En versión local: funciones sociales desactivadas o demostraciones identificadas; sin usuarios falsos ni servidores simulados. | Ligas y social | F2 | E2E | Implementada y probada | `src/config/flags.ts` | social desactivada; sin usuarios falsos |
 | S47-R03 | Participación voluntaria, privacidad y ligas sin incentivo a XP vacío. | Ligas y social | F7 | Revisión documental | Pendiente | — | — |
 
 ### [S48 · Diseño y navegación](docs/02-DESIGN.md#s48)
@@ -569,7 +569,7 @@ Incidencias C11, C13, G04 · Límite: Objetivo de accesibilidad WCAG 2.2 AA.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S50-R01 | Sonidos originales o licenciados para 9 eventos; vibración opcional; volúmenes de voz/efectos, música, vibración y animaciones configurables. | Sonido y háptica | F2 | E2E | Pendiente | — | — |
+| S50-R01 | Sonidos originales o licenciados para 9 eventos; vibración opcional; volúmenes de voz/efectos, música, vibración y animaciones configurables. | Sonido y háptica | F2 | E2E | Implementada parcialmente | `src/services/feedback.ts` | Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen |
 | S50-R02 | WCAG 2.2 AA: lector, teclado, contraste, texto configurable, objetivos táctiles, subtítulos, alternativas, no solo color, movimiento reducido, alternativas para quien no oye o no habla, sin temporizadores innecesarios, instrucciones, foco, zoom. | Accesibilidad | F1 | Accesibilidad | Implementada parcialmente | `e2e/v01.spec.ts` | axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real |
 | S50-R03 | Lazy loading, code splitting, imágenes, compresión, SVG, animaciones diferidas, caché, renders, memoria, liberación de audio, cancelación de ASR, gama baja. | Rendimiento | F1 | Integración | Implementada parcialmente | `src/app/App.tsx` | Carga diferida por pantalla e idioma |
 | S50-R04 | Presupuesto de rendimiento medible en CI (ver PLAN) sin sacrificar estabilidad por animaciones. | Rendimiento | F1 | Integración | Implementada parcialmente | `PLAN.md` | JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI |

@@ -15,6 +15,9 @@ import { learningConfig } from '../config/learning.ts';
 import { todayLocal } from '../services/clock.ts';
 import type { Locale } from '../content/schema.ts';
 import { isLocale } from '../i18n/index.ts';
+import { streakInputs, totalXp, coinBalance } from '../services/wallet.ts';
+import { levelFromXp, type LevelInfo } from '../engines/gamification/levels.ts';
+import { gamificationConfig } from '../config/gamification.ts';
 
 /** undefined = cargando; null = no existe todavía. */
 export function useProfile(): Profile | null | undefined {
@@ -31,8 +34,8 @@ export function useLocationProfile(): LocationProfile | null | undefined {
 
 export function useStreak(): StreakSummary | undefined {
   return useLiveQuery(async () => {
-    const days = (await db.studyDays.toCollection().primaryKeys()) as string[];
-    return computeStreak(days, todayLocal());
+    const { days, shielded } = await streakInputs();
+    return computeStreak(days, todayLocal(), shielded);
   }, []);
 }
 
@@ -79,4 +82,17 @@ export function useLocale(): Locale {
 /** Texto de contenido en el idioma de la interfaz (S10). */
 export function loc(text: Record<Locale, string>, locale: Locale): string {
   return text[locale] || text.en;
+}
+
+export interface Wallet {
+  level: LevelInfo;
+  coins: number;
+}
+
+/** Nivel y monedas para la barra superior: proyecciones del ledger. */
+export function useWallet(): Wallet | undefined {
+  return useLiveQuery(
+    async () => ({ level: levelFromXp(await totalXp(), gamificationConfig.levels), coins: await coinBalance() }),
+    [],
+  );
 }

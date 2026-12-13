@@ -75,6 +75,23 @@ export function SettingsScreen() {
           onChange={(motion) => set({ motion })}
         />
       </section>
+      <section className="stack" aria-labelledby="fx-h">
+        <h2 id="fx-h">{t('settings.feedback')}</h2>
+        <Radio
+          legend={t('settings.sound')}
+          name="sound"
+          value={prefs?.sound ? 'on' : 'off'}
+          options={(['off', 'on'] as const).map((v) => ({ value: v, label: t(`settings.onOff.${v}`) }))}
+          onChange={(v) => set({ sound: v === 'on' })}
+        />
+        <Radio
+          legend={t('settings.haptics')}
+          name="haptics"
+          value={prefs?.haptics ? 'on' : 'off'}
+          options={(['off', 'on'] as const).map((v) => ({ value: v, label: t(`settings.onOff.${v}`) }))}
+          onChange={(v) => set({ haptics: v === 'on' })}
+        />
+      </section>
     </div>
   );
 }

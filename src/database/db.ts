@@ -2,6 +2,8 @@ import Dexie, { type EntityTable } from 'dexie';
 import type { Locale } from '../content/schema.ts';
 import type { ExerciseInstance } from '../engines/learning/exercises.ts';
 import type { Outcome } from '../engines/assessment/types.ts';
+import type { RewardEntry } from '../engines/gamification/rewards.ts';
+import type { ChestRarity } from '../config/gamification.ts';
 
 /** Perfil local único en F1 (S07). Nunca guarda dirección ni datos sensibles. */
 export interface Profile {
@@ -28,6 +30,10 @@ export interface Preferences {
   textSize: 'normal' | 'large' | 'xlarge';
   motion: 'system' | 'reduced';
   showTranslations: boolean;
+  /** Efectos de sonido opcionales (S37). Desactivados si no existe el campo. */
+  sound?: boolean;
+  /** Vibración opcional en móviles compatibles. */
+  haptics?: boolean;
 }
 
 /** Ubicación mínima (S13): estado y representante escrito por la persona. */
@@ -66,6 +72,10 @@ export interface LessonAttempt {
   queue: QueueEntry[];
   position: number;
   contentVersion: string;
+  /** Día local en que se completó (puede diferir del de inicio si cruza medianoche, S31). */
+  completedLocalDate?: string;
+  /** Sin errores académicos y con respuestas evaluables. */
+  perfect?: boolean;
 }
 
 export interface ExerciseAttempt {
@@ -101,7 +111,74 @@ export interface MigrationRecord {
   description: string;
 }
 
-export const SCHEMA_VERSION = 1;
+/** Movimiento de XP (S29). Solo se añade; el total es la suma. */
+export interface XpTransaction {
+  id: string;
+  idempotencyKey: string;
+  profileId: string;
+  source: RewardEntry['source'];
+  amount: number;
+  reason: string;
+  occurredAt: number;
+  localDate: string;
+  /** Sesión o hecho que lo originó (intento de lección, reconciliación…). */
+  sourceRef: string;
+}
+
+/** Movimiento de moneda (S33) con el saldo resultante. Nunca negativo. */
+export interface CoinTransaction extends XpTransaction {
+  balanceAfter: number;
+}
+
+/** Inventario como ledger: los protectores de racha suman y restan (S31). */
+export interface InventoryTransaction {
+  id: string;
+  idempotencyKey: string;
+  itemId: 'protector';
+  delta: number;
+  reason: string;
+  occurredAt: number;
+  sourceRef: string;
+}
+
+export interface StreakProtection {
+  localDate: string;
+  idempotencyKey: string;
+  usedAt: number;
+}
+
+export interface Chest {
+  id: string;
+  idempotencyKey: string;
+  rarity: ChestRarity;
+  reason: string;
+  grantedAt: number;
+  openedAt: number | null;
+  sourceRef: string;
+}
+
+export interface UserQuest {
+  /** questId:periodKey — una sola entrega por misión y periodo. */
+  id: string;
+  questId: string;
+  periodKey: string;
+  period: 'daily' | 'weekly';
+  status: 'completed';
+  completedAt: number;
+  expiresOn: string;
+  sourceRef: string;
+}
+
+export interface UserAchievement {
+  /** achievementId:tier */
+  id: string;
+  achievementId: string;
+  tier: number;
+  earnedAt: number;
+  sourceRef: string;
+}
+
+export const SCHEMA_VERSION = 2;
 
 export class UssDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
@@ -113,11 +190,18 @@ export class UssDatabase extends Dexie {
   studyDays!: EntityTable<StudyDay, 'localDate'>;
   settings!: EntityTable<Setting, 'key'>;
   migrations!: EntityTable<MigrationRecord, 'id'>;
+  xpLedger!: EntityTable<XpTransaction, 'id'>;
+  coinLedger!: EntityTable<CoinTransaction, 'id'>;
+  inventoryLedger!: EntityTable<InventoryTransaction, 'id'>;
+  streakProtections!: EntityTable<StreakProtection, 'localDate'>;
+  chests!: EntityTable<Chest, 'id'>;
+  userQuests!: EntityTable<UserQuest, 'id'>;
+  userAchievements!: EntityTable<UserAchievement, 'id'>;
 
   constructor(name = 'uss-user') {
     super(name);
     // Versión 1 (DATA_MODEL.md §3, subconjunto de F1). Las tablas de fases posteriores llegan con su versión.
-    this.version(SCHEMA_VERSION).stores({
+    this.version(1).stores({
       profiles: 'id',
       preferences: 'profileId',
       locationProfiles: 'profileId',
@@ -128,8 +212,27 @@ export class UssDatabase extends Dexie {
       settings: 'key',
       migrations: 'id',
     });
+    // Versión 2 (F2): ledgers de solo-añadir con clave de idempotencia única (ARCHITECTURE §5).
+    this.version(2)
+      .stores({
+        xpLedger: 'id, &idempotencyKey, occurredAt, localDate, source, sourceRef',
+        coinLedger: 'id, &idempotencyKey, occurredAt, sourceRef',
+        inventoryLedger: 'id, &idempotencyKey, itemId, sourceRef',
+        streakProtections: 'localDate, &idempotencyKey',
+        chests: 'id, &idempotencyKey, rarity, openedAt, sourceRef',
+        userQuests: 'id, [questId+periodKey], periodKey, status, sourceRef',
+        userAchievements: 'id, achievementId, earnedAt, sourceRef',
+      })
+      .upgrade(async (tx) => {
+        await tx
+          .table('migrations')
+          .put({ id: 2, appliedAt: 0, description: 'Gamificación F2: ledgers, misiones y medallas' });
+      });
     this.on('populate', (tx) => {
-      void tx.table('migrations').add({ id: SCHEMA_VERSION, appliedAt: 0, description: 'Esquema inicial F1' });
+      void tx.table('migrations').bulkAdd([
+        { id: 1, appliedAt: 0, description: 'Esquema inicial F1' },
+        { id: 2, appliedAt: 0, description: 'Gamificación F2: ledgers, misiones y medallas' },
+      ]);
     });
   }
 }
@@ -145,6 +248,13 @@ export const USER_TABLES = [
   'exerciseAttempts',
   'studyDays',
   'settings',
+  'xpLedger',
+  'coinLedger',
+  'inventoryLedger',
+  'streakProtections',
+  'chests',
+  'userQuests',
+  'userAchievements',
 ] as const;
 export type UserTable = (typeof USER_TABLES)[number];
 

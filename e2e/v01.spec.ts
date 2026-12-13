@@ -51,7 +51,7 @@ test.describe('V01: una persona completa el onboarding y una lección', () => {
 });
 
 test.describe('Accesibilidad (S44)', () => {
-  for (const path of ['learn', 'profile', 'settings', 'my-state', 'missions']) {
+  for (const path of ['learn', 'profile', 'settings', 'my-state']) {
     test(`/${path} sin infracciones de axe`, async ({ page }) => {
       await onboard(page);
       await page.goto(`./${path}`);

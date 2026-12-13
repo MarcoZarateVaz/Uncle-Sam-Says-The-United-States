@@ -4,6 +4,13 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 2 (gamificación)
+
+- Ledger de premios idempotente: XP, monedas («Estrellas», nombre provisional), protectores y cofres se entregan una sola vez, también con recargas y varias pestañas.
+- XP con bonificaciones y reglas contra el farmeo, 100 niveles con 10 rangos provisionales, rachas por día local con protectores e hitos, calendario de rachas accesible.
+- Misiones diarias y semanales, colección de medallas progresivas, cofres con vista previa y animación omitible.
+- Sonido y vibración opcionales; vidas preparadas detrás de una bandera desactivada.
+
 ### Añadido · Fase 1 (fundamentos)
 
 - PWA instalable y sin conexión (Vite, React, TypeScript, Dexie, Workbox) para GitHub Pages.

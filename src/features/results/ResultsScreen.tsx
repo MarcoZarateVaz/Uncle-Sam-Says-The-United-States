@@ -5,8 +5,9 @@ import { lessonById, questionById } from '../../content/index.ts';
 import { summarize } from '../../services/lessonSession.ts';
 import { loc, useLocale } from '../../app/data.ts';
 import { Eagle } from '../../components/Eagle.tsx';
+import { RewardsPanel } from '../rewards/RewardsPanel.tsx';
 
-/** Resultados de la lección (S21). XP, monedas y misiones llegan en F2 y aquí no se simulan. */
+/** Resultados de la lección (S21). Los premios se leen del ledger, nunca se recalculan aquí. */
 export function ResultsScreen() {
   const { attemptId = '' } = useParams();
   const { t, i18n } = useTranslation();
@@ -76,7 +77,7 @@ export function ResultsScreen() {
           </ul>
         </section>
       )}
-      <p className="note">{t('results.rewardsLater')}</p>
+      <RewardsPanel attemptId={attemptId} />
       <button
         type="button"
         className="btn btn--primary btn--block"

@@ -1,0 +1,211 @@
+/**
+ * Parámetros centralizados de la gamificación (S29–S36, S54).
+ * Nombres de moneda, rangos y águila son provisionales (ADR-015): solo cambian las claves de i18n.
+ * Validados en src/engines/gamification/gamification.test.ts.
+ */
+import type { GamificationConfig } from '../engines/gamification/types.ts';
+
+export type {
+  AchievementDef,
+  AchievementMetric,
+  ChestRarity,
+  GamificationConfig,
+  QuestDef,
+  QuestMetric,
+} from '../engines/gamification/types.ts';
+
+export const gamificationConfig: GamificationConfig = {
+  xp: {
+    lesson: 10,
+    perfectLesson: 15,
+    review: 10,
+    voice: 15,
+    unitChallenge: 25,
+    sectionEvaluation: 50,
+    simulation: 75,
+    legendaryLesson: 40,
+    dailyMission: 20,
+  },
+  bonus: { comboEvery: 5, comboXp: 2, comboMax: 6, dailyGoalXp: 5, dailyGoalCoins: 5 },
+  antiFarming: {
+    fullRewardRepeatsPerDay: 1,
+    reducedRewardRepeatsPerDay: 2,
+    reducedFactor: 0.5,
+    minEvaluableAnswers: 3,
+  },
+  coins: { lesson: 5, perfectLesson: 3, levelUp: 10, streakMilestone: 10 },
+  levels: { max: 100, firstLevelXp: 40, stepXp: 6, ranks: 10 },
+  dailyGoalLessonsPerFiveMinutes: 1,
+  streak: {
+    milestones: [3, 7, 14, 30, 50, 100, 180, 365],
+    minLessonsPerDay: 1,
+    maxProtectors: 2,
+    protectorMilestones: [7, 30, 100, 365],
+  },
+  chests: {
+    common: { coins: [5, 10], protectorChance: 0 },
+    special: { coins: [10, 20], protectorChance: 0 },
+    epic: { coins: [20, 40], protectorChance: 0.5 },
+    legendary: { coins: [40, 80], protectorChance: 1 },
+  },
+  quests: {
+    dailyCount: 3,
+    weeklyCount: 2,
+    catalog: [
+      {
+        id: 'd-lessons-2',
+        period: 'daily',
+        category: 'practice',
+        metric: 'lessons',
+        target: 2,
+        reward: { xp: 20, coins: 5 },
+        requires: [],
+      },
+      {
+        id: 'd-lessons-3',
+        period: 'daily',
+        category: 'practice',
+        metric: 'lessons',
+        target: 3,
+        reward: { xp: 20, coins: 8 },
+        requires: [],
+      },
+      {
+        id: 'd-correct-15',
+        period: 'daily',
+        category: 'accuracy',
+        metric: 'correct',
+        target: 15,
+        reward: { xp: 20, coins: 5 },
+        requires: [],
+      },
+      {
+        id: 'd-xp-30',
+        period: 'daily',
+        category: 'experience',
+        metric: 'lessonXp',
+        target: 30,
+        reward: { xp: 20, coins: 5 },
+        requires: [],
+      },
+      {
+        id: 'd-perfect-1',
+        period: 'daily',
+        category: 'accuracy',
+        metric: 'perfectLessons',
+        target: 1,
+        reward: { xp: 20, coins: 8 },
+        requires: [],
+      },
+      {
+        id: 'w-days-5',
+        period: 'weekly',
+        category: 'consistency',
+        metric: 'studyDays',
+        target: 5,
+        reward: { xp: 50, coins: 25 },
+        requires: [],
+      },
+      {
+        id: 'w-lessons-10',
+        period: 'weekly',
+        category: 'practice',
+        metric: 'lessons',
+        target: 10,
+        reward: { xp: 50, coins: 20 },
+        requires: [],
+      },
+      {
+        id: 'w-perfect-3',
+        period: 'weekly',
+        category: 'accuracy',
+        metric: 'perfectLessons',
+        target: 3,
+        reward: { xp: 50, coins: 20 },
+        requires: [],
+      },
+    ],
+  },
+  achievements: [
+    {
+      id: 'first-steps',
+      category: 'learning',
+      icon: 'book',
+      metric: 'lessons',
+      tiers: [
+        { target: 1, rarity: 'common', coins: 5 },
+        { target: 10, rarity: 'special', coins: 15 },
+        { target: 50, rarity: 'epic', coins: 40 },
+        { target: 200, rarity: 'legendary', coins: 100 },
+      ],
+    },
+    {
+      id: 'sharp-answers',
+      category: 'mastery',
+      icon: 'check',
+      metric: 'correct',
+      tiers: [
+        { target: 25, rarity: 'common', coins: 5 },
+        { target: 100, rarity: 'special', coins: 15 },
+        { target: 1000, rarity: 'epic', coins: 50 },
+      ],
+    },
+    {
+      id: 'steady-flame',
+      category: 'consistency',
+      icon: 'flame',
+      metric: 'streakRecord',
+      tiers: [
+        { target: 3, rarity: 'common', coins: 5 },
+        { target: 7, rarity: 'special', coins: 15 },
+        { target: 30, rarity: 'epic', coins: 50 },
+        { target: 100, rarity: 'legendary', coins: 100 },
+      ],
+    },
+    {
+      id: 'study-days',
+      category: 'consistency',
+      icon: 'flag',
+      metric: 'studyDays',
+      tiers: [
+        { target: 7, rarity: 'common', coins: 10 },
+        { target: 30, rarity: 'special', coins: 30 },
+        { target: 100, rarity: 'epic', coins: 60 },
+      ],
+    },
+    {
+      id: 'flawless',
+      category: 'personal_best',
+      icon: 'star',
+      metric: 'perfectLessons',
+      tiers: [
+        { target: 1, rarity: 'common', coins: 5 },
+        { target: 5, rarity: 'special', coins: 15 },
+        { target: 25, rarity: 'epic', coins: 40 },
+      ],
+    },
+    {
+      id: 'experience',
+      category: 'experience',
+      icon: 'crown',
+      metric: 'totalXp',
+      tiers: [
+        { target: 100, rarity: 'common', coins: 5 },
+        { target: 1000, rarity: 'special', coins: 20 },
+        { target: 10000, rarity: 'legendary', coins: 100 },
+      ],
+    },
+    {
+      id: 'mission-runner',
+      category: 'personal_best',
+      icon: 'flag',
+      metric: 'quests',
+      tiers: [
+        { target: 1, rarity: 'common', coins: 5 },
+        { target: 10, rarity: 'special', coins: 20 },
+        { target: 50, rarity: 'epic', coins: 50 },
+      ],
+    },
+  ],
+  energy: { max: 5, regenMinutes: 30 },
+};

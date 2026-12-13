@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 636,
-   "links": 1995,
+   "nodes": 654,
+   "links": 2134,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 8,
-    "archivo": 60
+    "prueba": 11,
+    "archivo": 75
    },
    "by_origin": {
-    "explícito": 796,
-    "inferido": 709,
+    "explícito": 917,
+    "inferido": 727,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 68,
-   "tests": 8,
-   "imports": 171,
-   "loc": 9477,
-   "implements": 60,
+   "files": 86,
+   "tests": 11,
+   "imports": 253,
+   "loc": 13348,
+   "implements": 88,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5502,6 +5502,15 @@
    "proposal": "Modelar respuestas especiales por jurisdicción tras verificación oficial."
   },
   {
+   "id": "F:e2e/gamification.spec.ts",
+   "type": "prueba",
+   "label": "gamification.spec.ts",
+   "file": "e2e/gamification.spec.ts",
+   "layer": "e2e",
+   "loc": 147,
+   "exports": []
+  },
+  {
    "id": "F:e2e/helpers.ts",
    "type": "prueba",
    "label": "helpers.ts",
@@ -5564,7 +5573,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 171,
+   "loc": 180,
    "exports": [
     "AppRoutes",
     "App"
@@ -5576,7 +5585,7 @@
    "label": "data.ts",
    "file": "src/app/data.ts",
    "layer": "app",
-   "loc": 83,
+   "loc": 99,
    "exports": [
     "useProfile",
     "usePreferences",
@@ -5586,7 +5595,28 @@
     "useStudyDayCount",
     "usePath",
     "useLocale",
-    "loc"
+    "loc",
+    "Wallet",
+    "useWallet"
+   ]
+  },
+  {
+   "id": "F:src/app/gamification.ts",
+   "type": "archivo",
+   "label": "gamification.ts",
+   "file": "src/app/gamification.ts",
+   "layer": "app",
+   "loc": 161,
+   "exports": [
+    "StreakView",
+    "useStreakView",
+    "QuestView",
+    "useQuests",
+    "MedalView",
+    "useMedals",
+    "useChests",
+    "AttemptRewards",
+    "useAttemptRewards"
    ]
   },
   {
@@ -5610,7 +5640,7 @@
    "label": "routes.ts",
    "file": "src/app/routes.ts",
    "layer": "app",
-   "loc": 29,
+   "loc": 25,
    "exports": [
     "COMING_SOON"
    ]
@@ -5621,7 +5651,7 @@
    "label": "AppShell.tsx",
    "file": "src/components/AppShell.tsx",
    "layer": "components",
-   "loc": 100,
+   "loc": 145,
    "exports": [
     "AppShell"
    ]
@@ -5654,7 +5684,7 @@
    "label": "Icons.tsx",
    "file": "src/components/Icons.tsx",
    "layer": "components",
-   "loc": 127,
+   "loc": 162,
    "exports": [
     "IconLearn",
     "IconPractice",
@@ -5672,7 +5702,10 @@
     "IconPlay",
     "IconBack",
     "IconChevron",
-    "IconInfo"
+    "IconInfo",
+    "IconCoin",
+    "IconShield",
+    "IconChest"
    ]
   },
   {
@@ -5722,6 +5755,17 @@
     "FlagsSchema",
     "Flags",
     "defaultFlags"
+   ]
+  },
+  {
+   "id": "F:src/config/gamification.ts",
+   "type": "archivo",
+   "label": "gamification.ts",
+   "file": "src/config/gamification.ts",
+   "layer": "config",
+   "loc": 212,
+   "exports": [
+    "gamificationConfig"
    ]
   },
   {
@@ -5850,7 +5894,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 152,
+   "loc": 262,
    "exports": [
     "Profile",
     "Preferences",
@@ -5862,12 +5906,16 @@
     "StudyDay",
     "Setting",
     "MigrationRecord",
+    "XpTransaction",
+    "CoinTransaction",
+    "InventoryTransaction",
+    "StreakProtection",
+    "Chest",
+    "UserQuest",
+    "UserAchievement",
     "SCHEMA_VERSION",
     "UssDatabase",
-    "db",
-    "USER_TABLES",
-    "UserTable",
-    "LOCAL_PROFILE_ID"
+    "db"
    ]
   },
   {
@@ -5938,6 +5986,123 @@
    ]
   },
   {
+   "id": "F:src/engines/gamification/achievements.ts",
+   "type": "archivo",
+   "label": "achievements.ts",
+   "file": "src/engines/gamification/achievements.ts",
+   "layer": "engines",
+   "loc": 29,
+   "exports": [
+    "AchievementMetrics",
+    "AchievementStatus",
+    "achievementStatus",
+    "allAchievements",
+    "earnedKeys"
+   ]
+  },
+  {
+   "id": "F:src/engines/gamification/chests.ts",
+   "type": "archivo",
+   "label": "chests.ts",
+   "file": "src/engines/gamification/chests.ts",
+   "layer": "engines",
+   "loc": 25,
+   "exports": [
+    "ChestContents",
+    "chestContents",
+    "chestPreview"
+   ]
+  },
+  {
+   "id": "F:src/engines/gamification/energy.ts",
+   "type": "archivo",
+   "label": "energy.ts",
+   "file": "src/engines/gamification/energy.ts",
+   "layer": "engines",
+   "loc": 40,
+   "exports": [
+    "EnergyState",
+    "regenerate",
+    "afterAnswer",
+    "msUntilNextLife"
+   ]
+  },
+  {
+   "id": "F:src/engines/gamification/gamification.test.ts",
+   "type": "prueba",
+   "label": "gamification.test.ts",
+   "file": "src/engines/gamification/gamification.test.ts",
+   "layer": "engines",
+   "loc": 192,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/gamification/levels.ts",
+   "type": "archivo",
+   "label": "levels.ts",
+   "file": "src/engines/gamification/levels.ts",
+   "layer": "engines",
+   "loc": 40,
+   "exports": [
+    "xpToNext",
+    "xpForLevel",
+    "LevelInfo",
+    "levelFromXp"
+   ]
+  },
+  {
+   "id": "F:src/engines/gamification/quests.ts",
+   "type": "archivo",
+   "label": "quests.ts",
+   "file": "src/engines/gamification/quests.ts",
+   "layer": "engines",
+   "loc": 49,
+   "exports": [
+    "QuestPeriod",
+    "periodKey",
+    "periodRange",
+    "DeviceCapabilities",
+    "selectQuests",
+    "PeriodMetrics",
+    "questProgress"
+   ]
+  },
+  {
+   "id": "F:src/engines/gamification/rewards.ts",
+   "type": "archivo",
+   "label": "rewards.ts",
+   "file": "src/engines/gamification/rewards.ts",
+   "layer": "engines",
+   "loc": 218,
+   "exports": [
+    "RewardEntry",
+    "LessonRewardInput",
+    "repeatFactor",
+    "isPerfect",
+    "rewardsForLesson",
+    "dailyGoalLessons",
+    "rewardsForLevels",
+    "milestoneChest",
+    "rewardsForStreak"
+   ]
+  },
+  {
+   "id": "F:src/engines/gamification/types.ts",
+   "type": "archivo",
+   "label": "types.ts",
+   "file": "src/engines/gamification/types.ts",
+   "layer": "engines",
+   "loc": 74,
+   "exports": [
+    "ChestRarity",
+    "QuestMetric",
+    "AchievementMetric",
+    "QuestDef",
+    "AchievementDef",
+    "GamificationConfig"
+   ]
+  },
+  {
    "id": "F:src/engines/learning/exercises.ts",
    "type": "archivo",
    "label": "exercises.ts",
@@ -5994,11 +6159,18 @@
    "label": "streak.ts",
    "file": "src/engines/progress/streak.ts",
    "layer": "engines",
-   "loc": 39,
+   "loc": 137,
    "exports": [
     "addDays",
+    "daysBetween",
     "StreakSummary",
-    "computeStreak"
+    "computeStreak",
+    "streakStart",
+    "planProtections",
+    "DayState",
+    "CalendarDay",
+    "monthGrid",
+    "nextMilestone"
    ]
   },
   {
@@ -6044,7 +6216,7 @@
    "label": "LessonScreen.tsx",
    "file": "src/features/lesson/LessonScreen.tsx",
    "layer": "features",
-   "loc": 343,
+   "loc": 347,
    "exports": [
     "LessonScreen"
    ]
@@ -6088,11 +6260,10 @@
    "label": "InfoScreens.tsx",
    "file": "src/features/profile/InfoScreens.tsx",
    "layer": "features",
-   "loc": 98,
+   "loc": 75,
    "exports": [
     "SourcesScreen",
     "InstallScreen",
-    "StreakScreen",
     "NotFound"
    ]
   },
@@ -6113,7 +6284,7 @@
    "label": "ProfileScreen.tsx",
    "file": "src/features/profile/ProfileScreen.tsx",
    "layer": "features",
-   "loc": 59,
+   "loc": 61,
    "exports": [
     "ProfileScreen"
    ]
@@ -6124,7 +6295,7 @@
    "label": "SettingsScreen.tsx",
    "file": "src/features/profile/SettingsScreen.tsx",
    "layer": "features",
-   "loc": 155,
+   "loc": 172,
    "exports": [
     "SettingsScreen",
     "DataScreen"
@@ -6136,9 +6307,35 @@
    "label": "ResultsScreen.tsx",
    "file": "src/features/results/ResultsScreen.tsx",
    "layer": "features",
-   "loc": 90,
+   "loc": 91,
    "exports": [
     "ResultsScreen"
+   ]
+  },
+  {
+   "id": "F:src/features/rewards/RewardScreens.tsx",
+   "type": "archivo",
+   "label": "RewardScreens.tsx",
+   "file": "src/features/rewards/RewardScreens.tsx",
+   "layer": "features",
+   "loc": 435,
+   "exports": [
+    "CalendarScreen",
+    "MissionsScreen",
+    "MedalsScreen",
+    "ChestScreen",
+    "LevelScreen"
+   ]
+  },
+  {
+   "id": "F:src/features/rewards/RewardsPanel.tsx",
+   "type": "archivo",
+   "label": "RewardsPanel.tsx",
+   "file": "src/features/rewards/RewardsPanel.tsx",
+   "layer": "features",
+   "loc": 79,
+   "exports": [
+    "RewardsPanel"
    ]
   },
   {
@@ -6165,7 +6362,7 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 331,
+   "loc": 514,
    "exports": []
   },
   {
@@ -6174,7 +6371,7 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 331,
+   "loc": 514,
    "exports": []
   },
   {
@@ -6183,7 +6380,7 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 331,
+   "loc": 514,
    "exports": []
   },
   {
@@ -6192,7 +6389,7 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 331,
+   "loc": 514,
    "exports": []
   },
   {
@@ -6201,7 +6398,7 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 331,
+   "loc": 514,
    "exports": []
   },
   {
@@ -6219,7 +6416,7 @@
    "label": "backup.ts",
    "file": "src/services/backup.ts",
    "layer": "services",
-   "loc": 116,
+   "loc": 147,
    "exports": [
     "BACKUP_FORMAT",
     "APP_VERSION",
@@ -6245,15 +6442,51 @@
    ]
   },
   {
+   "id": "F:src/services/feedback.ts",
+   "type": "archivo",
+   "label": "feedback.ts",
+   "file": "src/services/feedback.ts",
+   "layer": "services",
+   "loc": 54,
+   "exports": [
+    "Cue",
+    "cue"
+   ]
+  },
+  {
+   "id": "F:src/services/gamification.test.ts",
+   "type": "prueba",
+   "label": "gamification.test.ts",
+   "file": "src/services/gamification.test.ts",
+   "layer": "services",
+   "loc": 158,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/gamification.ts",
+   "type": "archivo",
+   "label": "gamification.ts",
+   "file": "src/services/gamification.ts",
+   "layer": "services",
+   "loc": 431,
+   "exports": [
+    "REWARD_TABLES",
+    "withRewardsLock",
+    "applyRewards",
+    "achievementMetrics",
+    "grantLessonRewards",
+    "reconcile",
+    "openChest"
+   ]
+  },
+  {
    "id": "F:src/services/lessonSession.test.ts",
    "type": "prueba",
    "label": "lessonSession.test.ts",
    "file": "src/services/lessonSession.test.ts",
    "layer": "services",
-   "loc": 161,
-   "exports": [
-    "correctAnswer"
-   ]
+   "loc": 102,
+   "exports": []
   },
   {
    "id": "F:src/services/lessonSession.ts",
@@ -6261,7 +6494,7 @@
    "label": "lessonSession.ts",
    "file": "src/services/lessonSession.ts",
    "layer": "services",
-   "loc": 266,
+   "loc": 283,
    "exports": [
     "startOrResume",
     "currentExercise",
@@ -6269,6 +6502,7 @@
     "submitAnswer",
     "LessonSummary",
     "summarize",
+    "CompletionResult",
     "completeLesson"
    ]
   },
@@ -6307,6 +6541,33 @@
    ]
   },
   {
+   "id": "F:src/services/testHelpers.ts",
+   "type": "archivo",
+   "label": "testHelpers.ts",
+   "file": "src/services/testHelpers.ts",
+   "layer": "services",
+   "loc": 79,
+   "exports": [
+    "correctAnswer",
+    "wrongAnswer",
+    "playLesson"
+   ]
+  },
+  {
+   "id": "F:src/services/wallet.ts",
+   "type": "archivo",
+   "label": "wallet.ts",
+   "file": "src/services/wallet.ts",
+   "layer": "services",
+   "loc": 34,
+   "exports": [
+    "totalXp",
+    "coinBalance",
+    "protectorStock",
+    "streakInputs"
+   ]
+  },
+  {
    "id": "F:src/styles/base.css",
    "type": "archivo",
    "label": "base.css",
@@ -6321,7 +6582,7 @@
    "label": "components.css",
    "file": "src/styles/components.css",
    "layer": "styles",
-   "loc": 788,
+   "loc": 988,
    "exports": []
   },
   {
@@ -18037,6 +18298,13 @@
    "evidence": "curated.ISSUES"
   },
   {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/helpers.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -18081,6 +18349,13 @@
   {
    "source": "F:src/app/data.ts",
    "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "M-quests",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18151,6 +18426,13 @@
   {
    "source": "F:src/config/flags.ts",
    "target": "M-config",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/config/gamification.ts",
+   "target": "M-xp",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18256,6 +18538,62 @@
   {
    "source": "F:src/engines/clock.ts",
    "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/achievements.ts",
+   "target": "M-achievements",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/chests.ts",
+   "target": "M-chests",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/energy.ts",
+   "target": "M-energy",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/levels.ts",
+   "target": "M-levels",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/quests.ts",
+   "target": "M-quests",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/rewards.ts",
+   "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/gamification/types.ts",
+   "target": "M-xp",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18380,6 +18718,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "M-quests",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/i18n/index.ts",
    "target": "M-i18n",
    "rel": "pertenece a",
@@ -18443,6 +18795,27 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/feedback.ts",
+   "target": "M-audio",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/lessonSession.test.ts",
    "target": "M-progress",
    "rel": "pertenece a",
@@ -18466,6 +18839,20 @@
   {
    "source": "F:src/services/questions.ts",
    "target": "M-assessment",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/testHelpers.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/wallet.ts",
+   "target": "M-coins",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -18504,6 +18891,13 @@
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/gamification.spec.ts"
   },
   {
    "source": "F:e2e/offline.spec.ts",
@@ -18619,10 +19013,24 @@
   },
   {
    "source": "F:src/app/App.tsx",
+   "target": "F:src/features/rewards/RewardScreens.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
    "target": "F:src/i18n/index.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/data.ts",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/data.ts"
   },
   {
    "source": "F:src/app/data.ts",
@@ -18654,6 +19062,13 @@
   },
   {
    "source": "F:src/app/data.ts",
+   "target": "F:src/engines/gamification/levels.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/data.ts"
+  },
+  {
+   "source": "F:src/app/data.ts",
    "target": "F:src/engines/learning/path.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -18679,6 +19094,69 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/data.ts"
+  },
+  {
+   "source": "F:src/app/data.ts",
+   "target": "F:src/services/wallet.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/data.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/engines/gamification/achievements.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/engines/gamification/quests.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/services/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
+  },
+  {
+   "source": "F:src/app/gamification.ts",
+   "target": "F:src/services/wallet.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/gamification.ts"
   },
   {
    "source": "F:src/components/AppShell.tsx",
@@ -18718,6 +19196,13 @@
   {
    "source": "F:src/components/AppShell.tsx",
    "target": "F:src/components/Notices.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/components/AppShell.tsx"
+  },
+  {
+   "source": "F:src/components/AppShell.tsx",
+   "target": "F:src/services/gamification.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/components/AppShell.tsx"
@@ -18791,6 +19276,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/components/Sheet.tsx"
+  },
+  {
+   "source": "F:src/config/gamification.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/config/gamification.ts"
   },
   {
    "source": "F:src/content/content.test.ts",
@@ -18885,6 +19377,13 @@
   },
   {
    "source": "F:src/database/db.ts",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/database/db.ts"
+  },
+  {
+   "source": "F:src/database/db.ts",
    "target": "F:src/content/schema.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -18893,6 +19392,13 @@
   {
    "source": "F:src/database/db.ts",
    "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/database/db.ts"
+  },
+  {
+   "source": "F:src/database/db.ts",
+   "target": "F:src/engines/gamification/rewards.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/database/db.ts"
@@ -18931,6 +19437,146 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/engines/assessment/evaluate.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/achievements.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/achievements.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/chests.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/chests.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/chests.ts",
+   "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/chests.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/energy.ts",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/energy.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/energy.ts",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/energy.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/energy.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/energy.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/config/gamification.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/gamification/achievements.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/gamification/chests.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/gamification/energy.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/gamification/levels.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/gamification/quests.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/gamification/rewards.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/gamification.test.ts",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/gamification.test.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/levels.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/levels.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/quests.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/quests.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/quests.ts",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/quests.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/quests.ts",
+   "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/quests.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/rewards.ts",
+   "target": "F:src/engines/gamification/levels.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/rewards.ts"
+  },
+  {
+   "source": "F:src/engines/gamification/rewards.ts",
+   "target": "F:src/engines/gamification/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/gamification/rewards.ts"
   },
   {
    "source": "F:src/engines/learning/exercises.ts",
@@ -19046,6 +19692,13 @@
   },
   {
    "source": "F:src/features/lesson/LessonScreen.tsx",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/LessonScreen.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/LessonScreen.tsx",
    "target": "F:src/engines/assessment/types.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -19068,6 +19721,13 @@
   {
    "source": "F:src/features/lesson/LessonScreen.tsx",
    "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/LessonScreen.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/LessonScreen.tsx",
+   "target": "F:src/services/feedback.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/lesson/LessonScreen.tsx"
@@ -19242,13 +19902,6 @@
   },
   {
    "source": "F:src/features/profile/InfoScreens.tsx",
-   "target": "F:src/app/data.ts",
-   "rel": "importa",
-   "origin": "explícito",
-   "evidence": "src/features/profile/InfoScreens.tsx"
-  },
-  {
-   "source": "F:src/features/profile/InfoScreens.tsx",
    "target": "F:src/app/pwa.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -19264,13 +19917,6 @@
   {
    "source": "F:src/features/profile/InfoScreens.tsx",
    "target": "F:src/content/index.ts",
-   "rel": "importa",
-   "origin": "explícito",
-   "evidence": "src/features/profile/InfoScreens.tsx"
-  },
-  {
-   "source": "F:src/features/profile/InfoScreens.tsx",
-   "target": "F:src/features/coming/ComingSoon.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/profile/InfoScreens.tsx"
@@ -19389,10 +20035,136 @@
   },
   {
    "source": "F:src/features/results/ResultsScreen.tsx",
+   "target": "F:src/features/rewards/RewardsPanel.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/results/ResultsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/results/ResultsScreen.tsx",
    "target": "F:src/services/lessonSession.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/results/ResultsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/app/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/components/Icons.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/components/Sheet.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/engines/gamification/chests.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/engines/gamification/levels.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/services/feedback.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "F:src/services/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/app/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/components/Eagle.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/components/Sheet.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/engines/gamification/levels.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "F:src/services/feedback.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
   },
   {
    "source": "F:src/i18n/index.ts",
@@ -19507,6 +20279,146 @@
    "evidence": "src/services/clock.ts"
   },
   {
+   "source": "F:src/services/feedback.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/feedback.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/services/gamification.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/services/lessonSession.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.test.ts",
+   "target": "F:src/services/testHelpers.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.test.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/gamification/achievements.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/gamification/chests.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/gamification/levels.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/gamification/quests.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/gamification/rewards.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "F:src/services/wallet.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/gamification.ts"
+  },
+  {
    "source": "F:src/services/lessonSession.test.ts",
    "target": "F:src/content/index.ts",
    "rel": "prueba",
@@ -19529,13 +20441,6 @@
   },
   {
    "source": "F:src/services/lessonSession.test.ts",
-   "target": "F:src/engines/learning/exercises.ts",
-   "rel": "prueba",
-   "origin": "explícito",
-   "evidence": "src/services/lessonSession.test.ts"
-  },
-  {
-   "source": "F:src/services/lessonSession.test.ts",
    "target": "F:src/services/backup.ts",
    "rel": "prueba",
    "origin": "explícito",
@@ -19550,7 +20455,7 @@
   },
   {
    "source": "F:src/services/lessonSession.test.ts",
-   "target": "F:src/services/questions.ts",
+   "target": "F:src/services/testHelpers.ts",
    "rel": "prueba",
    "origin": "explícito",
    "evidence": "src/services/lessonSession.test.ts"
@@ -19599,6 +20504,13 @@
   },
   {
    "source": "F:src/services/lessonSession.ts",
+   "target": "F:src/engines/gamification/rewards.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/lessonSession.ts"
+  },
+  {
+   "source": "F:src/services/lessonSession.ts",
    "target": "F:src/engines/learning/exercises.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -19621,6 +20533,13 @@
   {
    "source": "F:src/services/lessonSession.ts",
    "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/lessonSession.ts"
+  },
+  {
+   "source": "F:src/services/lessonSession.ts",
+   "target": "F:src/services/gamification.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/lessonSession.ts"
@@ -19694,6 +20613,48 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/questions.ts"
+  },
+  {
+   "source": "F:src/services/testHelpers.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/testHelpers.ts"
+  },
+  {
+   "source": "F:src/services/testHelpers.ts",
+   "target": "F:src/engines/learning/exercises.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/testHelpers.ts"
+  },
+  {
+   "source": "F:src/services/testHelpers.ts",
+   "target": "F:src/services/lessonSession.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/testHelpers.ts"
+  },
+  {
+   "source": "F:src/services/testHelpers.ts",
+   "target": "F:src/services/questions.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/testHelpers.ts"
+  },
+  {
+   "source": "F:src/services/wallet.ts",
+   "target": "F:src/config/gamification.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/wallet.ts"
+  },
+  {
+   "source": "F:src/services/wallet.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/wallet.ts"
   },
   {
    "source": "F:index.html",
@@ -19837,20 +20798,6 @@
   },
   {
    "source": "F:src/features/profile/InfoScreens.tsx",
-   "target": "SC33",
-   "rel": "implementa pantalla",
-   "origin": "explícito",
-   "evidence": "src/features/profile/InfoScreens.tsx"
-  },
-  {
-   "source": "F:src/features/profile/InfoScreens.tsx",
-   "target": "SC34",
-   "rel": "implementa pantalla",
-   "origin": "explícito",
-   "evidence": "src/features/profile/InfoScreens.tsx"
-  },
-  {
-   "source": "F:src/features/profile/InfoScreens.tsx",
    "target": "SC46",
    "rel": "implementa pantalla",
    "origin": "explícito",
@@ -19862,6 +20809,62 @@
    "rel": "implementa pantalla",
    "origin": "explícito",
    "evidence": "src/features/profile/InfoScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "SC20",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "SC21",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "SC26",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "SC27",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "SC33",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "SC34",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardScreens.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "SC19",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
+  },
+  {
+   "source": "F:src/features/rewards/RewardsPanel.tsx",
+   "target": "SC20",
+   "rel": "implementa pantalla",
+   "origin": "explícito",
+   "evidence": "src/features/rewards/RewardsPanel.tsx"
   },
   {
    "source": "F:src/components/Notices.tsx",
@@ -19897,6 +20900,41 @@
    "rel": "verifica",
    "origin": "explícito",
    "evidence": "e2e/offline.spec.ts"
+  },
+  {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "V02",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/gamification.spec.ts"
+  },
+  {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "V03",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/gamification.spec.ts"
+  },
+  {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "V04",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/gamification.spec.ts"
+  },
+  {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "V05",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/gamification.spec.ts"
+  },
+  {
+   "source": "F:e2e/gamification.spec.ts",
+   "target": "V09",
+   "rel": "verifica",
+   "origin": "explícito",
+   "evidence": "e2e/gamification.spec.ts"
   },
   {
    "source": "F:src/content/questions.demo.json",
@@ -20317,6 +21355,202 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/config/gamification.ts",
+   "target": "S29-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/database/db.ts",
+   "target": "S29-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/gamification/rewards.ts",
+   "target": "S29-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/gamification/levels.ts",
+   "target": "S30-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "S30-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/learning/path.ts",
+   "target": "S30-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "S31-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/progress/streak.ts",
+   "target": "S31-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/progress/streak.ts",
+   "target": "S31-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/i18n/locales/es.json",
+   "target": "S31-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "S31-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/gamification/energy.ts",
+   "target": "S32-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/gamification/energy.ts",
+   "target": "S32-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/config/flags.ts",
+   "target": "S32-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/services/wallet.ts",
+   "target": "S33-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "S33-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/gamification/chests.ts",
+   "target": "S33-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "S34-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "S34-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/gamification/chests.ts",
+   "target": "S34-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/config/gamification.ts",
+   "target": "S35-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/gamification/quests.ts",
+   "target": "S35-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/gamification/quests.ts",
+   "target": "S35-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/config/gamification.ts",
+   "target": "S36-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/gamification.ts",
+   "target": "S36-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/rewards/RewardScreens.tsx",
+   "target": "S36-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/config/flags.ts",
+   "target": "S47-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/services/feedback.ts",
+   "target": "S50-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   }
  ]
 }
