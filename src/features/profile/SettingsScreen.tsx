@@ -1,0 +1,154 @@
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { savePreferences, requestPersistence } from '../../services/profile.ts';
+import { backupFileName, deleteAllData, exportBackup, importBackup } from '../../services/backup.ts';
+import { useLocale, usePreferences } from '../../app/data.ts';
+import { LanguageList } from '../../components/LanguageSwitcher.tsx';
+import { Sheet } from '../../components/Sheet.tsx';
+import type { Preferences } from '../../database/db.ts';
+
+function Radio<T extends string>({
+  legend,
+  name,
+  value,
+  options,
+  onChange,
+}: {
+  legend: string;
+  name: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (v: T) => void;
+}) {
+  return (
+    <fieldset className="field">
+      <legend>{legend}</legend>
+      <div className="choice-grid">
+        {options.map((o) => (
+          <label key={o.value} className="choice">
+            <input type="radio" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+export function SettingsScreen() {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const prefs = usePreferences();
+  const set = (patch: Partial<Omit<Preferences, 'profileId'>>) => void savePreferences(patch, locale);
+  return (
+    <div className="stack">
+      <h1>{t('settings.title')}</h1>
+      <section className="stack" aria-labelledby="lang-h">
+        <h2 id="lang-h">{t('profile.language')}</h2>
+        <LanguageList />
+      </section>
+      <section className="stack" aria-labelledby="look-h">
+        <h2 id="look-h">{t('settings.appearance')}</h2>
+        <Radio
+          legend={t('settings.theme')}
+          name="theme"
+          value={prefs?.theme ?? 'system'}
+          options={(['system', 'light', 'dark'] as const).map((v) => ({ value: v, label: t(`settings.themes.${v}`) }))}
+          onChange={(theme) => set({ theme })}
+        />
+        <Radio
+          legend={t('settings.textSize')}
+          name="text"
+          value={prefs?.textSize ?? 'normal'}
+          options={(['normal', 'large', 'xlarge'] as const).map((v) => ({
+            value: v,
+            label: t(`settings.textSizes.${v}`),
+          }))}
+          onChange={(textSize) => set({ textSize })}
+        />
+        <Radio
+          legend={t('settings.motion')}
+          name="motion"
+          value={prefs?.motion ?? 'system'}
+          options={(['system', 'reduced'] as const).map((v) => ({ value: v, label: t(`settings.motionOptions.${v}`) }))}
+          onChange={(motion) => set({ motion })}
+        />
+      </section>
+    </div>
+  );
+}
+
+/** Gestión de datos (S51, S53): exportar, importar con validación y borrar con confirmación. */
+export function DataScreen() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState('');
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  const [confirm, setConfirm] = useState(false);
+  useEffect(() => {
+    void requestPersistence().then(setPersisted);
+  }, []);
+  const doExport = async () => {
+    const backup = await exportBackup();
+    const blob = new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = backupFileName(backup.exportedAt);
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  const doImport = async (file: File) => {
+    const res = await importBackup(await file.text());
+    setStatus(res.ok ? t('settings.importOk') : t('settings.importFail'));
+  };
+  return (
+    <div className="stack">
+      <h1>{t('settings.dataTitle')}</h1>
+      <p>{t('settings.dataBody')}</p>
+      {persisted !== null && <p className="note">{persisted ? t('settings.persisted') : t('settings.notPersisted')}</p>}
+      <button type="button" className="btn btn--primary btn--block" onClick={() => void doExport()}>
+        {t('settings.export')}
+      </button>
+      <button type="button" className="btn btn--block" onClick={() => fileRef.current?.click()}>
+        {t('settings.import')}
+      </button>
+      <input
+        ref={fileRef}
+        type="file"
+        accept="application/json,.json"
+        hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f) void doImport(f);
+          e.target.value = '';
+        }}
+      />
+      <button type="button" className="btn btn--bad btn--block" onClick={() => setConfirm(true)}>
+        {t('settings.delete')}
+      </button>
+      <p role="status" className="note">
+        {status}
+      </p>
+      {confirm && (
+        <Sheet title={t('settings.delete')} onClose={() => setConfirm(false)}>
+          <p>{t('settings.deleteConfirm')}</p>
+          <button
+            type="button"
+            className="btn btn--bad btn--block"
+            onClick={() => {
+              void deleteAllData().then(() => navigate('/welcome', { replace: true }));
+            }}
+          >
+            {t('settings.delete')}
+          </button>
+          <button type="button" className="btn btn--block" onClick={() => setConfirm(false)}>
+            {t('app.cancel')}
+          </button>
+        </Sheet>
+      )}
+    </div>
+  );
+}

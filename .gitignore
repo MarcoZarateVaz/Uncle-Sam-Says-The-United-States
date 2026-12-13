@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+node_modules/
+.hallmark/
+dist/
+dev-dist/
+playwright-report/
+test-results/
+*.tsbuildinfo

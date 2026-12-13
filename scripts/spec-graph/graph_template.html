@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncle Sam Says · grafo de la especificación</title>
+<style>
+:root {
+  --paper: #f7f4ea; --panel: #fffdf6; --ink: #0a3161; --muted: #4f5b70; --rule: #ddd6c2;
+  --focus: #1f5fbf; --hi: #d9ae4e;
+  --c-apartado: #0a3161; --c-documento: #6b4f2a; --c-requisito: #9aa5b8; --c-pantalla: #2f8f5b;
+  --c-navegacion: #d9ae4e; --c-modulo: #7a4fb3; --c-fase: #b31942; --c-entidad: #4f8fbf;
+  --c-archivo: #3d6b4f; --c-prueba: #c0567a;
+  --c-recorrido: #e07a1f; --c-incidencia: #d11f3c; --c-evento: #1a9c9c; --c-fusion: #8a6d1f;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+}
+html, body { margin: 0; height: 100%; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 15px; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: 100vh; }
+header { position: absolute; left: 12px; top: 10px; right: 372px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; }
+header > * { pointer-events: auto; }
+h1 { font-size: 17px; margin: 0 12px 0 0; }
+input, button, label.chip { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 6px 10px; }
+button, label.chip { cursor: pointer; }
+input:focus-visible, button:focus-visible, label.chip:focus-within, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+label.chip { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+aside { border-left: 1px solid var(--rule); background: var(--panel); overflow-y: auto; padding: 14px 16px; }
+aside h2 { font-size: 16px; margin: 4px 0 8px; }
+aside p, aside li { line-height: 1.45; }
+aside ul { padding-left: 18px; margin: 4px 0 12px; }
+.meta { color: var(--muted); font-size: 13px; }
+.rel { font-weight: 600; margin-top: 10px; font-size: 13px; }
+a { color: var(--focus); }
+.ok { color: #1d7a45; } .bad { color: #b31942; }
+@media (max-width: 800px) { .app { grid-template-columns: 1fr; grid-template-rows: 60vh 40vh; } header { right: 12px; } aside { border-left: 0; border-top: 1px solid var(--rule); } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <div style="position:relative">
+    <header>
+      <h1>Uncle Sam Says v0.1 · grafo</h1>
+      <input id="q" type="search" placeholder="Buscar (S18, tienda, racha…)" aria-label="Buscar nodo">
+      <button id="p1" type="button">Lección → Inventario</button>
+      <button id="p2" type="button">Día de estudio → Calendario</button>
+      <button id="reset" type="button">Restablecer</button>
+      <div id="filters" role="group" aria-label="Tipos visibles" style="display:flex;flex-wrap:wrap;gap:6px;width:100%"></div>
+    </header>
+    <canvas id="c" aria-label="Grafo de la especificación; usa la búsqueda y el panel lateral para navegar con teclado"></canvas>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+</div>
+<noscript><p>Este visor necesita JavaScript. Los mismos datos están en graph.json y GRAPH_REPORT.md.</p></noscript>
+<script>
+const G = /*__GRAPH__*/null;
+const css = getComputedStyle(document.documentElement);
+const typeKey = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s.*$/, '').toLowerCase();
+const colorOf = t => (css.getPropertyValue('--c-' + typeKey(t)).trim() || '#888');
+const hiddenDefault = new Set(['requisito', 'entidad']);
+const visible = new Set([...new Set(G.nodes.map(n => n.type))].filter(t => !hiddenDefault.has(t)));
+const byId = new Map(G.nodes.map(n => [n.id, n]));
+const nbr = new Map(G.nodes.map(n => [n.id, []]));
+G.links.forEach(l => { nbr.get(l.source).push([l, l.target, '→']); nbr.get(l.target).push([l, l.source, '←']); });
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let W, H, dpr = window.devicePixelRatio || 1, view = { x: 0, y: 0, k: 1 }, selected = null, highlight = new Set(), hiPath = [];
+function resize() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; draw(); }
+// Disposición inicial por tipo en anillos, luego fuerza
+const ring = { 'apartado': 0, 'documento': 1, 'fase': 1, 'módulo': 2, 'pantalla': 2, 'navegación': 1, 'recorrido': 1, 'incidencia': 2, 'evento': 2, 'fusión v16': 2, 'requisito': 3, 'entidad': 3, 'archivo': 4, 'prueba': 4 };
+G.nodes.forEach((n, i) => { const r = 150 + 170 * (ring[n.type] ?? 2), a = i * 2.399; n.x = r * Math.cos(a); n.y = r * Math.sin(a); n.vx = 0; n.vy = 0; n.deg = nbr.get(n.id).length; });
+function active(n) { return visible.has(n.type); }
+let alpha = 1;
+function tick() {
+  const ns = G.nodes.filter(active);
+  for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+    const a = ns[i], b = ns[j]; let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 0.01;
+    if (d2 > 90000) continue; const f = 900 / d2 * alpha; a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f;
+  }
+  G.links.forEach(l => { const a = byId.get(l.source), b = byId.get(l.target); if (!active(a) || !active(b)) return;
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 70) / d * 0.03 * alpha / Math.max(1, Math.sqrt(Math.min(a.deg, b.deg)));
+    a.vx += dx * f; a.vy += dy * f; b.vx -= dx * f; b.vy -= dy * f; });
+  ns.forEach(n => { n.vx -= n.x * 0.002 * alpha; n.vy -= n.y * 0.002 * alpha;
+    const v = Math.hypot(n.vx, n.vy); if (v > 30) { n.vx *= 30 / v; n.vy *= 30 / v; }
+    n.x += n.vx; n.y += n.vy; n.vx *= 0.6; n.vy *= 0.6; });
+  alpha *= 0.985;
+}
+function radius(n) { return n.type === 'apartado' ? 7 + Math.min(10, n.deg / 4) : n.type === 'requisito' || n.type === 'entidad' ? 3 : 5 + Math.min(6, n.deg / 5); }
+function toScreen(n) { return [(n.x * view.k + view.x) + W / 2, (n.y * view.k + view.y) + H / 2]; }
+function draw() {
+  if (!W) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const pathSet = new Set(hiPath.slice(0, -1).map((x, i) => x + '>' + hiPath[i + 1]));
+  G.links.forEach(l => { const a = byId.get(l.source), b = byId.get(l.target); if (!active(a) || !active(b)) return;
+    const onPath = pathSet.has(l.source + '>' + l.target), lit = highlight.size && (highlight.has(l.source) && highlight.has(l.target));
+    ctx.strokeStyle = onPath ? colorOf('fase') : lit ? 'rgba(10,49,97,.55)' : highlight.size ? 'rgba(10,49,97,.04)' : l.origin === 'inferido' ? 'rgba(10,49,97,.10)' : 'rgba(10,49,97,.18)';
+    ctx.lineWidth = onPath ? 3 : 1; ctx.setLineDash(l.origin === 'inferido' && !onPath ? [3, 3] : []);
+    const [x1, y1] = toScreen(a), [x2, y2] = toScreen(b); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); });
+  ctx.setLineDash([]);
+  G.nodes.forEach(n => { if (!active(n)) return; const [x, y] = toScreen(n), r = radius(n) * Math.max(0.6, Math.min(1.6, view.k));
+    const dim = highlight.size && !highlight.has(n.id); ctx.globalAlpha = dim ? 0.15 : 1;
+    ctx.fillStyle = colorOf(n.type); ctx.beginPath();
+    if (n.type === 'incidencia') { ctx.moveTo(x, y - r - 2); ctx.lineTo(x + r + 2, y + r); ctx.lineTo(x - r - 2, y + r); ctx.closePath(); }
+    else if (n.type === 'módulo' || n.type === 'fase') ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, r, 0, 7);
+    ctx.fill(); if (n === selected) { ctx.lineWidth = 3; ctx.strokeStyle = colorOf('navegación'); ctx.stroke(); }
+    if ((n.type === 'apartado' || n.type === 'navegación' || n.type === 'fase' || (view.k > 1.3 && n.type !== 'requisito') || highlight.has(n.id)) && !dim) {
+      ctx.fillStyle = css.getPropertyValue('--ink'); ctx.font = '11px ' + css.getPropertyValue('--font'); ctx.fillText(n.type === 'apartado' ? n.id : n.label.slice(0, 34), x + r + 3, y + 4); }
+    ctx.globalAlpha = 1; });
+}
+function loop() { if (alpha > 0.02) { tick(); draw(); } requestAnimationFrame(loop); }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function src(n) { return n.file ? `<a href="../${esc(n.file)}${n.anchor ? '#' + esc(n.anchor) : ''}">${esc(n.file)}${n.anchor ? '#' + esc(n.anchor) : ''}</a>` : ''; }
+function select(n) {
+  selected = n; highlight = new Set([n.id, ...nbr.get(n.id).map(x => x[1])]); hiPath = [];
+  const groups = {}; nbr.get(n.id).forEach(([l, o, dir]) => { const k = `${dir} ${l.rel} (${l.origin})`; (groups[k] ||= []).push(o); });
+  let h = `<h2>${esc(n.label)}</h2><p class="meta">${esc(n.type)}${n.phase ? ' · ' + esc(n.phase) : ''}${n.module ? ' · módulo ' + esc(n.module) : ''} ${src(n)}</p>`;
+  if (n.text) h += `<p>${esc(n.text)}</p>`; if (n.proposal) h += `<p><strong>Propuesta:</strong> ${esc(n.proposal)}</p>`;
+  if (n.check) h += `<p><strong>Comprobación:</strong> ${esc(n.check)}</p><p><strong>Límite:</strong> ${esc(n.limit)}</p>`;
+  if (n.detail) h += `<p>${esc(n.detail)}</p>`;
+  Object.entries(groups).sort().forEach(([k, os]) => { h += `<div class="rel">${esc(k)} · ${os.length}</div><ul>` + os.slice(0, 60).map(o => `<li><a href="#" data-id="${esc(o)}">${esc(byId.get(o).label)}</a>${byId.get(o).type === 'requisito' ? ' — ' + esc(byId.get(o).text) : ''}</li>`).join('') + '</ul>'; });
+  side.innerHTML = h; draw();
+}
+function overview() {
+  const m = G.meta, cov = m.coverage, ok = cov.missing_in_graph.length === 0 && cov.extra.length === 0;
+  side.innerHTML = `<h2>Resumen</h2><p>${m.counts.nodes} nodos · ${m.counts.links} relaciones · ${m.counts.requirements} requisitos derivados.</p>
+  <p class="${ok ? 'ok' : 'bad'}">Cobertura: ${cov.graph.length}/57 apartados ${ok ? '(coincide con el índice)' : '· faltan ' + cov.missing_in_graph.join(', ')}</p>
+  <p class="${m.integrity.ok ? 'ok' : 'bad'}">Huella SHA-256 ${m.integrity.ok ? 'verificada' : 'distinta'} · ${m.integrity.chars} caracteres.</p>
+  ${m.code ? `<p class="${m.code.cycles.length || m.code.layer_violations.length ? 'bad' : 'ok'}">Código: ${m.code.files} archivos (${m.code.tests} de pruebas), ${m.code.imports} importaciones, ${m.code.implements} enlaces a requisitos · ${m.code.cycles.length} ciclos · ${m.code.layer_violations.length} saltos de capa.</p>` : ''}
+  <p class="meta">Líneas continuas: relación explícita o derivada. Discontinuas: inferida por el análisis. Triángulos: incidencias. Cuadrados: módulos y fases. Requisitos y entidades se ocultan por defecto.</p>
+  <div class="rel">Incidencias</div><ul>${G.nodes.filter(n => n.type === 'incidencia').map(n => `<li><a href="#" data-id="${n.id}">${esc(n.label)}</a> — ${esc(n.text)}</li>`).join('')}</ul>`;
+}
+const side = document.getElementById('side');
+side.addEventListener('click', e => { const id = e.target.dataset?.id; if (id) { e.preventDefault(); const n = byId.get(id); visible.add(n.type); buildFilters(); select(n); center(n); } });
+function center(n) { view.x = -n.x * view.k; view.y = -n.y * view.k; draw(); }
+function buildFilters() { const f = document.getElementById('filters'); f.innerHTML = '';
+  [...new Set(G.nodes.map(n => n.type))].forEach(t => { const c = G.nodes.filter(n => n.type === t).length;
+    const l = document.createElement('label'); l.className = 'chip'; l.innerHTML = `<input type="checkbox" ${visible.has(t) ? 'checked' : ''}><span class="sw" style="background:${colorOf(t)}"></span>${esc(t)} (${c})`;
+    l.querySelector('input').onchange = e => { e.target.checked ? visible.add(t) : visible.delete(t); alpha = Math.max(alpha, 0.3); draw(); }; f.appendChild(l); }); }
+function pathBtn(i) { const p = G.meta.paths[i]; if (!p.path) return; p.path.forEach(id => visible.add(byId.get(id).type)); buildFilters();
+  hiPath = p.path; highlight = new Set(p.path); selected = null;
+  side.innerHTML = `<h2>${esc(p.label)}</h2><ol>${p.path.map(id => `<li><a href="#" data-id="${id}">${esc(byId.get(id).label)}</a></li>`).join('')}</ol>`; draw(); }
+document.getElementById('p1').onclick = () => pathBtn(0); document.getElementById('p2').onclick = () => pathBtn(1);
+document.getElementById('reset').onclick = () => { selected = null; highlight = new Set(); hiPath = []; view = { x: 0, y: 0, k: 1 }; overview(); draw(); };
+document.getElementById('q').addEventListener('keydown', e => { if (e.key !== 'Enter') return; const q = e.target.value.trim().toLowerCase(); if (!q) return;
+  const n = G.nodes.find(n => n.id.toLowerCase() === q) || G.nodes.find(n => (n.label + ' ' + (n.text || '')).toLowerCase().includes(q));
+  if (n) { visible.add(n.type); buildFilters(); select(n); center(n); } });
+let drag = null;
+cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const hit = G.nodes.filter(active).find(n => { const [x, y] = toScreen(n); return (x - mx) ** 2 + (y - my) ** 2 < (radius(n) + 4) ** 2; });
+  if (hit) { select(hit); } drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; });
+window.addEventListener('pointermove', e => { if (!drag) return; view.x = drag.vx + e.clientX - drag.x; view.y = drag.vy + e.clientY - drag.y; draw(); });
+window.addEventListener('pointerup', () => drag = null);
+cv.addEventListener('wheel', e => { e.preventDefault(); const k = Math.exp(-e.deltaY * 0.0015); view.k *= k; view.x *= k; view.y *= k; draw(); }, { passive: false });
+window.addEventListener('resize', resize);
+buildFilters(); overview();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { for (let i = 0; i < 300; i++) tick(); alpha = 0; }
+else { for (let i = 0; i < 120; i++) tick(); }
+resize(); view.k = 0.55; draw(); loop();
+</script>
+</body>
+</html>

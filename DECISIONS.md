@@ -1,0 +1,102 @@
+# DECISIONS · Registro de decisiones (ADR)
+
+Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.md#s57). Cada decisión indica estado, contexto, alternativas y si es reversible. «Propuesta» = adoptada como opción razonable y reversible a la espera de que el propietario la confirme; «Pendiente del propietario» = no se decide sin él.
+
+| ADR | Título | Estado | Reversible |
+| --- | --- | --- | --- |
+| 001 | Primera sesión solo documental | Aceptada (instrucción del propietario) | Sí |
+| 002 | Repositorio de entrega y paquete original intacto | Propuesta | Sí |
+| 003 | Grafo con herramienta propia compatible con Graphify | Propuesta | Sí |
+| 004 | Arquitectura por capas con motores puros | Propuesta | Costosa tras F1 |
+| 005 | BrowserRouter con `404.html` en GitHub Pages | Propuesta | Sí |
+| 006 | Rive como único runtime de personajes | Propuesta | Sí |
+| 007 | Ledger de solo-añadir con idempotencia | Propuesta | Costosa tras F2 |
+| 008 | Colores semánticos separados de la marca | Propuesta | Sí |
+| 009 | Nunito + Noto Sans SC | Propuesta, verificar glifos | Sí |
+| 010 | XP de misiones excluido de misiones de XP | Propuesta | Sí |
+| 011 | Confirmación verificable de reportes | Propuesta | Sí |
+| 012 | FSRS para repetición espaciada | Propuesta | Sí (por adaptador) |
+| 013 | Día local con `localDate` + zona horaria | Propuesta | Costosa tras F2 |
+| 014 | Dirección visual «cartulina cívica» (Hallmark, tema Hum adaptado) | Propuesta | Sí |
+| 015 | Nombres de águila, moneda y rangos | Pendiente del propietario | — |
+| 016 | Uso del repositorio de v16 | Pendiente del propietario | — |
+
+## ADR-001 · Primera sesión solo documental
+
+**Contexto.** [S57](docs/14-ROADMAP.md#s57) pide empezar a implementar tras documentar; START_PROMPT.md, CLAUDE.md y el mensaje del propietario limitan esta sesión a análisis, grafo y diseño (incidencia C01). **Decisión.** Prevalece el propietario: no se escribe código de la PWA hasta su autorización expresa. **Consecuencia.** La «Fase 0» queda cerrada en documentación; F1 empieza con la autorización.
+
+## ADR-002 · Repositorio de entrega y paquete original intacto
+
+**Contexto.** El repositorio `Uncle-Sam-Says-The-United-States` estaba vacío; el paquete llegó como `Uncle-Sam-Says-v0.1.zip` en la carpeta de Drive. **Decisión.** El primer commit importa el paquete sin cambios; los entregables nuevos van en la raíz junto a él y en `graphify-out/` y `scripts/spec-graph/`. Ningún archivo de `docs/` se edita (la huella SHA-256 se comprueba en cada regeneración del grafo). **Alternativas.** Guardar entregables en `planning/` (descartado: CLAUDE.md los nombra en la raíz).
+
+## ADR-003 · Grafo con herramienta propia compatible con Graphify
+
+**Contexto.** El encargo pide `/graphify docs --mode deep`. En esta sesión no hay una skill `graphify` instalada; sí hay un conector Graphify, pero indexa repositorios de código y en el plan gratuito solo lee el README de la documentación, así que no puede analizar los 15 documentos. **Decisión.** `scripts/spec-graph/build_graph.py` (Python estándar, sin dependencias) produce las mismas salidas que pide START_PROMPT: `graphify-out/graph.json`, `graph.html` y `GRAPH_REPORT.md`, distinguiendo relaciones explícitas, derivadas e inferidas. **Reversible.** Cuando la skill esté disponible, se ejecuta `/graphify docs --mode deep` y se contrasta con este grafo; cuando exista código, el conector Graphify indexa el repositorio.
+
+## ADR-004 · Arquitectura por capas con motores puros
+
+**Decisión.** UI → casos de uso → motores TypeScript puros → puertos/adaptadores ([ARCHITECTURE.md](ARCHITECTURE.md)). Los motores reciben reloj y azar inyectados. **Por qué.** Hace comprobables las reglas académicas y económicas sin navegador, cumple S05 (lógica separada de componentes) y permite reutilizar el motor en otros cursos o apps nativas (S56). **Alternativa.** Lógica en hooks de React (descartada: acopla y dificulta pruebas).
+
+## ADR-005 · BrowserRouter con `404.html` en GitHub Pages
+
+**Decisión.** Rutas limpias (`/uncle-sam-says/store`) con `basename`; el build copia `index.html` a `404.html` para el primer acceso directo, y el service worker sirve el shell en navegaciones posteriores. **Alternativa.** `HashRouter` (más simple, URLs con `#`); se adopta si `404.html` da problemas con la instalación en algún navegador.
+
+## ADR-006 · Rive como único runtime de personajes
+
+**Contexto.** S05 sugiere Rive *o* Lottie; cargar ambos más Motion penaliza la gama baja (C13). **Decisión.** Rive para el águila y personajes (máquinas de estado nativas que encajan con S08), cargado solo en pantallas con personaje; SVG estático por emoción como alternativa; Motion solo para microinteracciones de UI. **Revisar** si el equipo de ilustración trabaja mejor con After Effects (entonces Lottie).
+
+## ADR-007 · Ledger de solo-añadir con idempotencia
+
+**Decisión.** XP, monedas, concesiones e inventario se registran como transacciones con `idempotencyKey` única derivada del hecho que premia; los totales son proyecciones. **Por qué.** Cumple S29, S33, V02 y V06 incluso con recargas, varias pestañas y reintentos, y deja la sincronización futura (S56) como un problema de fusión de ledgers.
+
+## ADR-008 · Colores semánticos separados de la marca
+
+**Contexto.** S22 sugiere rojo/azul para estados de palabra; S06 usa rojo/azul de marca (C02). **Decisión.** Tokens `--ok`, `--bad`, `--unsure`, `--omit`, `--extra`, `--grow` distintos de `--brand-*`, siempre con símbolo y texto ([DESIGN_SYSTEM.md](DESIGN_SYSTEM.md#24-estados-semánticos-separados-de-la-marca)).
+
+## ADR-009 · Nunito + Noto Sans SC
+
+**Decisión.** Nunito (OFL) para latín y vietnamita; Noto Sans SC bajo demanda para chino. Se descarta Chillax (tema Hum) por cobertura vietnamita no confirmada. **Pendiente.** Prueba de glifos con textos reales en F1.
+
+## ADR-010 · XP de misiones excluido de misiones de XP
+
+**Contexto.** S29 premia misiones con XP y S35 propone «Obtener 50 XP» (C04). **Decisión.** Las transacciones con `source: quest` no cuentan para objetivos de XP.
+
+## ADR-011 · Confirmación verificable de reportes
+
+**Contexto.** S45 prohíbe dar por recibido un reporte con respuesta opaca; Apps Script tiene restricciones CORS (C12). **Decisión.** POST `text/plain` (petición simple) y respuesta JSON del script que repite `reportId`; sin esa lectura, el reporte sigue pendiente. Alternativa si el navegador no puede leer la respuesta: intermediario autorizado (por ejemplo, una función serverless del propietario) en F6/F7, nunca marcar como enviado.
+
+## ADR-012 · FSRS para repetición espaciada
+
+**Decisión.** FSRS (mejor ajuste que SM-2 con pocos parámetros) detrás de una interfaz `Scheduler`; SM-2 como implementación alternativa para comparar. Parámetros en configuración (S27).
+
+## ADR-013 · Día local con `localDate` + zona horaria
+
+**Decisión.** Cada evento guarda instante UTC y fecha local calculada en su momento; rachas y misiones usan la fecha local (S31, V03). Un día registrado nunca se reescribe por cambiar de zona.
+
+## ADR-014 · Dirección visual «cartulina cívica»
+
+**Decisión.** Hallmark repartió tres temas; se elige *Hum* (cartulina, papel, crecimiento) y se rehace su paleta con los colores de S06. Botón principal dorado, tinta navy, rojo solo para un momento fuerte. Ver [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). **Revisar** tras la prueba con usuarios mayores en F1.
+
+## ADR-015 · Nombres de águila, moneda y rangos
+
+**Pendiente del propietario** (G03). Mientras tanto, claves de configuración `characters.eagle.name = "Eagle"`, `currency.name = "Stars"` (provisional, a confirmar que no choca con marcas existentes) y los rangos de S30 tal cual.
+
+## ADR-016 · Uso del repositorio de v16
+
+**Contexto.** Graphify muestra un repositorio `MarcoZarateVaz/Uncle-Sam-Says` con `apps-script.gs`, `sw.js`, `standalone.html` y `manifest.webmanifest`, que parece la v16. No está en el alcance de esta sesión y no se ha leído su contenido. **Pendiente del propietario.** Confirmar si es la v16 y autorizar una copia de consulta en `legacy-reference/` para extraer solo los 14 elementos de S02.
+
+## ADR-017 · CSS con tokens, sin Tailwind
+
+**Decisión.** Hojas `tokens.css`, `base.css` y `components.css` con variables CSS derivadas de DESIGN_SYSTEM. Sin Tailwind ni CSS-in-JS: menos dependencias, CSP sin estilos en línea y tokens legibles por Hallmark (`sloplint` limpio). Solo se animan `transform` y `opacity`.
+
+## ADR-018 · Zod solo en CI y en importaciones
+
+**Decisión.** El contenido empaquetado se valida con Zod en `npm run content:check` y en `content.test.ts`; la app no carga Zod al arrancar. Zod sí se usa al importar una copia de seguridad (se carga con la pantalla de datos). El inglés va en el arranque y los otros cuatro idiomas se cargan al elegirlos. Resultado: JS inicial 149 KB comprimido (presupuesto 170 KB, PLAN § 5).
+
+## ADR-019 · Zona de desplazamiento propia
+
+**Decisión.** La estructura ocupa `100dvh` y el contenido se desplaza en `.scroller`, entre la barra superior y la inferior. Así la navegación nunca tapa un control (WCAG 2.5.8, detectado por axe) y los encabezados de unidad pueden ser `sticky` sin solaparse con la barra.
+
+## ADR-020 · Formato «completar» sobre la pregunta en inglés
+
+**Decisión.** El formato 4 de S19 oculta una palabra de contenido de la pregunta y ofrece palabras de otras preguntas como distractores. Practica comprensión del inglés de la pregunta sin inventar frases de respuesta. Las frases de respuesta completas llegan con el contenido verificado.
