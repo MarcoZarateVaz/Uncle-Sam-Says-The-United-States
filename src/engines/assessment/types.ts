@@ -30,5 +30,6 @@ export interface EvaluationResult {
     | 'too_few_concepts'
     | 'partial_overlap'
     | 'no_match'
-    | 'profile_data_missing';
+    | 'profile_data_missing'
+    | 'speech_unavailable';
 }

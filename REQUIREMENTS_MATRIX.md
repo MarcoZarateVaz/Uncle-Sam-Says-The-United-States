@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 35 · Implementada y probada 50 · Pendiente 158
+**Estados** · Demostración 2 · Implementada parcialmente 42 · Implementada y probada 65 · Pendiente 136
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -232,7 +232,7 @@ Depende de S11, S12, S15 · Incidencias C11 · Límite: Algunos formatos depende
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S19-R01 | Lecciones de 2–7 minutos combinando tipos. | Motor de ejercicios | F1 | Unitaria | Implementada y probada | `src/content/schema.ts` | targetMinutes 2–7 validado |
-| S19-R02 | Motor extensible con los 25 formatos listados. | Motor de ejercicios | F1 | Unitaria | Implementada parcialmente | `src/engines/learning/exercises.ts` | 6 de 25 formatos (opción, V/F, multiselección, completar, ordenar, escrita) |
+| S19-R02 | Motor extensible con los 25 formatos listados. | Motor de ejercicios | F1 | Unitaria | Implementada parcialmente | `src/engines/learning/exercises.ts` | 15 de 25 formatos: 6 escritos + 9 de audio (escuchar y elegir, dictado, repetir, leer, responder oral, palabra que falta, traducir, pronunciación, emparejar audio) con alternativa escrita |
 | S19-R03 | Contrato de ejercicio con 16 campos (id, tipo, instrucciones, pregunta, recursos, válidas, distractores, dificultad, método, explicación, pistas, habilidad, requisitos técnicos, alternativas, recompensas, finalización). | Motor de ejercicios | F1 | Unitaria | Pendiente | — | — |
 | S19-R04 | Ejercicios generados desde contenido estructurado y componentes reutilizables; varias actividades por concepto. | Motor de ejercicios | F1 | Unitaria | Implementada y probada | `src/engines/learning/exercises.ts` | Generación desde conceptos con semilla; learning.test.ts |
 | S19-R05 | Oficial vs complementario marcado en cada ejercicio. | Gestión de contenido | F1 | Unitaria | Pendiente | — | — |
@@ -256,10 +256,10 @@ Depende de S24 · Límite: Permisos y disponibilidad reales.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S21-R01 | Permisos, idioma, inicio, cancelación, estados, indicador de escucha, actividad vocal, parciales, finales, STT, comparación, reintentos, silencio, interrupción, ruido, errores, alternativa escrita. | Reconocimiento de voz | F3 | Unitaria | Pendiente | — | — |
-| S21-R02 | Diez estados de micrófono (disponible … cancelado). | Reconocimiento de voz | F3 | Unitaria | Pendiente | — | — |
-| S21-R03 | Vista de práctica: pregunta, estado del micrófono, reconocido, progreso, resultado, explicación, alternativas. | Reconocimiento de voz | F3 | E2E | Pendiente | — | — |
-| S21-R04 | Fallos técnicos sin penalización; micrófono no permanente y apagado al terminar, cancelar o salir. | Reconocimiento de voz | F3 | E2E | Pendiente | — | — |
+| S21-R01 | Permisos, idioma, inicio, cancelación, estados, indicador de escucha, actividad vocal, parciales, finales, STT, comparación, reintentos, silencio, interrupción, ruido, errores, alternativa escrita. | Reconocimiento de voz | F3 | Unitaria | Implementada parcialmente | `src/features/voice/useMic.ts` | permiso, inicio, cancelación, parciales, finales, silencio, errores y alternativa escrita (speech.test.ts, voice.spec.ts); sin detección de ruido ni actividad vocal propia |
+| S21-R02 | Diez estados de micrófono (disponible … cancelado). | Reconocimiento de voz | F3 | Unitaria | Implementada y probada | `src/engines/speech/micState.ts` | 10 estados y transiciones (speech.test.ts) |
+| S21-R03 | Vista de práctica: pregunta, estado del micrófono, reconocido, progreso, resultado, explicación, alternativas. | Reconocimiento de voz | F3 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | pregunta, estado del micrófono, reconocido, resultado y alternativas (voice.spec.ts karaoke); sin explicación por palabra |
+| S21-R04 | Fallos técnicos sin penalización; micrófono no permanente y apagado al terminar, cancelar o salir. | Reconocimiento de voz | F3 | E2E | Implementada y probada | `src/services/questions.ts` | V08: denegado → texto sin penalización, skip no cuenta ni vuelve (voice.test.ts, voice.spec.ts); micrófono se corta al salir o cambiar de ejercicio |
 
 ### [S22 · Seguimiento palabra a palabra](docs/05-VOICE.md#s22)
 
@@ -267,12 +267,12 @@ Depende de S21, S24 · Incidencias C02 · Límite: La fonética precisa requiere
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S22-R01 | Flujo karaoke de 11 pasos con alineación (tokenización, normalización, Levenshtein, DP, inserciones, eliminaciones, sustituciones). | Alineación de palabras | F3 | Unitaria | Pendiente | — | — |
-| S22-R02 | Caso «lives»/«live» detectado como sustitución. | Alineación de palabras | F3 | Unitaria | Pendiente | — | — |
-| S22-R03 | Siete estados de palabra con color, símbolo y texto. | Alineación de palabras | F3 | Accesibilidad | Pendiente | — | — |
-| S22-R04 | Parciales nunca definitivos; cambian hasta el resultado final. | Alineación de palabras | F3 | Unitaria | Pendiente | — | — |
-| S22-R05 | Escuchar/repetir palabra y frase, ver significado, guardar en vocabulario. | Alineación de palabras | F3 | E2E | Pendiente | — | — |
-| S22-R06 | Separar transcripción, semántica, fluidez, pronunciación, entonación y comprensión; no inventar puntuaciones fonéticas; interfaz para proveedor especializado. | Alineación de palabras | F3 | Unitaria | Pendiente | — | — |
+| S22-R01 | Flujo karaoke de 11 pasos con alineación (tokenización, normalización, Levenshtein, DP, inserciones, eliminaciones, sustituciones). | Alineación de palabras | F3 | Unitaria | Implementada y probada | `src/engines/speech/align.ts` | normalización, Levenshtein y DP con inserciones, omisiones y sustituciones (speech.test.ts) |
+| S22-R02 | Caso «lives»/«live» detectado como sustitución. | Alineación de palabras | F3 | Unitaria | Implementada y probada | `src/engines/speech/align.ts` | lives/live como sustitución parcial (speech.test.ts) |
+| S22-R03 | Siete estados de palabra con color, símbolo y texto. | Alineación de palabras | F3 | Accesibilidad | Implementada y probada | `src/features/voice/VoiceControls.tsx` | 7 estados con color, símbolo y texto oculto; axe sin infracciones (voice.spec.ts) |
+| S22-R04 | Parciales nunca definitivos; cambian hasta el resultado final. | Alineación de palabras | F3 | Unitaria | Implementada y probada | `src/engines/speech/align.ts` | parciales quedan «pendiente» y no recomiendan nada (speech.test.ts) |
+| S22-R05 | Escuchar/repetir palabra y frase, ver significado, guardar en vocabulario. | Alineación de palabras | F3 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | escuchar palabra y frase, guardar en vocabulario (voice.spec.ts); sin significado de palabra suelta |
+| S22-R06 | Separar transcripción, semántica, fluidez, pronunciación, entonación y comprensión; no inventar puntuaciones fonéticas; interfaz para proveedor especializado. | Alineación de palabras | F3 | Unitaria | Implementada parcialmente | `src/adapters/speech/types.ts` | solo precisión de transcripción, rotulada como tal; interfaz PronunciationAssessmentProvider sin proveedor (nulo) |
 
 ### [S23 · Síntesis de voz](docs/05-VOICE.md#s23)
 
@@ -280,10 +280,10 @@ Depende de S24 · Incidencias G07 · Límite: Las voces instaladas varían.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S23-R01 | TTS de preguntas, respuestas, palabras, frases, instrucciones, explicaciones, conversaciones, diálogos, entrevistas, ejemplos. | Síntesis de voz | F3 | Unitaria | Pendiente | — | — |
-| S23-R02 | Inglés EE. UU. principal; cinco idiomas si hay voces; selección de voz, velocidades normal/lenta/configurable, repetir, pausa, cancelar, voces por personaje, cola, interrupciones. | Síntesis de voz | F3 | Unitaria | Pendiente | — | — |
-| S23-R03 | Exclusión mutua TTS/ASR para no capturar la propia voz; cancelación al cambiar de pantalla. | Síntesis de voz | F3 | Integración | Pendiente | — | — |
-| S23-R04 | Sin dependencia de una única voz; fallback o aviso. | Síntesis de voz | F3 | Unitaria | Pendiente | — | — |
+| S23-R01 | TTS de preguntas, respuestas, palabras, frases, instrucciones, explicaciones, conversaciones, diálogos, entrevistas, ejemplos. | Síntesis de voz | F3 | Unitaria | Implementada parcialmente | `src/services/voice.ts` | TTS de preguntas, respuestas, palabras y frases; conversaciones y entrevistas llegan en F5 |
+| S23-R02 | Inglés EE. UU. principal; cinco idiomas si hay voces; selección de voz, velocidades normal/lenta/configurable, repetir, pausa, cancelar, voces por personaje, cola, interrupciones. | Síntesis de voz | F3 | Unitaria | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | en-US, selección de voz, normal/lenta/configurable, repetir, cancelar, cola; sin voces por personaje |
+| S23-R03 | Exclusión mutua TTS/ASR para no capturar la propia voz; cancelación al cambiar de pantalla. | Síntesis de voz | F3 | Integración | Implementada y probada | `src/services/voice.ts` | exclusión mutua y cancelación (voice.test.ts); stopAllVoice al cambiar de ejercicio o pantalla |
+| S23-R04 | Sin dependencia de una única voz; fallback o aviso. | Síntesis de voz | F3 | Unitaria | Implementada y probada | `src/adapters/speech/capabilities.ts` | sin voz en inglés se avisa y se usan formatos escritos (voice.test.ts) |
 
 ### [S24 · Proveedores y compatibilidad de voz](docs/05-VOICE.md#s24)
 
@@ -291,11 +291,11 @@ Incidencias G07 · Límite: Servicios comerciales sujetos a infraestructura segu
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S24-R01 | Interfaces SpeechRecognitionProvider, TextToSpeechProvider, PronunciationAssessmentProvider, AudioRecorderProvider, ConversationProvider con proveedores intercambiables; Web Speech inicial. | Proveedores de voz | F3 | Unitaria | Pendiente | — | — |
+| S24-R01 | Interfaces SpeechRecognitionProvider, TextToSpeechProvider, PronunciationAssessmentProvider, AudioRecorderProvider, ConversationProvider con proveedores intercambiables; Web Speech inicial. | Proveedores de voz | F3 | Unitaria | Implementada y probada | `src/adapters/speech/types.ts` | 5 interfaces; Web Speech y proveedores nulos intercambiables con setVoiceProviders (voice.test.ts) |
 | S24-R02 | Matriz de compatibilidad real en Chrome, Edge, Safari, Firefox, Android, iOS, Windows, PWA instalada y navegador. | Proveedores de voz | F3 | Manual en dispositivo | Pendiente | — | — |
-| S24-R03 | Detección de capacidades real (no por nombre de navegador); conectividad, voces locales, soporte parcial, permisos cambiantes, parciales ausentes. | Proveedores de voz | F3 | Unitaria | Pendiente | — | — |
-| S24-R04 | Sin compatibilidad: informar, texto, alternativas, sin bloqueo, sin vidas, sin fallo académico. | Proveedores de voz | F3 | E2E | Pendiente | — | — |
-| S24-R05 | Sin claves de voz en el frontend; integraciones comerciales tras backend seguro (F7). | Seguridad | F3 | Revisión documental | Pendiente | — | — |
+| S24-R03 | Detección de capacidades real (no por nombre de navegador); conectividad, voces locales, soporte parcial, permisos cambiantes, parciales ausentes. | Proveedores de voz | F3 | Unitaria | Implementada y probada | `src/adapters/speech/capabilities.ts` | detección por API real, voces, permiso, conexión y PWA (voice.test.ts); diagnóstico en /settings/voice |
+| S24-R04 | Sin compatibilidad: informar, texto, alternativas, sin bloqueo, sin vidas, sin fallo académico. | Proveedores de voz | F3 | E2E | Implementada y probada | `src/engines/learning/exercises.ts` | fallback a formatos escritos sin bloqueo ni fallo (voice.test.ts; voice.spec.ts «sin Web Speech») |
+| S24-R05 | Sin claves de voz en el frontend; integraciones comerciales tras backend seguro (F7). | Seguridad | F3 | Revisión documental | Implementada y probada | `src/adapters/speech/webSpeech.ts` | revisión: solo APIs del navegador, sin claves ni servicios de pago |
 
 ### [S25 · Vocabulario personal](docs/09-ADAPTIVE.md#s25)
 
@@ -303,9 +303,9 @@ Depende de S22 · Límite: Un acierto aislado aporta evidencia limitada.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S25-R01 | Historial por palabra con los 20 campos (id … favorito). | Vocabulario personal | F3 | Unitaria | Pendiente | — | — |
-| S25-R02 | Seis estados de vocabulario (nuevo … dominado); dominio separado por significado, escucha, escritura y oral; nunca dominada tras un acierto. | Vocabulario personal | F3 | Unitaria | Pendiente | — | — |
-| S25-R03 | Diccionario personal: buscador, filtros, categorías, favoritas, difíciles, dominadas, pendientes, audio, traducciones, ejemplos, ejercicios, historial; marcar difícil. | Vocabulario personal | F3 | E2E | Pendiente | — | — |
+| S25-R01 | Historial por palabra con los 20 campos (id … favorito). | Vocabulario personal | F3 | Unitaria | Implementada y probada | `src/database/db.ts` | VocabularyEntry con los 20 campos, Dexie v3 (voice.test.ts) |
+| S25-R02 | Seis estados de vocabulario (nuevo … dominado); dominio separado por significado, escucha, escritura y oral; nunca dominada tras un acierto. | Vocabulario personal | F3 | Unitaria | Implementada y probada | `src/engines/learning/vocabulary.ts` | 6 estados y dominio por habilidad; un acierto nunca domina (speech.test.ts) |
+| S25-R03 | Diccionario personal: buscador, filtros, categorías, favoritas, difíciles, dominadas, pendientes, audio, traducciones, ejemplos, ejercicios, historial; marcar difícil. | Vocabulario personal | F3 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | buscador, filtros, categorías, audio, ejemplos con traducción, historial, favorita y difícil (voice.spec.ts); sin traducción de palabra suelta ni ejercicios desde el diccionario |
 
 ### [S26 · Aprendizaje adaptativo](docs/09-ADAPTIVE.md#s26)
 
@@ -606,7 +606,7 @@ Depende de S21 · Límite: Informar del procesamiento remoto y proteger secretos
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S53-R01 | Módulo de IA independiente para 10 usos; nunca modifica respuestas oficiales; contenido IA distinguido; incertidumbre y revisión; producto funcional sin IA. | IA | F7 | Revisión documental | Pendiente | — | — |
 | S53-R02 | Validación de entradas, XSS, sanitización, CSP, validación de archivos, dependencias seguras, credenciales, permisos, reportes seguros, errores responsables, inyección CSV, límites. | Seguridad | F1 | Unitaria | Implementada parcialmente | `vite.config.ts` | CSP en producción, validación de copias; sin HTML de usuario |
-| S53-R03 | Micrófono solo con autorización e indicador activo; sin almacenamiento permanente de audio por defecto. | Privacidad | F3 | E2E | Pendiente | — | — |
+| S53-R03 | Micrófono solo con autorización e indicador activo; sin almacenamiento permanente de audio por defecto. | Privacidad | F3 | E2E | Implementada y probada | `src/features/voice/VoiceControls.tsx` | micrófono solo al pulsar, indicador visible, sin grabar audio (voice.spec.ts V08) |
 | S53-R04 | Eliminar historial de voz, transcripciones, reportes, perfil, progreso e información personal. | Privacidad | F1 | E2E | Pendiente | — | — |
 | S53-R05 | Informar procesamiento remoto; no recopilar documentos, A-Number, SSN, pasaporte, finanzas, dirección completa ni información legal; explicación honesta del almacenamiento local. | Privacidad | F1 | Revisión documental | Implementada y probada | `src/database/db.ts` | No se piden documentos, números ni dirección |
 

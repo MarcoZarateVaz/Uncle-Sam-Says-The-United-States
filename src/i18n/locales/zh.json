@@ -128,7 +128,16 @@
       "written_answer_many": "用英语写出 {{count}} 个不同的答案。",
       "word_order": "将单词排序组成问题。",
       "profile_needed": "这个答案取决于你的个人资料。",
-      "fill_blank": "选择能补全问题的单词。"
+      "fill_blank": "选择能补全问题的单词。",
+      "listen_select": "听一听，选出你听到的内容。",
+      "listen_write": "听一听，用英语写下你听到的内容。",
+      "listen_repeat": "听一听，然后大声跟读。",
+      "read_aloud": "大声朗读这个问题。",
+      "speak_answer": "用英语大声回答。",
+      "listen_missing": "听一听，选出缺少的单词。",
+      "translate": "选出对应的英语问题。",
+      "pronunciation_pick": "听一听，选出你听到的单词。",
+      "audio_match": "听问题，选出它的答案。"
     },
     "proposed": "给出的答案：",
     "true": "正确",
@@ -508,6 +517,159 @@
       "medal": "新奖章：{{name}}",
       "protector": "你获得了一张连续学习保护卡。",
       "chest": "新宝箱：{{kind}}。在“宝箱”中打开。"
+    }
+  },
+  "voice": {
+    "listen": "播放",
+    "slow": "慢速播放",
+    "playing": "正在播放…",
+    "noTts": "此设备没有英语语音。请阅读文字。",
+    "showText": "显示文字",
+    "hideText": "隐藏文字",
+    "speak": "说话",
+    "again": "再试一次",
+    "stop": "停止",
+    "cancel": "取消",
+    "typeInstead": "改为打字回答",
+    "skipVoice": "不用语音继续",
+    "skipNote": "没关系。这道练习不会扣分，你可以以后再练。",
+    "privacy": "你的语音由浏览器的语音服务处理。本应用不录音，也不保存音频。",
+    "heard": "我们听到：",
+    "hearing": "正在听到：",
+    "heardAs": "听成了 {{word}}",
+    "deniedHelp": "麦克风已被阻止。你可以在浏览器的网站设置中允许，或者继续打字。",
+    "unsupportedHelp": "此浏览器无法识别语音。你可以打字练习；Chrome、Edge 和 Safari 通常支持。",
+    "errorHelp": "没有成功。请再试一次或打字回答；这不算错误。",
+    "state": {
+      "available": "麦克风可以开始",
+      "unsupported": "语音识别不可用",
+      "requesting": "正在请求麦克风权限…",
+      "denied": "麦克风权限被拒绝",
+      "ready": "准备好了：开始说话",
+      "listening": "正在聆听…",
+      "processing": "正在处理…",
+      "result": "结果已出",
+      "error": "出了点问题",
+      "cancelled": "已取消"
+    },
+    "error": {
+      "denied": "麦克风未获允许。",
+      "no-speech": "我们没有听到声音。",
+      "network": "语音服务需要网络连接。",
+      "aborted": "聆听被中断。",
+      "audio-capture": "未找到麦克风。",
+      "other": "语音服务出错。"
+    },
+    "word": {
+      "match": "正确",
+      "different": "不同",
+      "partial": "接近",
+      "uncertain": "不确定",
+      "omitted": "遗漏",
+      "extra": "多余",
+      "pending": "待说"
+    },
+    "settings": {
+      "tts": "英语朗读",
+      "voice": "语音",
+      "auto": "自动（最佳英语语音）",
+      "online": "联网",
+      "rate": "语速：{{rate}}x",
+      "asr": "口语练习",
+      "practice": "在课程中使用麦克风",
+      "practiceHelp": "关闭后，课程会改用书写练习。不会有任何损失。",
+      "volume": "语音音量：{{pct}}%",
+      "audioHelp": "音效和振动遵循你的设备设置。"
+    },
+    "diag": {
+      "title": "此设备",
+      "tts": "英语朗读",
+      "voices": "英语语音数",
+      "otherLangs": "其他语音",
+      "asr": "语音识别",
+      "permission": "麦克风权限",
+      "online": "已联网",
+      "installed": "已安装应用",
+      "yes": "是",
+      "no": "否",
+      "perm": {
+        "granted": "已允许",
+        "denied": "已阻止",
+        "prompt": "会询问",
+        "unknown": "未知"
+      },
+      "help": "这是浏览器当前报告的信息。语音识别通常需要联网。"
+    }
+  },
+  "practice": {
+    "free": "自由练习：不扣生命、不打分，也不会改变课程进度。",
+    "more": "错题复习、单题练习和面试模拟将在后续阶段推出。",
+    "desc": {
+      "pronunciation": "听并跟读，逐词反馈。",
+      "words": "大声朗读并跟踪每个单词。",
+      "listening": "以正常或慢速收听问题和答案。",
+      "dictionary": "你的单词：搜索、收听并标记难词。"
+    },
+    "repeatHelp": "先听句子，再说出来。点击任意单词可慢速收听。",
+    "readHelp": "大声朗读句子。我们听到每个单词时会标出。",
+    "phrase": "句子",
+    "tapWord": "点击单词可慢速收听。",
+    "noVoice": "不用语音练习",
+    "hideText": "返回语音",
+    "noVoiceHelp": "阅读句子及其翻译，并收听每个单词。这里不打分。",
+    "score": "转写结果与 {{total}} 个单词中的 {{matched}} 个一致。",
+    "honest": "这只是将语音服务写下的内容与句子对比，并非发音评分。",
+    "toPractice": "要练习的单词",
+    "save": "保存",
+    "saved": "已保存",
+    "next": "下一句",
+    "listenHelp": "想听几次就听几次。需要时显示文字。",
+    "listenQuestion": "问题",
+    "listenAnswer": "答案"
+  },
+  "dict": {
+    "search": "搜索单词",
+    "filter": "显示",
+    "category": "主题",
+    "filters": {
+      "all": "全部",
+      "pending": "今天要复习",
+      "difficult": "难词",
+      "favorite": "收藏",
+      "mastered": "已掌握"
+    },
+    "categories": {
+      "geography": "地理",
+      "government": "政府",
+      "history": "历史",
+      "holidays": "节日",
+      "rights": "权利",
+      "general": "综合"
+    },
+    "count": "显示的单词：{{count}}",
+    "empty": "你的词典会随练习增加。课程中的单词和你保存的单词会出现在这里。",
+    "favorite": "收藏",
+    "difficult": "难",
+    "example": "例句：",
+    "skills": {
+      "meaning": "词义",
+      "listening": "听力",
+      "writing": "书写",
+      "speaking": "口语"
+    },
+    "skillStat": "对 {{correct}}，错 {{errors}}",
+    "history": "见过 {{seen}} 次：对 {{correct}}，错 {{errors}}。",
+    "last": "上次练习：{{date}}。",
+    "never": "从未",
+    "review": "下次复习：{{date}}。",
+    "noTranslation": "暂不显示单词翻译；例句会用你的语言显示整句。",
+    "states": {
+      "new": "新词",
+      "learning": "学习中",
+      "needs_practice": "需要练习",
+      "familiar": "熟悉",
+      "competent": "熟练",
+      "mastered": "已掌握"
     }
   }
 }

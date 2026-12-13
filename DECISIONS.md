@@ -114,3 +114,15 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 ## ADR-022 · Tipos de configuración en la capa de motores
 
 **Decisión.** Los tipos de la configuración de gamificación viven en `src/engines/gamification/types.ts` y los valores en `src/config/gamification.ts`. Así los motores no importan nada fuera de `engines/` (regla del grafo de código) y la configuración sigue centralizada (S54). Los cofres tienen su propia tabla con el contenido derivado de su clave, en lugar del inventario genérico de DATA_MODEL, hasta que la Tienda y el Inventario lleguen en la Fase 4. El chip de monedas abre la Tienda, como pide DESIGN_SYSTEM; los cofres se abren desde Misiones, Perfil y Resultados.
+
+## ADR-023 · Voz detrás de proveedores, con alternativa escrita siempre
+
+**Decisión.** Reconocimiento, síntesis, evaluación de pronunciación, grabación y conversación son interfaces en `src/adapters/speech/types.ts`. El primer proveedor es Web Speech del navegador; los demás son nulos hasta que exista un backend seguro (S24-R05, F7). Las capacidades se detectan por la API real y por las voces disponibles, nunca por el nombre del navegador (S24-R03). Un servicio coordinador (`src/services/voice.ts`) mantiene una cola de síntesis, corta la voz al abrir el micrófono y al cambiar de ejercicio o pantalla (S23-R03), y solo abre el micrófono cuando la persona pulsa «Hablar» (S53-R03). No se graba ni se guarda audio.
+
+**Alternativa escrita.** Cada formato de audio declara qué necesita (síntesis, reconocimiento o traducción) y su formato escrito equivalente (`KIND_NEEDS`). Si falta la capacidad, la lección genera el equivalente escrito: nunca queda vacía ni bloqueada. Si el micrófono falla o se deniega durante un ejercicio oral, «Responder escribiendo» (respuesta oral) o «Seguir sin voz» (repetir o leer) lo resuelven; saltar por falta de voz es `not_evaluable` con motivo `speech_unavailable`: no resta, no gasta vidas y no vuelve a la cola (S21-R04, S24-R04, V08).
+
+**Honestidad de la evaluación.** Con Web Speech solo hay texto transcrito y una confianza opcional. La pantalla muestra «la transcripción coincidió en N de M palabras» y aclara que no es una nota de pronunciación (S22-R06). Las palabras con confianza baja quedan como dudosas y no cuentan a favor ni en contra.
+
+## ADR-024 · Vocabulario con dominio por habilidad
+
+**Decisión.** La tabla `vocabulary` (Dexie v3) guarda una fila por palabra normalizada con los 20 campos de S25-R01 más estadísticas separadas de significado, escucha, escritura y habla. Una habilidad se domina con 3 aciertos seguidos y al menos 80 % de acierto; la palabra queda «dominada» solo con dos habilidades dominadas y 6 aciertos o más, así que un acierto aislado nunca basta (S25-R02). Los ejercicios alimentan el vocabulario en la misma transacción que guarda la respuesta. Guardar una palabra desde «Palabras para practicar» la marca como difícil. Todavía no hay traducción de palabras sueltas: el diccionario muestra la frase de ejemplo traducida, porque las traducciones de palabras tendrían que revisarse a mano.

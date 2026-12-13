@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { CourseSchema, ExamVersionSchema, GovernmentDataSchema, QuestionSchema } from '../../src/content/schema.ts';
+import { KIND_NEEDS } from '../../src/engines/learning/exercises.ts';
 
 const root = new URL('../../src/content/', import.meta.url);
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, root), 'utf8'));
@@ -77,8 +78,11 @@ if (course) {
           if (!qs[i]) fail(`${l.id}: pregunta inexistente ${id}`);
         });
         const supported = new Set(qs.flatMap((q) => q?.compatibleExerciseTypes ?? []));
-        for (const t of l.exerciseTypes)
-          if (!supported.has(t)) fail(`${l.id}: ningún contenido admite el formato ${t}`);
+        // Un formato de audio se apoya en su versión escrita (KIND_NEEDS): basta con que la pregunta admita esa.
+        for (const t of l.exerciseTypes) {
+          const base = t in KIND_NEEDS ? KIND_NEEDS[t as keyof typeof KIND_NEEDS].fallback : t;
+          if (!supported.has(base)) fail(`${l.id}: ningún contenido admite el formato ${t}`);
+        }
       }
     }
   }

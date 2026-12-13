@@ -58,6 +58,8 @@ const TablesSchema = z.object({
     .default([]),
   userQuests: z.array(row('id')).default([]),
   userAchievements: z.array(row('id')).default([]),
+  // F3
+  vocabulary: z.array(z.looseObject({ id: z.string().min(1), word: z.string().min(1) })).default([]),
 });
 
 const BackupSchema = z.object({

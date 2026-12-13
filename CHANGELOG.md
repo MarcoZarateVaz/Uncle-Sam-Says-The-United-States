@@ -4,6 +4,14 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 3 (voz y vocabulario)
+
+- Escuchar preguntas y respuestas a velocidad normal o lenta, con elección de voz y velocidad.
+- Ejercicios de escucha y habla en las lecciones; si el dispositivo no tiene voz o micrófono, se usan ejercicios escritos sin perder nada.
+- Micrófono solo al pulsar, con estado visible, alternativa escrita y sin grabar audio; los fallos técnicos nunca cuentan como error.
+- Comparación palabra a palabra (karaoke) con símbolo y texto además del color.
+- Centro de práctica, diccionario personal con filtros y marcas, y diagnóstico de voz del dispositivo.
+
 ### Añadido · Fase 2 (gamificación)
 
 - Ledger de premios idempotente: XP, monedas («Estrellas», nombre provisional), protectores y cofres se entregan una sola vez, también con recargas y varias pestañas.

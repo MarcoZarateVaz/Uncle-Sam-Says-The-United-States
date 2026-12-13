@@ -1,40 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { savePreferences, requestPersistence } from '../../services/profile.ts';
 import { backupFileName, deleteAllData, exportBackup, importBackup } from '../../services/backup.ts';
 import { useLocale, usePreferences } from '../../app/data.ts';
 import { LanguageList } from '../../components/LanguageSwitcher.tsx';
 import { Sheet } from '../../components/Sheet.tsx';
+import { Radio } from '../../components/Radio.tsx';
 import type { Preferences } from '../../database/db.ts';
-
-function Radio<T extends string>({
-  legend,
-  name,
-  value,
-  options,
-  onChange,
-}: {
-  legend: string;
-  name: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (v: T) => void;
-}) {
-  return (
-    <fieldset className="field">
-      <legend>{legend}</legend>
-      <div className="choice-grid">
-        {options.map((o) => (
-          <label key={o.value} className="choice">
-            <input type="radio" name={name} checked={value === o.value} onChange={() => onChange(o.value)} />
-            <span>{o.label}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
 
 export function SettingsScreen() {
   const { t } = useTranslation();
@@ -91,6 +64,14 @@ export function SettingsScreen() {
           options={(['off', 'on'] as const).map((v) => ({ value: v, label: t(`settings.onOff.${v}`) }))}
           onChange={(v) => set({ haptics: v === 'on' })}
         />
+        <p className="row">
+          <Link to="/settings/voice" className="btn btn--ghost btn--inline">
+            {t('screens.voice')}
+          </Link>
+          <Link to="/settings/audio" className="btn btn--ghost btn--inline">
+            {t('screens.audio')}
+          </Link>
+        </p>
       </section>
     </div>
   );

@@ -24,6 +24,14 @@ const MissionsScreen = named(rewards, 'MissionsScreen');
 const MedalsScreen = named(rewards, 'MedalsScreen');
 const ChestScreen = named(rewards, 'ChestScreen');
 const LevelScreen = named(rewards, 'LevelScreen');
+const practice = () => import('../features/practice/PracticeScreens.tsx');
+const PracticeHub = named(practice, 'PracticeHub');
+const RepeatScreen = named(practice, 'RepeatScreen');
+const ReadAloudScreen = named(practice, 'ReadAloudScreen');
+const ListeningScreen = named(practice, 'ListeningScreen');
+const DictionaryScreen = named(practice, 'DictionaryScreen');
+const VoiceSettingsScreen = named(practice, 'VoiceSettingsScreen');
+const AudioSettingsScreen = named(practice, 'AudioSettingsScreen');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
@@ -143,6 +151,13 @@ export function AppRoutes() {
         <Route path="/settings" element={<SettingsScreen />} />
         <Route path="/settings/accessibility" element={<SettingsScreen />} />
         <Route path="/settings/data" element={<DataScreen />} />
+        <Route path="/settings/voice" element={<VoiceSettingsScreen />} />
+        <Route path="/settings/audio" element={<AudioSettingsScreen />} />
+        <Route path="/practice" element={<PracticeHub />} />
+        <Route path="/practice/pronunciation" element={<RepeatScreen />} />
+        <Route path="/practice/words" element={<ReadAloudScreen />} />
+        <Route path="/practice/listening" element={<ListeningScreen />} />
+        <Route path="/practice/dictionary" element={<DictionaryScreen />} />
         <Route path="/sources" element={<SourcesScreen />} />
         <Route path="/install" element={<InstallScreen />} />
         <Route path="/streak" element={<CalendarScreen />} />

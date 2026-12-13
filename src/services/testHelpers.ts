@@ -8,6 +8,28 @@ const ctx = { stateId: 'CA' };
 
 export function correctAnswer(ex: ExerciseInstance): Answer {
   switch (ex.kind) {
+    case 'listen_select':
+    case 'listen_missing':
+    case 'pronunciation_pick':
+    case 'translate':
+    case 'audio_match':
+      return { kind: 'option', optionId: ex.options.find((o) => o.conceptId)!.id };
+    case 'listen_write':
+      return { kind: 'text', text: ex.target };
+    case 'listen_repeat':
+    case 'read_aloud':
+      return { kind: 'speech', transcript: ex.target, confidence: 0.9 };
+    case 'speak_answer': {
+      const q = resolveById(ex.questionId, ctx);
+      return {
+        kind: 'speech',
+        transcript: q.concepts
+          .slice(0, ex.requiredCount)
+          .map((c) => c.answers[0])
+          .join(' and '),
+        confidence: 0.9,
+      };
+    }
     case 'multiple_choice':
       return { kind: 'option', optionId: ex.options.find((o) => o.conceptId)!.id };
     case 'fill_blank':
@@ -47,6 +69,19 @@ export function correctAnswer(ex: ExerciseInstance): Answer {
 
 export function wrongAnswer(ex: ExerciseInstance): Answer {
   switch (ex.kind) {
+    case 'listen_select':
+    case 'listen_missing':
+    case 'pronunciation_pick':
+    case 'translate':
+    case 'audio_match':
+      return { kind: 'option', optionId: ex.options.find((o) => !o.conceptId)!.id };
+    case 'listen_write':
+      return { kind: 'text', text: 'banana split' };
+    case 'listen_repeat':
+    case 'read_aloud':
+      return { kind: 'speech', transcript: 'banana', confidence: 0.9 };
+    case 'speak_answer':
+      return { kind: 'speech', transcript: 'banana', confidence: 0.9 };
     case 'multiple_choice':
       return { kind: 'option', optionId: ex.options.find((o) => !o.conceptId)!.id };
     case 'fill_blank':

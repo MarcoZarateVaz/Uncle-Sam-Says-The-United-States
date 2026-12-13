@@ -17,6 +17,8 @@ import { IconClose } from '../../components/Icons.tsx';
 import { Sheet } from '../../components/Sheet.tsx';
 import { Eagle } from '../../components/Eagle.tsx';
 import { draftToAnswer, ExerciseView, type Draft } from './Exercises.tsx';
+import { ListenButtons } from '../voice/VoiceControls.tsx';
+import { lessonCapabilities, stopAllVoice } from '../../services/voice.ts';
 
 /** La respuesta evaluada y el intento siguiente; el ejercicio en pantalla no cambia hasta pulsar Continuar. */
 type Feedback = {
@@ -31,7 +33,16 @@ function validAnswer(ex: ExerciseInstance, ctx: ProfileContext): string {
   switch (ex.kind) {
     case 'multiple_choice':
     case 'fill_blank':
+    case 'listen_select':
+    case 'listen_missing':
+    case 'pronunciation_pick':
+    case 'translate':
+    case 'audio_match':
       return ex.options.find((o) => o.conceptId)?.text ?? '';
+    case 'listen_write':
+    case 'listen_repeat':
+    case 'read_aloud':
+      return ex.target;
     case 'multi_select':
       return ex.options
         .filter((o) => o.conceptId)
@@ -43,12 +54,133 @@ function validAnswer(ex: ExerciseInstance, ctx: ProfileContext): string {
     case 'true_false':
       return ex.isTrue ? ex.proposed : (resolveById(ex.questionId, ctx).concepts[0]?.answers[0] ?? '');
     case 'written_answer':
+    case 'speak_answer':
       return resolveById(ex.questionId, ctx)
         .concepts.slice(0, ex.requiredCount)
         .map((c) => c.answers[0])
         .join(', ');
     case 'profile_needed':
       return '';
+  }
+}
+
+/** Formatos donde la traducción revelaría la respuesta o la sustituye. */
+const HIDES_TRANSLATION = new Set<ExerciseInstance['kind']>([
+  'word_order',
+  'listen_select',
+  'listen_write',
+  'pronunciation_pick',
+  'audio_match',
+  'translate',
+  'listen_repeat',
+]);
+
+function Prompt({
+  ex,
+  draft,
+  headingRef,
+  instruction,
+  translation,
+  trVisible,
+  showText,
+  setShowText,
+}: {
+  ex: ExerciseInstance;
+  draft: Draft;
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+  instruction: string;
+  translation: string | null;
+  trVisible: boolean;
+  showText: boolean;
+  setShowText: (v: boolean) => void;
+}) {
+  const { t } = useTranslation();
+  const locale = useLocale();
+  const pickedText = 'options' in ex ? ex.options.find((o) => o.id === draft.option)?.text : undefined;
+  const reveal = (text: string) => (
+    <div className="stack stack--tight">
+      <button
+        type="button"
+        className="btn btn--ghost btn--inline"
+        aria-expanded={showText}
+        onClick={() => setShowText(!showText)}
+      >
+        {showText ? t('voice.hideText') : t('voice.showText')}
+      </button>
+      {showText && (
+        <p className="translation" lang="en">
+          {text}
+        </p>
+      )}
+    </div>
+  );
+  switch (ex.kind) {
+    case 'word_order':
+      return (
+        <h1 ref={headingRef} tabIndex={-1} className="prompt">
+          {translation && trVisible ? translation : instruction}
+        </h1>
+      );
+    case 'fill_blank':
+    case 'listen_missing':
+      return (
+        <>
+          <h1 ref={headingRef} tabIndex={-1} className="prompt" lang="en">
+            {ex.before} <span className="blank">{pickedText ?? '_____'}</span> {ex.after}
+          </h1>
+          {ex.kind === 'listen_missing' && <ListenButtons text={ex.audio} />}
+        </>
+      );
+    case 'listen_select':
+    case 'listen_write':
+    case 'pronunciation_pick':
+    case 'audio_match':
+      return (
+        <>
+          <h1 ref={headingRef} tabIndex={-1} className="prompt">
+            {instruction}
+          </h1>
+          <ListenButtons text={ex.audio} />
+          {/* Alternativa accesible: el texto de lo que suena (S19, S44). */}
+          {reveal(ex.audio)}
+        </>
+      );
+    case 'translate':
+      return (
+        <h1 ref={headingRef} tabIndex={-1} className="prompt" lang={locale}>
+          {ex.source}
+        </h1>
+      );
+    case 'listen_repeat':
+      return (
+        <>
+          <h1 ref={headingRef} tabIndex={-1} className="prompt">
+            {instruction}
+          </h1>
+          <ListenButtons text={ex.target} />
+        </>
+      );
+    case 'read_aloud':
+      return (
+        <h1 ref={headingRef} tabIndex={-1} className="prompt">
+          {instruction}
+        </h1>
+      );
+    case 'speak_answer':
+      return (
+        <>
+          <h1 ref={headingRef} tabIndex={-1} className="prompt" lang="en">
+            {ex.prompt}
+          </h1>
+          <ListenButtons text={ex.prompt} />
+        </>
+      );
+    default:
+      return (
+        <h1 ref={headingRef} tabIndex={-1} className="prompt" lang="en">
+          {ex.prompt}
+        </h1>
+      );
   }
 }
 
@@ -78,7 +210,10 @@ export function LessonScreen() {
 
   useEffect(() => {
     usePwa.getState().setInLesson(true);
-    return () => usePwa.getState().setInLesson(false);
+    return () => {
+      usePwa.getState().setInLesson(false);
+      stopAllVoice();
+    };
   }, []);
 
   useEffect(() => {
@@ -87,8 +222,11 @@ export function LessonScreen() {
     void (async () => {
       try {
         const loc = await db.locationProfiles.get(LOCAL_PROFILE_ID);
-        const c = { stateId: loc?.stateId ?? null };
-        const r = await startOrResume(lessonId, c);
+        const p = await db.preferences.get(LOCAL_PROFILE_ID);
+        const c = { stateId: loc?.stateId ?? null, locale: p?.locale };
+        // Los formatos de voz solo aparecen si el dispositivo los admite de verdad (S24-R03).
+        const caps = await lessonCapabilities(p);
+        const r = await startOrResume(lessonId, c, undefined, caps);
         if (!alive) return;
         setCtx(c);
         setAttempt(r.attempt);
@@ -103,8 +241,15 @@ export function LessonScreen() {
   }, [lessonId, flat]);
 
   const cur = attempt ? currentExercise(attempt) : null;
+  // El texto visible se recuerda por ejercicio: al cambiar de ejercicio vuelve a ocultarse.
+  const [shownFor, setShownFor] = useState<string | null>(null);
+  const exKey = cur ? `${cur.exercise.id}:${cur.retry}` : '';
+  const showText = shownFor === exKey;
+  const setShowText = (v: boolean) => setShownFor(v ? exKey : null);
   useEffect(() => {
     headingRef.current?.focus();
+    // Cambiar de ejercicio corta cualquier voz en curso (S23-R03).
+    stopAllVoice();
   }, [cur?.exercise.id, cur?.retry]);
   useEffect(() => {
     if (feedback) feedbackRef.current?.focus();
@@ -231,24 +376,17 @@ export function LessonScreen() {
       <main id="main" className="lesson__body stack">
         {resumed && attempt.position > 0 && <p className="notice notice--info">{t('lesson.resumed')}</p>}
         <p className="note">{cur.retry ? t('lesson.retryLater') : instruction}</p>
-        {ex.kind === 'word_order' ? (
-          <h1 ref={headingRef} tabIndex={-1} className="prompt">
-            {translation && trVisible ? translation : instruction}
-          </h1>
-        ) : ex.kind === 'fill_blank' ? (
-          <h1 ref={headingRef} tabIndex={-1} className="prompt" lang="en">
-            {ex.before}{' '}
-            <span className="blank">
-              {draft.option ? ex.options.find((o) => o.id === draft.option)?.text : '_____'}
-            </span>{' '}
-            {ex.after}
-          </h1>
-        ) : (
-          <h1 ref={headingRef} tabIndex={-1} className="prompt" lang="en">
-            {ex.prompt}
-          </h1>
-        )}
-        {translation && ex.kind !== 'word_order' && (
+        <Prompt
+          ex={ex}
+          draft={draft}
+          headingRef={headingRef}
+          instruction={instruction}
+          translation={translation}
+          trVisible={trVisible}
+          showText={showText}
+          setShowText={setShowText}
+        />
+        {translation && !HIDES_TRANSLATION.has(ex.kind) && (
           <div className="stack stack--tight">
             <button
               type="button"

@@ -128,7 +128,16 @@
       "written_answer_many": "Escribe {{count}} respuestas distintas en inglés.",
       "word_order": "Ordena las palabras para formar la pregunta.",
       "profile_needed": "Esta respuesta depende de tu perfil.",
-      "fill_blank": "Elige la palabra que completa la pregunta."
+      "fill_blank": "Elige la palabra que completa la pregunta.",
+      "listen_select": "Escucha y elige lo que oíste.",
+      "listen_write": "Escucha y escribe en inglés lo que oyes.",
+      "listen_repeat": "Escucha y repite en voz alta.",
+      "read_aloud": "Lee la pregunta en voz alta.",
+      "speak_answer": "Responde en voz alta en inglés.",
+      "listen_missing": "Escucha y elige la palabra que falta.",
+      "translate": "Elige la pregunta en inglés que corresponde.",
+      "pronunciation_pick": "Escucha y elige la palabra que oíste.",
+      "audio_match": "Escucha la pregunta y elige su respuesta."
     },
     "proposed": "Respuesta propuesta:",
     "true": "Verdadero",
@@ -508,6 +517,159 @@
       "medal": "Nueva medalla: {{name}}",
       "protector": "Ganaste un protector de racha.",
       "chest": "Nuevo cofre: {{kind}}. Ábrelo en Cofres."
+    }
+  },
+  "voice": {
+    "listen": "Escuchar",
+    "slow": "Escuchar lento",
+    "playing": "Reproduciendo…",
+    "noTts": "Este dispositivo no tiene voz en inglés. Lee el texto.",
+    "showText": "Mostrar texto",
+    "hideText": "Ocultar texto",
+    "speak": "Hablar",
+    "again": "Intentar de nuevo",
+    "stop": "Detener",
+    "cancel": "Cancelar",
+    "typeInstead": "Responder escribiendo",
+    "skipVoice": "Seguir sin voz",
+    "skipNote": "Sin problema. Este ejercicio no cuenta en tu contra y puedes practicarlo después.",
+    "privacy": "Tu voz la procesa el servicio de voz de tu navegador. La app no graba ni guarda audio.",
+    "heard": "Escuchamos:",
+    "hearing": "Escuchando:",
+    "heardAs": "se oyó como {{word}}",
+    "deniedHelp": "El micrófono está bloqueado. Puedes permitirlo en los ajustes del sitio de tu navegador o seguir escribiendo.",
+    "unsupportedHelp": "Este navegador no reconoce la voz. Puedes practicar escribiendo; Chrome, Edge y Safari suelen admitirlo.",
+    "errorHelp": "No funcionó. Inténtalo de nuevo o responde escribiendo; no cuenta como error.",
+    "state": {
+      "available": "Micrófono listo para empezar",
+      "unsupported": "Reconocimiento de voz no disponible",
+      "requesting": "Pidiendo permiso del micrófono…",
+      "denied": "Permiso del micrófono denegado",
+      "ready": "Listo: empieza a hablar",
+      "listening": "Escuchando…",
+      "processing": "Procesando…",
+      "result": "Resultado listo",
+      "error": "Algo salió mal",
+      "cancelled": "Cancelado"
+    },
+    "error": {
+      "denied": "El micrófono no está permitido.",
+      "no-speech": "No escuchamos nada.",
+      "network": "El servicio de voz necesita conexión.",
+      "aborted": "Se interrumpió la escucha.",
+      "audio-capture": "No se encontró micrófono.",
+      "other": "Falló el servicio de voz."
+    },
+    "word": {
+      "match": "correcta",
+      "different": "diferente",
+      "partial": "casi",
+      "uncertain": "dudosa",
+      "omitted": "omitida",
+      "extra": "de más",
+      "pending": "pendiente"
+    },
+    "settings": {
+      "tts": "Inglés hablado",
+      "voice": "Voz",
+      "auto": "Automática (mejor voz en inglés)",
+      "online": "en línea",
+      "rate": "Velocidad: {{rate}}x",
+      "asr": "Ejercicios de habla",
+      "practice": "Usar el micrófono en las lecciones",
+      "practiceHelp": "Si lo apagas, las lecciones usan ejercicios escritos. No pierdes nada.",
+      "volume": "Volumen de la voz: {{pct}}%",
+      "audioHelp": "Los efectos y la vibración siguen los ajustes de tu dispositivo."
+    },
+    "diag": {
+      "title": "Este dispositivo",
+      "tts": "Inglés hablado",
+      "voices": "Voces en inglés",
+      "otherLangs": "Otras voces",
+      "asr": "Reconocimiento de voz",
+      "permission": "Permiso del micrófono",
+      "online": "Con conexión",
+      "installed": "App instalada",
+      "yes": "Sí",
+      "no": "No",
+      "perm": {
+        "granted": "Permitido",
+        "denied": "Bloqueado",
+        "prompt": "Se preguntará",
+        "unknown": "Desconocido"
+      },
+      "help": "Esto es lo que informa tu navegador ahora mismo. El reconocimiento de voz suele necesitar conexión."
+    }
+  },
+  "practice": {
+    "free": "Práctica libre: sin vidas, sin nota y sin cambiar tu progreso en las lecciones.",
+    "more": "El repaso de errores, las preguntas sueltas y el simulador de entrevista llegan en fases posteriores.",
+    "desc": {
+      "pronunciation": "Escucha y repite con respuesta palabra por palabra.",
+      "words": "Lee en voz alta y sigue cada palabra.",
+      "listening": "Oye preguntas y respuestas a velocidad normal o lenta.",
+      "dictionary": "Tus palabras: busca, escucha y marca las difíciles."
+    },
+    "repeatHelp": "Escucha la frase y luego dila. Toca cualquier palabra para oírla lento.",
+    "readHelp": "Lee la frase en voz alta. Cada palabra se marca cuando la escuchamos.",
+    "phrase": "Frase",
+    "tapWord": "Toca una palabra para oírla lento.",
+    "noVoice": "Practicar sin voz",
+    "hideText": "Volver a la voz",
+    "noVoiceHelp": "Lee la frase y su traducción, y escucha cada palabra. Aquí nada se califica.",
+    "score": "La transcripción coincidió en {{matched}} de {{total}} palabras.",
+    "honest": "Esto compara lo que escribió el servicio de voz con la frase. No es una nota de pronunciación.",
+    "toPractice": "Palabras para practicar",
+    "save": "Guardar",
+    "saved": "Guardada",
+    "next": "Siguiente frase",
+    "listenHelp": "Escucha cuantas veces quieras. Muestra el texto cuando lo necesites.",
+    "listenQuestion": "Pregunta",
+    "listenAnswer": "Respuesta"
+  },
+  "dict": {
+    "search": "Buscar una palabra",
+    "filter": "Mostrar",
+    "category": "Tema",
+    "filters": {
+      "all": "Todas",
+      "pending": "Para repasar hoy",
+      "difficult": "Difíciles",
+      "favorite": "Favoritas",
+      "mastered": "Dominadas"
+    },
+    "categories": {
+      "geography": "Geografía",
+      "government": "Gobierno",
+      "history": "Historia",
+      "holidays": "Días festivos",
+      "rights": "Derechos",
+      "general": "General"
+    },
+    "count": "Palabras mostradas: {{count}}",
+    "empty": "Tu diccionario se llena al practicar. Aquí aparecen las palabras de las lecciones y las que guardes.",
+    "favorite": "Favorita",
+    "difficult": "Difícil",
+    "example": "Ejemplo:",
+    "skills": {
+      "meaning": "Significado",
+      "listening": "Escucha",
+      "writing": "Escritura",
+      "speaking": "Habla"
+    },
+    "skillStat": "{{correct}} bien, {{errors}} mal",
+    "history": "Vista: {{seen}} ({{correct}} bien, {{errors}} mal).",
+    "last": "Última práctica: {{date}}.",
+    "never": "nunca",
+    "review": "Próximo repaso: {{date}}.",
+    "noTranslation": "Aún no se muestran traducciones de palabras sueltas; los ejemplos muestran la frase completa en tu idioma.",
+    "states": {
+      "new": "Nueva",
+      "learning": "Aprendiendo",
+      "needs_practice": "Necesita práctica",
+      "familiar": "Conocida",
+      "competent": "Competente",
+      "mastered": "Dominada"
     }
   }
 }

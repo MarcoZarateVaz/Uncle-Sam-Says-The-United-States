@@ -14,6 +14,10 @@ CODE_EXT = (".ts", ".tsx", ".json", ".css", ".mjs")
 
 # Carpeta o archivo → módulo de la arquitectura (curated.MODULES). El primero que coincide gana.
 MODULE_MAP = [
+    ("src/engines/speech/align", "alignment"), ("src/engines/speech/", "speech"),
+    ("src/engines/learning/vocabulary", "vocabulary"), ("src/services/vocabulary", "vocabulary"),
+    ("src/services/voice", "speech"), ("src/adapters/speech/", "voice-providers"),
+    ("src/features/voice/", "speech"), ("src/features/practice/", "vocabulary"),
     ("src/engines/gamification/levels", "levels"), ("src/engines/gamification/quests", "quests"),
     ("src/engines/gamification/achievements", "achievements"), ("src/engines/gamification/chests", "chests"),
     ("src/engines/gamification/energy", "energy"), ("src/engines/gamification/", "xp"),
@@ -49,6 +53,7 @@ SCREENS = {
     "src/features/profile/InfoScreens.tsx": ["SC46", "SC48"],
     "src/features/rewards/RewardScreens.tsx": ["SC20", "SC21", "SC26", "SC27", "SC33", "SC34"],
     "src/features/rewards/RewardsPanel.tsx": ["SC19", "SC20"],
+    "src/features/practice/PracticeScreens.tsx": ["SC15", "SC16", "SC17", "SC22", "SC23", "SC39", "SC40"],
     "src/components/Notices.tsx": ["SC49"],
     "src/app/App.tsx": ["SC50"],
 }
@@ -57,6 +62,7 @@ E2E_PATHS = {
     "e2e/v01.spec.ts": ["V01", "V09"],
     "e2e/offline.spec.ts": ["V01"],
     "e2e/gamification.spec.ts": ["V02", "V03", "V04", "V05", "V09"],
+    "e2e/voice.spec.ts": ["V08", "V09"],
 }
 
 
