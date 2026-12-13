@@ -1,0 +1,247 @@
+# id	module	phase	test	requisito comprobable
+# Fase F0..F7 según S56 y el refuerzo de 14-ROADMAP. Prueba: U unitaria, I integración, E e2e, A accesibilidad, C validación de contenido, D revisión documental, M manual en dispositivo real.
+S01-R01	governance	F0	D	Asignar responsables revisables para contenido, accesibilidad, diseño, voz, pruebas, seguridad e internacionalización (23 perfiles del equipo).
+S01-R02	governance	F0	D	Experiencia inspirada conceptualmente en Duolingo (progresión, gamificación, ejercicios, personajes, recompensas, adaptación) con identidad, personajes, código, recursos y arquitectura propios.
+S01-R03	governance	F0	D	Ningún elemento protegido de Duolingo copiado literalmente (búho, nombres, ilustraciones, sonidos, textos).
+S02-R01	content	F0	D	No reutilizar arquitectura, interfaz, HTML monolítico, CSS, mapa de niveles, algoritmos de evaluación ni código de v16; proyecto nuevo.
+S02-R02	content	F0	C	Extraer de v16 solo los 14 elementos autorizados (banco 128, respuestas, multirrespuesta, categorías, traducciones, explicaciones, estados, reglas estatales, dificultad, rotación, repaso de errores, reportes, offline, identidad/águila).
+S02-R03	content	F0	C	Normalizar, verificar y adaptar al nuevo modelo todo lo extraído, con registro archivo/versión/elemento/fuente/fecha/estado.
+S02-R04	content	F1	C	Si faltan archivos de v16: no inventar; documentar importaciones pendientes y usar datos de demostración identificados.
+S03-R01	learning	F1	D	Cubrir historia, gobierno, derechos y responsabilidades, símbolos y festivos, preguntas oficiales, vocabulario, comprensión oral, pronunciación, lectura, escritura, voz, conversación, entrevista.
+S03-R02	learning	F5	E	Recorrido de habilidad en 9 pasos: comprender, reconocer conceptos, recordar, escuchar, interpretar, formular, pronunciar, responder sin pistas, confianza en entrevista.
+S03-R03	design-system	F1	D	Sensación de videojuego educativo premium para adultos.
+S04-R01	governance	F0	D	Los 20 principios se registran como criterios de revisión en cada fase (diversión, progreso, móvil primero, error como oportunidad, adaptación, recompensas al servicio del aprendizaje, separación académico/juego, adultos mayores, baja exigencia tecnológica, ritmo propio, sin bloqueo económico, sin penalización técnica, métricas reales, offline, privacidad, crecimiento, identidad original, verificación periódica, sin manipulación, sin garantía de aprobado).
+S04-R02	assessment	F1	E	Un error técnico no penaliza ni impide seguir estudiando.
+S04-R03	governance	F2	D	Revisión anti-patrones manipuladores (culpa, urgencia falsa, pago para avanzar) antes de cerrar cada fase de gamificación.
+S04-R04	mastery	F5	U	Ninguna puntuación interna se presenta como garantía de aprobación.
+S05-R01	architecture	F0	D	Stack de partida: React, TypeScript estricto, Vite, Tailwind, Motion, Rive/Lottie, Zustand, Dexie/IndexedDB, Zod, Workbox, i18next, Web Speech, Web Audio, Vitest, RTL, Playwright, ESLint, Prettier, GitHub Actions; verificar mantenimiento, licencia y compatibilidad antes de fijar.
+S05-R02	architecture	F1	D	25 motores/gestores como módulos independientes (educativo, ejercicios, evaluación, gamificación, recompensas, niveles, adaptativo, repetición espaciada, voz, pronunciación, vocabulario, conversaciones, entrevistas, personajes, avatares, perfiles, contenido, gobierno, traducciones, progreso, reportes, estadísticas, notificaciones, persistencia, sincronización futura).
+S05-R03	architecture	F1	U	Lógica de negocio separada de componentes; sin dependencias circulares (verificado en CI).
+S05-R04	architecture	F1	U	Sin valores importantes en componentes; sin credenciales en el frontend; sin dependencia obligatoria de servicios de pago.
+S05-R05	pwa	F1	E	Compatible con hosting estático y GitHub Pages (subdirectorio).
+S05-R06	architecture	F1	U	Servicios con backend aislados tras interfaces y adaptadores.
+S06-R01	design-system	F1	E	Nombre «Uncle Sam Says» consistente en app, manifest, documentación, bienvenida, iconos, metadatos, configuración e instalación.
+S06-R02	design-system	F0	D	Identidad nueva que transmite amabilidad, confianza, motivación, diversión, profesionalismo, claridad, progreso e identidad estadounidense.
+S06-R03	design-system	F0	D	Paleta complementaria derivada de #0A3161, #B31942, #FFFFFF, #D9AE4E: fondos claros/oscuros, secundarios, progreso, recompensas, estados, personajes, categorías.
+S06-R04	design-system	F1	A	Aspecto adulto (no exclusivamente infantil): ilustración, formas suaves, botones táctiles, tipografía legible, jerarquía moderna.
+S06-R05	design-system	F1	D	Sin sellos oficiales ni elementos que sugieran pertenencia a USCIS o al Gobierno; aviso de producto independiente.
+S07-R01	characters	F4	D	Águila calva original como centro de la identidad: amigable, expresiva, reconocible, carismática, motivadora, apta para todas las edades, fácil de animar y de iconizar.
+S07-R02	characters	F4	E	El águila da la bienvenida, presenta lecciones, explica, celebra, motiva tras errores, acompaña, reacciona en voz, presenta recompensas, conversa, aparece en hitos y en onboarding.
+S07-R03	characters	F4	U	Universo de 9 personajes (águila, historia, gobierno, inglés, pronunciación, vocabulario, conversación, entrevistador, figura inspirada en Uncle Sam original) con id, nombre, rol, personalidad, apariencia, estilo, expresiones, animaciones, voz, diálogos, reacciones y recursos.
+S07-R04	characters	F4	U	Nuevos personajes se añaden por configuración y recursos, sin código.
+S07-R05	characters	F4	D	Ninguna copia del búho ni de los personajes de Duolingo.
+S08-R01	characters	F4	U	Máquina de estados con las 19 emociones mínimas (idle … volando).
+S08-R02	characters	F4	U	Mapa evento→reacción (correcta, incorrecta, racha de aciertos, nivel, micrófono, voz, cofre, logro, entrevista, regreso) con prioridades, cancelación y variantes aleatorias con semilla.
+S08-R03	characters	F4	U	Animación separada de la lógica educativa; entradas, salidas, transiciones, bucles, sincronía básica con voz.
+S08-R04	characters	F4	A	Alternativa SVG/CSS/estática; respeta prefers-reduced-motion; la app funciona con animaciones desactivadas.
+S09-R01	onboarding	F1	E	Detectar idioma del dispositivo, permitir cambiarlo, persistir la elección y mantener visible el botón «Language».
+S09-R02	onboarding	F1	E	Preguntas de perfil educativo (idioma principal, nivel de inglés, conocimiento de EE. UU., habilidades, comodidad oral, proceso iniciado, fecha de entrevista), opcionales cuando no sean necesarias.
+S09-R03	onboarding	F1	U	Determinar versión del examen por fecha de presentación de la solicitud con reglas oficiales verificadas; nunca asumir una versión única.
+S09-R04	onboarding	F1	E	Pedir estado de residencia para personalizar el contenido gubernamental.
+S09-R05	onboarding	F1	U	Meta diaria: 5, 10, 15, 20, 30 minutos o personalizada.
+S09-R06	onboarding	F1	E	Avatar inicial creado o prediseñado.
+S09-R07	onboarding	F1	E	Diagnóstico opcional (cívico, vocabulario, lectura, escucha, formulación, oral si hay compatibilidad), omitible; recomienda ruta modificable.
+S09-R08	privacy	F1	D	Nunca obligar a compartir información migratoria sensible.
+S10-R01	i18n	F1	E	Inglés, español, chino simplificado, tagalo y vietnamita completos (no solo la navegación).
+S10-R02	i18n	F1	U	Doce idiomas separables: interfaz, instrucciones, preguntas originales, traducciones, explicaciones, conversaciones, personajes, TTS, ASR, notificaciones, reportes, contenido.
+S10-R03	i18n	F1	C	Contenido oficial en inglés conservado; traducciones marcadas como ayuda, nunca como formulación oficial.
+S10-R04	i18n	F1	U	Detección inicial, persistencia, selector, fallbacks controlados, fechas locales, pluralización, caracteres internacionales y fuentes adecuadas.
+S10-R05	i18n	F1	U	Validación de claves y detección de traducciones faltantes en CI.
+S10-R06	i18n	F1	D	Arquitectura preparada para nuevos idiomas.
+S11-R01	content	F1	C	Banco de 128 preguntas (versión 2025) verificado contra USCIS; no asumir completitud de v16.
+S11-R02	content	F1	U	Esquema de pregunta con los 23 campos mínimos (id interno, id oficial, versión, categoría, subcategoría, original, traducciones, respuestas oficiales/alternativas, cantidad requerida, conceptos, explicaciones, palabras clave, dificultad, fuente, URL, fecha verificación, vigencia, estado validación, dependencias ubicación/temporales, multimedia, tipos de ejercicio).
+S11-R03	content	F1	U	Múltiples versiones de examen coexistentes sin sobrescritura (100 previas, 128, transición, edad/residencia, exenciones, requisitos de inglés, modalidades) tras validación oficial.
+S11-R04	content	F1	U	Cambiar contenido no altera automáticamente el progreso.
+S11-R05	content	F1	U	Importador que detecta duplicados, faltantes, respuestas vacías, traducciones incompletas, referencias inválidas, cantidades incoherentes, versiones erróneas y datos gubernamentales sin verificar.
+S11-R06	content	F1	C	Contenido en JSON con esquemas validados; preparado para CMS/BD remota.
+S11-R07	content	F1	C	Nunca inventar preguntas oficiales; ejercicios derivados marcados y separados del banco.
+S12-R01	assessment	F1	U	Grupos semánticos de respuesta: id de concepto, oficial, variantes, sinónimos verificados, palabras esenciales, condiciones, dependencias de perfil.
+S12-R02	assessment	F1	U	Distinguir una-de-varias, dos, tres o más respuestas distintas; dos formulaciones del mismo concepto cuentan una vez.
+S12-R03	exercises	F1	U	Opción múltiple: una válida aleatoria, distractores incorrectos, ninguna otra válida como distractor, orden y respuesta correcta variados.
+S12-R04	exercises	F1	U	Selección múltiple: indica cuántas, conceptos distintos, valida cada una, explica faltantes.
+S12-R05	assessment	F1	U	Respuestas abiertas sin coincidencia parcial ingenua: negaciones, contradicciones, números, nombres propios, incompletas; ambigua → revisión o nuevo intento.
+S13-R01	my-state	F1	E	Módulo central My State con 50 estados y jurisdicciones adicionales según reglas oficiales.
+S13-R02	my-state	F1	U	Estado: id, nombre, abreviatura, capital, gobernador, senadores, representantes, fecha actualización, fuente, estado de validación.
+S13-R03	my-state	F1	E	Seleccionar/cambiar estado, consultar datos, introducir representante manualmente, enlace a herramienta oficial, ver fecha de verificación.
+S13-R04	privacy	F1	D	No pedir dirección completa; el representante no se deduce solo del estado.
+S13-R05	my-state	F1	U	Respuestas dinámicas por perfil en lecciones, opción múltiple, escritura, voz, tarjetas, repasos, simulaciones y conversaciones.
+S13-R06	my-state	F1	U	Dato ausente: nunca funcionario inventado ni respuesta genérica como correcta; completar, omitir o verificar.
+S14-R01	government	F1	U	Módulo independiente para presidente, vicepresidente, gobernadores, senadores, representantes, jueces, autoridades legislativas, partidos y otros datos temporales.
+S14-R02	government	F1	U	Separar pregunta, tipo de respuesta dinámica, fuente, valor vigente, fecha de verificación, historial y método de actualización.
+S14-R03	government	F6	I	JSON versionado publicado con la app y validado en GitHub Actions; procedimiento manual documentado; sin scraping frágil.
+S14-R04	government	F1	E	Offline usa el último conjunto verificado y muestra su fecha; avisa cuando un dato temporal requiere reverificación.
+S14-R05	government	F1	U	Cambiar una pregunta preserva el historial no afectado.
+S15-R01	content	F1	C	Extraer y revisar el banco WHY de v16 como fuente inicial de explicaciones.
+S15-R02	content	F1	U	Explicaciones en 5 profundidades: rápida, sencilla, detallada, vocabulario asociado, contexto.
+S15-R03	learning	F1	U	Explicaciones reutilizadas para microlecciones, introducciones, contexto, visuales, tarjetas, vocabulario, conversaciones, preguntas complementarias, recomendaciones, comprensión y narración.
+S15-R04	content	F1	C	Exactitud verificada y separación explícita entre contenido oficial y complementario.
+S16-R01	learning	F1	U	Jerarquía Curso→Sección→Unidad→Nivel→Lección→Ejercicio→Concepto/vocabulario.
+S16-R02	learning	F1	U	Curso con id, nombre, descripción, idioma objetivo, versión, requisitos, secciones y objetivos.
+S16-R03	content	F1	C	12 secciones provisionales (Welcome … Final Preparation), marcadas como propuesta no oficial; unidades definitivas tras analizar dependencias.
+S16-R04	learning	F1	U	Crear, reordenar y ampliar secciones sin tocar el motor.
+S17-R01	learning	F1	U	Ocho etapas de habilidad (descubrimiento, reconocimiento, memorización asistida, producción escrita, comprensión auditiva, expresión oral, dominio, aplicación).
+S17-R02	learning	F1	D	Sin sistema obligatorio de tres estrellas de v16.
+S17-R03	adaptive	F5	U	Caminos no idénticos: recomendaciones por diagnóstico y rendimiento; desbloqueo por evaluación de dominio.
+S17-R04	mastery	F1	U	Nivel académico independiente del nivel de XP.
+S18-R01	learning	F1	E	Pantalla principal: ruta vertical con nodos, unidades, personajes, caminos, controles, cofres, desafíos, evaluaciones, recompensas, misiones especiales, legendarias e indicadores de dominio.
+S18-R02	learning	F1	A	Siete estados de nodo (bloqueado, disponible, en progreso, completado, necesita repaso, dominado, legendario) distinguibles sin color.
+S18-R03	learning	F1	E	Auto-desplazamiento a la actividad actual al abrir y al volver de una lección.
+S18-R04	learning	F1	E	Selector de secciones, acceso a unidades, resumen de objetivos, progreso, vista previa, repaso y lecciones anteriores.
+S18-R05	learning	F1	U	Desbloqueo por progreso académico y dependencias; nunca por monedas, vidas o accesorios.
+S19-R01	exercises	F1	U	Lecciones de 2–7 minutos combinando tipos.
+S19-R02	exercises	F1	U	Motor extensible con los 25 formatos listados.
+S19-R03	exercises	F1	U	Contrato de ejercicio con 16 campos (id, tipo, instrucciones, pregunta, recursos, válidas, distractores, dificultad, método, explicación, pistas, habilidad, requisitos técnicos, alternativas, recompensas, finalización).
+S19-R04	exercises	F1	U	Ejercicios generados desde contenido estructurado y componentes reutilizables; varias actividades por concepto.
+S19-R05	content	F1	U	Oficial vs complementario marcado en cada ejercicio.
+S20-R01	assessment	F1	U	Evaluadores por modalidad: opción, multiselección, texto, orden, asociación, voz, abierta, conversación, simulación.
+S20-R02	assessment	F1	U	Normalización de mayúsculas, puntuación, contracciones, sinónimos, espacios, números, nombres propios; detección de conceptos, contradicciones, incompletas y multiconcepto.
+S20-R03	assessment	F1	U	Siete resultados: correcto, parcial, incorrecto, incompleto, ambiguo, no evaluable, error técnico.
+S20-R04	assessment	F1	U	Reglas distintas para civismo, traducción, dictado y pronunciación.
+S20-R05	reports	F1	E	El usuario puede reportar una evaluación que considere errónea.
+S20-R06	assessment	F1	U	Suite de falsos positivos y falsos negativos; coincidencia parcial nunca equivale a correcto.
+S21-R01	speech	F3	U	Permisos, idioma, inicio, cancelación, estados, indicador de escucha, actividad vocal, parciales, finales, STT, comparación, reintentos, silencio, interrupción, ruido, errores, alternativa escrita.
+S21-R02	speech	F3	U	Diez estados de micrófono (disponible … cancelado).
+S21-R03	speech	F3	E	Vista de práctica: pregunta, estado del micrófono, reconocido, progreso, resultado, explicación, alternativas.
+S21-R04	speech	F3	E	Fallos técnicos sin penalización; micrófono no permanente y apagado al terminar, cancelar o salir.
+S22-R01	alignment	F3	U	Flujo karaoke de 11 pasos con alineación (tokenización, normalización, Levenshtein, DP, inserciones, eliminaciones, sustituciones).
+S22-R02	alignment	F3	U	Caso «lives»/«live» detectado como sustitución.
+S22-R03	alignment	F3	A	Siete estados de palabra con color, símbolo y texto.
+S22-R04	alignment	F3	U	Parciales nunca definitivos; cambian hasta el resultado final.
+S22-R05	alignment	F3	E	Escuchar/repetir palabra y frase, ver significado, guardar en vocabulario.
+S22-R06	alignment	F3	U	Separar transcripción, semántica, fluidez, pronunciación, entonación y comprensión; no inventar puntuaciones fonéticas; interfaz para proveedor especializado.
+S23-R01	tts	F3	U	TTS de preguntas, respuestas, palabras, frases, instrucciones, explicaciones, conversaciones, diálogos, entrevistas, ejemplos.
+S23-R02	tts	F3	U	Inglés EE. UU. principal; cinco idiomas si hay voces; selección de voz, velocidades normal/lenta/configurable, repetir, pausa, cancelar, voces por personaje, cola, interrupciones.
+S23-R03	tts	F3	I	Exclusión mutua TTS/ASR para no capturar la propia voz; cancelación al cambiar de pantalla.
+S23-R04	tts	F3	U	Sin dependencia de una única voz; fallback o aviso.
+S24-R01	voice-providers	F3	U	Interfaces SpeechRecognitionProvider, TextToSpeechProvider, PronunciationAssessmentProvider, AudioRecorderProvider, ConversationProvider con proveedores intercambiables; Web Speech inicial.
+S24-R02	voice-providers	F3	M	Matriz de compatibilidad real en Chrome, Edge, Safari, Firefox, Android, iOS, Windows, PWA instalada y navegador.
+S24-R03	voice-providers	F3	U	Detección de capacidades real (no por nombre de navegador); conectividad, voces locales, soporte parcial, permisos cambiantes, parciales ausentes.
+S24-R04	voice-providers	F3	E	Sin compatibilidad: informar, texto, alternativas, sin bloqueo, sin vidas, sin fallo académico.
+S24-R05	security	F3	D	Sin claves de voz en el frontend; integraciones comerciales tras backend seguro (F7).
+S25-R01	vocabulary	F3	U	Historial por palabra con los 20 campos (id … favorito).
+S25-R02	vocabulary	F3	U	Seis estados de vocabulario (nuevo … dominado); dominio separado por significado, escucha, escritura y oral; nunca dominada tras un acierto.
+S25-R03	vocabulary	F3	E	Diccionario personal: buscador, filtros, categorías, favoritas, difíciles, dominadas, pendientes, audio, traducciones, ejemplos, ejercicios, historial; marcar difícil.
+S26-R01	adaptive	F5	U	Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad).
+S26-R02	adaptive	F5	U	Ocho reglas de ejemplo implementadas como reglas configurables documentadas.
+S26-R03	adaptive	F5	U	Motor local sin IA externa obligatoria.
+S27-R01	srs	F5	U	Programación individual por pregunta, palabra o concepto (FSRS/SM-2 justificado) con 9 campos registrados.
+S27-R02	srs	F5	U	Fallo reprograma; intervalos adaptativos (ejemplo 10 min–30 días configurables).
+S27-R03	srs	F5	U	Repaso solo con contenido estudiado; separar nuevas, pendientes, programados, refuerzo, mantenimiento, evaluaciones.
+S27-R04	srs	F5	E	Funciona offline.
+S28-R01	mastery	F5	U	Dominio por concepto 0–100 con 6 bandas y 12 factores, incluida evidencia mínima.
+S28-R02	mastery	F5	U	Independiente de XP (variar XP no cambia dominio).
+S28-R03	mastery	F5	E	Readiness Score con desglose por cívico, escucha, lectura, escritura, oral, evaluaciones, simulaciones y consistencia; «evidencia insuficiente» cuando proceda.
+S28-R04	mastery	F5	D	Nunca datos inventados ni probabilidad certificada de aprobar.
+S29-R01	xp	F2	U	Tabla de XP configurable (10/15/10/15/25/50/75/40/20) y bonificaciones (consecutivas, perfecta, meta, dominio, superación, especiales, hitos).
+S29-R02	xp	F2	U	ExperienceTransaction con id, usuario, actividad, cantidad, fecha, motivo, sesión, clave de idempotencia.
+S29-R03	xp	F2	E	Sin duplicados, sin farmeo trivial, sin XP por recarga, XP no manipula dominio.
+S30-R01	levels	F2	U	Curva configurable hasta 100 niveles y 10 rangos provisionales.
+S30-R02	levels	F2	E	Nivel, XP total/necesario, barra, historial de ascensos, próximas recompensas, animación; desbloqueos cosméticos.
+S30-R03	levels	F2	U	El nivel general nunca bloquea contenido académico esencial.
+S31-R01	streaks	F2	U	Racha actual, récord, días, calendario, actividad, objetivo, protegidos, historial, hitos (3,7,14,30,50,100,180,365).
+S31-R02	streaks	F2	U	Protectores de racha; actividad mínima configurable.
+S31-R03	streaks	F2	U	Día local (no UTC): medianoche, DST, sesiones cruzadas, reinicios, offline, cambio de dispositivo, sin duplicados.
+S31-R04	streaks	F2	D	Mensajes sin culpa por descansar o perder la racha.
+S31-R05	streaks	F2	E	Calendario de rachas: hoy, válido, protegido, sin actividad, futuro, con leyenda, símbolos y descripción accesible (refuerzo).
+S32-R01	energy	F2	U	Vidas opcionales (máx. 5, consumo en modos determinados, recuperación gradual/práctica/recompensa, protección temporal), configurables.
+S32-R02	energy	F2	E	Sin vidas se sigue estudiando; modo práctica libre.
+S32-R03	energy	F2	U	No se consumen vidas por micrófono, conexión, reproducción, incompatibilidad, no evaluable o fallos técnicos.
+S32-R04	config	F2	U	Desactivable por feature flag (oculta también el indicador superior).
+S33-R01	coins	F2	U	Moneda propia (nombre por definir) con fuentes y usos listados.
+S33-R02	coins	F2	U	CurrencyTransaction con id, tipo, cantidad, fecha, actividad, motivo, saldo, referencia, idempotencia; sin saldo negativo ni compra duplicada; entrega atómica.
+S33-R03	coins	F2	D	Sin dinero real, sin apuestas, sin aleatorios comprados con dinero real.
+S34-R01	chests	F2	U	Cofres en ruta, hitos, misiones, desafíos, logros y niveles; tipos común/especial/épico/legendario; contenido listado.
+S34-R02	chests	F2	A	Animación omitible, sonido opcional, rareza, vista previa, confirmación, historial.
+S34-R03	chests	F2	D	Cofres educativos, no apuesta; ningún objeto aleatorio indispensable para avanzar; cofres no comprables.
+S35-R01	quests	F2	U	Misiones diarias, semanales, mensuales, especiales, académicas y de habilidad con 11 campos.
+S35-R02	quests	F2	U	Adaptadas a usuario y dispositivo; ninguna de micrófono obligatoria si no se puede usar.
+S35-R03	quests	F2	E	Vencimiento por periodo local y progreso conservado offline.
+S36-R01	achievements	F2	U	Catálogo extensible en 14 categorías; logro con 11 campos; logros progresivos.
+S36-R02	achievements	F2	U	Nunca marcado como obtenido antes de verificar la condición real.
+S36-R03	achievements	F2	E	Colección de Medallas única accesible desde Misiones y Perfil: obtenidas, en progreso, pendientes, ficha con motivo, condición, progreso, nivel, rareza, recompensa y fecha (refuerzo).
+S37-R01	avatars	F4	U	15 elementos personalizables en capas SVG; item con id, categoría, recurso, compatibilidad, orden, rareza, desbloqueo y precio opcional.
+S37-R02	avatars	F4	E	Vista previa, rotación, guardar, cancelar, restablecer, inventario, equipamiento y persistencia.
+S37-R03	avatars	F4	D	Representación inclusiva; desbloqueos por monedas, XP, logros y desafíos.
+S38-R01	store	F4	E	Tienda en 8 categorías; ficha con imagen, nombre, descripción, precio, rareza, requisitos, propiedad, vista previa y confirmación.
+S38-R02	store	F4	U	Validar saldo, propiedad y requisitos; no duplicar no acumulables; persistir compras; sin pagos reales.
+S38-R03	inventory	F4	E	Inventario propio: consultar, filtrar, equipar, desequipar, bloqueados, adquisiciones, combinaciones; estado vacío explicativo (refuerzo).
+S38-R04	store	F4	E	Doble pulsación o reintento tras cierre producen una sola compra (refuerzo).
+S39-R01	conversations	F5	U	Motor de árboles de diálogo con ramas, condiciones, respuestas aceptadas, recuperación, niveles, retroalimentación, historial y habilidades.
+S39-R02	conversations	F5	E	Escuchar, seleccionar, escribir, hablar, repetir, velocidad lenta, traducción, explicación, continuar; 8 escenarios iniciales.
+S39-R03	conversations	F7	D	Interfaz ConversationProvider para IA dinámica sin APIs de pago obligatorias.
+S40-R01	interviews	F5	U	Diez modalidades de entrevista con entrevistador virtual original y perfiles ficticios.
+S40-R02	interviews	F5	U	Modo realista (sin pistas/traducción/respuestas, feedback al final, reglas por versión, audio) y adaptativo (debilidades, explicaciones, repetir, pistas, recomendaciones).
+S40-R03	interviews	F5	C	Reglas oficiales (número de preguntas, aprobado, finalización) verificadas y versionadas; v16 solo referencia histórica.
+S40-R04	interviews	F5	E	Resultados con 11 dimensiones; nunca afirmar aprobación real; no pedir documentos reales.
+S41-R01	selection	F5	U	Registro de 9 señales por pregunta y prioridad: nunca vistas, más antiguas, bajo dominio, incorrectas, categorías poco practicadas.
+S41-R02	selection	F5	U	Simulación realista respeta el formato oficial; si la rotación lo altera, se etiqueta como entrenamiento adaptativo.
+S41-R03	selection	F5	U	Selección reproducible con semilla; sin repeticiones en sesión salvo actividad específica.
+S42-R01	practice	F5	E	Centro de práctica independiente con 17 modos mínimos.
+S42-R02	practice	F5	U	Recomendación diaria según historial y consulta de categoría/unidad/preguntas/palabras/habilidades débiles.
+S42-R03	practice	F5	E	Duración 2/5/10/15/personalizada; Time Attack solo como opción futura.
+S43-R01	practice	F5	E	Tras la sesión: pregunta, respuesta del usuario, aceptadas, explicación, conceptos, vocabulario y botón de práctica.
+S43-R02	practice	F5	E	Práctica en 7 modos sin límite razonable de intentos.
+S43-R03	practice	F5	U	Sin vidas, sin reescribir evaluación, sin bajar notas, sin borrar historial, recompensas acotadas; registro independiente como evidencia.
+S44-R01	stats	F5	E	Dashboard con 22 métricas y análisis por categoría, sección, unidad, pregunta, habilidad, tipo y dificultad.
+S44-R02	stats	F5	U	Identificar fuertes, débiles, unidad menos dominada, errores recurrentes, pendientes y habilidades.
+S44-R03	stats	F5	A	Filtros 7/30/90/365/todo; gráficas accesibles; cifras derivadas de eventos reales; estados vacíos explicativos.
+S45-R01	reports	F6	E	Reportes generales (11 categorías) y de ejercicio (10 categorías) con 19 campos posibles.
+S45-R02	reports	F6	E	Confirmación y revisión antes de enviar; sin audio por defecto; mínimo de datos personales.
+S45-R03	reports	F6	E	Acceso desde resultados, configuración, ayuda y gesto de agitar opcional y configurable.
+S45-R04	reports	F6	U	IndexedDB con estados borrador, pendiente, enviando, confirmado, fallido, reintento programado.
+S45-R05	reports	F6	U	CSV UTF-8 compatible con Excel y Sheets, escapado, anti-inyección de fórmulas, filtros por fecha/categoría/estado.
+S45-R06	reports	F6	I	Adaptador opcional Apps Script con ids únicos, idempotencia, validación, tamaño, errores, reintentos progresivos, anti-abuso, registro, endpoint configurable y correo al administrador.
+S45-R07	reports	F6	I	Confirmado solo con acuse verificable del servidor; respuesta opaca deja pendiente.
+S45-R08	reports	F6	D	Guía de configuración Sheets/Apps Script sin credenciales; la app funciona sin la integración.
+S46-R01	notifications	F6	E	Recordatorios de 10 tipos configurables por horario, frecuencia, categorías, sonido, pausa y desactivación.
+S46-R02	notifications	F6	E	Permiso solo tras explicar la finalidad; sin promesas de avisos fiables con la PWA cerrada.
+S46-R03	notifications	F6	D	Mecanismos locales en v0.1; arquitectura para Web Push (F7); separados del correo administrativo.
+S47-R01	social	F7	D	Arquitectura preparada para clasificaciones, ligas, ascensos/descensos, amistades, grupos, cooperación, perfiles públicos, reacciones y compartir.
+S47-R02	social	F2	E	En versión local: funciones sociales desactivadas o demostraciones identificadas; sin usuarios falsos ni servidores simulados.
+S47-R03	social	F7	D	Participación voluntaria, privacidad y ligas sin incentivo a XP vacío.
+S48-R01	design-system	F0	D	Sistema de diseño con tokens, paleta, tipografía, espaciado, radios, sombras, iconografía, componentes, estados, animaciones, ilustraciones y variantes.
+S48-R02	design-system	F1	A	Modo claro y oscuro, responsive, botones grandes, tarjetas, barras, indicadores, microinteracciones, áreas seguras, estados táctiles y teclado.
+S48-R03	navigation	F1	E	Barra inferior móvil con Aprender, Practicar, Misiones, Tienda y Perfil.
+S48-R04	navigation	F1	E	Barra superior con sección, racha, monedas, vidas y XP/nivel interactivos (racha→calendario, monedas→tienda).
+S48-R05	navigation	F1	E	Escritorio con barra lateral y paneles (ruta, misiones, estadísticas, personajes, recomendaciones, accesos), sin estirar el móvil.
+S48-R06	navigation	F0	D	Mapa de navegación con accesos propios a Tienda, Inventario, Calendario y Medallas (refuerzo F0).
+S49-R01	design-system	F1	E	Las 50 pantallas obligatorias existen con sus 7 estados (normal, cargando, vacío, error, sin conexión, incompatible, permiso denegado).
+S49-R02	exercises	F1	E	Lección: progreso, salida, vidas si aplica, instrucción, área, personaje, comprobar, feedback y continuar.
+S49-R03	exercises	F1	E	Correcta: confirmación, sonido opcional, reacción, progreso. Incorrecta: explicación, respuesta válida, repetir, registro y reportar.
+S49-R04	exercises	F1	E	Resultados: XP, precisión, tiempo, aciertos, errores, palabras, progreso, recompensas, misiones, próxima actividad y práctica de incorrectas.
+S50-R01	audio	F2	E	Sonidos originales o licenciados para 9 eventos; vibración opcional; volúmenes de voz/efectos, música, vibración y animaciones configurables.
+S50-R02	a11y	F1	A	WCAG 2.2 AA: lector, teclado, contraste, texto configurable, objetivos táctiles, subtítulos, alternativas, no solo color, movimiento reducido, alternativas para quien no oye o no habla, sin temporizadores innecesarios, instrucciones, foco, zoom.
+S50-R03	performance	F1	I	Lazy loading, code splitting, imágenes, compresión, SVG, animaciones diferidas, caché, renders, memoria, liberación de audio, cancelación de ASR, gama baja.
+S50-R04	performance	F1	I	Presupuesto de rendimiento medible en CI (ver PLAN) sin sacrificar estabilidad por animaciones.
+S51-R01	pwa	F1	E	Manifest, SW, iconos adaptativos, splash, instalación con botón explícito e instrucciones por navegador, detección de conectividad, actualizaciones, recuperación de sesión.
+S51-R02	pwa	F1	E	Offline tras la descarga: 19 elementos (ruta … reportes pendientes); funciones de voz en línea señalizadas con alternativa.
+S51-R03	pwa	F1	U	SW nuevo: caché versionada, actualización segura, esenciales/opcionales/multimedia, limpieza de cachés propias, subdirectorio, fallbacks por tipo (nunca HTML para JSON/imagen).
+S51-R04	pwa	F1	E	No actualizar durante una lección de forma que se pierda progreso.
+S51-R05	persistence	F1	U	IndexedDB principal (19 dominios); localStorage solo para preferencias pequeñas justificadas.
+S51-R06	persistence	F1	E	Autoguardado, exportar, importar, respaldos, validación, migraciones, recuperación, borrado, restablecimiento; aviso sobre borrar datos del navegador.
+S51-R07	persistence	F1	D	Sin cuenta obligatoria; sincronización futura preparada; sin migración automática de v16 sin autorización.
+S52-R01	persistence	F1	U	Las 74 entidades de S52 en 8 grupos con ids estables, tipos estrictos, relaciones, fechas, versiones, validaciones, estados e integridad.
+S52-R02	persistence	F1	U	Progreso ligado a IDs estables ante reorganización de contenido.
+S52-R03	persistence	F1	U	Estadísticas derivadas coherentes con eventos (recalculables desde el registro).
+S53-R01	ai	F7	D	Módulo de IA independiente para 10 usos; nunca modifica respuestas oficiales; contenido IA distinguido; incertidumbre y revisión; producto funcional sin IA.
+S53-R02	security	F1	U	Validación de entradas, XSS, sanitización, CSP, validación de archivos, dependencias seguras, credenciales, permisos, reportes seguros, errores responsables, inyección CSV, límites.
+S53-R03	privacy	F3	E	Micrófono solo con autorización e indicador activo; sin almacenamiento permanente de audio por defecto.
+S53-R04	privacy	F1	E	Eliminar historial de voz, transcripciones, reportes, perfil, progreso e información personal.
+S53-R05	privacy	F1	D	Informar procesamiento remoto; no recopilar documentos, A-Number, SSN, pasaporte, finanzas, dirección completa ni información legal; explicación honesta del almacenamiento local.
+S54-R01	architecture	F1	D	Estructura modular de referencia (features/, engines/, content/, database/, i18n/ en/es/zh/tl/vi, scripts/, integrations/) reorganizable con justificación.
+S54-R02	config	F1	U	Configuración central de 19 parámetros (XP … reportes) validada por esquema.
+S54-R03	config	F1	U	Feature flags que desactivan módulos sin eliminar su arquitectura.
+S54-R04	governance	F0	D	Registro de decisiones (ADR).
+S55-R01	qa	F1	I	Pruebas unitarias, integración y e2e para las 44 áreas de validación.
+S55-R02	qa	F6	E	Los 20 escenarios especiales automatizados o documentados como manuales.
+S55-R03	qa	F0	D	Estados de funcionalidad: implementada y probada, parcial, demostración, pendiente, requiere servicio externo, requiere validación de contenido.
+S55-R04	qa	F0	D	Matriz requisito→módulo, archivo, estado, prueba, dependencia, limitación (este documento).
+S55-R05	qa	F1	I	Cierre de fase: pruebas, lint, tipos, build, correcciones y documentación; nunca reportar pruebas no ejecutadas.
+S56-R01	governance	F0	D	Fases 0–7 con aplicación comprobable por fase; módulos futuros visibles en el roadmap.
+S56-R02	architecture	F7	D	Motor reutilizable para otros cursos y compatibilidad futura (Android/Kotlin/Compose, iOS, híbridas, backend, BD remota, auth, multiperfil, suscripciones, contenido).
+S56-R03	governance	F0	D	Sin pagos reales ni monetización prematura; suscripciones solo con autorización.
+S57-R01	governance	F0	D	Documentos iniciales: PLAN, ARCHITECTURE, REQUIREMENTS_MATRIX, DATA_MODEL, DESIGN_SYSTEM, ROADMAP, CONTENT_SOURCES.
+S57-R02	governance	F6	D	33 entregables finales (código, PWA, README, CHANGELOG, guías, privacidad, pruebas, licencias, limitaciones, decisiones, expansión).
+S57-R03	governance	F0	D	Quince pasos previos a programar completados y documentados.
+S57-R04	governance	F1	D	Sin datos ficticios aparentando operación; demos identificadas; sin eliminar requisitos; Git con historial claro; sin servicios de pago ni herramientas sin revisar.
+S57-R05	governance	F0	D	Decisión indefinida → opción razonable, reversible y documentada.
