@@ -58,6 +58,8 @@ test.describe('Aprendizaje adaptativo (F5)', () => {
   });
 
   test('repaso: lo estudiado vence con el tiempo y funciona sin conexión', async ({ page, context }) => {
+    // El service worker precarga toda la app: en CI puede tardar más de 30 s.
+    test.setTimeout(90_000);
     await page.clock.install({ time: new Date('2026-12-16T10:00:00-08:00') });
     await onboard(page);
     await page.goto('./practice/review');

@@ -6,6 +6,12 @@ const exam = async (page: Page) => {
   await page.locator('#exam-version').selectOption('civics-2008');
 };
 
+/** Espera a que haya un campo de respuesta o los resultados (en CI el cambio de pantalla tarda) y cuenta los resultados. */
+async function settled(page: Page): Promise<number> {
+  await expect(page.locator('#int-answer, [data-testid="interview-results"]').first()).toBeVisible();
+  return page.getByTestId('interview-results').count();
+}
+
 async function answerWrong(page: Page) {
   await page.locator('#int-answer').fill('purple elephant');
   await page.getByTestId('int-submit').click();
@@ -20,7 +26,7 @@ test.describe('Simulador de entrevista (F5, S40)', () => {
     await expect(page.getByTestId('hint')).toHaveCount(0);
     await expect(page.getByTestId('prompt')).toBeVisible();
     // Saludo y, después, fallar en todo: no hay retroalimentación hasta el final ni respuestas visibles.
-    for (let i = 0; i < 40 && (await page.getByTestId('interview-results').count()) === 0; i++) {
+    for (let i = 0; i < 40 && (await settled(page)) === 0; i++) {
       await answerWrong(page);
       await expect(page.getByTestId('int-feedback')).toHaveCount(0);
     }
@@ -66,7 +72,7 @@ test.describe('Simulador de entrevista (F5, S40)', () => {
         await expect(page.locator('#int-answer')).toBeVisible();
       }
       if (view === 'results') {
-        for (let i = 0; i < 6 && (await page.getByTestId('interview-results').count()) === 0; i++) {
+        for (let i = 0; i < 6 && (await settled(page)) === 0; i++) {
           await answerWrong(page);
           if (await page.getByTestId('int-next').count()) await page.getByTestId('int-next').click();
         }
@@ -93,7 +99,7 @@ test('entrevista: una respuesta hablada se registra en el reconocimiento de voz 
   await expect(page.locator('#int-answer')).toHaveValue('fine');
   await page.getByTestId('int-submit').click();
   await page.getByTestId('int-next').click();
-  for (let i = 0; i < 6 && (await page.getByTestId('interview-results').count()) === 0; i++) {
+  for (let i = 0; i < 6 && (await settled(page)) === 0; i++) {
     await page.locator('#int-answer').fill('purple elephant');
     await page.getByTestId('int-submit').click();
     if (await page.getByTestId('int-next').count()) await page.getByTestId('int-next').click();
