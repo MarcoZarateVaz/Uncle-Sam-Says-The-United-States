@@ -4,6 +4,11 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 3): conversaciones
+
+- Motor de árboles de diálogo (ramas, condiciones, respuestas aceptadas, recuperación tras dos fallos, historial y habilidades) y 8 escenarios originales con perfil ficticio.
+- Pantalla `/practice/conversation`: escuchar (normal y lento), tocar o escribir la respuesta, traducción (español), explicación, resumen e historial. Sin vidas ni XP.
+
 ### Añadido · Fase 5 (parte 2): centro de práctica
 
 - Centro de práctica en `/practice`: sugerencia diaria, duración de 2, 5, 10 o 15 minutos y 16 entradas agrupadas en preguntas, habilidades y progreso.

@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 59 · Implementada y probada 77 · Pendiente 107
+**Estados** · Demostración 2 · Implementada parcialmente 61 · Implementada y probada 77 · Pendiente 105
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -449,8 +449,8 @@ Depende de S20, S21, S23 · Límite: El flujo inicial usa árboles y respuestas 
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S39-R01 | Motor de árboles de diálogo con ramas, condiciones, respuestas aceptadas, recuperación, niveles, retroalimentación, historial y habilidades. | Conversaciones | F5 | Unitaria | Pendiente | — | — |
-| S39-R02 | Escuchar, seleccionar, escribir, hablar, repetir, velocidad lenta, traducción, explicación, continuar; 8 escenarios iniciales. | Conversaciones | F5 | E2E | Pendiente | — | — |
+| S39-R01 | Motor de árboles de diálogo con ramas, condiciones, respuestas aceptadas, recuperación, niveles, retroalimentación, historial y habilidades. | Conversaciones | F5 | Unitaria | Implementada parcialmente | `src/engines/conversation/dialog.ts` | Árboles con ramas, condiciones por banderas, respuestas aceptadas, recuperación, niveles, historial y habilidades (dialog.test.ts); sin retroalimentación elaborada ni IA |
+| S39-R02 | Escuchar, seleccionar, escribir, hablar, repetir, velocidad lenta, traducción, explicación, continuar; 8 escenarios iniciales. | Conversaciones | F5 | E2E | Implementada parcialmente | `src/features/conversation/ConversationScreen.tsx` | Escuchar, lento, tocar, escribir, traducir (solo español), explicar, continuar y 8 escenarios (conversation.spec.ts); sin responder por voz ni repetir con voz |
 | S39-R03 | Interfaz ConversationProvider para IA dinámica sin APIs de pago obligatorias. | Conversaciones | F7 | Revisión documental | Pendiente | — | — |
 
 ### [S40 · Entrevista de naturalización](docs/03-LEARNING.md#s40)
@@ -480,7 +480,7 @@ Depende de S26, S27 · Límite: El modo contrarreloj queda como opción futura.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S42-R01 | Centro de práctica independiente con 17 modos mínimos. | Centro de práctica | F5 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones y escritura pendientes; adaptive.spec.ts |
+| S42-R01 | Centro de práctica independiente con 17 modos mínimos. | Centro de práctica | F5 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones disponibles, escritura pendiente; adaptive.spec.ts |
 | S42-R02 | Recomendación diaria según historial y consulta de categoría/unidad/preguntas/palabras/habilidades débiles. | Centro de práctica | F5 | Unitaria | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Recomendación diaria con la primera regla del historial y práctica por tema; sin unidad menos dominada |
 | S42-R03 | Duración 2/5/10/15/personalizada; Time Attack solo como opción futura. | Centro de práctica | F5 | E2E | Implementada y probada | `src/services/adaptive.ts` | 2/5/10/15 min fijan 3/8/15/23 preguntas (40 s cada una); sin personalizada ni Time Attack; adaptive.spec.ts |
 

@@ -47,6 +47,7 @@ const StoreScreen = named(() => import('../features/store/StoreScreen.tsx'), 'St
 const InventoryScreen = named(() => import('../features/store/InventoryScreen.tsx'), 'InventoryScreen');
 const AvatarScreen = named(() => import('../features/store/AvatarScreen.tsx'), 'AvatarScreen');
 const StatsScreen = named(() => import('../features/adaptive/StatsScreen.tsx'), 'StatsScreen');
+const ConversationScreen = named(() => import('../features/conversation/ConversationScreen.tsx'), 'ConversationScreen');
 const ModeRoute = named(() => import('../features/adaptive/QuestionPractice.tsx'), 'ModeRoute');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
@@ -176,6 +177,7 @@ export function AppRoutes() {
         <Route path="/practice/listening" element={<ListeningScreen />} />
         <Route path="/practice/dictionary" element={<DictionaryScreen />} />
         <Route path="/practice/mock" element={<MockExamScreen />} />
+        <Route path="/practice/conversation" element={<ConversationScreen />} />
         <Route path="/practice/:mode" element={<ModeRoute />} />
         <Route path="/sources" element={<SourcesScreen />} />
         <Route path="/install" element={<InstallScreen />} />

@@ -374,6 +374,38 @@
     },
     "myState": {
       "desc": "Ang mga sagot ng iyong estado, beripikado at napapanahon."
+    },
+    "conversation": {
+      "desc": "Maiikling gabay na usapan sa isang karakter na opisyal."
+    }
+  },
+  "conversation": {
+    "body": "Maiikling usapan sa isang karakter na parang opisyal. Makinig, pumili ng sagot o mag-type ng sarili mo. Walang nababawas na buhay o pag-unlad.",
+    "level": "Antas {{level}}",
+    "officer": "Opisyal",
+    "you": "Ikaw",
+    "translate": "Isalin",
+    "explain": "Ipaliwanag",
+    "noTranslation": "Wala pang salin sa iyong wika. Gamitin ang paliwanag o makinig muli nang mabagal.",
+    "yourAnswer": "Ang sagot mo (sa Ingles)",
+    "send": "Ipadala",
+    "orTap": "O pumili ng sagot",
+    "retry": "Hindi pa tama. Subukan muli ({{count}} na lang bago ipakita ang halimbawa).",
+    "recovered": "Narito ang halimbawang sagot:",
+    "good": "Magandang sagot. Magpatuloy tayo.",
+    "summary": "{{ok}} sa {{total}} na sagot ang tama sa unang subok.",
+    "history": "Kasaysayan",
+    "accepted": "Tinanggap",
+    "recoveredTurn": "Ipinakita ang halimbawa",
+    "again": "Magsanay muli",
+    "others": "Iba pang usapan",
+    "skill": {
+      "listening": "Pakikinig",
+      "speaking": "Pagsasalita",
+      "reading": "Pagbasa",
+      "writing": "Pagsulat",
+      "vocabulary": "Bokabularyo",
+      "civics": "Sibika"
     }
   }
 }

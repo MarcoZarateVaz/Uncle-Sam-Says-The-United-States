@@ -1,0 +1,481 @@
+[
+  {
+    "id": "greetings",
+    "level": 1,
+    "title": {
+      "en": "Greetings",
+      "es": "Saludos"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "Good morning. How are you today?",
+        "tr": {
+          "es": "Buenos días. ¿Cómo está hoy?"
+        },
+        "skill": "listening",
+        "options": ["I'm fine, thank you.", "I am doing well, thank you.", "I'm good, thanks."],
+        "accepts": [
+          {
+            "id": "ok",
+            "phrases": ["fine", "well", "good", "great", "okay", "ok"],
+            "next": "b"
+          }
+        ],
+        "model": "I'm fine, thank you.",
+        "tip": {
+          "en": "Answer the greeting and say thank you.",
+          "es": "Responde al saludo y da las gracias."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "Great. Are you ready to begin?",
+        "tr": {
+          "es": "Muy bien. ¿Está listo para empezar?"
+        },
+        "skill": "speaking",
+        "options": ["Yes, I am ready.", "Yes, I'm ready.", "Yes, please."],
+        "accepts": [
+          {
+            "id": "yes",
+            "phrases": ["yes", "i am ready", "i'm ready", "ready", "sure"],
+            "next": null
+          }
+        ],
+        "model": "Yes, I am ready.",
+        "tip": {
+          "en": "A short answer is fine: \"Yes, I am ready.\"",
+          "es": "Una respuesta corta basta: «Yes, I am ready.»"
+        }
+      }
+    }
+  },
+  {
+    "id": "introductions",
+    "level": 1,
+    "title": {
+      "en": "Introductions",
+      "es": "Presentaciones"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "Hello. My name is Officer Dana Lee. What is your name?",
+        "tr": {
+          "es": "Hola. Me llamo oficial Dana Lee. ¿Cómo se llama usted?"
+        },
+        "skill": "speaking",
+        "options": ["My name is Alex Rivera.", "I am Alex Rivera.", "Alex Rivera."],
+        "accepts": [
+          {
+            "id": "name",
+            "phrases": ["my name is", "i am", "i'm", "name is"],
+            "next": "b"
+          }
+        ],
+        "model": "My name is Alex Rivera.",
+        "tip": {
+          "en": "Practice with a made-up name. Never use real documents.",
+          "es": "Practica con un nombre inventado. No uses documentos reales."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "Nice to meet you, Alex. Where are you from?",
+        "tr": {
+          "es": "Mucho gusto, Alex. ¿De dónde es?"
+        },
+        "skill": "speaking",
+        "options": ["I am from Mexico.", "I'm from Mexico.", "I come from Mexico."],
+        "accepts": [
+          {
+            "id": "from",
+            "phrases": ["i am from", "i'm from", "i come from", "from"],
+            "next": null
+          }
+        ],
+        "model": "I am from Mexico.",
+        "tip": {
+          "en": "Say \"I am from\" and a country.",
+          "es": "Di «I am from» y un país."
+        }
+      }
+    }
+  },
+  {
+    "id": "daily",
+    "level": 1,
+    "title": {
+      "en": "Everyday talk",
+      "es": "Conversaciones cotidianas"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "What did you do this morning?",
+        "tr": {
+          "es": "¿Qué hizo esta mañana?"
+        },
+        "skill": "listening",
+        "options": ["I went to work.", "I studied English.", "I went to the store."],
+        "accepts": [
+          {
+            "id": "did",
+            "phrases": ["i went", "i studied", "i worked", "i walked", "i read", "i cooked"],
+            "next": "b"
+          }
+        ],
+        "model": "I studied English.",
+        "tip": {
+          "en": "Use the past tense: \"I went…\", \"I studied…\".",
+          "es": "Usa el pasado: «I went…», «I studied…»."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "That sounds good. Do you like to read?",
+        "tr": {
+          "es": "Qué bien. ¿Le gusta leer?"
+        },
+        "skill": "speaking",
+        "options": ["Yes, I like to read.", "Yes, I do.", "No, but I like to listen to music."],
+        "accepts": [
+          {
+            "id": "like",
+            "phrases": ["yes", "i like", "i do", "i love", "a little"],
+            "next": null
+          },
+          {
+            "id": "other",
+            "phrases": ["no"],
+            "next": null
+          }
+        ],
+        "model": "Yes, I like to read.",
+        "tip": {
+          "en": "Answer \"Yes, I do\" or explain what you like.",
+          "es": "Responde «Yes, I do» o explica qué te gusta."
+        }
+      }
+    }
+  },
+  {
+    "id": "instructions",
+    "level": 2,
+    "title": {
+      "en": "Basic instructions",
+      "es": "Instrucciones básicas"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "Please raise your right hand.",
+        "tr": {
+          "es": "Por favor, levante la mano derecha."
+        },
+        "skill": "listening",
+        "options": ["Okay.", "Yes, okay.", "Like this?"],
+        "accepts": [
+          {
+            "id": "ok",
+            "phrases": ["okay", "ok", "yes", "like this", "sure"],
+            "next": "b"
+          }
+        ],
+        "model": "Okay.",
+        "tip": {
+          "en": "Show you understood with a short answer.",
+          "es": "Muestra que entendiste con una respuesta corta."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "Do you swear to tell the truth?",
+        "tr": {
+          "es": "¿Jura decir la verdad?"
+        },
+        "skill": "listening",
+        "options": ["Yes, I do.", "Yes.", "I do."],
+        "accepts": [
+          {
+            "id": "yes",
+            "phrases": ["yes", "i do"],
+            "next": "c"
+          }
+        ],
+        "model": "Yes, I do.",
+        "tip": {
+          "en": "\"I do\" is the usual answer.",
+          "es": "«I do» es la respuesta habitual."
+        }
+      },
+      "c": {
+        "id": "c",
+        "say": "Thank you. Please sit down.",
+        "tr": {
+          "es": "Gracias. Por favor, siéntese."
+        },
+        "skill": "listening",
+        "options": ["Thank you.", "Okay, thank you.", "Thanks."],
+        "accepts": [
+          {
+            "id": "ty",
+            "phrases": ["thank", "thanks", "okay", "ok"],
+            "next": null
+          }
+        ],
+        "model": "Thank you.",
+        "tip": {
+          "en": "Be polite: say thank you.",
+          "es": "Sé cortés: da las gracias."
+        }
+      }
+    }
+  },
+  {
+    "id": "personal",
+    "level": 2,
+    "title": {
+      "en": "Personal information (made-up)",
+      "es": "Información personal ficticia"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "Please tell me your date of birth. Use the practice profile.",
+        "tr": {
+          "es": "Dígame su fecha de nacimiento. Use el perfil de práctica."
+        },
+        "skill": "speaking",
+        "options": [
+          "I was born on March third, nineteen eighty.",
+          "March third, nineteen eighty.",
+          "My birthday is March third."
+        ],
+        "accepts": [
+          {
+            "id": "dob",
+            "phrases": ["march", "birthday", "born"],
+            "next": "b"
+          }
+        ],
+        "model": "I was born on March third, nineteen eighty.",
+        "tip": {
+          "en": "Use the fictional practice profile, not your real data.",
+          "es": "Usa el perfil ficticio de práctica, no tus datos reales."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "And where do you live?",
+        "tr": {
+          "es": "¿Y dónde vive?"
+        },
+        "skill": "speaking",
+        "options": ["I live in Springfield.", "I live in a city.", "I live in Springfield, Illinois."],
+        "accepts": [
+          {
+            "id": "live",
+            "phrases": ["i live", "live in", "i stay"],
+            "next": null
+          }
+        ],
+        "model": "I live in Springfield.",
+        "tip": {
+          "en": "Say \"I live in\" and a made-up city.",
+          "es": "Di «I live in» y una ciudad inventada."
+        }
+      }
+    }
+  },
+  {
+    "id": "usa",
+    "level": 2,
+    "title": {
+      "en": "About the United States",
+      "es": "Sobre Estados Unidos"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "What is the capital of the United States?",
+        "tr": {
+          "es": "¿Cuál es la capital de Estados Unidos?"
+        },
+        "skill": "civics",
+        "options": ["Washington, D.C.", "The capital is Washington, D.C.", "Washington DC"],
+        "accepts": [
+          {
+            "id": "dc",
+            "phrases": ["washington"],
+            "next": "b"
+          }
+        ],
+        "model": "Washington, D.C.",
+        "tip": {
+          "en": "A civics answer can be short.",
+          "es": "Una respuesta cívica puede ser corta."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "Correct. What color are the stars on the flag?",
+        "tr": {
+          "es": "Correcto. ¿De qué color son las estrellas de la bandera?"
+        },
+        "skill": "civics",
+        "options": ["The stars are white.", "White.", "They are white."],
+        "accepts": [
+          {
+            "id": "white",
+            "phrases": ["white"],
+            "next": null
+          }
+        ],
+        "model": "White.",
+        "tip": {
+          "en": "Name the color.",
+          "es": "Nombra el color."
+        }
+      }
+    }
+  },
+  {
+    "id": "education",
+    "level": 3,
+    "title": {
+      "en": "Learning English",
+      "es": "Conversaciones educativas"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "Why do you want to learn English?",
+        "tr": {
+          "es": "¿Por qué quiere aprender inglés?"
+        },
+        "skill": "speaking",
+        "options": [
+          "I want to learn English to talk with my neighbors.",
+          "I want to become a citizen.",
+          "I want a better job."
+        ],
+        "accepts": [
+          {
+            "id": "why",
+            "phrases": ["i want", "to talk", "to work", "to study", "for my family", "citizen", "job"],
+            "next": "b"
+          }
+        ],
+        "model": "I want to talk with my neighbors.",
+        "tip": {
+          "en": "Give one reason with \"I want…\".",
+          "es": "Da una razón con «I want…»."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "How often do you practice?",
+        "tr": {
+          "es": "¿Con qué frecuencia practica?"
+        },
+        "skill": "speaking",
+        "options": ["I practice every day.", "I practice three times a week.", "I practice on weekends."],
+        "accepts": [
+          {
+            "id": "often",
+            "phrases": ["every day", "times a week", "weekend", "daily", "once", "twice"],
+            "next": null
+          }
+        ],
+        "model": "I practice every day.",
+        "tip": {
+          "en": "Use a time phrase: \"every day\", \"three times a week\".",
+          "es": "Usa una expresión de tiempo: «every day», «three times a week»."
+        }
+      }
+    }
+  },
+  {
+    "id": "interview",
+    "level": 3,
+    "title": {
+      "en": "Interview preparation",
+      "es": "Preparación para entrevistas"
+    },
+    "start": "a",
+    "nodes": {
+      "a": {
+        "id": "a",
+        "say": "Please state your name and spell your last name.",
+        "tr": {
+          "es": "Diga su nombre y deletree su apellido."
+        },
+        "skill": "speaking",
+        "options": ["My name is Alex Rivera. R-I-V-E-R-A.", "Alex Rivera, R-I-V-E-R-A."],
+        "accepts": [
+          {
+            "id": "spell",
+            "phrases": ["r i v e r a", "r-i-v-e-r-a", "rivera"],
+            "next": "b"
+          }
+        ],
+        "model": "My name is Alex Rivera. R-I-V-E-R-A.",
+        "tip": {
+          "en": "Say the letters one by one.",
+          "es": "Di las letras una por una."
+        }
+      },
+      "b": {
+        "id": "b",
+        "say": "Can you read this sentence out loud: \"Citizens can vote.\"?",
+        "tr": {
+          "es": "¿Puede leer esta oración en voz alta: «Citizens can vote.»?"
+        },
+        "skill": "reading",
+        "options": ["Citizens can vote.", "Citizens can vote"],
+        "accepts": [
+          {
+            "id": "read",
+            "phrases": ["citizens can vote"],
+            "next": "c"
+          }
+        ],
+        "model": "Citizens can vote.",
+        "tip": {
+          "en": "Read the sentence exactly.",
+          "es": "Lee la oración tal cual."
+        }
+      },
+      "c": {
+        "id": "c",
+        "say": "Now write: \"Citizens can vote.\" Say what you will write.",
+        "tr": {
+          "es": "Ahora escriba: «Citizens can vote.» Diga qué escribirá."
+        },
+        "skill": "writing",
+        "options": ["I will write citizens can vote.", "Citizens can vote."],
+        "accepts": [
+          {
+            "id": "write",
+            "phrases": ["citizens can vote"],
+            "next": null
+          }
+        ],
+        "model": "Citizens can vote.",
+        "tip": {
+          "en": "Repeat the sentence you will write.",
+          "es": "Repite la oración que vas a escribir."
+        }
+      }
+    }
+  }
+]

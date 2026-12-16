@@ -374,6 +374,38 @@
     },
     "myState": {
       "desc": "Đáp án của tiểu bang bạn, đã xác minh và cập nhật."
+    },
+    "conversation": {
+      "desc": "Trò chuyện ngắn có hướng dẫn với nhân vật viên chức."
+    }
+  },
+  "conversation": {
+    "body": "Các cuộc trò chuyện ngắn với nhân vật đóng vai viên chức. Nghe, chọn câu trả lời hoặc tự gõ. Không mất mạng hay tiến độ.",
+    "level": "Cấp {{level}}",
+    "officer": "Viên chức",
+    "you": "Bạn",
+    "translate": "Dịch",
+    "explain": "Giải thích",
+    "noTranslation": "Chưa có bản dịch cho ngôn ngữ của bạn. Hãy xem phần giải thích hoặc nghe lại chậm.",
+    "yourAnswer": "Câu trả lời của bạn (tiếng Anh)",
+    "send": "Gửi",
+    "orTap": "Hoặc chọn một câu trả lời",
+    "retry": "Chưa đúng. Thử lại ({{count}} lần nữa trước khi hiện ví dụ).",
+    "recovered": "Đây là câu trả lời mẫu:",
+    "good": "Trả lời tốt. Tiếp tục nào.",
+    "summary": "{{ok}}/{{total}} câu trả lời đúng ngay lần đầu.",
+    "history": "Lịch sử",
+    "accepted": "Được chấp nhận",
+    "recoveredTurn": "Đã hiện ví dụ",
+    "again": "Luyện lại",
+    "others": "Cuộc trò chuyện khác",
+    "skill": {
+      "listening": "Nghe",
+      "speaking": "Nói",
+      "reading": "Đọc",
+      "writing": "Viết",
+      "vocabulary": "Từ vựng",
+      "civics": "Công dân"
     }
   }
 }

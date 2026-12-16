@@ -8,6 +8,16 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 10 · Fase 5, parte 3: conversaciones (17 dic 2026)
+
+**Alcance**: S39 sobre `main` (partes 1 y 2 fusionadas). Rama `claude/fase5-parte3`. El simulador de entrevista (S40) no se tocó.
+
+**Qué hay**: `src/engines/conversation/dialog.ts` (+ `dialog.test.ts`, 7 pruebas, valida cada árbol), `scenarios.data.json` (8 escenarios: saludos, presentaciones, cotidianas, instrucciones, información ficticia, EE. UU., educativas y entrevista; niveles 1 a 3), `ConversationScreen.tsx`, `e2e/conversation.spec.ts`, textos en `scripts/i18n/add-f5c.py` (zh, tl y vi sin revisar). Los diálogos son originales y el perfil es ficticio («Alex Rivera»); requieren revisión humana.
+
+**Comprobaciones ejecutadas**: `npm run check` OK (214 pruebas, 903 claves); `npm run build` OK, JS inicial 167,2 KB; Playwright 124/124.
+
+**Pendiente (no hecho)**: simulador de entrevista de 10 modos y resultados con 11 dimensiones (S40), responder por voz y repetir con voz en conversaciones, historial persistente, traducciones del diálogo a zh/tl/vi, proveedor dinámico (S39-R03, fase 7), modo escritura, S41-R02, pistas, SRS por palabra.
+
 ## Sesión 9 · Fase 5, parte 2: centro de práctica (16 dic 2026)
 
 **Alcance**: S42 (centro de práctica) sobre `main` con la parte 1 ya fusionada. Rama `claude/fase5-parte2`.
@@ -214,7 +224,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la parte 2; prueba en el móvil del propietario. Después, conversaciones (S39) y simulador de entrevista (S40) según [PLAN.md](PLAN.md).
+Revisión del PR de la parte 3; prueba en el móvil del propietario. Después, simulador de entrevista (S40) según [PLAN.md](PLAN.md), con las reglas oficiales verificadas.
 
 ## Cómo mantener este archivo
 
