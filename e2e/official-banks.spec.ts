@@ -110,3 +110,13 @@ test('/practice/mock sin infracciones de axe con un banco oficial', async ({ pag
   const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(res.violations).toEqual([]);
 });
+
+test('al elegir su estado salen capital, gobernador y senadores verificados', async ({ page }) => {
+  await onboard(page, { exam: byChoice('civics-2025'), state: 'TX' });
+  await page.goto('./my-state');
+  const card = page.locator('dl.card');
+  await expect(card).toContainText('Austin');
+  await expect(card).toContainText('Greg Abbott');
+  await expect(card).toContainText('Ted Cruz');
+  await expect(card).toContainText('John Cornyn');
+});

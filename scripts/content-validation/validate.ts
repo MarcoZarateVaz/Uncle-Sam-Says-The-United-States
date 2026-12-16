@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { CourseSchema, ExamVersionSchema, GovernmentDataSchema, QuestionSchema } from '../../src/content/schema.ts';
 import { KIND_NEEDS } from '../../src/engines/learning/exercises.ts';
+import type { OfficialsData } from '../../src/content/officials.ts';
+import { termsOn } from '../../src/content/officials.ts';
 import { evaluate } from '../../src/engines/assessment/evaluate.ts';
 import { buildOfficialContent, type OfficialBank } from '../../src/content/official.ts';
 
@@ -185,20 +187,59 @@ for (const b of BANKS) {
           used.add(id);
           const q = byId.get(id);
           if (!q) fail(`${l.id}: pregunta inexistente ${id}`);
-          else if (q.answerSource === 'testupdates')
-            fail(`${l.id}: contiene una respuesta variable sin verificar (${id})`);
+          else if (q.answerSource === 'testupdates' && !q.officialKey)
+            fail(`${l.id}: contiene una respuesta variable sin cargo asociado (${id})`);
         }
-  const missing = qs.filter((q) => q.answerSource !== 'testupdates' && !used.has(q.id));
+  const missing = qs.filter((q) => !used.has(q.id));
   if (missing.length) fail(`${tag}: preguntas fuera de las lecciones: ${missing.map((q) => q.id).join(', ')}`);
   officialSummary.push(
     `${bank.versionKey}: ${bank.questions.length} preguntas, ${star} marcadas 65/20, ${bank.questions.filter((q) => q.answerSource !== 'fixed').length} sin calificar (variables o locales)`,
   );
 }
 
+// Cargos y datos por estado (officials.json): fuentes, fechas, solapes y cobertura. Sin representantes de la Cámara.
+const off = read('officials.json') as OfficialsData;
+type Terms = OfficialsData['federal'][string]['terms'];
+const checkTerms = (label: string, terms: Terms) => {
+  for (const t of terms) {
+    for (const src of t.sources) if (!(src in off.sources)) fail(`${label}: fuente desconocida ${src}`);
+    if (t.status === 'verified' && new Set(t.sources).size < 2)
+      fail(`${label}: «${t.name}» verificado con menos de dos fuentes`);
+    if (t.startsOn && t.endsOn && t.startsOn >= t.endsOn) fail(`${label}: «${t.name}» termina antes de empezar`);
+    if (t.startBasis === 'rule' && !t.startUncertain)
+      fail(`${label}: «${t.name}» tiene fecha estimada sin margen de incertidumbre`);
+  }
+  // Nunca dos titulares verificados a la vez para el mismo cargo (en fechas fuera de los márgenes inciertos).
+  for (const date of ['2026-12-16', '2027-01-02', '2027-01-04', '2027-02-01', '2029-01-19', '2029-01-21'])
+    if (termsOn(terms, date, 0).length > 1) fail(`${label}: dos mandatos verificados a la vez el ${date}`);
+};
+for (const key of ['president', 'vice_president', 'speaker', 'chief_justice', 'justice_count', 'president_party']) {
+  const f = off.federal[key];
+  if (!f) fail(`officials: falta el cargo federal ${key}`);
+  else checkTerms(`federal.${key}`, f.terms);
+}
+const stateIds = new Set(gov?.states.map((s) => s.id));
+for (const id of stateIds) if (!(id in off.states)) fail(`officials: falta ${id}`);
+for (const [id, st] of Object.entries(off.states)) {
+  if (!stateIds.has(id)) fail(`officials: estado desconocido ${id}`);
+  if (id === 'DC') continue;
+  if (st.capital?.status !== 'verified') fail(`${id}: capital sin verificar`);
+  if (st.senators.length !== 2) fail(`${id}: se esperaban 2 escaños, hay ${st.senators.length}`);
+  checkTerms(`${id}.gobernador`, st.governors);
+  st.senators.forEach((seat, i) => checkTerms(`${id}.senador${i + 1}`, seat));
+  if (!termsOn(st.governors, '2026-12-16', off.uncertainDays).length) fail(`${id}: sin gobernador verificado hoy`);
+}
+const offPending = Object.values(off.states)
+  .flatMap((s) => [...s.governors, ...s.senators.flat()])
+  .filter((t) => t.status !== 'verified');
+officialSummary.push(
+  `cargos: ${Object.keys(off.states).length} jurisdicciones, ${Object.keys(off.sources).length} fuentes, ${offPending.length} mandatos pendientes (${offPending.map((t) => t.name).join(', ')})`,
+);
+
 console.log(
   `Contenido: ${questions.length} preguntas, ${course?.sections.length ?? 0} secciones, ${gov?.states.length ?? 0} jurisdicciones, ${exams.length} versiones de examen.`,
 );
-for (const l of officialSummary) console.log(`Banco oficial ${l}`);
+for (const l of officialSummary) console.log(`Oficial ${l}`);
 if (qFile.validationStatus === 'demo')
   console.log('Aviso: el banco es de DEMOSTRACIÓN y la app lo indica en pantalla.');
 console.log(`${warnings.length} avisos (traducciones automáticas pendientes de revisión).`);

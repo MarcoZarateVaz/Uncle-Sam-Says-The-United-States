@@ -105,6 +105,17 @@ const SECTION_TITLES: Record<string, Record<'en' | 'es' | 'zh' | 'tl' | 'vi', st
 };
 const LESSON_WORD = { en: 'Part', es: 'Parte', zh: '第', tl: 'Bahagi', vi: 'Phần' } as const;
 
+/** Qué cargo federal pide una pregunta cuya respuesta cambia (USCIS: «Visit uscis.gov/citizenship/testupdates»). */
+export function officialKeyFor(text: string): string | null {
+  if (/political party of the President/i.test(text)) return 'president_party';
+  if (/Vice President/i.test(text)) return 'vice_president';
+  if (/name of the President/i.test(text)) return 'president';
+  if (/Speaker of the House/i.test(text)) return 'speaker';
+  if (/Chief Justice/i.test(text)) return 'chief_justice';
+  if (/How many (justices|seats)/i.test(text)) return 'justice_count';
+  return null;
+}
+
 const norm = (s: string) =>
   s
     .toLowerCase()
@@ -133,9 +144,12 @@ function buildQuestion(o: OfficialQuestion, bank: OfficialBank): Question {
         variants: a.accepted.filter((v) => v !== (a.fromNote ? a.accepted[0] : a.text)),
       }))
     : [];
+  const officialKey = o.answerSource === 'testupdates' ? officialKeyFor(o.text) : null;
   const compat: Question['compatibleExerciseTypes'] = fixed
     ? ['multiple_choice', 'true_false', 'written_answer', 'word_order', 'fill_blank']
-    : ['written_answer'];
+    : officialKey
+      ? ['multiple_choice', 'true_false', 'written_answer']
+      : ['written_answer'];
   if (fixed && o.requiredAnswerCount >= 2 && concepts.length > o.requiredAnswerCount) compat.push('multi_select');
   return {
     id: `q.${bank.versionKey}.${String(o.number).padStart(3, '0')}`,
@@ -159,6 +173,7 @@ function buildQuestion(o: OfficialQuestion, bank: OfficialBank): Question {
     compatibleExerciseTypes: compat,
     study6520: o.study6520,
     answerSource: o.answerSource,
+    officialKey,
   };
 }
 
@@ -227,7 +242,8 @@ const LESSON_KINDS: Lesson['exerciseTypes'] = [
 ];
 
 function buildCourse(bank: OfficialBank, qs: Question[]): Course {
-  const lessonable = qs.filter((q) => q.answerSource !== 'testupdates');
+  // Las respuestas que cambian entran en las lecciones: se resuelven por fecha y, si no hay dato verificado, se saltan.
+  const lessonable = qs.filter((q) => q.answerSource !== 'testupdates' || q.officialKey);
   const bySection = new Map<string, Question[]>();
   for (const q of lessonable) {
     const key = q.subcategory || q.category;

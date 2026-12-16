@@ -18,6 +18,8 @@ Estados: `pendiente` · `en revisión` · `verificado` · `obsoleto`.
 
 ## 2. Datos gubernamentales
 
+**Actualización 16 dic 2026**: los datos de cargos, gobernadores, senadores y capitales están ahora en `src/content/officials.json` con fuente, URL y fecha por mandato (17 fuentes registradas en el propio archivo). Las filas de abajo son el plan original; ver PROGRESS.md (Sesión 6) para lo verificado, lo pendiente y la excepción de los representantes.
+
 | ID | Fuente | Qué aporta | Estado |
 | --- | --- | --- | --- |
 | SRC-SENATE | senate.gov · Senators | Senadores por estado | pendiente |

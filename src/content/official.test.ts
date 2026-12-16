@@ -5,6 +5,7 @@ import {
   activateExamVersion,
   activeBank,
   contentIsDemo,
+  ensureOfficials,
   examVersionForFiledDate,
   examVersionForProfile,
   flatLessons,
@@ -57,7 +58,8 @@ describe('bancos oficiales de USCIS', () => {
     expect(many('2025')).toEqual({ 10: 2, 48: 2, 65: 3, 67: 2, 69: 2, 81: 5, 126: 3 });
   });
 
-  it('las respuestas variables y locales quedan pendientes y fuera de la calificación', () => {
+  it('las respuestas variables no llevan lista fija: se resuelven por fecha y, sin dato verificado, no se califican', async () => {
+    await ensureOfficials();
     for (const b of Object.values(banks)) {
       const variable = b.questions.filter((q) => q.answerSource !== 'fixed');
       expect(variable.length).toBeGreaterThan(0);
@@ -67,14 +69,14 @@ describe('bancos oficiales de USCIS', () => {
       }
       const built = buildOfficialContent(b);
       for (const q of built.questions.filter((x) => x.answerSource === 'testupdates')) {
-        expect(resolveQuestion(q, ctx).missingProfileData).toBe('official_update');
+        expect(q.officialKey, q.id).not.toBeNull();
         expect(isGradable(q)).toBe(false);
+        expect(resolveQuestion(q, { ...ctx, today: '2026-12-16' }).missingProfileData, q.id).toBeNull();
+        // Fuera del alcance de los datos (p. ej. 2040) no se inventa nada.
+        // Los cargos con mandato acotado no se inventan al acabar; el presidente del Tribunal Supremo y el nº de jueces no caducan.
+        if (!['chief_justice', 'justice_count'].includes(q.officialKey ?? ''))
+          expect(resolveQuestion(q, { ...ctx, today: '2040-01-01' }).missingProfileData, q.id).toBe('official_update');
       }
-      const inLessons = new Set(
-        built.course.sections.flatMap((s) => s.units.flatMap((u) => u.lessons.flatMap((l) => l.questionIds))),
-      );
-      for (const q of built.questions.filter((x) => x.answerSource === 'testupdates'))
-        expect(inLessons.has(q.id)).toBe(false);
     }
   });
 

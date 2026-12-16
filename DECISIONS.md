@@ -136,3 +136,11 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 **Respuestas que cambian.** Las que remiten a `testupdates` (cargos, partido, nº de jueces) y las locales quedan `pending`: no se califican, no entran en lecciones ni simulacro y la lección enlaza a la página de actualizaciones. Se activan solo cuando alguien las verifique y anote fecha y fuente.
 
 **Carga.** Los bancos son fragmentos aparte que el service worker precarga; el arranque solo descarga el de la versión elegida. Si no se puede cargar, la app lo dice en vez de usar el DEMO.
+
+## ADR-026 · Cargos y datos por estado como mandatos con fecha
+
+**Decisión.** Presidente, vicepresidente, Presidente de la Cámara, presidente del Tribunal Supremo, gobernadores y senadores se guardan como mandatos (`startsOn`, `endsOn`, fuentes, estado) en `officials.json`, cargado como fragmento aparte. La app resuelve el titular con la fecha de hoy, así que un cambio de mandato no exige actualizar la app. No se usa scraping en tiempo de ejecución (S14): los datos se actualizan por un cambio de contenido, y los cambios previsibles ya van programados.
+
+**Seguridad.** Solo se califica un mandato verificado con dos fuentes o más. Si el cargo no tiene mandato aplicable, o la fecha cae a ±7 días de un cambio con fecha estimada, la pregunta queda sin calificar (nunca se muestra un nombre sin verificar). Las elecciones especiales con toma de posesión incierta quedan pendientes. Los representantes de la Cámara quedan fuera por decisión del propietario.
+
+**Consecuencia.** Si el dato no existe para una fecha, `resolveQuestion` devuelve `official_update` y la lección enlaza a la página de actualizaciones de USCIS.

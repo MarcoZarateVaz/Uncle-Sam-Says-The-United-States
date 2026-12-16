@@ -2,7 +2,6 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { activeBank, examVersions, questions } from '../../content/index.ts';
-import { isGradable } from '../../content/official.ts';
 import { evaluate } from '../../engines/assessment/evaluate.ts';
 import type { EvaluationResult } from '../../engines/assessment/types.ts';
 import { countsAsAcademicError, isPassing } from '../../engines/assessment/evaluate.ts';
@@ -47,14 +46,11 @@ export function MockExamScreen() {
   }
 
   const limits = mockLimits(rules, study6520);
-  const pool = questions
-    .filter((q) => (!study6520 || q.study6520) && q.answerSource !== 'testupdates')
+  // Entran las preguntas con respuesta verificada para hoy: fijas, de tu estado o de cargos con mandato vigente.
+  const gradablePool = questions
+    .filter((q) => !study6520 || q.study6520)
     .map((q) => resolveQuestion(q, ctx))
     .filter((r) => !r.missingProfileData && r.concepts.length > 0);
-  const gradablePool = pool.filter((r) => {
-    const q = questions.find((x) => x.id === r.id);
-    return q && (isGradable(q) || q.dynamicAnswer);
-  });
   const excluded = questions.filter(
     (q) => (!study6520 || q.study6520) && !gradablePool.some((r) => r.id === q.id),
   ).length;

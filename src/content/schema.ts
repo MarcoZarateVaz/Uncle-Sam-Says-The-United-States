@@ -70,6 +70,8 @@ export const QuestionSchema = z.object({
   /** Banco oficial: marca 65/20, de dónde sale la respuesta y reglas de calificación. */
   study6520: z.boolean().default(false),
   answerSource: z.enum(['demo', 'fixed', 'profile', 'testupdates']).default('demo'),
+  /** Cargo federal del que depende la respuesta (presidente, vicepresidente…); se resuelve por fecha. */
+  officialKey: z.string().nullable().default(null),
 });
 export type Question = z.infer<typeof QuestionSchema>;
 

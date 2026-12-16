@@ -4,6 +4,11 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Respuestas que cambian
+
+- Al elegir su estado, la persona ve y practica capital, gobernador y senadores verificados; presidente, vicepresidente, Presidente de la Cámara y presidente del Tribunal Supremo se resuelven por fecha.
+- Los cambios de mandato ya conocidos (enero de 2027 y 2029) se aplican solos en su fecha; lo no verificado queda sin calificar.
+
 ### Añadido · Bancos oficiales de USCIS
 
 - Bancos oficiales 2008 (100 preguntas) y 2025 (128) con ID oficial, respuestas aceptadas, cuántas respuestas distintas se piden y marca 65/20, conectados a las lecciones y la práctica.

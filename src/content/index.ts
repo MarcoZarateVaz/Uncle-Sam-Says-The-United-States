@@ -4,6 +4,14 @@ import governmentJson from './government.json';
 import examJson from './exam-versions.json';
 import type { Course, ExamVersion, GovernmentData, Lesson, Question } from './schema.ts';
 import { buildOfficialContent, type OfficialBank, type OfficialContent } from './official.ts';
+import {
+  federalAnswerOn,
+  governmentOn as resolveGovernment,
+  localToday,
+  stateTermsOn,
+  type FederalAnswer,
+  type OfficialsData,
+} from './officials.ts';
 
 /**
  * Contenido empaquetado. Se valida con Zod en CI (`npm run content:check`) y en las pruebas
@@ -14,7 +22,27 @@ import { buildOfficialContent, type OfficialBank, type OfficialContent } from '.
  *  - OFICIAL: el banco de USCIS de la versión elegida (2008 o 2025), cargado bajo demanda y precargado por el service worker.
  * Los exports cambian con `activateContent` (enlaces vivos de ES modules): lee siempre el valor actual.
  */
-export const government = governmentJson as GovernmentData;
+const governmentBase = governmentJson as GovernmentData;
+/**
+ * Cargos y datos por estado con mandatos con fecha (`officials.json`, fragmento aparte). Hasta que se carga, o si falla,
+ * no hay nombres: nunca se inventa un funcionario.
+ */
+let officials: OfficialsData | null = null;
+export async function ensureOfficials(): Promise<void> {
+  if (!officials) officials = (await import('./officials.json')).default as unknown as OfficialsData;
+}
+/** Datos de estado vigentes en una fecha (por defecto, hoy). Solo valores verificados. */
+export function governmentOn(date: string = localToday()): GovernmentData {
+  return resolveGovernment(governmentBase, officials, date);
+}
+export function stateOfficialsOn(stateId: string, date: string = localToday()) {
+  return stateTermsOn(officials, stateId, date);
+}
+export function federalAnswer(key: string, date: string = localToday()): FederalAnswer | null {
+  return officials ? federalAnswerOn(officials, key, date) : null;
+}
+/** Nombres y versión de datos; para los valores vigentes usa `governmentOn()`. */
+export const government = governmentBase;
 export const examVersions = examJson.examVersions as ExamVersion[];
 
 const demoQuestions = (questionsJson.questions as unknown as Question[]).map((q) => ({
@@ -91,6 +119,7 @@ export async function loadOfficialContent(examVersionId: string): Promise<Offici
 
 /** Activa el banco de una versión (o el DEMO si es null). Es idempotente. */
 export async function activateExamVersion(examVersionId: string | null): Promise<void> {
+  await ensureOfficials();
   if (examVersionId === activeExamId && (examVersionId !== null || contentEpoch > 0)) return;
   activateContent(examVersionId ? await loadOfficialContent(examVersionId) : null);
 }
