@@ -13,7 +13,8 @@
     "updateReady": "Có phiên bản mới.",
     "updateNow": "Cập nhật ngay",
     "updateAfterLesson": "Bản cập nhật sẽ được áp dụng khi bạn học xong bài này.",
-    "demoContent": "Nội dung minh họa: các câu hỏi này chưa được đối chiếu với nguồn chính thức của USCIS. Tạm thời đừng dựa vào chúng cho buổi phỏng vấn."
+    "demoContent": "Nội dung minh họa: các câu hỏi này chưa được đối chiếu với nguồn chính thức của USCIS. Tạm thời đừng dựa vào chúng cho buổi phỏng vấn.",
+    "retry": "Thử lại"
   },
   "nav": {
     "learn": "Học",
@@ -164,11 +165,13 @@
       "senators": "Chúng tôi chưa có tên thượng nghị sĩ đã xác minh. Hãy tra trên trang chính thức của Thượng viện và tiếp tục học.",
       "governor": "Chúng tôi chưa có tên thống đốc đã xác minh.",
       "state_capital": "Chúng tôi chưa có thủ phủ này.",
-      "representative": "Hãy ghi dân biểu của bạn trong Tiểu bang của tôi."
+      "representative": "Hãy ghi dân biểu của bạn trong Tiểu bang của tôi.",
+      "official_update": "Câu trả lời này thay đổi theo bầu cử hoặc bổ nhiệm. Câu này không được chấm điểm cho đến khi được xác minh trên trang cập nhật chính thức."
     },
     "goToMyState": "Mở Tiểu bang của tôi",
     "skip": "Bỏ qua lúc này",
-    "resumed": "Đã khôi phục bài học tại chỗ bạn dừng."
+    "resumed": "Đã khôi phục bài học tại chỗ bạn dừng.",
+    "openTestUpdates": "Mở trang cập nhật của USCIS"
   },
   "results": {
     "title": "Hoàn thành bài học",
@@ -305,7 +308,9 @@
     "onOff": {
       "on": "Bật",
       "off": "Tắt"
-    }
+    },
+    "pendingAnswers": "{{count}} câu trả lời thay đổi sẽ không được chấm điểm cho đến khi được xác minh.",
+    "officialSource": "Danh sách chính thức: {{doc}}. Kiểm tra ngày {{date}}."
   },
   "avatar": {
     "choose": "Hình đại diện {{n}}"
@@ -337,7 +342,8 @@
     "updates": "Cập nhật nội dung",
     "sections": "Chọn phần",
     "accessibility": "Trợ năng",
-    "sectionsBody": "Chuyển đến bất kỳ phần nào của lộ trình."
+    "sectionsBody": "Chuyển đến bất kỳ phần nào của lộ trình.",
+    "mock": "Thi thử"
   },
   "streak": {
     "current": "Chuỗi hiện tại",
@@ -608,7 +614,8 @@
       "pronunciation": "Nghe và lặp lại với phản hồi từng từ.",
       "words": "Đọc to và theo dõi từng từ.",
       "listening": "Nghe câu hỏi và câu trả lời ở tốc độ thường hoặc chậm.",
-      "dictionary": "Từ của bạn: tìm, nghe và đánh dấu từ khó."
+      "dictionary": "Từ của bạn: tìm, nghe và đánh dấu từ khó.",
+      "mock": "Luyện bài thi công dân theo quy định chính thức của phiên bản của bạn."
     },
     "repeatHelp": "Nghe câu rồi nói lại. Chạm vào từ bất kỳ để nghe chậm.",
     "readHelp": "Đọc to câu. Mỗi từ sẽ được đánh dấu khi chúng tôi nghe thấy.",
@@ -671,5 +678,36 @@
       "competent": "Khá vững",
       "mastered": "Thành thạo"
     }
+  },
+  "exam": {
+    "chooseLabel": "Chọn phiên bản bài thi của bạn",
+    "choose": {
+      "none": "Quyết định sau (chỉ có nội dung demo)",
+      "civics-2008": "Bài thi 2008: 100 câu (nộp N-400 trước ngày 20 tháng 10 năm 2025)",
+      "civics-2025": "Bài thi 2025: 128 câu (nộp N-400 vào hoặc sau ngày 20 tháng 10 năm 2025)"
+    },
+    "chooseHelp": "Không có ngày nộp đơn? Hãy tự chọn phiên bản. Chúng tôi không tự giả định thay bạn. Tiến độ của mỗi phiên bản được lưu riêng.",
+    "needVersion": "Hãy chọn phiên bản bài thi để học các câu hỏi chính thức. Cho đến lúc đó bạn chỉ thấy nội dung demo.",
+    "needVersionAction": "Chọn phiên bản bài thi",
+    "byDate": "Phiên bản này được xác định từ ngày nộp đơn của bạn: {{name}}.",
+    "loadFailed": "Không thể tải bộ câu hỏi cho phiên bản của bạn. Hãy kiểm tra kết nối rồi thử lại."
+  },
+  "mock": {
+    "rules": "{{asked}} câu hỏi; bạn cần trả lời đúng {{pass}} câu để đạt. Phiên bản: {{name}}.",
+    "study6520": "Tôi từ 65 tuổi trở lên và là thường trú nhân từ 20 năm trở lên (65/20): {{asked}} câu trong 20 câu được đánh dấu, đúng {{pass}} câu để đạt.",
+    "excluded": "{{count}} câu bị loại vì câu trả lời thay đổi theo bầu cử, bổ nhiệm hoặc nơi bạn sống và chưa được xác minh. Xem uscis.gov/citizenship/testupdates.",
+    "noGrade": "Chỉ để luyện tập: không thay đổi tiến độ bài học của bạn.",
+    "start": "Bắt đầu thi thử",
+    "again": "Làm lại",
+    "question": "Câu {{n}} trên {{total}}",
+    "score": "{{correct}} đúng, {{incorrect}} sai",
+    "needMany": "Câu hỏi này cần {{count}} câu trả lời khác nhau.",
+    "answer": "Câu trả lời của bạn",
+    "submit": "Kiểm tra câu trả lời",
+    "accepted": "Câu trả lời được chấp nhận:",
+    "next": "Câu tiếp theo",
+    "retry": "Trả lời lại",
+    "passed": "Bạn đã đạt bài thi thử này",
+    "failed": "Chưa đạt. Hãy tiếp tục luyện tập."
   }
 }

@@ -4,6 +4,18 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Respuestas que cambian
+
+- Al elegir su estado, la persona ve y practica capital, gobernador y senadores verificados; presidente, vicepresidente, Presidente de la Cámara y presidente del Tribunal Supremo se resuelven por fecha.
+- Los cambios de mandato ya conocidos (enero de 2027 y 2029) se aplican solos en su fecha; lo no verificado queda sin calificar.
+
+### Añadido · Bancos oficiales de USCIS
+
+- Bancos oficiales 2008 (100 preguntas) y 2025 (128) con ID oficial, respuestas aceptadas, cuántas respuestas distintas se piden y marca 65/20, conectados a las lecciones y la práctica.
+- Elección de la versión por fecha de presentación de la N-400 o a mano; sin dato no se asume ninguna y se ve el contenido de demostración, claramente marcado.
+- Simulacro del examen con las reglas de cada versión (10 y 6, 20 y 12, o 65/20).
+- Las respuestas que cambian con elecciones o nombramientos quedan pendientes y no se califican.
+
 ### Añadido · Fase 3 (voz y vocabulario)
 
 - Escuchar preguntas y respuestas a velocidad normal o lenta, con elección de voz y velocidad.

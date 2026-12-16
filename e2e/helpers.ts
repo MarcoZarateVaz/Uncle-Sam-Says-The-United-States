@@ -1,12 +1,16 @@
 import { expect, type Page } from '@playwright/test';
 
 /** Onboarding mínimo: idioma, meta, examen, estado, perfil, avatar y empezar desde el principio. */
-export async function onboard(page: Page, opts: { language?: string; state?: string } = {}) {
+export async function onboard(
+  page: Page,
+  opts: { language?: string; state?: string; exam?: (page: Page) => Promise<void> } = {},
+) {
   await page.goto('./');
   await expect(page).toHaveURL(/welcome$/);
   if (opts.language) await page.getByRole('button', { name: opts.language, exact: true }).click();
   await page.locator('.onboarding .btn--primary').click(); // Empezar
   await page.locator('.onboarding .btn--primary').click(); // meta
+  await opts.exam?.(page);
   await page.locator('.onboarding .btn--primary').click(); // examen
   if (opts.state) await page.locator('#state').selectOption(opts.state);
   await page.locator('.onboarding .btn--primary').click(); // estado
@@ -39,4 +43,31 @@ export async function playLesson(page: Page) {
     await expect(foot.locator('[role="status"]')).toBeVisible();
   }
   throw new Error('La lección no terminó');
+}
+
+/** Preguntas (ids) de los intentos de lección guardados en IndexedDB. */
+export async function attemptQuestionIds(page: Page): Promise<string[]> {
+  return page.evaluate(
+    () =>
+      new Promise<string[]>((resolve, reject) => {
+        const open = indexedDB.databases().then((dbs) => {
+          const name = dbs.find((d) => d.name)?.name;
+          if (!name) return resolve([]);
+          const req = indexedDB.open(name);
+          req.onerror = () => reject(req.error);
+          req.onsuccess = () => {
+            const tx = req.result.transaction('lessonAttempts', 'readonly');
+            const all = tx.objectStore('lessonAttempts').getAll();
+            all.onsuccess = () =>
+              resolve(
+                (all.result as { exercises: { questionId: string }[] }[]).flatMap((a) =>
+                  a.exercises.map((e) => e.questionId),
+                ),
+              );
+            all.onerror = () => reject(all.error);
+          };
+        });
+        void open;
+      }),
+  );
 }

@@ -6,7 +6,70 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 - **Alcance vigente**: Fase 3 (voz y vocabulario) autorizada por el propietario e implementada en la rama `claude/fase-3`. Fases 0, 1 y 2 fusionadas en `main` y publicadas en GitHub Pages.
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
-- **Contenido**: 10 preguntas de **demostración** (no oficiales, marcadas en pantalla).
+- **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
+
+## Sesión 6 · Respuestas que cambian: cargos y datos por estado, con cambio de mandato automático (16 dic 2026)
+
+**Pedido del propietario**: que el usuario solo elija su estado y salgan solas las respuestas; investigar las pendientes por estado y los ganadores de las últimas elecciones para que el cambio de mandato ocurra solo. **Excluidos por decisión suya**: representantes de la Cámara (quedan para una actualización).
+
+**Qué hay** (rama `claude/bancos-uscis`, sin push):
+- `src/content/officials.json` (generado con `scripts/content/build-officials.py`): por cargo o escaño, una lista de **mandatos** con `startsOn`, `endsOn`, partido, variantes del nombre, fuentes y estado. `src/content/officials.ts` resuelve «quién ocupa el cargo hoy» solo con la fecha. Cubre presidente, vicepresidente, Presidente de la Cámara, presidente del Tribunal Supremo, nº de jueces, partido del presidente y, en los 50 estados, capital, gobernador y senadores. D.C. según USCIS: sin capital, gobernador ni senadores.
+- Las preguntas oficiales que remitían a `testupdates` (6 en 2008, 4 en 2025) y las de «tu estado» (senador, gobernador, capital) se resuelven con esos datos; entran en lecciones, práctica y simulacro. «Mi estado» muestra solo valores verificados.
+- **Regla de seguridad**: solo se califica un mandato `verified` (2 o más fuentes que coinciden). Sin mandato aplicable no se inventa nada: la pregunta queda sin calificar. Las fechas de inicio que son una estimación (regla del estado) tienen un margen de ±7 días sin calificar.
+- Cambios ya programados: senadores del 3 ene 2027 (16 escaños que cambian de titular: AL, AK, IL, IA, KS, KY, LA, ME, MI, MN, MS, MT, NH, NC, TX, WY), 20 gobernadores nuevos en enero de 2027, Presidente de la Cámara hasta el 3 ene 2027 (después queda sin calificar hasta que se verifique al nuevo), presidente/vicepresidente hasta el 20 ene 2029. Hechos ya consumados: Hern (OK) juró el 30 nov 2026 y Kreiss-Tomkins (AK) asumió el 7 dic 2026.
+
+**Fuentes** (17, con fecha y URL en `officials.json`): senate.gov (10 nov y 1 dic 2026), NGA (15 dic), MultiState (9 dic), Wikipedia (listas de senadores, gobernadores y elecciones 2026), CBS News y Roll Call (nuevos senadores), whitehouse.gov (12 dic), RealClearPolitics (Presidente de la Cámara), lista oficial USCIS 2025 (nº de jueces). **La copia de uscis.gov/citizenship/testupdates que pude leer estaba obsoleta (decía Biden/Harris) y no se usó**; las páginas llegaron como copia guardada, con la fecha de la propia página.
+
+**Pendiente o con dudas** (no se califica hasta resolver):
+- **Ohio** (Husted → Sherrod Brown: la ley de Ohio termina el mandato de Husted el 15 dic 2026, sin confirmar la toma de posesión) y **Carolina del Sur** (Darline Graham → Annie Andrews): solo se acepta el otro senador.
+- **Fechas de investidura de los 20 gobernadores nuevos**: estimadas por la regla de cada estado, no verificadas una a una.
+- **Minnesota y Tennessee**: Klobuchar y Blackburn ganan la gobernación y dejarán el Senado; el sucesor no está confirmado.
+- Presidente de la Cámara desde el 3 ene 2027, y cualquier cambio de último momento (renuncias, fallecimientos, recuentos).
+- Los datos del Presidente, VP y Speaker no se pudieron contrastar con la página oficial de USCIS (bloqueada en el entorno): conviene comprobarlos allí.
+- Representantes de la Cámara: aplazados.
+- Los resultados electorales de Wikipedia y MultiState son de diciembre de 2026 y algunos aún sin certificar (p. ej. Kansas, Oregón).
+
+**Comprobaciones**: `npm run check` OK (lint, typecheck, Vitest 133/133, i18n, contenido: valida fuentes, solapes de mandatos, cobertura de 50 estados), `npm run build` OK (JS inicial 166,8 KB gzip, límite 170), Playwright 80/80.
+
+## Sesión 5 · Integración de los bancos oficiales de USCIS (16 dic 2026)
+
+**Alcance**: antes de la Fase 4, conectar los bancos oficiales 2008 (100 preguntas) y 2025 (128) a lecciones, práctica y simulacro. No es una fase nueva; la Fase 3 no se rehízo. Rama local `claude/bancos-uscis` desde `main` (276e13f). **Sin push ni publicación**, como pidió el propietario.
+
+**Estado inicial comprobado**: `src/content/index.ts` cargaba solo `questions.demo.json` (10 preguntas) y no existía ninguna integración oficial previa ni simulacro. El flujo es `content/index.ts` → `lessonSession` (lecciones y práctica) → pantallas de voz (`PracticeScreens`, `speak_answer`).
+
+**Fuentes** (carpeta `content-sources/uscis/`, copia literal):
+
+| Versión | Documento | Fecha de comprobación |
+| --- | --- | --- |
+| 2008 | «Civics Questions and Answers (2008 version)», rev. 08/21 | 16 dic 2026 |
+| 2025 | «128 Civics Questions and Answers (2025 version)», M-1778 (09/25) | 16 dic 2026 |
+
+Las dos listas las aportó el propietario como documentos oficiales de USCIS. **www.uscis.gov no era accesible desde el entorno** (proxy 403), así que no se contrastó en línea la página «Study for the test» ni «Check for test updates». La procedencia de los archivos es la que declara el propietario; el texto y las respuestas fijas se copiaron del documento.
+
+**Qué hay**:
+- `scripts/content/build-uscis-banks.py` convierte cada lista en `src/content/banks/uscis-2008.json` y `uscis-2025.json`. Por pregunta: ID oficial (`2008-017`), versión, texto original en inglés, respuestas aceptadas con variantes opcionales (los paréntesis oficiales), cuántas respuestas distintas se piden, marca 65/20, notas oficiales, fuente y fecha. Sin traducciones ni explicaciones: viven aparte y hoy están vacías.
+- Recuentos: 2008 → 100 preguntas, 20 con 65/20, 6 piden varias respuestas (9, 36, 51, 55, 64×3, 100). 2025 → 128, 20 con 65/20, 7 piden varias (10, 48, 65×3, 67, 69, 81×5, 126×3).
+- **Pendientes y fuera de la calificación (superado en la Sesión 6 por los cargos con mandato)**: 2008 → 10 (presidente, vicepresidente, nº de jueces, presidente del Tribunal Supremo, partido, portavoz, y las locales: senadores, representante, gobernador, capital). 2025 → 8 (portavoz, presidente, vicepresidente, presidente del Tribunal Supremo y las locales). Las que remiten a `testupdates` no entran en ninguna lección ni simulacro; las locales dependen de «Mi estado» y se saltan si falta el dato verificado.
+- `src/content/official.ts` deriva conceptos, distractores (de otras respuestas del mismo banco, comprobados con el evaluador real) y un curso por versión. `index.ts` activa el contenido con `activateExamVersion` (bancos como fragmentos aparte, precargados por el service worker). IDs con la versión (`q.2008.001`, `lesson.2025.s1.1`): el mismo número de dos versiones nunca se mezcla y el progreso queda aparte.
+- Elección de versión: por fecha de presentación (19/10/2025 → 2008; 20/10/2025 → 2025) o a mano en el perfil/onboarding. **Sin fecha ni elección no se asume nada**: se ve el DEMO con aviso y enlace para elegir. El DEMO no rellena nunca un banco oficial.
+- Simulacro nuevo (`/practice/mock`) con las reglas de la versión: 2008 → 10 preguntas y 6 aciertos; 2025 → 20 y 12; 65/20 → 10 de las 20 marcadas y 6 aciertos. Se detiene al aprobar o cuando ya no se puede. Con varias respuestas pedidas, repetir una no cuenta dos veces.
+
+**Comprobaciones ejecutadas** (16 dic 2026, en este contenedor):
+
+| Comprobación | Resultado |
+| --- | --- |
+| `npm run check` (lint, typecheck, Vitest, i18n, contenido) | OK · 119/119 pruebas (22 nuevas en `official.test.ts`) · 589 claves × 5 idiomas |
+| `npm run content:check` | OK · valida los dos bancos (IDs únicos, 20 marcas 65/20, respuestas calificables, distractores seguros, curso sin respuestas pendientes) |
+| `npm run build` | OK |
+| `npx playwright test --trace off` (Pixel 7 y escritorio) | 76/76: 64 anteriores más 12 nuevas (fecha → banco, sin fecha → DEMO, recarga **sin conexión** con lección y simulacro del banco elegido, reglas del simulacro, axe de `/practice/mock`) |
+
+**Pendiente (no hecho)**:
+- Contrastar con uscis.gov (no accesible): páginas «Study for the test» y «Check for test updates», y rellenar las 18 respuestas pendientes una vez verificadas.
+- Traducciones y explicaciones de las preguntas oficiales (es, zh, tl, vi): hoy solo inglés; no se inventaron.
+- Datos verificados de senadores, gobernadores y representantes por estado (siguen sin verificar).
+- Simulacro: sin historial guardado ni respuesta por voz (la voz sigue en lecciones y práctica; los ejercicios orales usan las preguntas oficiales). Probado con dobles de voz, no con micrófonos reales.
+- Ejercicios de «ordenar palabras» y «completar» con preguntas oficiales largas: revisar la dificultad con personas.
+- Matriz de compatibilidad real de voz (S24-R02) sigue pendiente.
 
 ## Sesión 4 · Fase 3 (voz y vocabulario)
 

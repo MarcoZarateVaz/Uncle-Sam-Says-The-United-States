@@ -1,26 +1,38 @@
 {
- "examVersions": [
-  {
-   "id": "civics-2025",
-   "name": "2025 Civics Test",
-   "questionCount": 128,
-   "appliesTo": {
-    "filedFrom": "2025-10-20",
-    "filedBefore": null
-   },
-   "sourceId": "SRC-FR-2025",
-   "validationStatus": "pending"
-  },
-  {
-   "id": "civics-2008",
-   "name": "2008 Civics Test",
-   "questionCount": 100,
-   "appliesTo": {
-    "filedFrom": null,
-    "filedBefore": "2025-10-20"
-   },
-   "sourceId": "SRC-USCIS-2008",
-   "validationStatus": "pending"
-  }
- ]
+  "examVersions": [
+    {
+      "id": "civics-2025",
+      "name": "2025 Civics Test",
+      "questionCount": 128,
+      "appliesTo": {
+        "filedFrom": "2025-10-20",
+        "filedBefore": null
+      },
+      "sourceId": "SRC-FR-2025",
+      "validationStatus": "verified",
+      "rules": {
+        "asked": 20,
+        "passAt": 12,
+        "asked6520": 10,
+        "passAt6520": 6
+      }
+    },
+    {
+      "id": "civics-2008",
+      "name": "2008 Civics Test",
+      "questionCount": 100,
+      "appliesTo": {
+        "filedFrom": null,
+        "filedBefore": "2025-10-20"
+      },
+      "sourceId": "SRC-USCIS-2008",
+      "validationStatus": "verified",
+      "rules": {
+        "asked": 10,
+        "passAt": 6,
+        "asked6520": 10,
+        "passAt6520": 6
+      }
+    }
+  ]
 }

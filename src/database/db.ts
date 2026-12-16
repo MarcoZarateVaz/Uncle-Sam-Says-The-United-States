@@ -15,6 +15,8 @@ export interface Profile {
   dailyGoalMinutes: number;
   examFiledDate: string | null;
   examChoice: 'date' | 'not_filed' | 'unknown';
+  /** Versión elegida a mano cuando no hay fecha de presentación. Nunca se asume una por defecto. */
+  examVersionId?: string | null;
   englishLevel: 'beginner' | 'intermediate' | 'advanced' | null;
   speakingComfort: 'low' | 'medium' | 'high' | null;
   interviewDate: string | null;

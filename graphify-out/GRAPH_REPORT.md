@@ -21,21 +21,21 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | Tipo de nodo | Cantidad |
 | --- | ---: |
 | requisito | 245 |
-| archivo | 87 |
+| archivo | 95 |
 | entidad | 74 |
 | apartado | 57 |
 | módulo | 53 |
 | pantalla | 50 |
 | incidencia | 24 |
+| prueba | 17 |
 | documento | 15 |
 | fusión v16 | 14 |
-| prueba | 14 |
 | evento | 12 |
 | recorrido | 9 |
 | fase | 8 |
 | navegación | 7 |
 
-Relaciones: **2243** · explícitas 1011 · derivadas 490 · inferidas 742.
+Relaciones: **2300** · explícitas 1057 · derivadas 490 · inferidas 753.
 
 Explícita = está escrita en el paquete (marcadores, cruces del índice, «Consultar también», recorridos, pantallas y entidades). Derivada = desglose S##-R## de este análisis. Inferida = criterio del análisis (dependencias, módulo responsable, flujo de eventos, incidencias); revísala antes de tratarla como requisito.
 
@@ -45,20 +45,20 @@ Grado sin contar pertenencias (contiene, desglosa, planificado en, define).
 
 | Nodo | Grado |
 | --- | ---: |
-| Gestión de contenido | 37 |
+| Gestión de contenido | 44 |
+| index.ts | 35 |
 | S51 · Instalación, uso offline y persistencia | 30 |
-| db.ts | 29 |
+| db.ts | 30 |
+| data.ts | 28 |
 | S11 · Banco cívico y versiones | 27 |
-| data.ts | 27 |
+| PracticeScreens.tsx | 27 |
 | S20 · Evaluación de respuestas | 26 |
-| PracticeScreens.tsx | 26 |
+| Onboarding.tsx | 26 |
 | S48 · Diseño y navegación | 25 |
-| index.ts | 25 |
-| Onboarding.tsx | 25 |
 | S31 · Rachas, calendario y protectores | 23 |
 | LessonScreen.tsx | 23 |
 | RewardScreens.tsx | 23 |
-| lessonSession.ts | 22 |
+| lessonSession.ts | 23 |
 | S28 · Dominio y preparación | 21 |
 
 ## Recorridos verificados en el grafo
@@ -111,16 +111,16 @@ Todos los enlaces relativos y sus anclas resuelven.
 
 ## Código
 
-Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 101 archivos (14 de pruebas), 17031 líneas, 316 importaciones internas, 110 enlaces archivo → requisito tomados de `status.tsv`.
+Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 112 archivos (17 de pruebas), 29891 líneas, 362 importaciones internas, 110 enlaces archivo → requisito tomados de `status.tsv`.
 
 | Comprobación | Resultado |
 | --- | --- |
 | Ciclos de importación | ninguno |
 | Saltos de capa (motores → otras capas; servicios o base de datos → interfaz) | ninguno |
 | Archivos sin importar | `src/config/flags.ts` |
-| Por carpeta | adapters 3, app 5, components 8, config 3, content 8, database 1, e2e 5, engines 23, features 16, i18n 6, raíz 3, scripts 2, services 14, styles 3, tests 1 |
+| Por carpeta | adapters 3, app 5, components 9, config 3, content 15, database 1, e2e 6, engines 24, features 17, i18n 6, raíz 3, scripts 2, services 14, styles 3, tests 1 |
 
-**Más importados**: `src/content/index.ts` (19), `src/database/db.ts` (16), `src/app/data.ts` (15), `src/engines/learning/exercises.ts` (12), `src/components/Icons.tsx` (12), `src/engines/clock.ts` (9), `src/config/gamification.ts` (8), `src/engines/progress/streak.ts` (8), `src/services/clock.ts` (8), `src/engines/assessment/types.ts` (8).
+**Más importados**: `src/content/index.ts` (24), `src/database/db.ts` (17), `src/app/data.ts` (16), `src/engines/learning/exercises.ts` (12), `src/components/Icons.tsx` (12), `src/engines/assessment/evaluate.ts` (11), `src/content/schema.ts` (9), `src/services/clock.ts` (9), `src/engines/random.ts` (9), `src/services/questions.ts` (9).
 
 Tipos de nodo nuevos: *archivo* y *prueba*. Relaciones: *importa*, *prueba*, *pertenece a* (módulo), *implementa* (requisito), *implementa pantalla* (S49) y *verifica* (recorrido V01–V09).
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { government } from '../../content/index.ts';
+import { governmentOn } from '../../content/index.ts';
 import { saveLocation } from '../../services/profile.ts';
 import { useLocationProfile } from '../../app/data.ts';
 
@@ -11,6 +11,7 @@ export function MyStateScreen() {
   const [saved, setSaved] = useState(false);
   if (location === undefined) return <p className="muted">{t('app.loading')}</p>;
   const stateId = location?.stateId ?? '';
+  const government = governmentOn();
   const state = government.states.find((s) => s.id === stateId);
   const verified = state?.validationStatus === 'verified';
   const flash = () => {
@@ -46,11 +47,11 @@ export function MyStateScreen() {
           </div>
           <div>
             <dt className="note">{t('myState.governor')}</dt>
-            <dd>{verified && state.governor ? state.governor : t('myState.notVerified')}</dd>
+            <dd>{state.governor ?? t('myState.notVerified')}</dd>
           </div>
           <div>
             <dt className="note">{t('myState.senators')}</dt>
-            <dd>{verified && state.senators.length ? state.senators.join(', ') : t('myState.notVerified')}</dd>
+            <dd>{state.senators.length ? state.senators.join(', ') : t('myState.notVerified')}</dd>
           </div>
         </dl>
       )}

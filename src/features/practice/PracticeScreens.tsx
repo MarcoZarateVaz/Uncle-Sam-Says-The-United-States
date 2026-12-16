@@ -17,7 +17,7 @@ import { Radio } from '../../components/Radio.tsx';
 import { IconBook, IconMic, IconSpeaker, IconStar } from '../../components/Icons.tsx';
 
 /** Frases de práctica: las preguntas sin respuesta dinámica (no dependen del perfil). */
-const PHRASES = questions.filter((q) => !q.dynamicAnswer);
+const phrases = () => questions.filter((q) => !q.dynamicAnswer);
 
 /** Práctica libre (S22-R05, S32-R02): sin vidas, sin nota y sin tocar el progreso de las lecciones. */
 export function PracticeHub() {
@@ -27,6 +27,7 @@ export function PracticeHub() {
     { to: '/practice/words', key: 'words', Icon: IconMic },
     { to: '/practice/listening', key: 'listening', Icon: IconSpeaker },
     { to: '/practice/dictionary', key: 'dictionary', Icon: IconBook },
+    { to: '/practice/mock', key: 'mock', Icon: IconStar },
   ];
   return (
     <div className="stack">
@@ -63,7 +64,8 @@ export function PronunciationScreen({ mode }: { mode: 'repeat' | 'read' }) {
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState(false);
   const [saved, setSaved] = useState<string[]>([]);
-  const q = PHRASES[index % PHRASES.length];
+  const list = phrases();
+  const q = list[index % list.length];
   const mic = useMic();
   const target = q?.text ?? '';
   const alignment = useAlignment(target, mic.heard);
@@ -161,7 +163,7 @@ export function ListeningScreen() {
       <h1>{t('screens.listening')}</h1>
       <p className="note">{t('practice.listenHelp')}</p>
       <ul className="stack practice-list">
-        {PHRASES.map((q) => (
+        {phrases().map((q) => (
           <li key={q.id} className="card stack stack--tight">
             <ListenButtons text={q.text} label={t('practice.listenQuestion')} />
             <ListenButtons text={q.concepts[0]?.official ?? ''} label={t('practice.listenAnswer')} />
@@ -338,8 +340,8 @@ function WordCard({
       {example && (
         <p className="note">
           {t('dict.example')} <span lang="en">{example.text}</span>
-          {locale !== 'en' && example.translations[locale as 'es'] && (
-            <> ({example.translations[locale as 'es'].text})</>
+          {locale !== 'en' && example.translations[locale as 'es']?.text && (
+            <> ({example.translations[locale as 'es']?.text})</>
           )}
         </p>
       )}
@@ -509,3 +511,5 @@ export function AudioSettingsScreen() {
 
 export const RepeatScreen = () => <PronunciationScreen mode="repeat" />;
 export const ReadAloudScreen = () => <PronunciationScreen mode="read" />;
+
+export { MockExamScreen } from './MockExam.tsx';

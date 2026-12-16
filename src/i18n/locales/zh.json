@@ -13,7 +13,8 @@
     "updateReady": "有新版本可用。",
     "updateNow": "立即更新",
     "updateAfterLesson": "本课结束后将应用更新。",
-    "demoContent": "演示内容：这些问题尚未与 USCIS 官方来源核实。请暂时不要依靠它们准备面试。"
+    "demoContent": "演示内容：这些问题尚未与 USCIS 官方来源核实。请暂时不要依靠它们准备面试。",
+    "retry": "重试"
   },
   "nav": {
     "learn": "学习",
@@ -164,11 +165,13 @@
       "senators": "我们还没有经过核实的参议员姓名。请在参议院官方网站查询，然后继续学习。",
       "governor": "我们还没有经过核实的州长姓名。",
       "state_capital": "我们还没有这个首府的信息。",
-      "representative": "请在“我的州”中填写你的众议员。"
+      "representative": "请在“我的州”中填写你的众议员。",
+      "official_update": "这个答案会随选举或任命而变化。在对照官方更新页面核实之前，不会计分。"
     },
     "goToMyState": "打开“我的州”",
     "skip": "暂时跳过",
-    "resumed": "已从你离开的地方恢复课程。"
+    "resumed": "已从你离开的地方恢复课程。",
+    "openTestUpdates": "打开 USCIS 更新页面"
   },
   "results": {
     "title": "课程完成",
@@ -305,7 +308,9 @@
     "onOff": {
       "on": "开",
       "off": "关"
-    }
+    },
+    "pendingAnswers": "有{{count}}个会变化的答案，核实之前不计分。",
+    "officialSource": "官方题库：{{doc}}。核对日期：{{date}}。"
   },
   "avatar": {
     "choose": "头像 {{n}}"
@@ -337,7 +342,8 @@
     "updates": "内容更新",
     "sections": "选择部分",
     "accessibility": "无障碍",
-    "sectionsBody": "跳到学习路径的任意部分。"
+    "sectionsBody": "跳到学习路径的任意部分。",
+    "mock": "考试模拟"
   },
   "streak": {
     "current": "当前连续天数",
@@ -608,7 +614,8 @@
       "pronunciation": "听并跟读，逐词反馈。",
       "words": "大声朗读并跟踪每个单词。",
       "listening": "以正常或慢速收听问题和答案。",
-      "dictionary": "你的单词：搜索、收听并标记难词。"
+      "dictionary": "你的单词：搜索、收听并标记难词。",
+      "mock": "按你所在版本的官方规则练习公民考试。"
     },
     "repeatHelp": "先听句子，再说出来。点击任意单词可慢速收听。",
     "readHelp": "大声朗读句子。我们听到每个单词时会标出。",
@@ -671,5 +678,36 @@
       "competent": "熟练",
       "mastered": "已掌握"
     }
+  },
+  "exam": {
+    "chooseLabel": "选择你的考试版本",
+    "choose": {
+      "none": "稍后再选（仅显示演示内容）",
+      "civics-2008": "2008年版：100道题（2025年10月20日之前提交N-400）",
+      "civics-2025": "2025年版：128道题（2025年10月20日或之后提交N-400）"
+    },
+    "chooseHelp": "没有提交日期？请自己选择版本。我们不会替你假设。每个版本的进度分别保存。",
+    "needVersion": "请选择你的考试版本，以学习官方题目。在此之前只能看到演示内容。",
+    "needVersionAction": "选择考试版本",
+    "byDate": "此版本根据你的提交日期确定：{{name}}。",
+    "loadFailed": "无法加载你所选版本的题库。请检查网络后重试。"
+  },
+  "mock": {
+    "rules": "共{{asked}}道题；答对{{pass}}道即通过。版本：{{name}}。",
+    "study6520": "我年满65岁且持永久居民身份满20年（65/20）：从标记的20道题中抽{{asked}}道，答对{{pass}}道即通过。",
+    "excluded": "有{{count}}道题未纳入，因为答案会随选举、任命或居住地变化，且尚未核实。请查看 uscis.gov/citizenship/testupdates。",
+    "noGrade": "仅供练习：不会改变你的课程进度。",
+    "start": "开始模拟",
+    "again": "再试一次",
+    "question": "第{{n}}题，共{{total}}题",
+    "score": "答对{{correct}}道，答错{{incorrect}}道",
+    "needMany": "这道题需要{{count}}个不同的答案。",
+    "answer": "你的答案",
+    "submit": "检查答案",
+    "accepted": "可接受的答案：",
+    "next": "下一题",
+    "retry": "重新回答",
+    "passed": "你通过了这次练习测试",
+    "failed": "还没有通过。继续练习。"
   }
 }

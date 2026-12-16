@@ -9,6 +9,7 @@ import { Sheet } from '../../components/Sheet.tsx';
 import { DemoNotice } from '../../components/Notices.tsx';
 import { IconCheck, IconCrown, IconLock, IconPlay, IconRepeat, IconStar } from '../../components/Icons.tsx';
 
+const CYCLE = ['var(--brand-navy)', 'var(--cat-government)', 'var(--cat-rights)', 'var(--cat-my-state)'];
 const SECTION_COLOR: Record<string, string> = {
   'section.welcome': 'var(--brand-navy)',
   'section.government': 'var(--cat-government)',
@@ -49,7 +50,7 @@ export function PathScreen() {
           key={section.id}
           id={`sec-${section.id}`}
           aria-label={`${t('path.sectionLabel', { n: section.number })}: ${loc(section.title, locale)}`}
-          style={{ '--cat': SECTION_COLOR[section.id] } as CSSProperties}
+          style={{ '--cat': SECTION_COLOR[section.id] ?? CYCLE[(section.number - 1) % CYCLE.length] } as CSSProperties}
         >
           {section.units.map((unit) => (
             <div key={unit.id}>

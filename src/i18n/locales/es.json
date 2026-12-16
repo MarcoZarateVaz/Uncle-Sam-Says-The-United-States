@@ -13,7 +13,8 @@
     "updateReady": "Hay una versión nueva.",
     "updateNow": "Actualizar ahora",
     "updateAfterLesson": "La actualización se aplicará al terminar esta lección.",
-    "demoContent": "Contenido de demostración: estas preguntas aún no están verificadas con fuentes oficiales de USCIS. No te bases en ellas para tu entrevista todavía."
+    "demoContent": "Contenido de demostración: estas preguntas aún no están verificadas con fuentes oficiales de USCIS. No te bases en ellas para tu entrevista todavía.",
+    "retry": "Reintentar"
   },
   "nav": {
     "learn": "Aprender",
@@ -164,11 +165,13 @@
       "senators": "Aún no tenemos nombres de senadores verificados. Consúltalos en el sitio oficial del Senado y sigue estudiando.",
       "governor": "Aún no tenemos el nombre del gobernador verificado.",
       "state_capital": "Aún no tenemos esta capital.",
-      "representative": "Escribe tu representante en Mi estado."
+      "representative": "Escribe tu representante en Mi estado.",
+      "official_update": "Esta respuesta cambia con elecciones o nombramientos. No se califica hasta verificarla en la página oficial de actualizaciones."
     },
     "goToMyState": "Abrir Mi estado",
     "skip": "Omitir por ahora",
-    "resumed": "Recuperamos la lección donde la dejaste."
+    "resumed": "Recuperamos la lección donde la dejaste.",
+    "openTestUpdates": "Abrir la página de actualizaciones de USCIS"
   },
   "results": {
     "title": "Lección completada",
@@ -305,7 +308,9 @@
     "onOff": {
       "on": "Activado",
       "off": "Desactivado"
-    }
+    },
+    "pendingAnswers": "{{count}} respuestas que cambian no se califican hasta que se verifiquen.",
+    "officialSource": "Lista oficial: {{doc}}. Comprobada el {{date}}."
   },
   "avatar": {
     "choose": "Avatar {{n}}"
@@ -337,7 +342,8 @@
     "updates": "Actualizaciones de contenido",
     "sections": "Elige una sección",
     "accessibility": "Accesibilidad",
-    "sectionsBody": "Salta a cualquier sección de la ruta."
+    "sectionsBody": "Salta a cualquier sección de la ruta.",
+    "mock": "Simulacro del examen"
   },
   "streak": {
     "current": "Racha actual",
@@ -608,7 +614,8 @@
       "pronunciation": "Escucha y repite con respuesta palabra por palabra.",
       "words": "Lee en voz alta y sigue cada palabra.",
       "listening": "Oye preguntas y respuestas a velocidad normal o lenta.",
-      "dictionary": "Tus palabras: busca, escucha y marca las difíciles."
+      "dictionary": "Tus palabras: busca, escucha y marca las difíciles.",
+      "mock": "Practica el examen de civismo con las reglas oficiales de tu versión."
     },
     "repeatHelp": "Escucha la frase y luego dila. Toca cualquier palabra para oírla lento.",
     "readHelp": "Lee la frase en voz alta. Cada palabra se marca cuando la escuchamos.",
@@ -671,5 +678,36 @@
       "competent": "Competente",
       "mastered": "Dominada"
     }
+  },
+  "exam": {
+    "chooseLabel": "Elige la versión de tu examen",
+    "choose": {
+      "none": "Decidir más tarde (solo contenido de demostración)",
+      "civics-2008": "Examen 2008: 100 preguntas (N-400 presentado antes del 20 de octubre de 2025)",
+      "civics-2025": "Examen 2025: 128 preguntas (N-400 presentado el 20 de octubre de 2025 o después)"
+    },
+    "chooseHelp": "¿No tienes la fecha de presentación? Elige tú la versión. Nunca la suponemos por ti. Tu progreso se guarda por separado en cada versión.",
+    "needVersion": "Elige la versión de tu examen para estudiar las preguntas oficiales. Mientras tanto solo ves contenido de demostración.",
+    "needVersionAction": "Elegir versión del examen",
+    "byDate": "Esta versión sale de tu fecha de presentación: {{name}}.",
+    "loadFailed": "No pudimos cargar el banco de preguntas de tu versión. Revisa la conexión e inténtalo de nuevo."
+  },
+  "mock": {
+    "rules": "{{asked}} preguntas; necesitas {{pass}} correctas para aprobar. Versión: {{name}}.",
+    "study6520": "Tengo 65 años o más y 20 años o más como residente permanente (65/20): {{asked}} preguntas de las 20 marcadas, {{pass}} correctas para aprobar.",
+    "excluded": "{{count}} preguntas quedan fuera porque su respuesta cambia con elecciones, nombramientos o según dónde vives y aún no está verificada. Consulta uscis.gov/citizenship/testupdates.",
+    "noGrade": "Solo práctica: nada de esto cambia el progreso de tus lecciones.",
+    "start": "Empezar el simulacro",
+    "again": "Repetir",
+    "question": "Pregunta {{n}} de {{total}}",
+    "score": "{{correct}} correctas, {{incorrect}} incorrectas",
+    "needMany": "Esta pregunta pide {{count}} respuestas distintas.",
+    "answer": "Tu respuesta",
+    "submit": "Comprobar respuesta",
+    "accepted": "Respuesta aceptada:",
+    "next": "Siguiente pregunta",
+    "retry": "Responder de nuevo",
+    "passed": "Has aprobado este examen de práctica",
+    "failed": "Aún no apruebas. Sigue practicando."
   }
 }

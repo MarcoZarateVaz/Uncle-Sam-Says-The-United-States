@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 669,
-   "links": 2243,
+   "nodes": 680,
+   "links": 2300,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 14,
-    "archivo": 87
+    "prueba": 17,
+    "archivo": 95
    },
    "by_origin": {
-    "explícito": 1011,
-    "inferido": 742,
+    "explícito": 1057,
+    "inferido": 753,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 101,
-   "tests": 14,
-   "imports": 316,
-   "loc": 17031,
+   "files": 112,
+   "tests": 17,
+   "imports": 362,
+   "loc": 29891,
    "implements": 110,
    "layer_violations": [],
    "cycles": [],
@@ -5516,11 +5516,21 @@
    "label": "helpers.ts",
    "file": "e2e/helpers.ts",
    "layer": "e2e",
-   "loc": 43,
+   "loc": 74,
    "exports": [
     "onboard",
-    "playLesson"
+    "playLesson",
+    "attemptQuestionIds"
    ]
+  },
+  {
+   "id": "F:e2e/official-banks.spec.ts",
+   "type": "prueba",
+   "label": "official-banks.spec.ts",
+   "file": "e2e/official-banks.spec.ts",
+   "layer": "e2e",
+   "loc": 123,
+   "exports": []
   },
   {
    "id": "F:e2e/offline.spec.ts",
@@ -5573,7 +5583,7 @@
    "label": "validate.ts",
    "file": "scripts/content-validation/validate.ts",
    "layer": "scripts",
-   "loc": 126,
+   "loc": 251,
    "exports": []
   },
   {
@@ -5629,7 +5639,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 195,
+   "loc": 243,
    "exports": [
     "AppRoutes",
     "App"
@@ -5735,6 +5745,17 @@
    ]
   },
   {
+   "id": "F:src/components/ExamVersionPicker.tsx",
+   "type": "archivo",
+   "label": "ExamVersionPicker.tsx",
+   "file": "src/components/ExamVersionPicker.tsx",
+   "layer": "components",
+   "loc": 36,
+   "exports": [
+    "ExamVersionPicker"
+   ]
+  },
+  {
    "id": "F:src/components/Icons.tsx",
    "type": "archivo",
    "label": "Icons.tsx",
@@ -5783,7 +5804,7 @@
    "label": "Notices.tsx",
    "file": "src/components/Notices.tsx",
    "layer": "components",
-   "loc": 37,
+   "loc": 40,
    "exports": [
     "DemoNotice",
     "StatusBanners"
@@ -5848,6 +5869,24 @@
    ]
   },
   {
+   "id": "F:src/content/banks/uscis-2008.json",
+   "type": "archivo",
+   "label": "uscis-2008.json",
+   "file": "src/content/banks/uscis-2008.json",
+   "layer": "content",
+   "loc": 2881,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/banks/uscis-2025.json",
+   "type": "archivo",
+   "label": "uscis-2025.json",
+   "file": "src/content/banks/uscis-2025.json",
+   "layer": "content",
+   "loc": 4019,
+   "exports": []
+  },
+  {
    "id": "F:src/content/content.test.ts",
    "type": "prueba",
    "label": "content.test.ts",
@@ -5871,7 +5910,7 @@
    "label": "exam-versions.json",
    "file": "src/content/exam-versions.json",
    "layer": "content",
-   "loc": 26,
+   "loc": 39,
    "exports": []
   },
   {
@@ -5889,18 +5928,20 @@
    "label": "index.ts",
    "file": "src/content/index.ts",
    "layer": "content",
-   "loc": 46,
+   "loc": 151,
    "exports": [
-    "course",
-    "questions",
+    "ensureOfficials",
+    "governmentOn",
+    "stateOfficialsOn",
+    "federalAnswer",
     "government",
     "examVersions",
-    "contentIsDemo",
-    "questionById",
     "FlatLesson",
-    "flatLessons",
-    "lessonById",
-    "examVersionForFiledDate"
+    "activateContent",
+    "loadOfficialContent",
+    "activateExamVersion",
+    "examVersionForFiledDate",
+    "examVersionForProfile"
    ]
   },
   {
@@ -5914,6 +5955,70 @@
     "LOCALES",
     "Locale",
     "TRANSLATION_LOCALES"
+   ]
+  },
+  {
+   "id": "F:src/content/official.test.ts",
+   "type": "prueba",
+   "label": "official.test.ts",
+   "file": "src/content/official.test.ts",
+   "layer": "content",
+   "loc": 262,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/official.ts",
+   "type": "archivo",
+   "label": "official.ts",
+   "file": "src/content/official.ts",
+   "layer": "content",
+   "loc": 320,
+   "exports": [
+    "OfficialAnswer",
+    "OfficialQuestion",
+    "OfficialBank",
+    "OfficialContent",
+    "officialKeyFor",
+    "isGradable",
+    "buildOfficialContent"
+   ]
+  },
+  {
+   "id": "F:src/content/officials.json",
+   "type": "archivo",
+   "label": "officials.json",
+   "file": "src/content/officials.json",
+   "layer": "content",
+   "loc": 4120,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/officials.test.ts",
+   "type": "prueba",
+   "label": "officials.test.ts",
+   "file": "src/content/officials.test.ts",
+   "layer": "content",
+   "loc": 139,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/officials.ts",
+   "type": "archivo",
+   "label": "officials.ts",
+   "file": "src/content/officials.ts",
+   "layer": "content",
+   "loc": 120,
+   "exports": [
+    "OfficialTerm",
+    "FederalEntry",
+    "StateOfficials",
+    "OfficialsData",
+    "localToday",
+    "termsOn",
+    "FederalAnswer",
+    "federalAnswerOn",
+    "governmentOn",
+    "stateTermsOn"
    ]
   },
   {
@@ -5931,7 +6036,7 @@
    "label": "schema.ts",
    "file": "src/content/schema.ts",
    "layer": "content",
-   "loc": 138,
+   "loc": 154,
    "exports": [
     "LocaleSchema",
     "ValidationStatus",
@@ -5952,7 +6057,7 @@
     "Lesson",
     "ExamVersionSchema",
     "ExamVersion",
-    "StateSchema"
+    "ExamRules"
    ]
   },
   {
@@ -5961,7 +6066,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 306,
+   "loc": 308,
    "exports": [
     "Profile",
     "Preferences",
@@ -6050,6 +6155,23 @@
    "exports": [
     "Clock",
     "localDate"
+   ]
+  },
+  {
+   "id": "F:src/engines/exam/mock.ts",
+   "type": "archivo",
+   "label": "mock.ts",
+   "file": "src/engines/exam/mock.ts",
+   "layer": "engines",
+   "loc": 55,
+   "exports": [
+    "ExamRules",
+    "MockLimits",
+    "mockLimits",
+    "MockStatus",
+    "MockProgress",
+    "mockProgress",
+    "pickMockQuestions"
    ]
   },
   {
@@ -6352,7 +6474,7 @@
    "label": "LessonScreen.tsx",
    "file": "src/features/lesson/LessonScreen.tsx",
    "layer": "features",
-   "loc": 485,
+   "loc": 496,
    "exports": [
     "LessonScreen"
    ]
@@ -6363,7 +6485,7 @@
    "label": "Onboarding.tsx",
    "file": "src/features/onboarding/Onboarding.tsx",
    "layer": "features",
-   "loc": 388,
+   "loc": 405,
    "exports": [
     "Onboarding"
    ]
@@ -6374,7 +6496,7 @@
    "label": "PathScreen.tsx",
    "file": "src/features/path/PathScreen.tsx",
    "layer": "features",
-   "loc": 161,
+   "loc": 162,
    "exports": [
     "PathScreen"
    ]
@@ -6391,12 +6513,23 @@
    ]
   },
   {
+   "id": "F:src/features/practice/MockExam.tsx",
+   "type": "archivo",
+   "label": "MockExam.tsx",
+   "file": "src/features/practice/MockExam.tsx",
+   "layer": "features",
+   "loc": 183,
+   "exports": [
+    "MockExamScreen"
+   ]
+  },
+  {
    "id": "F:src/features/practice/PracticeScreens.tsx",
    "type": "archivo",
    "label": "PracticeScreens.tsx",
    "file": "src/features/practice/PracticeScreens.tsx",
    "layer": "features",
-   "loc": 512,
+   "loc": 516,
    "exports": [
     "PracticeHub",
     "PronunciationScreen",
@@ -6427,7 +6560,7 @@
    "label": "MyStateScreen.tsx",
    "file": "src/features/profile/MyStateScreen.tsx",
    "layer": "features",
-   "loc": 95,
+   "loc": 96,
    "exports": [
     "MyStateScreen"
    ]
@@ -6438,7 +6571,7 @@
    "label": "ProfileScreen.tsx",
    "file": "src/features/profile/ProfileScreen.tsx",
    "layer": "features",
-   "loc": 61,
+   "loc": 72,
    "exports": [
     "ProfileScreen"
    ]
@@ -6542,7 +6675,7 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 676,
+   "loc": 714,
    "exports": []
   },
   {
@@ -6551,7 +6684,7 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 676,
+   "loc": 714,
    "exports": []
   },
   {
@@ -6560,7 +6693,7 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 676,
+   "loc": 714,
    "exports": []
   },
   {
@@ -6569,7 +6702,7 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 676,
+   "loc": 714,
    "exports": []
   },
   {
@@ -6578,7 +6711,7 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 676,
+   "loc": 714,
    "exports": []
   },
   {
@@ -6692,7 +6825,7 @@
    "label": "profile.ts",
    "file": "src/services/profile.ts",
    "layer": "services",
-   "loc": 97,
+   "loc": 98,
    "exports": [
     "DAILY_GOALS",
     "AVATAR_IDS",
@@ -6711,7 +6844,7 @@
    "label": "questions.ts",
    "file": "src/services/questions.ts",
    "layer": "services",
-   "loc": 182,
+   "loc": 205,
    "exports": [
     "ProfileContext",
     "resolveQuestion",
@@ -18540,6 +18673,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/official-banks.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/offline.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -18652,6 +18792,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/components/ExamVersionPicker.tsx",
+   "target": "M-design-system",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/components/Icons.tsx",
    "target": "M-design-system",
    "rel": "pertenece a",
@@ -18708,6 +18855,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/content/banks/uscis-2008.json",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/banks/uscis-2025.json",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/content/content.test.ts",
    "target": "M-content",
    "rel": "pertenece a",
@@ -18744,6 +18905,41 @@
   },
   {
    "source": "F:src/content/locales.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/official.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/officials.json",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/officials.ts",
    "target": "M-content",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -18800,6 +18996,13 @@
   },
   {
    "source": "F:src/engines/clock.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/exam/mock.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -18969,6 +19172,13 @@
   {
    "source": "F:src/features/path/SectionsScreen.tsx",
    "target": "M-learning",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "M-vocabulary",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -19233,6 +19443,13 @@
    "evidence": "e2e/gamification.spec.ts"
   },
   {
+   "source": "F:e2e/official-banks.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/official-banks.spec.ts"
+  },
+  {
    "source": "F:e2e/offline.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -19255,7 +19472,28 @@
   },
   {
    "source": "F:scripts/content-validation/validate.ts",
+   "target": "F:src/content/official.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "scripts/content-validation/validate.ts"
+  },
+  {
+   "source": "F:scripts/content-validation/validate.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "scripts/content-validation/validate.ts"
+  },
+  {
+   "source": "F:scripts/content-validation/validate.ts",
    "target": "F:src/content/schema.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "scripts/content-validation/validate.ts"
+  },
+  {
+   "source": "F:scripts/content-validation/validate.ts",
+   "target": "F:src/engines/assessment/evaluate.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "scripts/content-validation/validate.ts"
@@ -19298,6 +19536,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/components/AppShell.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/content/index.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -19576,6 +19821,13 @@
    "evidence": "src/components/AppShell.tsx"
   },
   {
+   "source": "F:src/components/ExamVersionPicker.tsx",
+   "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/components/ExamVersionPicker.tsx"
+  },
+  {
    "source": "F:src/components/LanguageSwitcher.tsx",
    "target": "F:src/app/data.ts",
    "rel": "importa",
@@ -19703,6 +19955,20 @@
   },
   {
    "source": "F:src/content/index.ts",
+   "target": "F:src/content/banks/uscis-2008.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
+   "target": "F:src/content/banks/uscis-2025.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
    "target": "F:src/content/course.demo.json",
    "rel": "importa",
    "origin": "explícito",
@@ -19724,6 +19990,27 @@
   },
   {
    "source": "F:src/content/index.ts",
+   "target": "F:src/content/official.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
+   "target": "F:src/content/officials.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
    "target": "F:src/content/questions.demo.json",
    "rel": "importa",
    "origin": "explícito",
@@ -19735,6 +20022,160 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/content/banks/uscis-2008.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/content/banks/uscis-2025.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/content/exam-versions.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/content/official.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/engines/exam/mock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/engines/random.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/services/lessonSession.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/services/questions.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.test.ts",
+   "target": "F:src/services/testHelpers.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/official.test.ts"
+  },
+  {
+   "source": "F:src/content/official.ts",
+   "target": "F:src/content/schema.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/official.ts"
+  },
+  {
+   "source": "F:src/content/official.ts",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/official.ts"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "F:src/content/banks/uscis-2008.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/officials.test.ts"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "F:src/content/banks/uscis-2025.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/officials.test.ts"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/officials.test.ts"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "F:src/content/official.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/officials.test.ts"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/officials.test.ts"
+  },
+  {
+   "source": "F:src/content/officials.test.ts",
+   "target": "F:src/services/questions.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/officials.test.ts"
+  },
+  {
+   "source": "F:src/content/officials.ts",
+   "target": "F:src/content/schema.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/officials.ts"
   },
   {
    "source": "F:src/content/schema.ts",
@@ -19812,6 +20253,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/engines/assessment/evaluate.ts"
+  },
+  {
+   "source": "F:src/engines/exam/mock.ts",
+   "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/exam/mock.ts"
   },
   {
    "source": "F:src/engines/gamification/achievements.ts",
@@ -20207,6 +20655,13 @@
   },
   {
    "source": "F:src/features/onboarding/Onboarding.tsx",
+   "target": "F:src/components/ExamVersionPicker.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/onboarding/Onboarding.tsx"
+  },
+  {
+   "source": "F:src/features/onboarding/Onboarding.tsx",
    "target": "F:src/components/Icons.tsx",
    "rel": "importa",
    "origin": "explícito",
@@ -20339,6 +20794,62 @@
    "evidence": "src/features/path/SectionsScreen.tsx"
   },
   {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/engines/exam/mock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/services/questions.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
    "source": "F:src/features/practice/PracticeScreens.tsx",
    "target": "F:src/app/data.ts",
    "rel": "importa",
@@ -20383,6 +20894,13 @@
   {
    "source": "F:src/features/practice/PracticeScreens.tsx",
    "target": "F:src/engines/speech/align.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/features/practice/MockExam.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/practice/PracticeScreens.tsx"
@@ -20487,6 +21005,13 @@
   },
   {
    "source": "F:src/features/profile/ProfileScreen.tsx",
+   "target": "F:src/components/ExamVersionPicker.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/ProfileScreen.tsx"
+  },
+  {
+   "source": "F:src/features/profile/ProfileScreen.tsx",
    "target": "F:src/components/Icons.tsx",
    "rel": "importa",
    "origin": "explícito",
@@ -20495,6 +21020,13 @@
   {
    "source": "F:src/features/profile/ProfileScreen.tsx",
    "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/ProfileScreen.tsx"
+  },
+  {
+   "source": "F:src/features/profile/ProfileScreen.tsx",
+   "target": "F:src/services/profile.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/profile/ProfileScreen.tsx"

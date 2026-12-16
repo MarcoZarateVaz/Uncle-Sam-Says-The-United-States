@@ -1,0 +1,2880 @@
+{
+  "examVersionId": "civics-2008",
+  "versionKey": "2008",
+  "questionCount": 100,
+  "rules": {
+    "asked": 10,
+    "passAt": 6,
+    "asked6520": 10,
+    "passAt6520": 6
+  },
+  "source": {
+    "id": "SRC-USCIS-2008",
+    "document": "Civics Questions and Answers (2008 version), rev. 08/21",
+    "file": "content-sources/uscis/2008-civics-100-questions-rev-08-21.md",
+    "studyUrl": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+    "updatesUrl": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates",
+    "provenance": "Lista oficial de USCIS aportada por el propietario del proyecto (www.uscis.gov no era accesible desde el entorno de desarrollo).",
+    "verifiedAt": "2026-12-16",
+    "verifiedNote": "Texto y respuestas fijas copiados del documento oficial. Respuestas variables y locales: pendientes, no se califican."
+  },
+  "questions": [
+    {
+      "id": "2008-001",
+      "number": 1,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What is the supreme law of the land?",
+      "answers": [
+        {
+          "text": "the Constitution",
+          "accepted": ["the Constitution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-002",
+      "number": 2,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What does the Constitution do?",
+      "answers": [
+        {
+          "text": "sets up the government",
+          "accepted": ["sets up the government"]
+        },
+        {
+          "text": "defines the government",
+          "accepted": ["defines the government"]
+        },
+        {
+          "text": "protects basic rights of Americans",
+          "accepted": ["protects basic rights of Americans"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-003",
+      "number": 3,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "The idea of self-government is in the first three words of the Constitution. What are these words?",
+      "answers": [
+        {
+          "text": "We the People",
+          "accepted": ["We the People"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-004",
+      "number": 4,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What is an amendment?",
+      "answers": [
+        {
+          "text": "a change (to the Constitution)",
+          "accepted": ["a change (to the Constitution)", "a change", "a change to the Constitution"]
+        },
+        {
+          "text": "an addition (to the Constitution)",
+          "accepted": ["an addition (to the Constitution)", "an addition", "an addition to the Constitution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-005",
+      "number": 5,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What do we call the first ten amendments to the Constitution?",
+      "answers": [
+        {
+          "text": "the Bill of Rights",
+          "accepted": ["the Bill of Rights"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-006",
+      "number": 6,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What is one right or freedom from the First Amendment?",
+      "answers": [
+        {
+          "text": "speech",
+          "accepted": ["speech"]
+        },
+        {
+          "text": "religion",
+          "accepted": ["religion"]
+        },
+        {
+          "text": "assembly",
+          "accepted": ["assembly"]
+        },
+        {
+          "text": "press",
+          "accepted": ["press"]
+        },
+        {
+          "text": "petition the government",
+          "accepted": ["petition the government"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-007",
+      "number": 7,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "How many amendments does the Constitution have?",
+      "answers": [
+        {
+          "text": "twenty-seven (27)",
+          "accepted": ["twenty-seven (27)", "twenty-seven", "twenty-seven 27", "27"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-008",
+      "number": 8,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What did the Declaration of Independence do?",
+      "answers": [
+        {
+          "text": "announced our independence (from Great Britain)",
+          "accepted": [
+            "announced our independence (from Great Britain)",
+            "announced our independence",
+            "announced our independence from Great Britain"
+          ]
+        },
+        {
+          "text": "declared our independence (from Great Britain)",
+          "accepted": [
+            "declared our independence (from Great Britain)",
+            "declared our independence",
+            "declared our independence from Great Britain"
+          ]
+        },
+        {
+          "text": "said that the United States is free (from Great Britain)",
+          "accepted": [
+            "said that the United States is free (from Great Britain)",
+            "said that the United States is free",
+            "said that the United States is free from Great Britain"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-009",
+      "number": 9,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What are two rights in the Declaration of Independence?",
+      "answers": [
+        {
+          "text": "life",
+          "accepted": ["life"]
+        },
+        {
+          "text": "liberty",
+          "accepted": ["liberty"]
+        },
+        {
+          "text": "pursuit of happiness",
+          "accepted": ["pursuit of happiness"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-010",
+      "number": 10,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What is freedom of religion?",
+      "answers": [
+        {
+          "text": "You can practice any religion, or not practice a religion.",
+          "accepted": ["You can practice any religion, or not practice a religion"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-011",
+      "number": 11,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What is the economic system in the United States?",
+      "answers": [
+        {
+          "text": "capitalist economy",
+          "accepted": ["capitalist economy"]
+        },
+        {
+          "text": "market economy",
+          "accepted": ["market economy"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-012",
+      "number": 12,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "A: Principles of American Democracy",
+      "text": "What is the “rule of law”?",
+      "answers": [
+        {
+          "text": "Everyone must follow the law.",
+          "accepted": ["Everyone must follow the law"]
+        },
+        {
+          "text": "Leaders must obey the law.",
+          "accepted": ["Leaders must obey the law"]
+        },
+        {
+          "text": "Government must obey the law.",
+          "accepted": ["Government must obey the law"]
+        },
+        {
+          "text": "No one is above the law.",
+          "accepted": ["No one is above the law"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-013",
+      "number": 13,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name one branch or part of the government.",
+      "answers": [
+        {
+          "text": "Congress",
+          "accepted": ["Congress"]
+        },
+        {
+          "text": "legislative",
+          "accepted": ["legislative"]
+        },
+        {
+          "text": "President",
+          "accepted": ["President"]
+        },
+        {
+          "text": "executive",
+          "accepted": ["executive"]
+        },
+        {
+          "text": "the courts",
+          "accepted": ["the courts"]
+        },
+        {
+          "text": "judicial",
+          "accepted": ["judicial"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-014",
+      "number": 14,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What stops one branch of government from becoming too powerful?",
+      "answers": [
+        {
+          "text": "checks and balances",
+          "accepted": ["checks and balances"]
+        },
+        {
+          "text": "separation of powers",
+          "accepted": ["separation of powers"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-015",
+      "number": 15,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is in charge of the executive branch?",
+      "answers": [
+        {
+          "text": "the President",
+          "accepted": ["the President"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-016",
+      "number": 16,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who makes federal laws?",
+      "answers": [
+        {
+          "text": "Congress",
+          "accepted": ["Congress"]
+        },
+        {
+          "text": "Senate and House (of Representatives)",
+          "accepted": [
+            "Senate and House (of Representatives)",
+            "Senate and House",
+            "Senate and House of Representatives"
+          ]
+        },
+        {
+          "text": "(U.S. or national) legislature",
+          "accepted": ["(U.S. or national) legislature", "legislature", "U.S. or national legislature"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-017",
+      "number": 17,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What are the two parts of the U.S. Congress?",
+      "answers": [
+        {
+          "text": "the Senate and House (of Representatives)",
+          "accepted": [
+            "the Senate and House (of Representatives)",
+            "the Senate and House",
+            "the Senate and House of Representatives"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-018",
+      "number": 18,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many U.S. Senators are there?",
+      "answers": [
+        {
+          "text": "one hundred (100)",
+          "accepted": ["one hundred (100)", "one hundred", "one hundred 100", "100"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-019",
+      "number": 19,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "We elect a U.S. Senator for how many years?",
+      "answers": [
+        {
+          "text": "six (6)",
+          "accepted": ["six (6)", "six", "six 6", "6"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-020",
+      "number": 20,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is one of your state’s U.S. Senators now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "profile",
+      "dynamicAnswer": "senator",
+      "officialNotes": [
+        "Answers will vary.  [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. Senators.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-021",
+      "number": 21,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "The House of Representatives has how many voting members?",
+      "answers": [
+        {
+          "text": "four hundred thirty-five (435)",
+          "accepted": [
+            "four hundred thirty-five (435)",
+            "four hundred thirty-five",
+            "four hundred thirty-five 435",
+            "435"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-022",
+      "number": 22,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "We elect a U.S. Representative for how many years?",
+      "answers": [
+        {
+          "text": "two (2)",
+          "accepted": ["two (2)", "two", "two 2", "2"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-023",
+      "number": 23,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name your U.S. Representative.",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "profile",
+      "dynamicAnswer": "representative",
+      "officialNotes": [
+        "Answers will vary.  [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner.  Also acceptable is any statement that the territory has no (voting) Representatives in Congress.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-024",
+      "number": 24,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who does a U.S. Senator represent?",
+      "answers": [
+        {
+          "text": "all people of the state",
+          "accepted": ["all people of the state"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-025",
+      "number": 25,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Why do some states have more Representatives than other states?",
+      "answers": [
+        {
+          "text": "(because of) the state’s population",
+          "accepted": [
+            "(because of) the state’s population",
+            "the state’s population",
+            "because of the state’s population"
+          ]
+        },
+        {
+          "text": "(because) they have more people",
+          "accepted": ["(because) they have more people", "they have more people", "because they have more people"]
+        },
+        {
+          "text": "(because) some states have more people",
+          "accepted": [
+            "(because) some states have more people",
+            "some states have more people",
+            "because some states have more people"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-026",
+      "number": 26,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "We elect a President for how many years?",
+      "answers": [
+        {
+          "text": "four (4)",
+          "accepted": ["four (4)", "four", "four 4", "4"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-027",
+      "number": 27,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "In what month do we vote for President?",
+      "answers": [
+        {
+          "text": "November",
+          "accepted": ["November"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-028",
+      "number": 28,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the name of the President of the United States now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": ["Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-029",
+      "number": 29,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the name of the Vice President of the United States now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-030",
+      "number": 30,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "If the President can no longer serve, who becomes President?",
+      "answers": [
+        {
+          "text": "the Vice President",
+          "accepted": ["the Vice President"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-031",
+      "number": 31,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "If both the President and the Vice President can no longer serve, who becomes President?",
+      "answers": [
+        {
+          "text": "the Speaker of the House",
+          "accepted": ["the Speaker of the House"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-032",
+      "number": 32,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is the Commander in Chief of the military?",
+      "answers": [
+        {
+          "text": "the President",
+          "accepted": ["the President"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-033",
+      "number": 33,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who signs bills to become laws?",
+      "answers": [
+        {
+          "text": "the President",
+          "accepted": ["the President"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-034",
+      "number": 34,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who vetoes bills?",
+      "answers": [
+        {
+          "text": "the President",
+          "accepted": ["the President"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-035",
+      "number": 35,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What does the President’s Cabinet do?",
+      "answers": [
+        {
+          "text": "advises the President",
+          "accepted": ["advises the President"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-036",
+      "number": 36,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What are two Cabinet-level positions?",
+      "answers": [
+        {
+          "text": "Secretary of Agriculture",
+          "accepted": ["Secretary of Agriculture"]
+        },
+        {
+          "text": "Secretary of Commerce",
+          "accepted": ["Secretary of Commerce"]
+        },
+        {
+          "text": "Secretary of Defense",
+          "accepted": ["Secretary of Defense"]
+        },
+        {
+          "text": "Secretary of Education",
+          "accepted": ["Secretary of Education"]
+        },
+        {
+          "text": "Secretary of Energy",
+          "accepted": ["Secretary of Energy"]
+        },
+        {
+          "text": "Secretary of Health and Human Services",
+          "accepted": ["Secretary of Health and Human Services"]
+        },
+        {
+          "text": "Secretary of Homeland Security",
+          "accepted": ["Secretary of Homeland Security"]
+        },
+        {
+          "text": "Secretary of Housing and Urban Development",
+          "accepted": ["Secretary of Housing and Urban Development"]
+        },
+        {
+          "text": "Secretary of the Interior",
+          "accepted": ["Secretary of the Interior"]
+        },
+        {
+          "text": "Secretary of Labor",
+          "accepted": ["Secretary of Labor"]
+        },
+        {
+          "text": "Secretary of State",
+          "accepted": ["Secretary of State"]
+        },
+        {
+          "text": "Secretary of Transportation",
+          "accepted": ["Secretary of Transportation"]
+        },
+        {
+          "text": "Secretary of the Treasury",
+          "accepted": ["Secretary of the Treasury"]
+        },
+        {
+          "text": "Secretary of Veterans Affairs",
+          "accepted": ["Secretary of Veterans Affairs"]
+        },
+        {
+          "text": "Attorney General",
+          "accepted": ["Attorney General"]
+        },
+        {
+          "text": "Vice President",
+          "accepted": ["Vice President"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-037",
+      "number": 37,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What does the judicial branch do?",
+      "answers": [
+        {
+          "text": "reviews laws",
+          "accepted": ["reviews laws"]
+        },
+        {
+          "text": "explains laws",
+          "accepted": ["explains laws"]
+        },
+        {
+          "text": "resolves disputes (disagreements)",
+          "accepted": ["resolves disputes (disagreements)", "resolves disputes", "resolves disputes disagreements"]
+        },
+        {
+          "text": "decides if a law goes against the Constitution",
+          "accepted": ["decides if a law goes against the Constitution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-038",
+      "number": 38,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the highest court in the United States?",
+      "answers": [
+        {
+          "text": "the Supreme Court",
+          "accepted": ["the Supreme Court"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-039",
+      "number": 39,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many justices are on the Supreme Court?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": ["Visit uscis.gov/citizenship/testupdates for the number of justices on the Supreme Court."],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-040",
+      "number": 40,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is the Chief Justice of the United States now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-041",
+      "number": 41,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Under our Constitution, some powers belong to the federal government. What is one power of the federal government?",
+      "answers": [
+        {
+          "text": "to print money",
+          "accepted": ["to print money"]
+        },
+        {
+          "text": "to declare war",
+          "accepted": ["to declare war"]
+        },
+        {
+          "text": "to create an army",
+          "accepted": ["to create an army"]
+        },
+        {
+          "text": "to make treaties",
+          "accepted": ["to make treaties"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-042",
+      "number": 42,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Under our Constitution, some powers belong to the states. What is one power of the states?",
+      "answers": [
+        {
+          "text": "provide schooling and education",
+          "accepted": ["provide schooling and education"]
+        },
+        {
+          "text": "provide protection (police)",
+          "accepted": ["provide protection (police)", "provide protection", "provide protection police"]
+        },
+        {
+          "text": "provide safety (fire departments)",
+          "accepted": ["provide safety (fire departments)", "provide safety", "provide safety fire departments"]
+        },
+        {
+          "text": "give a driver’s license",
+          "accepted": ["give a driver’s license"]
+        },
+        {
+          "text": "approve zoning and land use",
+          "accepted": ["approve zoning and land use"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-043",
+      "number": 43,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is the Governor of your state now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "profile",
+      "dynamicAnswer": "governor",
+      "officialNotes": [
+        "Answers will vary.  [District of Columbia residents should answer that D.C. does not have a Governor.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-044",
+      "number": 44,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the capital of your state?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "profile",
+      "dynamicAnswer": "state_capital",
+      "officialNotes": [
+        "Answers will vary.  [District of Columbia residents should answer that D.C. is not a state and does not have a capital.  Residents of U.S. territories should name the capital of the territory.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-045",
+      "number": 45,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What are the two major political parties in the United States?",
+      "answers": [
+        {
+          "text": "Democratic and Republican",
+          "accepted": ["Democratic and Republican"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-046",
+      "number": 46,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the political party of the President now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": ["Visit uscis.gov/citizenship/testupdates for the political party of the President."],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-047",
+      "number": 47,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the name of the Speaker of the House of Representatives now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2008-048",
+      "number": 48,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "There are four amendments to the Constitution about who can vote. Describe one of them.",
+      "answers": [
+        {
+          "text": "Citizens eighteen (18) and older (can vote).",
+          "accepted": [
+            "Citizens eighteen (18) and older (can vote)",
+            "Citizens eighteen and older",
+            "Citizens eighteen 18 and older can vote",
+            "18"
+          ]
+        },
+        {
+          "text": "You don’t have to pay (a poll tax) to vote.",
+          "accepted": [
+            "You don’t have to pay (a poll tax) to vote",
+            "You don’t have to pay to vote",
+            "You don’t have to pay a poll tax to vote"
+          ]
+        },
+        {
+          "text": "Any citizen can vote.  (Women and men can vote.)",
+          "accepted": [
+            "Any citizen can vote. (Women and men can vote.)",
+            "Any citizen can vote",
+            "Any citizen can vote. Women and men can vote"
+          ]
+        },
+        {
+          "text": "A male citizen of any race (can vote).",
+          "accepted": [
+            "A male citizen of any race (can vote)",
+            "A male citizen of any race",
+            "A male citizen of any race can vote"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-049",
+      "number": 49,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What is one responsibility that is only for United States citizens?",
+      "answers": [
+        {
+          "text": "serve on a jury",
+          "accepted": ["serve on a jury"]
+        },
+        {
+          "text": "vote in a federal election",
+          "accepted": ["vote in a federal election"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-050",
+      "number": 50,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "Name one right only for United States citizens.",
+      "answers": [
+        {
+          "text": "vote in a federal election",
+          "accepted": ["vote in a federal election"]
+        },
+        {
+          "text": "run for federal office",
+          "accepted": ["run for federal office"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-051",
+      "number": 51,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What are two rights of everyone living in the United States?",
+      "answers": [
+        {
+          "text": "freedom of expression",
+          "accepted": ["freedom of expression"]
+        },
+        {
+          "text": "freedom of speech",
+          "accepted": ["freedom of speech"]
+        },
+        {
+          "text": "freedom of assembly",
+          "accepted": ["freedom of assembly"]
+        },
+        {
+          "text": "freedom to petition the government",
+          "accepted": ["freedom to petition the government"]
+        },
+        {
+          "text": "freedom of religion",
+          "accepted": ["freedom of religion"]
+        },
+        {
+          "text": "the right to bear arms",
+          "accepted": ["the right to bear arms"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-052",
+      "number": 52,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What do we show loyalty to when we say the Pledge of Allegiance?",
+      "answers": [
+        {
+          "text": "the United States",
+          "accepted": ["the United States"]
+        },
+        {
+          "text": "the flag",
+          "accepted": ["the flag"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-053",
+      "number": 53,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What is one promise you make when you become a United States citizen?",
+      "answers": [
+        {
+          "text": "give up loyalty to other countries",
+          "accepted": ["give up loyalty to other countries"]
+        },
+        {
+          "text": "defend the Constitution and laws of the United States",
+          "accepted": ["defend the Constitution and laws of the United States"]
+        },
+        {
+          "text": "obey the laws of the United States",
+          "accepted": ["obey the laws of the United States"]
+        },
+        {
+          "text": "serve in the U.S. military (if needed)",
+          "accepted": [
+            "serve in the U.S. military (if needed)",
+            "serve in the U.S. military",
+            "serve in the U.S. military if needed"
+          ]
+        },
+        {
+          "text": "serve (do important work for) the nation (if needed)",
+          "accepted": [
+            "serve (do important work for) the nation (if needed)",
+            "serve the nation",
+            "serve do important work for the nation if needed"
+          ]
+        },
+        {
+          "text": "be loyal to the United States",
+          "accepted": ["be loyal to the United States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-054",
+      "number": 54,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "How old do citizens have to be to vote for President?",
+      "answers": [
+        {
+          "text": "eighteen (18) and older",
+          "accepted": ["eighteen (18) and older", "eighteen and older", "eighteen 18 and older", "18"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-055",
+      "number": 55,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What are two ways that Americans can participate in their democracy?",
+      "answers": [
+        {
+          "text": "vote",
+          "accepted": ["vote"]
+        },
+        {
+          "text": "join a political party",
+          "accepted": ["join a political party"]
+        },
+        {
+          "text": "help with a campaign",
+          "accepted": ["help with a campaign"]
+        },
+        {
+          "text": "join a civic group",
+          "accepted": ["join a civic group"]
+        },
+        {
+          "text": "join a community group",
+          "accepted": ["join a community group"]
+        },
+        {
+          "text": "give an elected official your opinion on an issue",
+          "accepted": ["give an elected official your opinion on an issue"]
+        },
+        {
+          "text": "call Senators and Representatives",
+          "accepted": ["call Senators and Representatives"]
+        },
+        {
+          "text": "publicly support or oppose an issue or policy",
+          "accepted": ["publicly support or oppose an issue or policy"]
+        },
+        {
+          "text": "run for office",
+          "accepted": ["run for office"]
+        },
+        {
+          "text": "write to a newspaper",
+          "accepted": ["write to a newspaper"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-056",
+      "number": 56,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "When is the last day you can send in federal income tax forms?",
+      "answers": [
+        {
+          "text": "April 15",
+          "accepted": ["April 15"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-057",
+      "number": 57,
+      "examVersionId": "civics-2008",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "When must all men register for the Selective Service?",
+      "answers": [
+        {
+          "text": "at age eighteen (18)",
+          "accepted": ["at age eighteen (18)", "at age eighteen", "at age eighteen 18", "18"]
+        },
+        {
+          "text": "between eighteen (18) and twenty-six (26)",
+          "accepted": [
+            "between eighteen (18) and twenty-six (26)",
+            "between eighteen and twenty-six",
+            "between eighteen 18 and twenty-six 26",
+            "18",
+            "26"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-058",
+      "number": 58,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What is one reason colonists came to America?",
+      "answers": [
+        {
+          "text": "freedom",
+          "accepted": ["freedom"]
+        },
+        {
+          "text": "political liberty",
+          "accepted": ["political liberty"]
+        },
+        {
+          "text": "religious freedom",
+          "accepted": ["religious freedom"]
+        },
+        {
+          "text": "economic opportunity",
+          "accepted": ["economic opportunity"]
+        },
+        {
+          "text": "practice their religion",
+          "accepted": ["practice their religion"]
+        },
+        {
+          "text": "escape persecution",
+          "accepted": ["escape persecution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-059",
+      "number": 59,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Who lived in America before the Europeans arrived?",
+      "answers": [
+        {
+          "text": "American Indians",
+          "accepted": ["American Indians"]
+        },
+        {
+          "text": "Native Americans",
+          "accepted": ["Native Americans"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-060",
+      "number": 60,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What group of people was taken to America and sold as slaves?",
+      "answers": [
+        {
+          "text": "Africans",
+          "accepted": ["Africans"]
+        },
+        {
+          "text": "people from Africa",
+          "accepted": ["people from Africa"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-061",
+      "number": 61,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Why did the colonists fight the British?",
+      "answers": [
+        {
+          "text": "because of high taxes (taxation without representation)",
+          "accepted": [
+            "because of high taxes (taxation without representation)",
+            "because of high taxes",
+            "because of high taxes taxation without representation"
+          ]
+        },
+        {
+          "text": "because the British army stayed in their houses (boarding, quartering)",
+          "accepted": [
+            "because the British army stayed in their houses (boarding, quartering)",
+            "because the British army stayed in their houses",
+            "because the British army stayed in their houses boarding, quartering"
+          ]
+        },
+        {
+          "text": "because they didn’t have self-government",
+          "accepted": ["because they didn’t have self-government"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-062",
+      "number": 62,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Who wrote the Declaration of Independence?",
+      "answers": [
+        {
+          "text": "(Thomas) Jefferson",
+          "accepted": ["(Thomas) Jefferson", "Jefferson", "Thomas Jefferson"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-063",
+      "number": 63,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "When was the Declaration of Independence adopted?",
+      "answers": [
+        {
+          "text": "July 4, 1776",
+          "accepted": ["July 4, 1776"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-064",
+      "number": 64,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "There were 13 original states. Name three.",
+      "answers": [
+        {
+          "text": "New Hampshire",
+          "accepted": ["New Hampshire"]
+        },
+        {
+          "text": "Massachusetts",
+          "accepted": ["Massachusetts"]
+        },
+        {
+          "text": "Rhode Island",
+          "accepted": ["Rhode Island"]
+        },
+        {
+          "text": "Connecticut",
+          "accepted": ["Connecticut"]
+        },
+        {
+          "text": "New York",
+          "accepted": ["New York"]
+        },
+        {
+          "text": "New Jersey",
+          "accepted": ["New Jersey"]
+        },
+        {
+          "text": "Pennsylvania",
+          "accepted": ["Pennsylvania"]
+        },
+        {
+          "text": "Delaware",
+          "accepted": ["Delaware"]
+        },
+        {
+          "text": "Maryland",
+          "accepted": ["Maryland"]
+        },
+        {
+          "text": "Virginia",
+          "accepted": ["Virginia"]
+        },
+        {
+          "text": "North Carolina",
+          "accepted": ["North Carolina"]
+        },
+        {
+          "text": "South Carolina",
+          "accepted": ["South Carolina"]
+        },
+        {
+          "text": "Georgia",
+          "accepted": ["Georgia"]
+        }
+      ],
+      "requiredAnswerCount": 3,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-065",
+      "number": 65,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What happened at the Constitutional Convention?",
+      "answers": [
+        {
+          "text": "The Constitution was written.",
+          "accepted": ["The Constitution was written"]
+        },
+        {
+          "text": "The Founding Fathers wrote the Constitution.",
+          "accepted": ["The Founding Fathers wrote the Constitution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-066",
+      "number": 66,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "When was the Constitution written?",
+      "answers": [
+        {
+          "text": "1787",
+          "accepted": ["1787"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-067",
+      "number": 67,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
+      "answers": [
+        {
+          "text": "(James) Madison",
+          "accepted": ["(James) Madison", "Madison", "James Madison"]
+        },
+        {
+          "text": "(Alexander) Hamilton",
+          "accepted": ["(Alexander) Hamilton", "Hamilton", "Alexander Hamilton"]
+        },
+        {
+          "text": "(John) Jay",
+          "accepted": ["(John) Jay", "Jay", "John Jay"]
+        },
+        {
+          "text": "Publius",
+          "accepted": ["Publius"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-068",
+      "number": 68,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What is one thing Benjamin Franklin is famous for?",
+      "answers": [
+        {
+          "text": "U.S. diplomat",
+          "accepted": ["U.S. diplomat"]
+        },
+        {
+          "text": "oldest member of the Constitutional Convention",
+          "accepted": ["oldest member of the Constitutional Convention"]
+        },
+        {
+          "text": "first Postmaster General of the United States",
+          "accepted": ["first Postmaster General of the United States"]
+        },
+        {
+          "text": "writer of “Poor Richard’s Almanac”",
+          "accepted": ["writer of “Poor Richard’s Almanac”"]
+        },
+        {
+          "text": "started the first free libraries",
+          "accepted": ["started the first free libraries"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-069",
+      "number": 69,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Who is the “Father of Our Country”?",
+      "answers": [
+        {
+          "text": "(George) Washington",
+          "accepted": ["(George) Washington", "Washington", "George Washington"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-070",
+      "number": 70,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Who was the first President?",
+      "answers": [
+        {
+          "text": "(George) Washington",
+          "accepted": ["(George) Washington", "Washington", "George Washington"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-071",
+      "number": 71,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What territory did the United States buy from France in 1803?",
+      "answers": [
+        {
+          "text": "the Louisiana Territory",
+          "accepted": ["the Louisiana Territory"]
+        },
+        {
+          "text": "Louisiana",
+          "accepted": ["Louisiana"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-072",
+      "number": 72,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Name one war fought by the United States in the 1800s.",
+      "answers": [
+        {
+          "text": "War of 1812",
+          "accepted": ["War of 1812"]
+        },
+        {
+          "text": "Mexican-American War",
+          "accepted": ["Mexican-American War"]
+        },
+        {
+          "text": "Civil War",
+          "accepted": ["Civil War"]
+        },
+        {
+          "text": "Spanish-American War",
+          "accepted": ["Spanish-American War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-073",
+      "number": 73,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Name the U.S. war between the North and the South.",
+      "answers": [
+        {
+          "text": "the Civil War",
+          "accepted": ["the Civil War"]
+        },
+        {
+          "text": "the War between the States",
+          "accepted": ["the War between the States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-074",
+      "number": 74,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Name one problem that led to the Civil War.",
+      "answers": [
+        {
+          "text": "slavery",
+          "accepted": ["slavery"]
+        },
+        {
+          "text": "economic reasons",
+          "accepted": ["economic reasons"]
+        },
+        {
+          "text": "states’ rights",
+          "accepted": ["states’ rights"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-075",
+      "number": 75,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What was one important thing that Abraham Lincoln did?",
+      "answers": [
+        {
+          "text": "freed the slaves (Emancipation Proclamation)",
+          "accepted": [
+            "freed the slaves (Emancipation Proclamation)",
+            "freed the slaves",
+            "freed the slaves Emancipation Proclamation"
+          ]
+        },
+        {
+          "text": "saved (or preserved) the Union",
+          "accepted": ["saved (or preserved) the Union", "saved the Union", "saved or preserved the Union"]
+        },
+        {
+          "text": "led the United States during the Civil War",
+          "accepted": ["led the United States during the Civil War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-076",
+      "number": 76,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What did the Emancipation Proclamation do?",
+      "answers": [
+        {
+          "text": "freed the slaves",
+          "accepted": ["freed the slaves"]
+        },
+        {
+          "text": "freed slaves in the Confederacy",
+          "accepted": ["freed slaves in the Confederacy"]
+        },
+        {
+          "text": "freed slaves in the Confederate states",
+          "accepted": ["freed slaves in the Confederate states"]
+        },
+        {
+          "text": "freed slaves in most Southern states",
+          "accepted": ["freed slaves in most Southern states"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-077",
+      "number": 77,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What did Susan B. Anthony do?",
+      "answers": [
+        {
+          "text": "fought for women’s rights",
+          "accepted": ["fought for women’s rights"]
+        },
+        {
+          "text": "fought for civil rights",
+          "accepted": ["fought for civil rights"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-078",
+      "number": 78,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Name one war fought by the United States in the 1900s.",
+      "answers": [
+        {
+          "text": "World War I",
+          "accepted": ["World War I"]
+        },
+        {
+          "text": "World War II",
+          "accepted": ["World War II"]
+        },
+        {
+          "text": "Korean War",
+          "accepted": ["Korean War"]
+        },
+        {
+          "text": "Vietnam War",
+          "accepted": ["Vietnam War"]
+        },
+        {
+          "text": "(Persian) Gulf War",
+          "accepted": ["(Persian) Gulf War", "Gulf War", "Persian Gulf War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-079",
+      "number": 79,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Who was President during World War I?",
+      "answers": [
+        {
+          "text": "(Woodrow) Wilson",
+          "accepted": ["(Woodrow) Wilson", "Wilson", "Woodrow Wilson"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-080",
+      "number": 80,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Who was President during the Great Depression and World War II?",
+      "answers": [
+        {
+          "text": "(Franklin) Roosevelt",
+          "accepted": ["(Franklin) Roosevelt", "Roosevelt", "Franklin Roosevelt"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-081",
+      "number": 81,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Who did the United States fight in World War II?",
+      "answers": [
+        {
+          "text": "Japan, Germany, and Italy",
+          "accepted": ["Japan, Germany, and Italy"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-082",
+      "number": 82,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Before he was President, Eisenhower was a general. What war was he in?",
+      "answers": [
+        {
+          "text": "World War II",
+          "accepted": ["World War II"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-083",
+      "number": 83,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "During the Cold War, what was the main concern of the United States?",
+      "answers": [
+        {
+          "text": "Communism",
+          "accepted": ["Communism"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-084",
+      "number": 84,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "What movement tried to end racial discrimination?",
+      "answers": [
+        {
+          "text": "civil rights (movement)",
+          "accepted": ["civil rights (movement)", "civil rights", "civil rights movement"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-085",
+      "number": 85,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "What did Martin Luther King, Jr. do?",
+      "answers": [
+        {
+          "text": "fought for civil rights",
+          "accepted": ["fought for civil rights"]
+        },
+        {
+          "text": "worked for equality for all Americans",
+          "accepted": ["worked for equality for all Americans"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-086",
+      "number": 86,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "What major event happened on September 11, 2001, in the United States?",
+      "answers": [
+        {
+          "text": "Terrorists attacked the United States.",
+          "accepted": ["Terrorists attacked the United States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-087",
+      "number": 87,
+      "examVersionId": "civics-2008",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Name one American Indian tribe in the United States.",
+      "answers": [
+        {
+          "text": "Cherokee",
+          "accepted": ["Cherokee"]
+        },
+        {
+          "text": "Navajo",
+          "accepted": ["Navajo"]
+        },
+        {
+          "text": "Sioux",
+          "accepted": ["Sioux"]
+        },
+        {
+          "text": "Chippewa",
+          "accepted": ["Chippewa"]
+        },
+        {
+          "text": "Choctaw",
+          "accepted": ["Choctaw"]
+        },
+        {
+          "text": "Pueblo",
+          "accepted": ["Pueblo"]
+        },
+        {
+          "text": "Apache",
+          "accepted": ["Apache"]
+        },
+        {
+          "text": "Iroquois",
+          "accepted": ["Iroquois"]
+        },
+        {
+          "text": "Creek",
+          "accepted": ["Creek"]
+        },
+        {
+          "text": "Blackfeet",
+          "accepted": ["Blackfeet"]
+        },
+        {
+          "text": "Seminole",
+          "accepted": ["Seminole"]
+        },
+        {
+          "text": "Cheyenne",
+          "accepted": ["Cheyenne"]
+        },
+        {
+          "text": "Arawak",
+          "accepted": ["Arawak"]
+        },
+        {
+          "text": "Shawnee",
+          "accepted": ["Shawnee"]
+        },
+        {
+          "text": "Mohegan",
+          "accepted": ["Mohegan"]
+        },
+        {
+          "text": "Huron",
+          "accepted": ["Huron"]
+        },
+        {
+          "text": "Oneida",
+          "accepted": ["Oneida"]
+        },
+        {
+          "text": "Lakota",
+          "accepted": ["Lakota"]
+        },
+        {
+          "text": "Crow",
+          "accepted": ["Crow"]
+        },
+        {
+          "text": "Teton",
+          "accepted": ["Teton"]
+        },
+        {
+          "text": "Hopi",
+          "accepted": ["Hopi"]
+        },
+        {
+          "text": "Inuit",
+          "accepted": ["Inuit"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": ["[USCIS Officers will be supplied with a list of federally recognized American Indian tribes.]"],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-088",
+      "number": 88,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "Name one of the two longest rivers in the United States.",
+      "answers": [
+        {
+          "text": "Missouri (River)",
+          "accepted": ["Missouri (River)", "Missouri", "Missouri River"]
+        },
+        {
+          "text": "Mississippi (River)",
+          "accepted": ["Mississippi (River)", "Mississippi", "Mississippi River"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-089",
+      "number": 89,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "What ocean is on the West Coast of the United States?",
+      "answers": [
+        {
+          "text": "Pacific (Ocean)",
+          "accepted": ["Pacific (Ocean)", "Pacific", "Pacific Ocean"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-090",
+      "number": 90,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "What ocean is on the East Coast of the United States?",
+      "answers": [
+        {
+          "text": "Atlantic (Ocean)",
+          "accepted": ["Atlantic (Ocean)", "Atlantic", "Atlantic Ocean"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-091",
+      "number": 91,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "Name one U.S. territory.",
+      "answers": [
+        {
+          "text": "Puerto Rico",
+          "accepted": ["Puerto Rico"]
+        },
+        {
+          "text": "U.S. Virgin Islands",
+          "accepted": ["U.S. Virgin Islands"]
+        },
+        {
+          "text": "American Samoa",
+          "accepted": ["American Samoa"]
+        },
+        {
+          "text": "Northern Mariana Islands",
+          "accepted": ["Northern Mariana Islands"]
+        },
+        {
+          "text": "Guam",
+          "accepted": ["Guam"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-092",
+      "number": 92,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "Name one state that borders Canada.",
+      "answers": [
+        {
+          "text": "Maine",
+          "accepted": ["Maine"]
+        },
+        {
+          "text": "New Hampshire",
+          "accepted": ["New Hampshire"]
+        },
+        {
+          "text": "Vermont",
+          "accepted": ["Vermont"]
+        },
+        {
+          "text": "New York",
+          "accepted": ["New York"]
+        },
+        {
+          "text": "Pennsylvania",
+          "accepted": ["Pennsylvania"]
+        },
+        {
+          "text": "Ohio",
+          "accepted": ["Ohio"]
+        },
+        {
+          "text": "Michigan",
+          "accepted": ["Michigan"]
+        },
+        {
+          "text": "Minnesota",
+          "accepted": ["Minnesota"]
+        },
+        {
+          "text": "North Dakota",
+          "accepted": ["North Dakota"]
+        },
+        {
+          "text": "Montana",
+          "accepted": ["Montana"]
+        },
+        {
+          "text": "Idaho",
+          "accepted": ["Idaho"]
+        },
+        {
+          "text": "Washington",
+          "accepted": ["Washington"]
+        },
+        {
+          "text": "Alaska",
+          "accepted": ["Alaska"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-093",
+      "number": 93,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "Name one state that borders Mexico.",
+      "answers": [
+        {
+          "text": "California",
+          "accepted": ["California"]
+        },
+        {
+          "text": "Arizona",
+          "accepted": ["Arizona"]
+        },
+        {
+          "text": "New Mexico",
+          "accepted": ["New Mexico"]
+        },
+        {
+          "text": "Texas",
+          "accepted": ["Texas"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-094",
+      "number": 94,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "What is the capital of the United States?",
+      "answers": [
+        {
+          "text": "Washington, D.C.",
+          "accepted": ["Washington, D.C"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-095",
+      "number": 95,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "A: Geography",
+      "text": "Where is the Statue of Liberty?",
+      "answers": [
+        {
+          "text": "New York (Harbor)",
+          "accepted": ["New York (Harbor)", "New York", "New York Harbor"]
+        },
+        {
+          "text": "Liberty Island",
+          "accepted": ["Liberty Island"]
+        },
+        {
+          "text": "New Jersey / near New York City / on the Hudson (River)",
+          "accepted": ["New Jersey", "near New York City", "Hudson (River)", "Hudson", "Hudson River"],
+          "fromNote": true
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": ["[Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-096",
+      "number": 96,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "B: Symbols",
+      "text": "Why does the flag have 13 stripes?",
+      "answers": [
+        {
+          "text": "because there were 13 original colonies",
+          "accepted": ["because there were 13 original colonies"]
+        },
+        {
+          "text": "because the stripes represent the original colonies",
+          "accepted": ["because the stripes represent the original colonies"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-097",
+      "number": 97,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "B: Symbols",
+      "text": "Why does the flag have 50 stars?",
+      "answers": [
+        {
+          "text": "because there is one star for each state",
+          "accepted": ["because there is one star for each state"]
+        },
+        {
+          "text": "because each star represents a state",
+          "accepted": ["because each star represents a state"]
+        },
+        {
+          "text": "because there are 50 states",
+          "accepted": ["because there are 50 states"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-098",
+      "number": 98,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "B: Symbols",
+      "text": "What is the name of the national anthem?",
+      "answers": [
+        {
+          "text": "The Star-Spangled Banner",
+          "accepted": ["The Star-Spangled Banner"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-099",
+      "number": 99,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "C: Holidays",
+      "text": "When do we celebrate Independence Day?",
+      "answers": [
+        {
+          "text": "July 4",
+          "accepted": ["July 4"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2008-100",
+      "number": 100,
+      "examVersionId": "civics-2008",
+      "section": "Integrated Civics",
+      "subsection": "C: Holidays",
+      "text": "Name two national U.S. holidays.",
+      "answers": [
+        {
+          "text": "New Year’s Day",
+          "accepted": ["New Year’s Day"]
+        },
+        {
+          "text": "Martin Luther King, Jr. Day",
+          "accepted": ["Martin Luther King, Jr. Day"]
+        },
+        {
+          "text": "Presidents’ Day",
+          "accepted": ["Presidents’ Day"]
+        },
+        {
+          "text": "Memorial Day",
+          "accepted": ["Memorial Day"]
+        },
+        {
+          "text": "Juneteenth",
+          "accepted": ["Juneteenth"]
+        },
+        {
+          "text": "Independence Day",
+          "accepted": ["Independence Day"]
+        },
+        {
+          "text": "Labor Day",
+          "accepted": ["Labor Day"]
+        },
+        {
+          "text": "Columbus Day",
+          "accepted": ["Columbus Day"]
+        },
+        {
+          "text": "Veterans Day",
+          "accepted": ["Veterans Day"]
+        },
+        {
+          "text": "Thanksgiving",
+          "accepted": ["Thanksgiving"]
+        },
+        {
+          "text": "Christmas",
+          "accepted": ["Christmas"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    }
+  ]
+}

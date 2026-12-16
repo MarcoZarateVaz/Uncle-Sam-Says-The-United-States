@@ -1,4 +1,4 @@
-import { government, questionById } from '../content/index.ts';
+import { federalAnswer, governmentOn, questionById, stateOfficialsOn } from '../content/index.ts';
 import type { Question } from '../content/schema.ts';
 import { evaluate, evaluateSelection } from '../engines/assessment/evaluate.ts';
 import type { EvaluationResult } from '../engines/assessment/types.ts';
@@ -10,6 +10,8 @@ export interface ProfileContext {
   stateId: string | null;
   /** Idioma de la interfaz: da la traducción para el formato «traducir». */
   locale?: Locale;
+  /** Fecha (AAAA-MM-DD) con la que se resuelven los cargos; por defecto, hoy. Permite probar los cambios de mandato. */
+  today?: string;
 }
 
 /** Resuelve respuestas dinámicas con el perfil (S13). Nunca inventa un funcionario. */
@@ -27,8 +29,20 @@ export function resolveQuestion(q: Question, ctx: ProfileContext): ResolvedQuest
   };
   const tr = ctx.locale && ctx.locale !== 'en' ? q.translations[ctx.locale]?.text : undefined;
   if (tr) base.translation = tr;
+  // Respuesta que cambia con elecciones o nombramientos y aún no está verificada: nunca se califica (S13).
+  if (q.answerSource === 'testupdates') {
+    const fed = q.officialKey ? federalAnswer(q.officialKey, ctx.today) : null;
+    if (!fed) return { ...base, missingProfileData: 'official_update' };
+    return {
+      ...base,
+      concepts: [{ id: `concept.official.${q.officialKey}`, answers: fed.answers }],
+      distractors: fed.distractors,
+    };
+  }
   if (!q.dynamicAnswer) return base;
+  const government = governmentOn(ctx.today);
   const state = ctx.stateId ? government.states.find((s) => s.id === ctx.stateId) : undefined;
+  const terms = ctx.stateId ? stateOfficialsOn(ctx.stateId, ctx.today) : { governor: null, senators: [] };
   if (!state) return { ...base, missingProfileData: 'state' };
   switch (q.dynamicAnswer) {
     case 'state_capital': {
@@ -41,12 +55,21 @@ export function resolveQuestion(q: Question, ctx: ProfileContext): ResolvedQuest
       };
     }
     case 'senator':
-      return state.senators.length
-        ? { ...base, concepts: state.senators.map((s, i) => ({ id: `concept.senator.${i}`, answers: [s] })) }
+      return terms.senators.length
+        ? {
+            ...base,
+            concepts: terms.senators.map((s, i) => ({
+              id: `concept.senator.${i}`,
+              answers: [s.name, ...(s.variants ?? [])],
+            })),
+          }
         : { ...base, missingProfileData: 'senators' };
     case 'governor':
-      return state.governor
-        ? { ...base, concepts: [{ id: 'concept.governor', answers: [state.governor] }] }
+      return terms.governor
+        ? {
+            ...base,
+            concepts: [{ id: 'concept.governor', answers: [terms.governor.name, ...(terms.governor.variants ?? [])] }],
+          }
         : { ...base, missingProfileData: 'governor' };
     case 'representative':
       return { ...base, missingProfileData: 'representative' };

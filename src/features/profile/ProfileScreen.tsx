@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { examVersionForFiledDate } from '../../content/index.ts';
+import { examVersionForProfile } from '../../content/index.ts';
+import { ExamVersionPicker } from '../../components/ExamVersionPicker.tsx';
+import { saveProfile } from '../../services/profile.ts';
 import { useProfile, useProgress, useStudyDayCount } from '../../app/data.ts';
 import { Avatar } from '../../components/Avatar.tsx';
 import { IconChevron } from '../../components/Icons.tsx';
@@ -25,7 +27,8 @@ export function ProfileScreen() {
   const progress = useProgress();
   const done = progress ? Object.values(progress).filter((p) => p.completedCount > 0).length : 0;
   if (!profile) return <p className="muted">{t('app.loading')}</p>;
-  const exam = profile.examChoice === 'date' ? examVersionForFiledDate(profile.examFiledDate) : null;
+  const exam = examVersionForProfile(profile);
+  const byDate = profile.examChoice === 'date' && !!profile.examFiledDate && !!exam;
   return (
     <div className="stack">
       <div className="row">
@@ -44,6 +47,14 @@ export function ProfileScreen() {
       </dl>
       <p>{t('profile.goal', { count: profile.dailyGoalMinutes })}</p>
       <p>{exam ? t('profile.exam', { name: exam.name }) : t('profile.examUnknown')}</p>
+      {byDate ? (
+        <p className="note">{t('exam.byDate', { name: exam?.name })}</p>
+      ) : (
+        <ExamVersionPicker
+          value={profile.examVersionId ?? null}
+          onChange={(id) => void saveProfile({ examVersionId: id })}
+        />
+      )}
       <ul className="list">
         {LINKS.map((l) => (
           <li key={l.to}>
