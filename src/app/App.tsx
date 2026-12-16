@@ -43,6 +43,9 @@ const DictionaryScreen = named(practice, 'DictionaryScreen');
 const VoiceSettingsScreen = named(practice, 'VoiceSettingsScreen');
 const AudioSettingsScreen = named(practice, 'AudioSettingsScreen');
 const MockExamScreen = named(practice, 'MockExamScreen');
+const StoreScreen = named(() => import('../features/store/StoreScreen.tsx'), 'StoreScreen');
+const InventoryScreen = named(() => import('../features/store/InventoryScreen.tsx'), 'InventoryScreen');
+const AvatarScreen = named(() => import('../features/store/AvatarScreen.tsx'), 'AvatarScreen');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
@@ -178,6 +181,9 @@ export function AppRoutes() {
         <Route path="/medals" element={<MedalsScreen />} />
         <Route path="/chest" element={<ChestScreen />} />
         <Route path="/level-up" element={<LevelScreen />} />
+        <Route path="/store" element={<StoreScreen />} />
+        <Route path="/inventory" element={<InventoryScreen />} />
+        <Route path="/avatar" element={<AvatarScreen />} />
         {COMING_SOON.map((c) => (
           <Route
             key={c.path}

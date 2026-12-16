@@ -101,7 +101,7 @@ export function PathScreen() {
         </section>
       ))}
       <div className="eagle-hint">
-        <Eagle size={56} mood={allDone ? 'happy' : 'thinking'} />
+        <Eagle size={56} emotion={allDone ? 'proud' : 'waving'} />
         <p className="speech">{allDone ? t('path.eagleDone') : t('path.eagleHint')}</p>
       </div>
       <p className="note">{t('path.provisional')}</p>

@@ -143,7 +143,8 @@ export interface CoinTransaction extends XpTransaction {
 export interface InventoryTransaction {
   id: string;
   idempotencyKey: string;
-  itemId: 'protector';
+  /** 'protector' (consumible) o el id de un elemento del catálogo (F4). */
+  itemId: string;
   delta: number;
   reason: string;
   occurredAt: number;

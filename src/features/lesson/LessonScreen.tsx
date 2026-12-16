@@ -9,13 +9,15 @@ import { completeLesson, currentExercise, startOrResume, submitAnswer } from '..
 import { resolveById, type ProfileContext } from '../../services/questions.ts';
 import { newId } from '../../services/clock.ts';
 import { cue } from '../../services/feedback.ts';
+import { Eagle } from '../../components/Eagle.tsx';
+import { useEmotion, useSpeechSync } from '../../app/character.ts';
+import { answerEvent } from '../../engines/characters/emotions.ts';
 import { countsAsAcademicError } from '../../engines/assessment/evaluate.ts';
 import { db, LOCAL_PROFILE_ID } from '../../database/db.ts';
 import { loc, useLocale, usePreferences } from '../../app/data.ts';
 import { usePwa } from '../../app/pwa.ts';
 import { IconClose } from '../../components/Icons.tsx';
 import { Sheet } from '../../components/Sheet.tsx';
-import { Eagle } from '../../components/Eagle.tsx';
 import { draftToAnswer, ExerciseView, type Draft } from './Exercises.tsx';
 import { ListenButtons } from '../voice/VoiceControls.tsx';
 import { lessonCapabilities, stopAllVoice } from '../../services/voice.ts';
@@ -204,6 +206,9 @@ export function LessonScreen() {
   const [confirmExit, setConfirmExit] = useState(false);
   const [showTr, setShowTr] = useState<boolean | null>(null);
   const nonce = useRef(newId());
+  const eagle = useEmotion('lesson');
+  const correctRun = useRef(0);
+  useSpeechSync(eagle.emit);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const flat = lessonById.get(lessonId);
@@ -254,6 +259,14 @@ export function LessonScreen() {
   useEffect(() => {
     if (feedback) feedbackRef.current?.focus();
   }, [feedback]);
+  const introduced = useRef(false);
+  const emitEagle = eagle.emit;
+  useEffect(() => {
+    if (attempt && !introduced.current) {
+      introduced.current = true;
+      emitEagle(resumed ? 'return_after_absence' : 'lesson_intro');
+    }
+  }, [attempt, resumed, emitEagle]);
 
   if (!flat) {
     return (
@@ -311,8 +324,15 @@ export function LessonScreen() {
     setBusy(true);
     try {
       const out = await submitAnswer(attempt.id, ex.id, a, `${attempt.id}:${attempt.position}:${nonce.current}`, ctx);
-      if (out.result.outcome === 'correct') cue('correct', prefs);
-      else if (countsAsAcademicError(out.result.outcome)) cue('incorrect', prefs);
+      if (out.result.outcome === 'correct') {
+        cue('correct', prefs);
+        correctRun.current += 1;
+        eagle.emit(answerEvent(true, correctRun.current));
+      } else if (countsAsAcademicError(out.result.outcome)) {
+        cue('incorrect', prefs);
+        correctRun.current = 0;
+        eagle.emit(answerEvent(false, 0));
+      }
       setFeedback({
         result: out.result,
         requeued: out.requeued,
@@ -371,6 +391,7 @@ export function LessonScreen() {
         >
           <div className="progress__bar" style={{ transform: `scaleX(${progress})` }} />
         </div>
+        <Eagle size={40} emotion={eagle.emotion} enter={eagle.enter} />
       </div>
 
       <main id="main" className="lesson__body stack">

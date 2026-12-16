@@ -1,4119 +1,2954 @@
 {
- "versionId": "officials-2026-12-16",
- "publishedAt": "2026-12-16",
- "verifiedAt": "2026-12-16",
- "scope": "Presidente, vicepresidente, Presidente de la Cámara, presidente del Tribunal Supremo, nº de jueces, partido del presidente, y por estado: capital, gobernador y senadores. Sin representantes de la Cámara (aplazados por decisión del propietario).",
- "rule": "Un mandato solo se usa para calificar si está verified (2 o más fuentes coinciden). Con fecha dentro del margen de ±7 días de un cambio estimado, o sin mandato aplicable, la pregunta queda sin calificar.",
- "uncertainDays": 7,
- "sources": {
-  "WH": {
-   "name": "whitehouse.gov · «President Trump Gaggles with Press… Dec. 12, 2026» (menciona al vicepresidente JD Vance)",
-   "url": "https://www.whitehouse.gov/videos/president-trump-gaggles-with-press-upon-departure-from-the-white-house-dec-12-2026/",
-   "date": "2026-12-12"
+  "versionId": "officials-2026-12-16",
+  "publishedAt": "2026-12-16",
+  "verifiedAt": "2026-12-16",
+  "scope": "Presidente, vicepresidente, Presidente de la Cámara, presidente del Tribunal Supremo, nº de jueces, partido del presidente, y por estado: capital, gobernador y senadores. Sin representantes de la Cámara (aplazados por decisión del propietario).",
+  "rule": "Un mandato solo se usa para calificar si está verified (2 o más fuentes coinciden). Con fecha dentro del margen de ±7 días de un cambio estimado, o sin mandato aplicable, la pregunta queda sin calificar.",
+  "uncertainDays": 7,
+  "sources": {
+    "WH": {
+      "name": "whitehouse.gov · «President Trump Gaggles with Press… Dec. 12, 2026» (menciona al vicepresidente JD Vance)",
+      "url": "https://www.whitehouse.gov/videos/president-trump-gaggles-with-press-upon-departure-from-the-white-house-dec-12-2026/",
+      "date": "2026-12-12"
+    },
+    "NEWS-SCOTUS": {
+      "name": "PBS NewsHour y Al Jazeera 2026: «Chief Justice Roberts»",
+      "url": "https://www.pbs.org/newshour/politics/with-major-supreme-court-rulings-ahead-chief-justice-roberts-says-constitution-remains-firm-and-unshaken",
+      "date": "2026"
+    },
+    "RCP-SPEAKER": {
+      "name": "RealClearPolitics · «Mike Johnson concludes his tightrope walk» (9 dic 2026)",
+      "url": "https://www.realclearpolitics.com/congress/articles/mike-johnson-concludes-his-tightrope-walk-2026-12-09",
+      "date": "2026-12-09"
+    },
+    "USCIS-2025-Q53": {
+      "name": "USCIS · lista oficial 2025 (M-1778), pregunta 53: «Nine (9)»",
+      "url": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+      "date": "2026-12-16"
+    },
+    "SENATE-GOV": {
+      "name": "senate.gov · Senators (página fechada el 10 nov 2026; copia del 15 dic 2026)",
+      "url": "https://www.senate.gov/senators/",
+      "date": "2026-11-10"
+    },
+    "SENATE-NEW": {
+      "name": "senate.gov · New Senators (página fechada el 1 dic 2026)",
+      "url": "https://www.senate.gov/senators/NewSenators.htm",
+      "date": "2026-12-01"
+    },
+    "WP-SENATORS": {
+      "name": "Wikipedia · U.S. senators (a julio de 2026; copia del 14 dic 2026)",
+      "url": "https://en.wikipedia.org/wiki/U.S._senators",
+      "date": "2026-07"
+    },
+    "WP-SEN2026": {
+      "name": "Wikipedia · 2026 United States Senate elections (copia del 14 dic 2026)",
+      "url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_elections",
+      "date": "2026-12-14"
+    },
+    "CBS-NEWSEN": {
+      "name": "CBS News · «Meet the new senators of the 120th Congress» (16 dic 2026)",
+      "url": "https://cbsnews.com/news/meet-the-new-senators-120th-congress",
+      "date": "2026-12-16"
+    },
+    "ROLLCALL-NEWSEN": {
+      "name": "Roll Call · «New Senate class includes experienced lawmakers, ex-governor» (4 nov 2026)",
+      "url": "https://www.rollcall.com/2026/11/04/new-senate-class-includes-experienced-lawmakers-ex-governor",
+      "date": "2026-11-04"
+    },
+    "NFTS-BROWN": {
+      "name": "States Newsroom · «Ohio’s senator-elect Sherrod Brown could get an early start» (13 nov 2026)",
+      "url": "https://www.newsfromthestates.com/article/ohios-us-senator-elect-sherrod-brown-could-get-early-start-washington",
+      "date": "2026-11-13"
+    },
+    "NGA": {
+      "name": "nga.org · Governors (copia del 15 dic 2026)",
+      "url": "https://www.nga.org/governors/",
+      "date": "2026-12-15"
+    },
+    "WP-GOV": {
+      "name": "Wikipedia · List of current United States governors (a enero de 2026)",
+      "url": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
+      "date": "2026-01"
+    },
+    "MULTISTATE": {
+      "name": "MultiState · 2026 Governor Elections (resultados a 9 dic 2026)",
+      "url": "https://www.multistate.us/elections/governors.html",
+      "date": "2026-12-09"
+    },
+    "WP-GUB2026": {
+      "name": "Wikipedia · 2026 United States gubernatorial elections (copia del 14 dic 2026)",
+      "url": "https://en.wikipedia.org/wiki/2026_United_States_gubernatorial_elections",
+      "date": "2026-12-14"
+    },
+    "WP-CAPITALS": {
+      "name": "Wikipedia · List of capitals in the United States",
+      "url": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+      "date": "2026-12-07"
+    },
+    "USCIS-NOTE": {
+      "name": "USCIS · listas oficiales 2008 y 2025: D.C. no es un estado ni tiene capital ni gobernador ni senadores",
+      "url": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+      "date": "2026-12-16"
+    }
   },
-  "NEWS-SCOTUS": {
-   "name": "PBS NewsHour y Al Jazeera 2026: «Chief Justice Roberts»",
-   "url": "https://www.pbs.org/newshour/politics/with-major-supreme-court-rulings-ahead-chief-justice-roberts-says-constitution-remains-firm-and-unshaken",
-   "date": "2026"
+  "federal": {
+    "president": {
+      "terms": [
+        {
+          "name": "Donald J. Trump",
+          "party": "Republican",
+          "startsOn": "2025-01-20",
+          "endsOn": "2029-01-20",
+          "status": "verified",
+          "sources": ["WH", "WP-SEN2026"],
+          "startBasis": "law",
+          "variants": ["Donald Trump", "Trump"]
+        }
+      ],
+      "distractors": ["Joe Biden", "Barack Obama", "George W. Bush"]
+    },
+    "vice_president": {
+      "terms": [
+        {
+          "name": "JD Vance",
+          "party": "Republican",
+          "startsOn": "2025-01-20",
+          "endsOn": "2029-01-20",
+          "status": "verified",
+          "sources": ["WH", "WP-SENATORS"],
+          "startBasis": "law",
+          "variants": ["J.D. Vance", "James David Vance", "Vance"]
+        }
+      ],
+      "distractors": ["Kamala Harris", "Mike Pence", "Joe Biden"]
+    },
+    "speaker": {
+      "terms": [
+        {
+          "name": "Mike Johnson",
+          "party": "Republican",
+          "startsOn": "2023-10-25",
+          "endsOn": "2027-01-03",
+          "status": "verified",
+          "sources": ["RCP-SPEAKER", "WP-SEN2026"],
+          "startBasis": "law",
+          "variants": ["Johnson", "James Michael Johnson"],
+          "note": "El nuevo Congreso se reúne el 3 de enero de 2027 y elige Presidente de la Cámara ese día. Hasta que alguien lo verifique, después de esa fecha la respuesta queda sin calificar."
+        }
+      ],
+      "distractors": ["Nancy Pelosi", "Kevin McCarthy", "Paul Ryan"]
+    },
+    "chief_justice": {
+      "terms": [
+        {
+          "name": "John Roberts",
+          "party": null,
+          "startsOn": "2005-09-29",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NEWS-SCOTUS", "WH"],
+          "startBasis": "law",
+          "variants": ["John G. Roberts, Jr.", "John G. Roberts", "Roberts"]
+        }
+      ],
+      "distractors": ["William Rehnquist", "Clarence Thomas", "Samuel Alito"]
+    },
+    "justice_count": {
+      "terms": [
+        {
+          "name": "Nine (9)",
+          "party": null,
+          "startsOn": "1869-04-10",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["USCIS-2025-Q53", "NEWS-SCOTUS"],
+          "startBasis": "law",
+          "variants": ["Nine", "9"]
+        }
+      ],
+      "distractors": ["Seven (7)", "Eleven (11)", "Twelve (12)"]
+    },
+    "president_party": {
+      "terms": [
+        {
+          "name": "Republican",
+          "party": null,
+          "startsOn": "2025-01-20",
+          "endsOn": "2029-01-20",
+          "status": "verified",
+          "sources": ["WH", "WP-SEN2026"],
+          "startBasis": "law",
+          "variants": ["Republican Party", "GOP"]
+        }
+      ],
+      "distractors": ["Democratic", "Independent", "Libertarian"]
+    }
   },
-  "RCP-SPEAKER": {
-   "name": "RealClearPolitics · «Mike Johnson concludes his tightrope walk» (9 dic 2026)",
-   "url": "https://www.realclearpolitics.com/congress/articles/mike-johnson-concludes-his-tightrope-walk-2026-12-09",
-   "date": "2026-12-09"
-  },
-  "USCIS-2025-Q53": {
-   "name": "USCIS · lista oficial 2025 (M-1778), pregunta 53: «Nine (9)»",
-   "url": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
-   "date": "2026-12-16"
-  },
-  "SENATE-GOV": {
-   "name": "senate.gov · Senators (página fechada el 10 nov 2026; copia del 15 dic 2026)",
-   "url": "https://www.senate.gov/senators/",
-   "date": "2026-11-10"
-  },
-  "SENATE-NEW": {
-   "name": "senate.gov · New Senators (página fechada el 1 dic 2026)",
-   "url": "https://www.senate.gov/senators/NewSenators.htm",
-   "date": "2026-12-01"
-  },
-  "WP-SENATORS": {
-   "name": "Wikipedia · U.S. senators (a julio de 2026; copia del 14 dic 2026)",
-   "url": "https://en.wikipedia.org/wiki/U.S._senators",
-   "date": "2026-07"
-  },
-  "WP-SEN2026": {
-   "name": "Wikipedia · 2026 United States Senate elections (copia del 14 dic 2026)",
-   "url": "https://en.wikipedia.org/wiki/2026_United_States_Senate_elections",
-   "date": "2026-12-14"
-  },
-  "CBS-NEWSEN": {
-   "name": "CBS News · «Meet the new senators of the 120th Congress» (16 dic 2026)",
-   "url": "https://cbsnews.com/news/meet-the-new-senators-120th-congress",
-   "date": "2026-12-16"
-  },
-  "ROLLCALL-NEWSEN": {
-   "name": "Roll Call · «New Senate class includes experienced lawmakers, ex-governor» (4 nov 2026)",
-   "url": "https://www.rollcall.com/2026/11/04/new-senate-class-includes-experienced-lawmakers-ex-governor",
-   "date": "2026-11-04"
-  },
-  "NFTS-BROWN": {
-   "name": "States Newsroom · «Ohio’s senator-elect Sherrod Brown could get an early start» (13 nov 2026)",
-   "url": "https://www.newsfromthestates.com/article/ohios-us-senator-elect-sherrod-brown-could-get-early-start-washington",
-   "date": "2026-11-13"
-  },
-  "NGA": {
-   "name": "nga.org · Governors (copia del 15 dic 2026)",
-   "url": "https://www.nga.org/governors/",
-   "date": "2026-12-15"
-  },
-  "WP-GOV": {
-   "name": "Wikipedia · List of current United States governors (a enero de 2026)",
-   "url": "https://en.wikipedia.org/wiki/List_of_current_United_States_governors",
-   "date": "2026-01"
-  },
-  "MULTISTATE": {
-   "name": "MultiState · 2026 Governor Elections (resultados a 9 dic 2026)",
-   "url": "https://www.multistate.us/elections/governors.html",
-   "date": "2026-12-09"
-  },
-  "WP-GUB2026": {
-   "name": "Wikipedia · 2026 United States gubernatorial elections (copia del 14 dic 2026)",
-   "url": "https://en.wikipedia.org/wiki/2026_United_States_gubernatorial_elections",
-   "date": "2026-12-14"
-  },
-  "WP-CAPITALS": {
-   "name": "Wikipedia · List of capitals in the United States",
-   "url": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
-   "date": "2026-12-07"
-  },
-  "USCIS-NOTE": {
-   "name": "USCIS · listas oficiales 2008 y 2025: D.C. no es un estado ni tiene capital ni gobernador ni senadores",
-   "url": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
-   "date": "2026-12-16"
+  "states": {
+    "AL": {
+      "capital": {
+        "name": "Montgomery",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Kay Ivey",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-18",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Ivey"],
+          "endUncertain": true
+        },
+        {
+          "name": "Tommy Tuberville",
+          "party": "R",
+          "startsOn": "2027-01-18",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Tuberville"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Katie Britt",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Katie Boyd Britt", "Britt"]
+          }
+        ],
+        [
+          {
+            "name": "Tommy Tuberville",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Tuberville"]
+          },
+          {
+            "name": "Barry Moore",
+            "party": "R",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Moore"]
+          }
+        ]
+      ]
+    },
+    "AK": {
+      "capital": {
+        "name": "Juneau",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Mike Dunleavy",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2026-12-07",
+          "status": "verified",
+          "sources": ["WP-GOV", "WP-GUB2026"],
+          "startBasis": "law"
+        },
+        {
+          "name": "Jonathan Kreiss-Tomkins",
+          "party": "D",
+          "startsOn": "2026-12-07",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "MULTISTATE", "WP-GUB2026"],
+          "startBasis": "law",
+          "variants": ["Kreiss-Tomkins"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Lisa Murkowski",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Murkowski"]
+          }
+        ],
+        [
+          {
+            "name": "Dan Sullivan",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Sullivan"]
+          },
+          {
+            "name": "Mary Peltola",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Peltola"]
+          }
+        ]
+      ]
+    },
+    "AZ": {
+      "capital": {
+        "name": "Phoenix",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Katie Hobbs",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Hobbs"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Ruben Gallego",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Gallego"]
+          }
+        ],
+        [
+          {
+            "name": "Mark Kelly",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Kelly"]
+          }
+        ]
+      ]
+    },
+    "AR": {
+      "capital": {
+        "name": "Little Rock",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Sarah Huckabee Sanders",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Sanders"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "John Boozman",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Boozman"]
+          }
+        ],
+        [
+          {
+            "name": "Tom Cotton",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Cotton"]
+          }
+        ]
+      ]
+    },
+    "CA": {
+      "capital": {
+        "name": "Sacramento",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Gavin Newsom",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-04",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Newsom"],
+          "endUncertain": true
+        },
+        {
+          "name": "Xavier Becerra",
+          "party": "D",
+          "startsOn": "2027-01-04",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Becerra"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Alex Padilla",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Padilla"]
+          }
+        ],
+        [
+          {
+            "name": "Adam Schiff",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Schiff"]
+          }
+        ]
+      ]
+    },
+    "CO": {
+      "capital": {
+        "name": "Denver",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Jared Polis",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-12",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Polis"],
+          "endUncertain": true
+        },
+        {
+          "name": "Phil Weiser",
+          "party": "D",
+          "startsOn": "2027-01-12",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Weiser"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Michael Bennet",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Bennet"]
+          }
+        ],
+        [
+          {
+            "name": "John Hickenlooper",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hickenlooper"]
+          }
+        ]
+      ]
+    },
+    "CT": {
+      "capital": {
+        "name": "Hartford",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Ned Lamont",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Lamont"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Richard Blumenthal",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Blumenthal"]
+          }
+        ],
+        [
+          {
+            "name": "Chris Murphy",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Christopher Murphy", "Murphy"]
+          }
+        ]
+      ]
+    },
+    "DE": {
+      "capital": {
+        "name": "Dover",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Matt Meyer",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Meyer"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Lisa Blunt Rochester",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Rochester"]
+          }
+        ],
+        [
+          {
+            "name": "Chris Coons",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Christopher Coons", "Coons"]
+          }
+        ]
+      ]
+    },
+    "FL": {
+      "capital": {
+        "name": "Tallahassee",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Ron DeSantis",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-05",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["DeSantis"],
+          "endUncertain": true
+        },
+        {
+          "name": "Byron Donalds",
+          "party": "R",
+          "startsOn": "2027-01-05",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Donalds"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Ashley Moody",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Moody"]
+          }
+        ],
+        [
+          {
+            "name": "Rick Scott",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Richard Scott", "Scott"]
+          }
+        ]
+      ]
+    },
+    "GA": {
+      "capital": {
+        "name": "Atlanta",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Brian Kemp",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-11",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Kemp"],
+          "endUncertain": true
+        },
+        {
+          "name": "Keisha Lance Bottoms",
+          "party": "D",
+          "startsOn": "2027-01-11",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Keisha Bottoms", "Bottoms"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Jon Ossoff",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Ossoff"]
+          }
+        ],
+        [
+          {
+            "name": "Raphael Warnock",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Warnock"]
+          }
+        ]
+      ]
+    },
+    "HI": {
+      "capital": {
+        "name": "Honolulu",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Josh Green",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Green"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Mazie Hirono",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hirono"]
+          }
+        ],
+        [
+          {
+            "name": "Brian Schatz",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Schatz"]
+          }
+        ]
+      ]
+    },
+    "ID": {
+      "capital": {
+        "name": "Boise",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Brad Little",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Little"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Mike Crapo",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Crapo"]
+          }
+        ],
+        [
+          {
+            "name": "Jim Risch",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["James Risch", "Risch"]
+          }
+        ]
+      ]
+    },
+    "IL": {
+      "capital": {
+        "name": "Springfield",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "JB Pritzker",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Pritzker"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Tammy Duckworth",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Duckworth"]
+          }
+        ],
+        [
+          {
+            "name": "Dick Durbin",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Richard Durbin", "Richard J. Durbin", "Durbin"]
+          },
+          {
+            "name": "Juliana Stratton",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Stratton"]
+          }
+        ]
+      ]
+    },
+    "IN": {
+      "capital": {
+        "name": "Indianapolis",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Mike Braun",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Braun"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Jim Banks",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["James Banks", "Banks"]
+          }
+        ],
+        [
+          {
+            "name": "Todd Young",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Young"]
+          }
+        ]
+      ]
+    },
+    "IA": {
+      "capital": {
+        "name": "Des Moines",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Kim Reynolds",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-14",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Reynolds"],
+          "endUncertain": true
+        },
+        {
+          "name": "Rob Sand",
+          "party": "D",
+          "startsOn": "2027-01-14",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Sand"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Joni Ernst",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Ernst"]
+          },
+          {
+            "name": "Josh Turek",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Turek"]
+          }
+        ],
+        [
+          {
+            "name": "Chuck Grassley",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Charles Grassley", "Grassley"]
+          }
+        ]
+      ]
+    },
+    "KS": {
+      "capital": {
+        "name": "Topeka",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Laura Kelly",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-11",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Kelly"],
+          "endUncertain": true
+        },
+        {
+          "name": "Cindy Holscher",
+          "party": "D",
+          "startsOn": "2027-01-11",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Holscher"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Roger Marshall",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Marshall"]
+          },
+          {
+            "name": "Adam Hamilton",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Hamilton"]
+          }
+        ],
+        [
+          {
+            "name": "Jerry Moran",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Moran"]
+          }
+        ]
+      ]
+    },
+    "KY": {
+      "capital": {
+        "name": "Frankfort",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Andy Beshear",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Beshear"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Mitch McConnell",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["McConnell"]
+          },
+          {
+            "name": "Andy Barr",
+            "party": "R",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Barr"]
+          }
+        ],
+        [
+          {
+            "name": "Rand Paul",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Paul"]
+          }
+        ]
+      ]
+    },
+    "LA": {
+      "capital": {
+        "name": "Baton Rouge",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Jeff Landry",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Landry"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Bill Cassidy",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Cassidy"]
+          },
+          {
+            "name": "Julia Letlow",
+            "party": "R",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Letlow"]
+          }
+        ],
+        [
+          {
+            "name": "John Kennedy",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Kennedy"]
+          }
+        ]
+      ]
+    },
+    "ME": {
+      "capital": {
+        "name": "Augusta",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Janet Mills",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-06",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Mills"],
+          "endUncertain": true
+        },
+        {
+          "name": "Hannah Pingree",
+          "party": "D",
+          "startsOn": "2027-01-06",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Pingree"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Susan Collins",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Collins"]
+          },
+          {
+            "name": "Troy Jackson",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Jackson"]
+          }
+        ],
+        [
+          {
+            "name": "Angus King",
+            "party": "I",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Angus S. King", "King"]
+          }
+        ]
+      ]
+    },
+    "MD": {
+      "capital": {
+        "name": "Annapolis",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Wes Moore",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Moore"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Angela Alsobrooks",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Alsobrooks"]
+          }
+        ],
+        [
+          {
+            "name": "Chris Van Hollen",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hollen"]
+          }
+        ]
+      ]
+    },
+    "MA": {
+      "capital": {
+        "name": "Boston",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Maura Healey",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Healey"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Ed Markey",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Edward Markey", "Markey"]
+          }
+        ],
+        [
+          {
+            "name": "Elizabeth Warren",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Warren"]
+          }
+        ]
+      ]
+    },
+    "MI": {
+      "capital": {
+        "name": "Lansing",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Gretchen Whitmer",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-01",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Whitmer"],
+          "endUncertain": true
+        },
+        {
+          "name": "Jocelyn Benson",
+          "party": "D",
+          "startsOn": "2027-01-01",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Benson"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Gary Peters",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Peters"]
+          },
+          {
+            "name": "Abdul El-Sayed",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["El-Sayed"]
+          }
+        ],
+        [
+          {
+            "name": "Elissa Slotkin",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Slotkin"]
+          }
+        ]
+      ]
+    },
+    "MN": {
+      "capital": {
+        "name": "Saint Paul",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Tim Walz",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-04",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Walz"],
+          "endUncertain": true
+        },
+        {
+          "name": "Amy Klobuchar",
+          "party": "D",
+          "startsOn": "2027-01-04",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Klobuchar"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Amy Klobuchar",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": "2027-01-04",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Klobuchar"],
+            "endUncertain": true,
+            "note": "Gana la gobernación: dejará el escaño al asumir. El sucesor no está confirmado."
+          }
+        ],
+        [
+          {
+            "name": "Tina Smith",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Smith"]
+          },
+          {
+            "name": "Peggy Flanagan",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Flanagan"]
+          }
+        ]
+      ]
+    },
+    "MS": {
+      "capital": {
+        "name": "Jackson",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Tate Reeves",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Reeves"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Cindy Hyde-Smith",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hyde-Smith"]
+          },
+          {
+            "name": "Scott Colom",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Colom"]
+          }
+        ],
+        [
+          {
+            "name": "Roger Wicker",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Wicker"]
+          }
+        ]
+      ]
+    },
+    "MO": {
+      "capital": {
+        "name": "Jefferson City",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Mike Kehoe",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Kehoe"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Josh Hawley",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hawley"]
+          }
+        ],
+        [
+          {
+            "name": "Eric Schmitt",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Schmitt"]
+          }
+        ]
+      ]
+    },
+    "MT": {
+      "capital": {
+        "name": "Helena",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Greg Gianforte",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Gianforte"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Steve Daines",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Daines"]
+          },
+          {
+            "name": "Kurt Alme",
+            "party": "R",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Alme"]
+          }
+        ],
+        [
+          {
+            "name": "Tim Sheehy",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Sheehy"]
+          }
+        ]
+      ]
+    },
+    "NE": {
+      "capital": {
+        "name": "Lincoln",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Jim Pillen",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Pillen"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Deb Fischer",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Fischer"]
+          }
+        ],
+        [
+          {
+            "name": "Pete Ricketts",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Ricketts"]
+          }
+        ]
+      ]
+    },
+    "NV": {
+      "capital": {
+        "name": "Carson City",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Joe Lombardo",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-04",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Lombardo"],
+          "endUncertain": true
+        },
+        {
+          "name": "Aaron Ford",
+          "party": "D",
+          "startsOn": "2027-01-04",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Ford"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Catherine Cortez Masto",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Masto"]
+          }
+        ],
+        [
+          {
+            "name": "Jacky Rosen",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Rosen"]
+          }
+        ]
+      ]
+    },
+    "NH": {
+      "capital": {
+        "name": "Concord",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Kelly Ayotte",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Ayotte"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Maggie Hassan",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Margaret Hassan", "Hassan"]
+          }
+        ],
+        [
+          {
+            "name": "Jeanne Shaheen",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Shaheen"]
+          },
+          {
+            "name": "Chris Pappas",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Pappas"]
+          }
+        ]
+      ]
+    },
+    "NJ": {
+      "capital": {
+        "name": "Trenton",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Mikie Sherrill",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Sherrill"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Cory Booker",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Booker"]
+          }
+        ],
+        [
+          {
+            "name": "Andy Kim",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Kim"]
+          }
+        ]
+      ]
+    },
+    "NM": {
+      "capital": {
+        "name": "Santa Fe",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Michelle Lujan Grisham",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-01",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Grisham"],
+          "endUncertain": true
+        },
+        {
+          "name": "Deb Haaland",
+          "party": "D",
+          "startsOn": "2027-01-01",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Debra Haaland", "Haaland"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Martin Heinrich",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Heinrich"]
+          }
+        ],
+        [
+          {
+            "name": "Ben Ray Luján",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Ben Ray Lujan", "Lujan", "Luján"]
+          }
+        ]
+      ]
+    },
+    "NY": {
+      "capital": {
+        "name": "Albany",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Kathy Hochul",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Hochul"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Kirsten Gillibrand",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Gillibrand"]
+          }
+        ],
+        [
+          {
+            "name": "Chuck Schumer",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Charles Schumer", "Schumer"]
+          }
+        ]
+      ]
+    },
+    "NC": {
+      "capital": {
+        "name": "Raleigh",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Josh Stein",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Stein"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Ted Budd",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Budd"]
+          }
+        ],
+        [
+          {
+            "name": "Thom Tillis",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Tillis"]
+          },
+          {
+            "name": "Roy Cooper",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Cooper"]
+          }
+        ]
+      ]
+    },
+    "ND": {
+      "capital": {
+        "name": "Bismarck",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Kelly Armstrong",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Armstrong"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Kevin Cramer",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Cramer"]
+          }
+        ],
+        [
+          {
+            "name": "John Hoeven",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hoeven"]
+          }
+        ]
+      ]
+    },
+    "OH": {
+      "capital": {
+        "name": "Columbus",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Mike DeWine",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-11",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["DeWine"],
+          "endUncertain": true
+        },
+        {
+          "name": "Amy Acton",
+          "party": "D",
+          "startsOn": "2027-01-11",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Acton"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Jon Husted",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "pending",
+            "sources": ["SENATE-GOV", "WP-SENATORS", "NFTS-BROWN"],
+            "startBasis": "law",
+            "variants": ["Husted"],
+            "note": "Elección especial ganada por Sherrod Brown. La ley de Ohio termina el mandato de Husted el 15 dic 2026; no se confirmó la toma de posesión."
+          },
+          {
+            "name": "Sherrod Brown",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "pending",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Brown"],
+            "note": "Elección especial ganada por Sherrod Brown. La ley de Ohio termina el mandato de Husted el 15 dic 2026; no se confirmó la toma de posesión."
+          }
+        ],
+        [
+          {
+            "name": "Bernie Moreno",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Moreno"]
+          }
+        ]
+      ]
+    },
+    "OK": {
+      "capital": {
+        "name": "Oklahoma City",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Kevin Stitt",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-11",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Stitt"],
+          "endUncertain": true
+        },
+        {
+          "name": "Mike Mazzei",
+          "party": "R",
+          "startsOn": "2027-01-11",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Mazzei"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Kevin Hern",
+            "party": "R",
+            "startsOn": "2026-11-30",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "SENATE-NEW", "CBS-NEWSEN"],
+            "startBasis": "law",
+            "variants": ["Hern"]
+          }
+        ],
+        [
+          {
+            "name": "James Lankford",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Lankford"]
+          }
+        ]
+      ]
+    },
+    "OR": {
+      "capital": {
+        "name": "Salem",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Tina Kotek",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Kotek"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Jeff Merkley",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Merkley"]
+          }
+        ],
+        [
+          {
+            "name": "Ron Wyden",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Wyden"]
+          }
+        ]
+      ]
+    },
+    "PA": {
+      "capital": {
+        "name": "Harrisburg",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Josh Shapiro",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Shapiro"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "John Fetterman",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Fetterman"]
+          }
+        ],
+        [
+          {
+            "name": "Dave McCormick",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["David McCormick", "McCormick"]
+          }
+        ]
+      ]
+    },
+    "RI": {
+      "capital": {
+        "name": "Providence",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Dan McKee",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-05",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["McKee"],
+          "endUncertain": true
+        },
+        {
+          "name": "Helena Foulkes",
+          "party": "D",
+          "startsOn": "2027-01-05",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Foulkes"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Jack Reed",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Reed"]
+          }
+        ],
+        [
+          {
+            "name": "Sheldon Whitehouse",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Whitehouse"]
+          }
+        ]
+      ]
+    },
+    "SC": {
+      "capital": {
+        "name": "Columbia",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Henry McMaster",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-13",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["McMaster"],
+          "endUncertain": true
+        },
+        {
+          "name": "Alan Wilson",
+          "party": "R",
+          "startsOn": "2027-01-13",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Wilson"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Darline Graham",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "pending",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Graham"],
+            "note": "Elección especial ganada por Annie Andrews. No se confirmó cuándo toma posesión."
+          },
+          {
+            "name": "Annie Andrews",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "pending",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Andrews"],
+            "note": "Elección especial ganada por Annie Andrews. No se confirmó cuándo toma posesión."
+          }
+        ],
+        [
+          {
+            "name": "Tim Scott",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Timothy Scott", "Scott"]
+          }
+        ]
+      ]
+    },
+    "SD": {
+      "capital": {
+        "name": "Pierre",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Larry Rhoden",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Rhoden"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Mike Rounds",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Rounds"]
+          }
+        ],
+        [
+          {
+            "name": "John Thune",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Thune"]
+          }
+        ]
+      ]
+    },
+    "TN": {
+      "capital": {
+        "name": "Nashville",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Bill Lee",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-16",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Lee"],
+          "endUncertain": true
+        },
+        {
+          "name": "Marsha Blackburn",
+          "party": "R",
+          "startsOn": "2027-01-16",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Blackburn"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Marsha Blackburn",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-16",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Blackburn"],
+            "endUncertain": true,
+            "note": "Gana la gobernación: dejará el escaño al asumir. El sucesor no está confirmado."
+          }
+        ],
+        [
+          {
+            "name": "Bill Hagerty",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Hagerty"]
+          }
+        ]
+      ]
+    },
+    "TX": {
+      "capital": {
+        "name": "Austin",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Greg Abbott",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-19",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Abbott"],
+          "endUncertain": true
+        },
+        {
+          "name": "Gina Hinojosa",
+          "party": "D",
+          "startsOn": "2027-01-19",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Hinojosa"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "John Cornyn",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Cornyn"]
+          },
+          {
+            "name": "James Talarico",
+            "party": "D",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Talarico"]
+          }
+        ],
+        [
+          {
+            "name": "Ted Cruz",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Cruz"]
+          }
+        ]
+      ]
+    },
+    "UT": {
+      "capital": {
+        "name": "Salt Lake City",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Spencer Cox",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Cox"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "John Curtis",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Curtis"]
+          }
+        ],
+        [
+          {
+            "name": "Mike Lee",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Lee"]
+          }
+        ]
+      ]
+    },
+    "VT": {
+      "capital": {
+        "name": "Montpelier",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Phil Scott",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV", "MULTISTATE"],
+          "startBasis": "law",
+          "variants": ["Scott"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Bernie Sanders",
+            "party": "I",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Bernard Sanders", "Sanders"]
+          }
+        ],
+        [
+          {
+            "name": "Peter Welch",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Pete Welch", "Welch"]
+          }
+        ]
+      ]
+    },
+    "VA": {
+      "capital": {
+        "name": "Richmond",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Abigail Spanberger",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Spanberger"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Tim Kaine",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Kaine"]
+          }
+        ],
+        [
+          {
+            "name": "Mark Warner",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Warner"]
+          }
+        ]
+      ]
+    },
+    "WA": {
+      "capital": {
+        "name": "Olympia",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Bob Ferguson",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Ferguson"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Maria Cantwell",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Cantwell"]
+          }
+        ],
+        [
+          {
+            "name": "Patty Murray",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Murray"]
+          }
+        ]
+      ]
+    },
+    "WV": {
+      "capital": {
+        "name": "Charleston",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Patrick Morrisey",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Morrisey"]
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Shelley Moore Capito",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Capito"]
+          }
+        ],
+        [
+          {
+            "name": "Jim Justice",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["James Justice", "Justice"]
+          }
+        ]
+      ]
+    },
+    "WI": {
+      "capital": {
+        "name": "Madison",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Tony Evers",
+          "party": "D",
+          "startsOn": null,
+          "endsOn": "2027-01-04",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Evers"],
+          "endUncertain": true
+        },
+        {
+          "name": "David Crowley",
+          "party": "D",
+          "startsOn": "2027-01-04",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Crowley"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "Tammy Baldwin",
+            "party": "D",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Baldwin"]
+          }
+        ],
+        [
+          {
+            "name": "Ron Johnson",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Johnson"]
+          }
+        ]
+      ]
+    },
+    "WY": {
+      "capital": {
+        "name": "Cheyenne",
+        "status": "verified",
+        "sources": ["WP-CAPITALS"],
+        "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
+      },
+      "governors": [
+        {
+          "name": "Mark Gordon",
+          "party": "R",
+          "startsOn": null,
+          "endsOn": "2027-01-04",
+          "status": "verified",
+          "sources": ["NGA", "WP-GOV"],
+          "startBasis": "law",
+          "variants": ["Gordon"],
+          "endUncertain": true
+        },
+        {
+          "name": "Eric Barlow",
+          "party": "R",
+          "startsOn": "2027-01-04",
+          "endsOn": null,
+          "status": "verified",
+          "sources": ["WP-GUB2026", "MULTISTATE"],
+          "startBasis": "rule",
+          "variants": ["Barlow"],
+          "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
+          "startUncertain": true
+        }
+      ],
+      "senators": [
+        [
+          {
+            "name": "John Barrasso",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Barrasso"]
+          }
+        ],
+        [
+          {
+            "name": "Cynthia Lummis",
+            "party": "R",
+            "startsOn": null,
+            "endsOn": "2027-01-03",
+            "status": "verified",
+            "sources": ["SENATE-GOV", "WP-SENATORS"],
+            "startBasis": "law",
+            "variants": ["Lummis"]
+          },
+          {
+            "name": "Harriet Hageman",
+            "party": "R",
+            "startsOn": "2027-01-03",
+            "endsOn": null,
+            "status": "verified",
+            "sources": ["CBS-NEWSEN", "ROLLCALL-NEWSEN", "WP-SEN2026"],
+            "startBasis": "law",
+            "variants": ["Hageman"]
+          }
+        ]
+      ]
+    },
+    "DC": {
+      "capital": null,
+      "governors": [],
+      "senators": [],
+      "note": "Según USCIS, D.C. no es un estado: no tiene capital, gobernador ni senadores.",
+      "sources": ["USCIS-NOTE"]
+    }
   }
- },
- "federal": {
-  "president": {
-   "terms": [
-    {
-     "name": "Donald J. Trump",
-     "party": "Republican",
-     "startsOn": "2025-01-20",
-     "endsOn": "2029-01-20",
-     "status": "verified",
-     "sources": [
-      "WH",
-      "WP-SEN2026"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Donald Trump",
-      "Trump"
-     ]
-    }
-   ],
-   "distractors": [
-    "Joe Biden",
-    "Barack Obama",
-    "George W. Bush"
-   ]
-  },
-  "vice_president": {
-   "terms": [
-    {
-     "name": "JD Vance",
-     "party": "Republican",
-     "startsOn": "2025-01-20",
-     "endsOn": "2029-01-20",
-     "status": "verified",
-     "sources": [
-      "WH",
-      "WP-SENATORS"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "J.D. Vance",
-      "James David Vance",
-      "Vance"
-     ]
-    }
-   ],
-   "distractors": [
-    "Kamala Harris",
-    "Mike Pence",
-    "Joe Biden"
-   ]
-  },
-  "speaker": {
-   "terms": [
-    {
-     "name": "Mike Johnson",
-     "party": "Republican",
-     "startsOn": "2023-10-25",
-     "endsOn": "2027-01-03",
-     "status": "verified",
-     "sources": [
-      "RCP-SPEAKER",
-      "WP-SEN2026"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Johnson",
-      "James Michael Johnson"
-     ],
-     "note": "El nuevo Congreso se reúne el 3 de enero de 2027 y elige Presidente de la Cámara ese día. Hasta que alguien lo verifique, después de esa fecha la respuesta queda sin calificar."
-    }
-   ],
-   "distractors": [
-    "Nancy Pelosi",
-    "Kevin McCarthy",
-    "Paul Ryan"
-   ]
-  },
-  "chief_justice": {
-   "terms": [
-    {
-     "name": "John Roberts",
-     "party": null,
-     "startsOn": "2005-09-29",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NEWS-SCOTUS",
-      "WH"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "John G. Roberts, Jr.",
-      "John G. Roberts",
-      "Roberts"
-     ]
-    }
-   ],
-   "distractors": [
-    "William Rehnquist",
-    "Clarence Thomas",
-    "Samuel Alito"
-   ]
-  },
-  "justice_count": {
-   "terms": [
-    {
-     "name": "Nine (9)",
-     "party": null,
-     "startsOn": "1869-04-10",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "USCIS-2025-Q53",
-      "NEWS-SCOTUS"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Nine",
-      "9"
-     ]
-    }
-   ],
-   "distractors": [
-    "Seven (7)",
-    "Eleven (11)",
-    "Twelve (12)"
-   ]
-  },
-  "president_party": {
-   "terms": [
-    {
-     "name": "Republican",
-     "party": null,
-     "startsOn": "2025-01-20",
-     "endsOn": "2029-01-20",
-     "status": "verified",
-     "sources": [
-      "WH",
-      "WP-SEN2026"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Republican Party",
-      "GOP"
-     ]
-    }
-   ],
-   "distractors": [
-    "Democratic",
-    "Independent",
-    "Libertarian"
-   ]
-  }
- },
- "states": {
-  "AL": {
-   "capital": {
-    "name": "Montgomery",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Kay Ivey",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-18",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Ivey"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Tommy Tuberville",
-     "party": "R",
-     "startsOn": "2027-01-18",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Tuberville"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Katie Britt",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Katie Boyd Britt",
-       "Britt"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Tommy Tuberville",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Tuberville"
-      ]
-     },
-     {
-      "name": "Barry Moore",
-      "party": "R",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Moore"
-      ]
-     }
-    ]
-   ]
-  },
-  "AK": {
-   "capital": {
-    "name": "Juneau",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Mike Dunleavy",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2026-12-07",
-     "status": "verified",
-     "sources": [
-      "WP-GOV",
-      "WP-GUB2026"
-     ],
-     "startBasis": "law"
-    },
-    {
-     "name": "Jonathan Kreiss-Tomkins",
-     "party": "D",
-     "startsOn": "2026-12-07",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "MULTISTATE",
-      "WP-GUB2026"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Kreiss-Tomkins"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Lisa Murkowski",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Murkowski"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Dan Sullivan",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Sullivan"
-      ]
-     },
-     {
-      "name": "Mary Peltola",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Peltola"
-      ]
-     }
-    ]
-   ]
-  },
-  "AZ": {
-   "capital": {
-    "name": "Phoenix",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Katie Hobbs",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Hobbs"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Ruben Gallego",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Gallego"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Mark Kelly",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Kelly"
-      ]
-     }
-    ]
-   ]
-  },
-  "AR": {
-   "capital": {
-    "name": "Little Rock",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Sarah Huckabee Sanders",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Sanders"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "John Boozman",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Boozman"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Tom Cotton",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cotton"
-      ]
-     }
-    ]
-   ]
-  },
-  "CA": {
-   "capital": {
-    "name": "Sacramento",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Gavin Newsom",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-04",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Newsom"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Xavier Becerra",
-     "party": "D",
-     "startsOn": "2027-01-04",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Becerra"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Alex Padilla",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Padilla"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Adam Schiff",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Schiff"
-      ]
-     }
-    ]
-   ]
-  },
-  "CO": {
-   "capital": {
-    "name": "Denver",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Jared Polis",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-12",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Polis"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Phil Weiser",
-     "party": "D",
-     "startsOn": "2027-01-12",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Weiser"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Michael Bennet",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Bennet"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "John Hickenlooper",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hickenlooper"
-      ]
-     }
-    ]
-   ]
-  },
-  "CT": {
-   "capital": {
-    "name": "Hartford",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Ned Lamont",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Lamont"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Richard Blumenthal",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Blumenthal"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Chris Murphy",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Christopher Murphy",
-       "Murphy"
-      ]
-     }
-    ]
-   ]
-  },
-  "DE": {
-   "capital": {
-    "name": "Dover",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Matt Meyer",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Meyer"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Lisa Blunt Rochester",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Rochester"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Chris Coons",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Christopher Coons",
-       "Coons"
-      ]
-     }
-    ]
-   ]
-  },
-  "FL": {
-   "capital": {
-    "name": "Tallahassee",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Ron DeSantis",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-05",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "DeSantis"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Byron Donalds",
-     "party": "R",
-     "startsOn": "2027-01-05",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Donalds"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Ashley Moody",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Moody"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Rick Scott",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Richard Scott",
-       "Scott"
-      ]
-     }
-    ]
-   ]
-  },
-  "GA": {
-   "capital": {
-    "name": "Atlanta",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Brian Kemp",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-11",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Kemp"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Keisha Lance Bottoms",
-     "party": "D",
-     "startsOn": "2027-01-11",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Keisha Bottoms",
-      "Bottoms"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Jon Ossoff",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Ossoff"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Raphael Warnock",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Warnock"
-      ]
-     }
-    ]
-   ]
-  },
-  "HI": {
-   "capital": {
-    "name": "Honolulu",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Josh Green",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Green"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Mazie Hirono",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hirono"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Brian Schatz",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Schatz"
-      ]
-     }
-    ]
-   ]
-  },
-  "ID": {
-   "capital": {
-    "name": "Boise",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Brad Little",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Little"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Mike Crapo",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Crapo"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Jim Risch",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "James Risch",
-       "Risch"
-      ]
-     }
-    ]
-   ]
-  },
-  "IL": {
-   "capital": {
-    "name": "Springfield",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "JB Pritzker",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Pritzker"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Tammy Duckworth",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Duckworth"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Dick Durbin",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Richard Durbin",
-       "Richard J. Durbin",
-       "Durbin"
-      ]
-     },
-     {
-      "name": "Juliana Stratton",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Stratton"
-      ]
-     }
-    ]
-   ]
-  },
-  "IN": {
-   "capital": {
-    "name": "Indianapolis",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Mike Braun",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Braun"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Jim Banks",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "James Banks",
-       "Banks"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Todd Young",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Young"
-      ]
-     }
-    ]
-   ]
-  },
-  "IA": {
-   "capital": {
-    "name": "Des Moines",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Kim Reynolds",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-14",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Reynolds"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Rob Sand",
-     "party": "D",
-     "startsOn": "2027-01-14",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Sand"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Joni Ernst",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Ernst"
-      ]
-     },
-     {
-      "name": "Josh Turek",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Turek"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Chuck Grassley",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Charles Grassley",
-       "Grassley"
-      ]
-     }
-    ]
-   ]
-  },
-  "KS": {
-   "capital": {
-    "name": "Topeka",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Laura Kelly",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-11",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Kelly"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Cindy Holscher",
-     "party": "D",
-     "startsOn": "2027-01-11",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Holscher"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Roger Marshall",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Marshall"
-      ]
-     },
-     {
-      "name": "Adam Hamilton",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hamilton"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Jerry Moran",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Moran"
-      ]
-     }
-    ]
-   ]
-  },
-  "KY": {
-   "capital": {
-    "name": "Frankfort",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Andy Beshear",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Beshear"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Mitch McConnell",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "McConnell"
-      ]
-     },
-     {
-      "name": "Andy Barr",
-      "party": "R",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Barr"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Rand Paul",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Paul"
-      ]
-     }
-    ]
-   ]
-  },
-  "LA": {
-   "capital": {
-    "name": "Baton Rouge",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Jeff Landry",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Landry"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Bill Cassidy",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cassidy"
-      ]
-     },
-     {
-      "name": "Julia Letlow",
-      "party": "R",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Letlow"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "John Kennedy",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Kennedy"
-      ]
-     }
-    ]
-   ]
-  },
-  "ME": {
-   "capital": {
-    "name": "Augusta",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Janet Mills",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-06",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Mills"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Hannah Pingree",
-     "party": "D",
-     "startsOn": "2027-01-06",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Pingree"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Susan Collins",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Collins"
-      ]
-     },
-     {
-      "name": "Troy Jackson",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Jackson"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Angus King",
-      "party": "I",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Angus S. King",
-       "King"
-      ]
-     }
-    ]
-   ]
-  },
-  "MD": {
-   "capital": {
-    "name": "Annapolis",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Wes Moore",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Moore"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Angela Alsobrooks",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Alsobrooks"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Chris Van Hollen",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hollen"
-      ]
-     }
-    ]
-   ]
-  },
-  "MA": {
-   "capital": {
-    "name": "Boston",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Maura Healey",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Healey"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Ed Markey",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Edward Markey",
-       "Markey"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Elizabeth Warren",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Warren"
-      ]
-     }
-    ]
-   ]
-  },
-  "MI": {
-   "capital": {
-    "name": "Lansing",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Gretchen Whitmer",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-01",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Whitmer"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Jocelyn Benson",
-     "party": "D",
-     "startsOn": "2027-01-01",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Benson"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Gary Peters",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Peters"
-      ]
-     },
-     {
-      "name": "Abdul El-Sayed",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "El-Sayed"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Elissa Slotkin",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Slotkin"
-      ]
-     }
-    ]
-   ]
-  },
-  "MN": {
-   "capital": {
-    "name": "Saint Paul",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Tim Walz",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-04",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Walz"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Amy Klobuchar",
-     "party": "D",
-     "startsOn": "2027-01-04",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Klobuchar"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Amy Klobuchar",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": "2027-01-04",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Klobuchar"
-      ],
-      "endUncertain": true,
-      "note": "Gana la gobernación: dejará el escaño al asumir. El sucesor no está confirmado."
-     }
-    ],
-    [
-     {
-      "name": "Tina Smith",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Smith"
-      ]
-     },
-     {
-      "name": "Peggy Flanagan",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Flanagan"
-      ]
-     }
-    ]
-   ]
-  },
-  "MS": {
-   "capital": {
-    "name": "Jackson",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Tate Reeves",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Reeves"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Cindy Hyde-Smith",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hyde-Smith"
-      ]
-     },
-     {
-      "name": "Scott Colom",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Colom"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Roger Wicker",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Wicker"
-      ]
-     }
-    ]
-   ]
-  },
-  "MO": {
-   "capital": {
-    "name": "Jefferson City",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Mike Kehoe",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Kehoe"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Josh Hawley",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hawley"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Eric Schmitt",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Schmitt"
-      ]
-     }
-    ]
-   ]
-  },
-  "MT": {
-   "capital": {
-    "name": "Helena",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Greg Gianforte",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Gianforte"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Steve Daines",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Daines"
-      ]
-     },
-     {
-      "name": "Kurt Alme",
-      "party": "R",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Alme"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Tim Sheehy",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Sheehy"
-      ]
-     }
-    ]
-   ]
-  },
-  "NE": {
-   "capital": {
-    "name": "Lincoln",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Jim Pillen",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Pillen"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Deb Fischer",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Fischer"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Pete Ricketts",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Ricketts"
-      ]
-     }
-    ]
-   ]
-  },
-  "NV": {
-   "capital": {
-    "name": "Carson City",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Joe Lombardo",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-04",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Lombardo"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Aaron Ford",
-     "party": "D",
-     "startsOn": "2027-01-04",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Ford"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Catherine Cortez Masto",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Masto"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Jacky Rosen",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Rosen"
-      ]
-     }
-    ]
-   ]
-  },
-  "NH": {
-   "capital": {
-    "name": "Concord",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Kelly Ayotte",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Ayotte"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Maggie Hassan",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Margaret Hassan",
-       "Hassan"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Jeanne Shaheen",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Shaheen"
-      ]
-     },
-     {
-      "name": "Chris Pappas",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Pappas"
-      ]
-     }
-    ]
-   ]
-  },
-  "NJ": {
-   "capital": {
-    "name": "Trenton",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Mikie Sherrill",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Sherrill"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Cory Booker",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Booker"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Andy Kim",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Kim"
-      ]
-     }
-    ]
-   ]
-  },
-  "NM": {
-   "capital": {
-    "name": "Santa Fe",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Michelle Lujan Grisham",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-01",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Grisham"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Deb Haaland",
-     "party": "D",
-     "startsOn": "2027-01-01",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Debra Haaland",
-      "Haaland"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Martin Heinrich",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Heinrich"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Ben Ray Luján",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Ben Ray Lujan",
-       "Lujan",
-       "Luján"
-      ]
-     }
-    ]
-   ]
-  },
-  "NY": {
-   "capital": {
-    "name": "Albany",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Kathy Hochul",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Hochul"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Kirsten Gillibrand",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Gillibrand"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Chuck Schumer",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Charles Schumer",
-       "Schumer"
-      ]
-     }
-    ]
-   ]
-  },
-  "NC": {
-   "capital": {
-    "name": "Raleigh",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Josh Stein",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Stein"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Ted Budd",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Budd"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Thom Tillis",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Tillis"
-      ]
-     },
-     {
-      "name": "Roy Cooper",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cooper"
-      ]
-     }
-    ]
-   ]
-  },
-  "ND": {
-   "capital": {
-    "name": "Bismarck",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Kelly Armstrong",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Armstrong"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Kevin Cramer",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cramer"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "John Hoeven",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hoeven"
-      ]
-     }
-    ]
-   ]
-  },
-  "OH": {
-   "capital": {
-    "name": "Columbus",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Mike DeWine",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-11",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "DeWine"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Amy Acton",
-     "party": "D",
-     "startsOn": "2027-01-11",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Acton"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Jon Husted",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "pending",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS",
-       "NFTS-BROWN"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Husted"
-      ],
-      "note": "Elección especial ganada por Sherrod Brown. La ley de Ohio termina el mandato de Husted el 15 dic 2026; no se confirmó la toma de posesión."
-     },
-     {
-      "name": "Sherrod Brown",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "pending",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Brown"
-      ],
-      "note": "Elección especial ganada por Sherrod Brown. La ley de Ohio termina el mandato de Husted el 15 dic 2026; no se confirmó la toma de posesión."
-     }
-    ],
-    [
-     {
-      "name": "Bernie Moreno",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Moreno"
-      ]
-     }
-    ]
-   ]
-  },
-  "OK": {
-   "capital": {
-    "name": "Oklahoma City",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Kevin Stitt",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-11",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Stitt"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Mike Mazzei",
-     "party": "R",
-     "startsOn": "2027-01-11",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Mazzei"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Kevin Hern",
-      "party": "R",
-      "startsOn": "2026-11-30",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "SENATE-NEW",
-       "CBS-NEWSEN"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hern"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "James Lankford",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Lankford"
-      ]
-     }
-    ]
-   ]
-  },
-  "OR": {
-   "capital": {
-    "name": "Salem",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Tina Kotek",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Kotek"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Jeff Merkley",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Merkley"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Ron Wyden",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Wyden"
-      ]
-     }
-    ]
-   ]
-  },
-  "PA": {
-   "capital": {
-    "name": "Harrisburg",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Josh Shapiro",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Shapiro"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "John Fetterman",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Fetterman"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Dave McCormick",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "David McCormick",
-       "McCormick"
-      ]
-     }
-    ]
-   ]
-  },
-  "RI": {
-   "capital": {
-    "name": "Providence",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Dan McKee",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-05",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "McKee"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Helena Foulkes",
-     "party": "D",
-     "startsOn": "2027-01-05",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Foulkes"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Jack Reed",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Reed"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Sheldon Whitehouse",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Whitehouse"
-      ]
-     }
-    ]
-   ]
-  },
-  "SC": {
-   "capital": {
-    "name": "Columbia",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Henry McMaster",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-13",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "McMaster"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Alan Wilson",
-     "party": "R",
-     "startsOn": "2027-01-13",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Wilson"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Darline Graham",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "pending",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Graham"
-      ],
-      "note": "Elección especial ganada por Annie Andrews. No se confirmó cuándo toma posesión."
-     },
-     {
-      "name": "Annie Andrews",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "pending",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Andrews"
-      ],
-      "note": "Elección especial ganada por Annie Andrews. No se confirmó cuándo toma posesión."
-     }
-    ],
-    [
-     {
-      "name": "Tim Scott",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Timothy Scott",
-       "Scott"
-      ]
-     }
-    ]
-   ]
-  },
-  "SD": {
-   "capital": {
-    "name": "Pierre",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Larry Rhoden",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Rhoden"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Mike Rounds",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Rounds"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "John Thune",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Thune"
-      ]
-     }
-    ]
-   ]
-  },
-  "TN": {
-   "capital": {
-    "name": "Nashville",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Bill Lee",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-16",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Lee"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Marsha Blackburn",
-     "party": "R",
-     "startsOn": "2027-01-16",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Blackburn"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Marsha Blackburn",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-16",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Blackburn"
-      ],
-      "endUncertain": true,
-      "note": "Gana la gobernación: dejará el escaño al asumir. El sucesor no está confirmado."
-     }
-    ],
-    [
-     {
-      "name": "Bill Hagerty",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hagerty"
-      ]
-     }
-    ]
-   ]
-  },
-  "TX": {
-   "capital": {
-    "name": "Austin",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Greg Abbott",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-19",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Abbott"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Gina Hinojosa",
-     "party": "D",
-     "startsOn": "2027-01-19",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Hinojosa"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "John Cornyn",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cornyn"
-      ]
-     },
-     {
-      "name": "James Talarico",
-      "party": "D",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Talarico"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Ted Cruz",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cruz"
-      ]
-     }
-    ]
-   ]
-  },
-  "UT": {
-   "capital": {
-    "name": "Salt Lake City",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Spencer Cox",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Cox"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "John Curtis",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Curtis"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Mike Lee",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Lee"
-      ]
-     }
-    ]
-   ]
-  },
-  "VT": {
-   "capital": {
-    "name": "Montpelier",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Phil Scott",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV",
-      "MULTISTATE"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Scott"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Bernie Sanders",
-      "party": "I",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Bernard Sanders",
-       "Sanders"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Peter Welch",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Pete Welch",
-       "Welch"
-      ]
-     }
-    ]
-   ]
-  },
-  "VA": {
-   "capital": {
-    "name": "Richmond",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Abigail Spanberger",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Spanberger"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Tim Kaine",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Kaine"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Mark Warner",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Warner"
-      ]
-     }
-    ]
-   ]
-  },
-  "WA": {
-   "capital": {
-    "name": "Olympia",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Bob Ferguson",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Ferguson"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Maria Cantwell",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Cantwell"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Patty Murray",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Murray"
-      ]
-     }
-    ]
-   ]
-  },
-  "WV": {
-   "capital": {
-    "name": "Charleston",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Patrick Morrisey",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Morrisey"
-     ]
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Shelley Moore Capito",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Capito"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Jim Justice",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "James Justice",
-       "Justice"
-      ]
-     }
-    ]
-   ]
-  },
-  "WI": {
-   "capital": {
-    "name": "Madison",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Tony Evers",
-     "party": "D",
-     "startsOn": null,
-     "endsOn": "2027-01-04",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Evers"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "David Crowley",
-     "party": "D",
-     "startsOn": "2027-01-04",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Crowley"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "Tammy Baldwin",
-      "party": "D",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Baldwin"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Ron Johnson",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Johnson"
-      ]
-     }
-    ]
-   ]
-  },
-  "WY": {
-   "capital": {
-    "name": "Cheyenne",
-    "status": "verified",
-    "sources": [
-     "WP-CAPITALS"
-    ],
-    "note": "Dato estable; contraste con la lista de Wikipedia y con el banco de capitales ya incluido."
-   },
-   "governors": [
-    {
-     "name": "Mark Gordon",
-     "party": "R",
-     "startsOn": null,
-     "endsOn": "2027-01-04",
-     "status": "verified",
-     "sources": [
-      "NGA",
-      "WP-GOV"
-     ],
-     "startBasis": "law",
-     "variants": [
-      "Gordon"
-     ],
-     "endUncertain": true
-    },
-    {
-     "name": "Eric Barlow",
-     "party": "R",
-     "startsOn": "2027-01-04",
-     "endsOn": null,
-     "status": "verified",
-     "sources": [
-      "WP-GUB2026",
-      "MULTISTATE"
-     ],
-     "startBasis": "rule",
-     "variants": [
-      "Barlow"
-     ],
-     "note": "La fecha de toma de posesión es la que fija la regla del estado (estimada); ±7 días sin calificar.",
-     "startUncertain": true
-    }
-   ],
-   "senators": [
-    [
-     {
-      "name": "John Barrasso",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Barrasso"
-      ]
-     }
-    ],
-    [
-     {
-      "name": "Cynthia Lummis",
-      "party": "R",
-      "startsOn": null,
-      "endsOn": "2027-01-03",
-      "status": "verified",
-      "sources": [
-       "SENATE-GOV",
-       "WP-SENATORS"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Lummis"
-      ]
-     },
-     {
-      "name": "Harriet Hageman",
-      "party": "R",
-      "startsOn": "2027-01-03",
-      "endsOn": null,
-      "status": "verified",
-      "sources": [
-       "CBS-NEWSEN",
-       "ROLLCALL-NEWSEN",
-       "WP-SEN2026"
-      ],
-      "startBasis": "law",
-      "variants": [
-       "Hageman"
-      ]
-     }
-    ]
-   ]
-  },
-  "DC": {
-   "capital": null,
-   "governors": [],
-   "senators": [],
-   "note": "Según USCIS, D.C. no es un estado: no tiene capital, gobernador ni senadores.",
-   "sources": [
-    "USCIS-NOTE"
-   ]
-  }
- }
 }

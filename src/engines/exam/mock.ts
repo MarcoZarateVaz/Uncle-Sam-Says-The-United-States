@@ -20,7 +20,15 @@ export interface MockLimits {
   passAt: number;
 }
 
-export function mockLimits(rules: ExamRules, study6520: boolean): MockLimits {
+/** Reglas del examen que usa el simulacro (estructuralmente iguales a `ExamRules` del contenido). */
+export interface MockRules {
+  asked: number;
+  passAt: number;
+  asked6520: number;
+  passAt6520: number;
+}
+
+export function mockLimits(rules: MockRules, study6520: boolean): MockLimits {
   return study6520
     ? { asked: rules.asked6520, passAt: rules.passAt6520 }
     : { asked: rules.asked, passAt: rules.passAt };

@@ -1,414 +1,346 @@
 {
- "id": "course.citizenship",
- "version": "0.1.0",
- "contentVersion": "0.1.0-demo",
- "targetLanguage": "en-US",
- "validationStatus": "demo",
- "sections": [
-  {
-   "id": "section.welcome",
-   "number": 1,
-   "title": {
-    "en": "Welcome to America",
-    "es": "Bienvenida a Estados Unidos",
-    "zh": "欢迎来到美国",
-    "tl": "Maligayang pagdating sa Amerika",
-    "vi": "Chào mừng đến Hoa Kỳ"
-   },
-   "isProvisional": true,
-   "units": [
+  "id": "course.citizenship",
+  "version": "0.1.0",
+  "contentVersion": "0.1.0-demo",
+  "targetLanguage": "en-US",
+  "validationStatus": "demo",
+  "sections": [
     {
-     "id": "unit.welcome.basics",
-     "title": {
-      "en": "First steps",
-      "es": "Primeros pasos",
-      "zh": "第一步",
-      "tl": "Mga unang hakbang",
-      "vi": "Những bước đầu tiên"
-     },
-     "goal": {
-      "en": "Recognize basic facts about the country.",
-      "es": "Reconocer datos básicos del país.",
-      "zh": "认识关于国家的基本事实。",
-      "tl": "Kilalanin ang mga pangunahing katotohanan tungkol sa bansa.",
-      "vi": "Nhận biết những điều cơ bản về đất nước."
-     },
-     "lessons": [
-      {
-       "id": "lesson.welcome.1",
-       "title": {
-        "en": "The capital",
-        "es": "La capital",
-        "zh": "首都",
-        "tl": "Ang kabisera",
-        "vi": "Thủ đô"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.capital-us",
-        "q.demo.independence-day"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "true_false"
-       ],
-       "exerciseCount": 4,
-       "stage": 2
+      "id": "section.welcome",
+      "number": 1,
+      "title": {
+        "en": "Welcome to America",
+        "es": "Bienvenida a Estados Unidos",
+        "zh": "欢迎来到美国",
+        "tl": "Maligayang pagdating sa Amerika",
+        "vi": "Chào mừng đến Hoa Kỳ"
       },
-      {
-       "id": "lesson.welcome.2",
-       "title": {
-        "en": "Holidays and the capital",
-        "es": "Festivos y la capital",
-        "zh": "节日与首都",
-        "tl": "Mga pista at ang kabisera",
-        "vi": "Ngày lễ và thủ đô"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.capital-us",
-        "q.demo.independence-day"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "fill_blank",
-        "word_order",
-        "written_answer"
-       ],
-       "exerciseCount": 5,
-       "stage": 3
-      },
-      {
-       "id": "lesson.welcome.3",
-       "title": {
-        "en": "Listen and speak",
-        "es": "Escucha y habla",
-        "zh": "听和说",
-        "tl": "Makinig at magsalita",
-        "vi": "Nghe và nói"
-       },
-       "kind": "normal",
-       "targetMinutes": 4,
-       "questionIds": [
-        "q.demo.capital-us",
-        "q.demo.independence-day"
-       ],
-       "exerciseTypes": [
-        "listen_select",
-        "listen_write",
-        "listen_missing",
-        "pronunciation_pick",
-        "audio_match",
-        "translate",
-        "speak_answer",
-        "read_aloud",
-        "listen_repeat"
-       ],
-       "exerciseCount": 6,
-       "stage": 3
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "section.government",
-   "number": 2,
-   "title": {
-    "en": "American Government",
-    "es": "Gobierno estadounidense",
-    "zh": "美国政府",
-    "tl": "Pamahalaang Amerikano",
-    "vi": "Chính phủ Hoa Kỳ"
-   },
-   "isProvisional": true,
-   "units": [
-    {
-     "id": "unit.government.constitution",
-     "title": {
-      "en": "The Constitution",
-      "es": "La Constitución",
-      "zh": "宪法",
-      "tl": "Ang Konstitusyon",
-      "vi": "Hiến pháp"
-     },
-     "goal": {
-      "en": "Explain what the supreme law is and what it does.",
-      "es": "Explicar qué es la ley suprema y qué hace.",
-      "zh": "解释什么是最高法律及其作用。",
-      "tl": "Ipaliwanag kung ano ang pinakamataas na batas at ang ginagawa nito.",
-      "vi": "Giải thích luật tối cao là gì và có vai trò gì."
-     },
-     "lessons": [
-      {
-       "id": "lesson.constitution.1",
-       "title": {
-        "en": "Supreme law",
-        "es": "Ley suprema",
-        "zh": "最高法律",
-        "tl": "Pinakamataas na batas",
-        "vi": "Luật tối cao"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.supreme-law",
-        "q.demo.amendments-count"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "true_false",
-        "fill_blank"
-       ],
-       "exerciseCount": 4,
-       "stage": 2
-      },
-      {
-       "id": "lesson.constitution.2",
-       "title": {
-        "en": "Form of government",
-        "es": "Forma de gobierno",
-        "zh": "政府形式",
-        "tl": "Anyo ng pamahalaan",
-        "vi": "Hình thức chính phủ"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.form-of-government",
-        "q.demo.supreme-law"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "fill_blank",
-        "word_order",
-        "written_answer"
-       ],
-       "exerciseCount": 5,
-       "stage": 3
-      },
-      {
-       "id": "lesson.constitution.3",
-       "title": {
-        "en": "Write it",
-        "es": "Escríbelo",
-        "zh": "写出来",
-        "tl": "Isulat ito",
-        "vi": "Viết ra"
-       },
-       "kind": "challenge",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.supreme-law",
-        "q.demo.form-of-government",
-        "q.demo.amendments-count"
-       ],
-       "exerciseTypes": [
-        "written_answer"
-       ],
-       "exerciseCount": 4,
-       "stage": 4
-      }
-     ]
+      "isProvisional": true,
+      "units": [
+        {
+          "id": "unit.welcome.basics",
+          "title": {
+            "en": "First steps",
+            "es": "Primeros pasos",
+            "zh": "第一步",
+            "tl": "Mga unang hakbang",
+            "vi": "Những bước đầu tiên"
+          },
+          "goal": {
+            "en": "Recognize basic facts about the country.",
+            "es": "Reconocer datos básicos del país.",
+            "zh": "认识关于国家的基本事实。",
+            "tl": "Kilalanin ang mga pangunahing katotohanan tungkol sa bansa.",
+            "vi": "Nhận biết những điều cơ bản về đất nước."
+          },
+          "lessons": [
+            {
+              "id": "lesson.welcome.1",
+              "title": {
+                "en": "The capital",
+                "es": "La capital",
+                "zh": "首都",
+                "tl": "Ang kabisera",
+                "vi": "Thủ đô"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.capital-us", "q.demo.independence-day"],
+              "exerciseTypes": ["multiple_choice", "true_false"],
+              "exerciseCount": 4,
+              "stage": 2
+            },
+            {
+              "id": "lesson.welcome.2",
+              "title": {
+                "en": "Holidays and the capital",
+                "es": "Festivos y la capital",
+                "zh": "节日与首都",
+                "tl": "Mga pista at ang kabisera",
+                "vi": "Ngày lễ và thủ đô"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.capital-us", "q.demo.independence-day"],
+              "exerciseTypes": ["multiple_choice", "fill_blank", "word_order", "written_answer"],
+              "exerciseCount": 5,
+              "stage": 3
+            },
+            {
+              "id": "lesson.welcome.3",
+              "title": {
+                "en": "Listen and speak",
+                "es": "Escucha y habla",
+                "zh": "听和说",
+                "tl": "Makinig at magsalita",
+                "vi": "Nghe và nói"
+              },
+              "kind": "normal",
+              "targetMinutes": 4,
+              "questionIds": ["q.demo.capital-us", "q.demo.independence-day"],
+              "exerciseTypes": [
+                "listen_select",
+                "listen_write",
+                "listen_missing",
+                "pronunciation_pick",
+                "audio_match",
+                "translate",
+                "speak_answer",
+                "read_aloud",
+                "listen_repeat"
+              ],
+              "exerciseCount": 6,
+              "stage": 3
+            }
+          ]
+        }
+      ]
     },
     {
-     "id": "unit.government.branches",
-     "title": {
-      "en": "Three branches",
-      "es": "Tres ramas",
-      "zh": "三个分支",
-      "tl": "Tatlong sangay",
-      "vi": "Ba nhánh"
-     },
-     "goal": {
-      "en": "Name the branches of government.",
-      "es": "Nombrar las ramas del gobierno.",
-      "zh": "说出政府的各个分支。",
-      "tl": "Pangalanan ang mga sangay ng pamahalaan.",
-      "vi": "Nêu tên các nhánh của chính phủ."
-     },
-     "lessons": [
-      {
-       "id": "lesson.branches.1",
-       "title": {
-        "en": "Branches",
-        "es": "Ramas",
-        "zh": "分支",
-        "tl": "Mga sangay",
-        "vi": "Các nhánh"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.branches"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "true_false",
-        "multi_select"
-       ],
-       "exerciseCount": 4,
-       "stage": 2
+      "id": "section.government",
+      "number": 2,
+      "title": {
+        "en": "American Government",
+        "es": "Gobierno estadounidense",
+        "zh": "美国政府",
+        "tl": "Pamahalaang Amerikano",
+        "vi": "Chính phủ Hoa Kỳ"
       },
-      {
-       "id": "lesson.branches.2",
-       "title": {
-        "en": "Branches without help",
-        "es": "Ramas sin ayuda",
-        "zh": "不借助提示说出分支",
-        "tl": "Mga sangay nang walang tulong",
-        "vi": "Các nhánh không gợi ý"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.branches",
-        "q.demo.form-of-government"
-       ],
-       "exerciseTypes": [
-        "written_answer",
-        "multiple_choice"
-       ],
-       "exerciseCount": 4,
-       "stage": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "section.rights",
-   "number": 3,
-   "title": {
-    "en": "Rights and Responsibilities",
-    "es": "Derechos y responsabilidades",
-    "zh": "权利与责任",
-    "tl": "Mga karapatan at pananagutan",
-    "vi": "Quyền và trách nhiệm"
-   },
-   "isProvisional": true,
-   "units": [
+      "isProvisional": true,
+      "units": [
+        {
+          "id": "unit.government.constitution",
+          "title": {
+            "en": "The Constitution",
+            "es": "La Constitución",
+            "zh": "宪法",
+            "tl": "Ang Konstitusyon",
+            "vi": "Hiến pháp"
+          },
+          "goal": {
+            "en": "Explain what the supreme law is and what it does.",
+            "es": "Explicar qué es la ley suprema y qué hace.",
+            "zh": "解释什么是最高法律及其作用。",
+            "tl": "Ipaliwanag kung ano ang pinakamataas na batas at ang ginagawa nito.",
+            "vi": "Giải thích luật tối cao là gì và có vai trò gì."
+          },
+          "lessons": [
+            {
+              "id": "lesson.constitution.1",
+              "title": {
+                "en": "Supreme law",
+                "es": "Ley suprema",
+                "zh": "最高法律",
+                "tl": "Pinakamataas na batas",
+                "vi": "Luật tối cao"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.supreme-law", "q.demo.amendments-count"],
+              "exerciseTypes": ["multiple_choice", "true_false", "fill_blank"],
+              "exerciseCount": 4,
+              "stage": 2
+            },
+            {
+              "id": "lesson.constitution.2",
+              "title": {
+                "en": "Form of government",
+                "es": "Forma de gobierno",
+                "zh": "政府形式",
+                "tl": "Anyo ng pamahalaan",
+                "vi": "Hình thức chính phủ"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.form-of-government", "q.demo.supreme-law"],
+              "exerciseTypes": ["multiple_choice", "fill_blank", "word_order", "written_answer"],
+              "exerciseCount": 5,
+              "stage": 3
+            },
+            {
+              "id": "lesson.constitution.3",
+              "title": {
+                "en": "Write it",
+                "es": "Escríbelo",
+                "zh": "写出来",
+                "tl": "Isulat ito",
+                "vi": "Viết ra"
+              },
+              "kind": "challenge",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.supreme-law", "q.demo.form-of-government", "q.demo.amendments-count"],
+              "exerciseTypes": ["written_answer"],
+              "exerciseCount": 4,
+              "stage": 4
+            }
+          ]
+        },
+        {
+          "id": "unit.government.branches",
+          "title": {
+            "en": "Three branches",
+            "es": "Tres ramas",
+            "zh": "三个分支",
+            "tl": "Tatlong sangay",
+            "vi": "Ba nhánh"
+          },
+          "goal": {
+            "en": "Name the branches of government.",
+            "es": "Nombrar las ramas del gobierno.",
+            "zh": "说出政府的各个分支。",
+            "tl": "Pangalanan ang mga sangay ng pamahalaan.",
+            "vi": "Nêu tên các nhánh của chính phủ."
+          },
+          "lessons": [
+            {
+              "id": "lesson.branches.1",
+              "title": {
+                "en": "Branches",
+                "es": "Ramas",
+                "zh": "分支",
+                "tl": "Mga sangay",
+                "vi": "Các nhánh"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.branches"],
+              "exerciseTypes": ["multiple_choice", "true_false", "multi_select"],
+              "exerciseCount": 4,
+              "stage": 2
+            },
+            {
+              "id": "lesson.branches.2",
+              "title": {
+                "en": "Branches without help",
+                "es": "Ramas sin ayuda",
+                "zh": "不借助提示说出分支",
+                "tl": "Mga sangay nang walang tulong",
+                "vi": "Các nhánh không gợi ý"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.branches", "q.demo.form-of-government"],
+              "exerciseTypes": ["written_answer", "multiple_choice"],
+              "exerciseCount": 4,
+              "stage": 4
+            }
+          ]
+        }
+      ]
+    },
     {
-     "id": "unit.rights.freedoms",
-     "title": {
-      "en": "Freedoms",
-      "es": "Libertades",
-      "zh": "自由",
-      "tl": "Mga kalayaan",
-      "vi": "Các quyền tự do"
-     },
-     "goal": {
-      "en": "Identify rights from founding documents.",
-      "es": "Identificar derechos de los documentos fundacionales.",
-      "zh": "识别建国文件中的权利。",
-      "tl": "Tukuyin ang mga karapatan mula sa mga dokumentong pantatag.",
-      "vi": "Nhận biết các quyền trong văn kiện lập quốc."
-     },
-     "lessons": [
-      {
-       "id": "lesson.rights.1",
-       "title": {
-        "en": "First Amendment",
-        "es": "Primera Enmienda",
-        "zh": "第一修正案",
-        "tl": "Unang Susog",
-        "vi": "Tu chính án thứ nhất"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.first-amendment"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "true_false",
-        "multi_select"
-       ],
-       "exerciseCount": 4,
-       "stage": 2
+      "id": "section.rights",
+      "number": 3,
+      "title": {
+        "en": "Rights and Responsibilities",
+        "es": "Derechos y responsabilidades",
+        "zh": "权利与责任",
+        "tl": "Mga karapatan at pananagutan",
+        "vi": "Quyền và trách nhiệm"
       },
-      {
-       "id": "lesson.rights.2",
-       "title": {
-        "en": "Declaration rights",
-        "es": "Derechos de la Declaración",
-        "zh": "《独立宣言》中的权利",
-        "tl": "Mga karapatan sa Deklarasyon",
-        "vi": "Các quyền trong Tuyên ngôn"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.declaration-rights",
-        "q.demo.first-amendment"
-       ],
-       "exerciseTypes": [
-        "multi_select",
-        "written_answer"
-       ],
-       "exerciseCount": 4,
-       "stage": 4
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "section.my-state",
-   "number": 6,
-   "title": {
-    "en": "My State",
-    "es": "Mi estado",
-    "zh": "我的州",
-    "tl": "Aking estado",
-    "vi": "Tiểu bang của tôi"
-   },
-   "isProvisional": true,
-   "units": [
+      "isProvisional": true,
+      "units": [
+        {
+          "id": "unit.rights.freedoms",
+          "title": {
+            "en": "Freedoms",
+            "es": "Libertades",
+            "zh": "自由",
+            "tl": "Mga kalayaan",
+            "vi": "Các quyền tự do"
+          },
+          "goal": {
+            "en": "Identify rights from founding documents.",
+            "es": "Identificar derechos de los documentos fundacionales.",
+            "zh": "识别建国文件中的权利。",
+            "tl": "Tukuyin ang mga karapatan mula sa mga dokumentong pantatag.",
+            "vi": "Nhận biết các quyền trong văn kiện lập quốc."
+          },
+          "lessons": [
+            {
+              "id": "lesson.rights.1",
+              "title": {
+                "en": "First Amendment",
+                "es": "Primera Enmienda",
+                "zh": "第一修正案",
+                "tl": "Unang Susog",
+                "vi": "Tu chính án thứ nhất"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.first-amendment"],
+              "exerciseTypes": ["multiple_choice", "true_false", "multi_select"],
+              "exerciseCount": 4,
+              "stage": 2
+            },
+            {
+              "id": "lesson.rights.2",
+              "title": {
+                "en": "Declaration rights",
+                "es": "Derechos de la Declaración",
+                "zh": "《独立宣言》中的权利",
+                "tl": "Mga karapatan sa Deklarasyon",
+                "vi": "Các quyền trong Tuyên ngôn"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.declaration-rights", "q.demo.first-amendment"],
+              "exerciseTypes": ["multi_select", "written_answer"],
+              "exerciseCount": 4,
+              "stage": 4
+            }
+          ]
+        }
+      ]
+    },
     {
-     "id": "unit.my-state.basics",
-     "title": {
-      "en": "Your state",
-      "es": "Tu estado",
-      "zh": "你的州",
-      "tl": "Ang iyong estado",
-      "vi": "Tiểu bang của bạn"
-     },
-     "goal": {
-      "en": "Answer questions that depend on where you live.",
-      "es": "Responder preguntas que dependen de dónde vives.",
-      "zh": "回答取决于你居住地的问题。",
-      "tl": "Sagutin ang mga tanong na nakadepende sa iyong tirahan.",
-      "vi": "Trả lời các câu hỏi tùy theo nơi bạn sống."
-     },
-     "lessons": [
-      {
-       "id": "lesson.my-state.1",
-       "title": {
-        "en": "State capital",
-        "es": "Capital del estado",
-        "zh": "州首府",
-        "tl": "Kabisera ng estado",
-        "vi": "Thủ phủ tiểu bang"
-       },
-       "kind": "normal",
-       "targetMinutes": 3,
-       "questionIds": [
-        "q.demo.state-capital",
-        "q.demo.state-senator"
-       ],
-       "exerciseTypes": [
-        "multiple_choice",
-        "written_answer"
-       ],
-       "exerciseCount": 3,
-       "stage": 3
-      }
-     ]
+      "id": "section.my-state",
+      "number": 6,
+      "title": {
+        "en": "My State",
+        "es": "Mi estado",
+        "zh": "我的州",
+        "tl": "Aking estado",
+        "vi": "Tiểu bang của tôi"
+      },
+      "isProvisional": true,
+      "units": [
+        {
+          "id": "unit.my-state.basics",
+          "title": {
+            "en": "Your state",
+            "es": "Tu estado",
+            "zh": "你的州",
+            "tl": "Ang iyong estado",
+            "vi": "Tiểu bang của bạn"
+          },
+          "goal": {
+            "en": "Answer questions that depend on where you live.",
+            "es": "Responder preguntas que dependen de dónde vives.",
+            "zh": "回答取决于你居住地的问题。",
+            "tl": "Sagutin ang mga tanong na nakadepende sa iyong tirahan.",
+            "vi": "Trả lời các câu hỏi tùy theo nơi bạn sống."
+          },
+          "lessons": [
+            {
+              "id": "lesson.my-state.1",
+              "title": {
+                "en": "State capital",
+                "es": "Capital del estado",
+                "zh": "州首府",
+                "tl": "Kabisera ng estado",
+                "vi": "Thủ phủ tiểu bang"
+              },
+              "kind": "normal",
+              "targetMinutes": 3,
+              "questionIds": ["q.demo.state-capital", "q.demo.state-senator"],
+              "exerciseTypes": ["multiple_choice", "written_answer"],
+              "exerciseCount": 3,
+              "stage": 3
+            }
+          ]
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

@@ -144,3 +144,14 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 **Seguridad.** Solo se califica un mandato verificado con dos fuentes o más. Si el cargo no tiene mandato aplicable, o la fecha cae a ±7 días de un cambio con fecha estimada, la pregunta queda sin calificar (nunca se muestra un nombre sin verificar). Las elecciones especiales con toma de posesión incierta quedan pendientes. Los representantes de la Cámara quedan fuera por decisión del propietario.
 
 **Consecuencia.** Si el dato no existe para una fecha, `resolveQuestion` devuelve `official_update` y la lección enlaza a la página de actualizaciones de USCIS.
+
+## ADR-027 · Tienda sobre el ledger, con propiedad derivada
+
+**Decisión.** Una compra escribe un movimiento negativo en `coinLedger` y uno positivo en `inventoryLedger` dentro de una sola transacción, con una clave de idempotencia por *intención* (se crea al abrir la ficha). La propiedad es la suma del ledger; los elementos gratuitos no se guardan. El avatar guardado es la clave `avatar` de `settings` y se sanea contra lo poseído. Sin tablas nuevas, así que no hay migración de Dexie y la copia de seguridad ya lo cubre.
+
+**Reglas.** Se valida saldo, propiedad y requisito antes de cobrar; los desbloqueos sin precio (nivel, medalla, racha) se reclaman una vez. Lo esencial de cada capa es gratuito y nada académico se compra. «Potenciadores» existe pero está vacía hasta definir una mecánica que no sea de pago por ventaja. Precios provisionales en `catalog.data.json`.
+
+## ADR-028 · Águila en SVG/CSS ahora, Rive después
+
+**Decisión.** No hay archivo Rive autorizado ni diseño final aprobado (ADR-015), así que el águila se dibuja en SVG con poses por emoción y animación solo CSS. La interfaz (`emotion`) es la que usará Rive, sin tocar a quien la llama. Con movimiento reducido queda la pose estática, que ya transmite la emoción. Tienda, editor y avatar se cargan bajo demanda para respetar el presupuesto de JS inicial (168,6 KB gzip, límite 170).
+

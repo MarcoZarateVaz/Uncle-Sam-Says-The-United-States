@@ -37,7 +37,17 @@ export function ResultsScreen() {
   return (
     <main id="main" className="main stack results">
       <div className="center">
-        <Eagle size={112} />
+        <Eagle
+          size={112}
+          emotion={
+            summary.accuracy === 1 && summary.evaluable > 0
+              ? 'celebrating'
+              : summary.accuracy >= 0.8
+                ? 'proud'
+                : 'motivating'
+          }
+          enter="pop"
+        />
       </div>
       <h1 className="center">{t('results.title')}</h1>
       {lesson && <p className="center muted">{loc(lesson.title, locale)}</p>}

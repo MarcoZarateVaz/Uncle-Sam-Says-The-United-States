@@ -15,7 +15,7 @@ import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 import { Eagle } from './Eagle.tsx';
 import { StatusBanners } from './Notices.tsx';
 import { useProfile, useStreak, useStudyDayCount, useWallet } from '../app/data.ts';
-import { Avatar } from './Avatar.tsx';
+import { MyAvatar } from './Avatar.tsx';
 
 const NAV: { to: string; key: string; Icon: ComponentType<{ size?: number }> }[] = [
   { to: '/learn', key: 'nav.learn', Icon: IconLearn },
@@ -127,7 +127,7 @@ export function AppShell() {
         </div>
         {profile && (
           <Link to="/profile" className="card row card-link">
-            <Avatar id={profile.avatarId} size={48} />
+            <MyAvatar size={48} />
             <span className="stack stack--tight">
               <strong>{t('profile.goal', { count: profile.dailyGoalMinutes })}</strong>
               <span className="note">{t('profile.daysStudied', { count: days ?? 0 })}</span>

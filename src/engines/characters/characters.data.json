@@ -1,0 +1,232 @@
+{
+  "_comment": "Reparto provisional (S07, ADR-015): nombres, diseño y voces pendientes de aprobación del propietario.",
+  "characters": [
+    {
+      "id": "eagle",
+      "nameKey": "characters.eagle.name",
+      "role": "guide",
+      "personalityKey": "characters.eagle.personality",
+      "style": {
+        "palette": "navy",
+        "accessory": "hat"
+      },
+      "expressions": [
+        "idle",
+        "neutral",
+        "happy",
+        "celebrating",
+        "surprised",
+        "thinking",
+        "listening",
+        "speaking",
+        "focused",
+        "teaching",
+        "waving",
+        "clapping",
+        "motivating",
+        "proud",
+        "waiting",
+        "resting",
+        "understanding",
+        "confused",
+        "flying"
+      ],
+      "appearsIn": ["onboarding", "lesson", "results", "rewards", "voice"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.eagle.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:eagle"
+      },
+      "provisional": true
+    },
+    {
+      "id": "historian",
+      "nameKey": "characters.historian.name",
+      "role": "history",
+      "personalityKey": "characters.historian.personality",
+      "style": {
+        "palette": "brown",
+        "accessory": "glasses"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["lesson.history"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.historian.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:historian"
+      },
+      "provisional": true
+    },
+    {
+      "id": "civics",
+      "nameKey": "characters.civics.name",
+      "role": "government",
+      "personalityKey": "characters.civics.personality",
+      "style": {
+        "palette": "blue",
+        "accessory": "tie"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["lesson.government"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.civics.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:civics"
+      },
+      "provisional": true
+    },
+    {
+      "id": "english",
+      "nameKey": "characters.english.name",
+      "role": "english",
+      "personalityKey": "characters.english.personality",
+      "style": {
+        "palette": "green",
+        "accessory": "book"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["lesson.english"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.english.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:english"
+      },
+      "provisional": true
+    },
+    {
+      "id": "pronunciation",
+      "nameKey": "characters.pronunciation.name",
+      "role": "pronunciation",
+      "personalityKey": "characters.pronunciation.personality",
+      "style": {
+        "palette": "red",
+        "accessory": "headset"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["voice"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.pronunciation.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:pronunciation"
+      },
+      "provisional": true
+    },
+    {
+      "id": "vocabulary",
+      "nameKey": "characters.vocabulary.name",
+      "role": "vocabulary",
+      "personalityKey": "characters.vocabulary.personality",
+      "style": {
+        "palette": "purple",
+        "accessory": "notebook"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["dictionary"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.vocabulary.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:vocabulary"
+      },
+      "provisional": true
+    },
+    {
+      "id": "talk",
+      "nameKey": "characters.talk.name",
+      "role": "conversation",
+      "personalityKey": "characters.talk.personality",
+      "style": {
+        "palette": "teal",
+        "accessory": "speech"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["conversation"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.talk.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:talk"
+      },
+      "provisional": true
+    },
+    {
+      "id": "interviewer",
+      "nameKey": "characters.interviewer.name",
+      "role": "interviewer",
+      "personalityKey": "characters.interviewer.personality",
+      "style": {
+        "palette": "gray",
+        "accessory": "clipboard"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["interview"],
+      "voice": {
+        "rate": 0.9,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.interviewer.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:interviewer"
+      },
+      "provisional": true
+    },
+    {
+      "id": "uncle",
+      "nameKey": "characters.uncle.name",
+      "role": "uncle",
+      "personalityKey": "characters.uncle.personality",
+      "style": {
+        "palette": "navy",
+        "accessory": "topHat"
+      },
+      "expressions": ["neutral", "happy", "thinking", "focused", "celebrating"],
+      "appearsIn": ["tips"],
+      "voice": {
+        "rate": 1.0,
+        "pitch": 1.0,
+        "preferredLang": "en-US"
+      },
+      "dialogueKeys": ["characters.uncle.hello"],
+      "asset": {
+        "kind": "svg",
+        "ref": "character:uncle"
+      },
+      "provisional": true
+    }
+  ]
+}

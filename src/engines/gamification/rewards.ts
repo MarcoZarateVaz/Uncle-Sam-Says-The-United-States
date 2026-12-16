@@ -8,7 +8,8 @@ import { levelFromXp } from './levels.ts';
 export interface RewardEntry {
   kind: 'xp' | 'coins' | 'protector' | 'chest';
   amount: number;
-  source: 'lesson' | 'bonus' | 'goal' | 'quest' | 'achievement' | 'level' | 'streak' | 'chest' | 'protection';
+  source:
+    'lesson' | 'bonus' | 'goal' | 'quest' | 'achievement' | 'level' | 'streak' | 'chest' | 'protection' | 'purchase';
   /** Clave de i18n del motivo (rewards.reason.*). */
   reason: string;
   idempotencyKey: string;

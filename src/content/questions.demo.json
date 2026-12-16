@@ -1,777 +1,600 @@
 {
- "packId": "demo",
- "contentVersion": "0.1.0-demo",
- "validationStatus": "demo",
- "notice": "DEMO: questions written for development, NOT verified against USCIS. Do not use for real study until replaced by the verified 2025 bank (CONTENT_SOURCES.md).",
- "questions": [
-  {
-   "id": "q.demo.supreme-law",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "government",
-   "subcategory": "principles",
-   "text": "What is the supreme law of the land?",
-   "translations": {
-    "es": {
-     "text": "¿Cuál es la ley suprema del país?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "什么是国家的最高法律？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ano ang pinakamataas na batas ng bansa?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Luật tối cao của quốc gia là gì?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
+  "packId": "demo",
+  "contentVersion": "0.1.0-demo",
+  "validationStatus": "demo",
+  "notice": "DEMO: questions written for development, NOT verified against USCIS. Do not use for real study until replaced by the verified 2025 bank (CONTENT_SOURCES.md).",
+  "questions": [
     {
-     "id": "concept.constitution",
-     "official": "the Constitution",
-     "variants": [
-      "U.S. Constitution",
-      "Constitution of the United States"
-     ]
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "the Declaration of Independence",
-    "the Articles of Confederation",
-    "the Emancipation Proclamation"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "The Constitution is the highest law. Every other law must follow it.",
-     "es": "La Constitución es la ley más alta. Todas las demás leyes deben respetarla.",
-     "zh": "宪法是最高法律，其他所有法律都必须遵守它。",
-     "tl": "Ang Konstitusyon ang pinakamataas na batas. Dapat itong sundin ng lahat ng ibang batas.",
-     "vi": "Hiến pháp là luật cao nhất. Mọi luật khác đều phải tuân theo."
-    }
-   },
-   "keywords": [
-    "Constitution",
-    "supreme law"
-   ],
-   "difficulty": 1,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "word_order",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.form-of-government",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "government",
-   "subcategory": "principles",
-   "text": "What is the form of government of the United States?",
-   "translations": {
-    "es": {
-     "text": "¿Cuál es la forma de gobierno de Estados Unidos?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "美国的政府形式是什么？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ano ang anyo ng pamahalaan ng Estados Unidos?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Hình thức chính phủ của Hoa Kỳ là gì?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
-    {
-     "id": "concept.republic",
-     "official": "Republic",
-     "variants": []
+      "id": "q.demo.supreme-law",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "government",
+      "subcategory": "principles",
+      "text": "What is the supreme law of the land?",
+      "translations": {
+        "es": {
+          "text": "¿Cuál es la ley suprema del país?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "什么是国家的最高法律？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ano ang pinakamataas na batas ng bansa?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Luật tối cao của quốc gia là gì?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.constitution",
+          "official": "the Constitution",
+          "variants": ["U.S. Constitution", "Constitution of the United States"]
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": [
+        "the Declaration of Independence",
+        "the Articles of Confederation",
+        "the Emancipation Proclamation"
+      ],
+      "explanation": {
+        "quick": {
+          "en": "The Constitution is the highest law. Every other law must follow it.",
+          "es": "La Constitución es la ley más alta. Todas las demás leyes deben respetarla.",
+          "zh": "宪法是最高法律，其他所有法律都必须遵守它。",
+          "tl": "Ang Konstitusyon ang pinakamataas na batas. Dapat itong sundin ng lahat ng ibang batas.",
+          "vi": "Hiến pháp là luật cao nhất. Mọi luật khác đều phải tuân theo."
+        }
+      },
+      "keywords": ["Constitution", "supreme law"],
+      "difficulty": 1,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "word_order", "fill_blank"]
     },
     {
-     "id": "concept.constitution-based-federal-republic",
-     "official": "Constitution-based federal republic",
-     "variants": []
+      "id": "q.demo.form-of-government",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "government",
+      "subcategory": "principles",
+      "text": "What is the form of government of the United States?",
+      "translations": {
+        "es": {
+          "text": "¿Cuál es la forma de gobierno de Estados Unidos?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "美国的政府形式是什么？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ano ang anyo ng pamahalaan ng Estados Unidos?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Hình thức chính phủ của Hoa Kỳ là gì?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.republic",
+          "official": "Republic",
+          "variants": []
+        },
+        {
+          "id": "concept.constitution-based-federal-republic",
+          "official": "Constitution-based federal republic",
+          "variants": []
+        },
+        {
+          "id": "concept.representative-democracy",
+          "official": "Representative democracy",
+          "variants": []
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["Monarchy", "Dictatorship", "Empire"],
+      "explanation": {
+        "quick": {
+          "en": "People elect representatives to make laws, and the Constitution limits the government.",
+          "es": "El pueblo elige representantes que hacen las leyes, y la Constitución limita al gobierno.",
+          "zh": "人民选举代表制定法律，宪法限制政府的权力。",
+          "tl": "Pumipili ang mamamayan ng mga kinatawan na gumagawa ng batas, at nililimitahan ng Konstitusyon ang pamahalaan.",
+          "vi": "Người dân bầu ra đại diện để làm luật, và Hiến pháp giới hạn quyền lực của chính phủ."
+        }
+      },
+      "keywords": ["republic", "democracy"],
+      "difficulty": 2,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "word_order", "fill_blank"]
     },
     {
-     "id": "concept.representative-democracy",
-     "official": "Representative democracy",
-     "variants": []
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "Monarchy",
-    "Dictatorship",
-    "Empire"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "People elect representatives to make laws, and the Constitution limits the government.",
-     "es": "El pueblo elige representantes que hacen las leyes, y la Constitución limita al gobierno.",
-     "zh": "人民选举代表制定法律，宪法限制政府的权力。",
-     "tl": "Pumipili ang mamamayan ng mga kinatawan na gumagawa ng batas, at nililimitahan ng Konstitusyon ang pamahalaan.",
-     "vi": "Người dân bầu ra đại diện để làm luật, và Hiến pháp giới hạn quyền lực của chính phủ."
-    }
-   },
-   "keywords": [
-    "republic",
-    "democracy"
-   ],
-   "difficulty": 2,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "word_order",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.first-amendment",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "rights",
-   "subcategory": "first-amendment",
-   "text": "What is one right or freedom from the First Amendment?",
-   "translations": {
-    "es": {
-     "text": "¿Cuál es un derecho o libertad de la Primera Enmienda?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "第一修正案中的一项权利或自由是什么？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ano ang isang karapatan o kalayaan mula sa Unang Susog?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Một quyền hoặc tự do trong Tu chính án thứ nhất là gì?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
-    {
-     "id": "concept.speech",
-     "official": "Speech",
-     "variants": [
-      "freedom of speech"
-     ]
+      "id": "q.demo.first-amendment",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "rights",
+      "subcategory": "first-amendment",
+      "text": "What is one right or freedom from the First Amendment?",
+      "translations": {
+        "es": {
+          "text": "¿Cuál es un derecho o libertad de la Primera Enmienda?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "第一修正案中的一项权利或自由是什么？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ano ang isang karapatan o kalayaan mula sa Unang Susog?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Một quyền hoặc tự do trong Tu chính án thứ nhất là gì?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.speech",
+          "official": "Speech",
+          "variants": ["freedom of speech"]
+        },
+        {
+          "id": "concept.religion",
+          "official": "Religion",
+          "variants": ["freedom of religion"]
+        },
+        {
+          "id": "concept.assembly",
+          "official": "Assembly",
+          "variants": ["freedom of assembly"]
+        },
+        {
+          "id": "concept.press",
+          "official": "Press",
+          "variants": ["freedom of the press"]
+        },
+        {
+          "id": "concept.petition",
+          "official": "Petition the government",
+          "variants": ["petition"]
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["The right to bear arms", "The right to vote at 16", "Freedom from taxes"],
+      "explanation": {
+        "quick": {
+          "en": "The First Amendment protects speech, religion, the press, assembly and petitions to the government.",
+          "es": "La Primera Enmienda protege la expresión, la religión, la prensa, la reunión y las peticiones al gobierno.",
+          "zh": "第一修正案保护言论、宗教、新闻、集会和向政府请愿的自由。",
+          "tl": "Pinoprotektahan ng Unang Susog ang pananalita, relihiyon, pamamahayag, pagtitipon at petisyon sa pamahalaan.",
+          "vi": "Tu chính án thứ nhất bảo vệ tự do ngôn luận, tôn giáo, báo chí, hội họp và kiến nghị chính phủ."
+        }
+      },
+      "keywords": ["First Amendment", "freedom"],
+      "difficulty": 2,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "multi_select", "fill_blank"]
     },
     {
-     "id": "concept.religion",
-     "official": "Religion",
-     "variants": [
-      "freedom of religion"
-     ]
+      "id": "q.demo.declaration-rights",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "history",
+      "subcategory": "independence",
+      "text": "What are two rights in the Declaration of Independence?",
+      "translations": {
+        "es": {
+          "text": "¿Cuáles son dos derechos de la Declaración de Independencia?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "《独立宣言》中的两项权利是什么？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ano ang dalawang karapatan sa Deklarasyon ng Kalayaan?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Hai quyền trong Tuyên ngôn Độc lập là gì?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 2,
+      "concepts": [
+        {
+          "id": "concept.life",
+          "official": "Life",
+          "variants": []
+        },
+        {
+          "id": "concept.liberty",
+          "official": "Liberty",
+          "variants": ["freedom"]
+        },
+        {
+          "id": "concept.pursuit-of-happiness",
+          "official": "Pursuit of happiness",
+          "variants": []
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["Free health care", "The right to drive", "Owning a house"],
+      "explanation": {
+        "quick": {
+          "en": "The Declaration says all people have the rights to life, liberty and the pursuit of happiness.",
+          "es": "La Declaración dice que todas las personas tienen derecho a la vida, la libertad y la búsqueda de la felicidad.",
+          "zh": "《独立宣言》说，人人享有生命、自由和追求幸福的权利。",
+          "tl": "Sinasabi ng Deklarasyon na lahat ng tao ay may karapatan sa buhay, kalayaan at paghahangad ng kaligayahan.",
+          "vi": "Tuyên ngôn nói rằng mọi người đều có quyền sống, quyền tự do và quyền mưu cầu hạnh phúc."
+        }
+      },
+      "keywords": ["Declaration of Independence", "rights"],
+      "difficulty": 3,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multi_select", "written_answer", "multiple_choice", "fill_blank"]
     },
     {
-     "id": "concept.assembly",
-     "official": "Assembly",
-     "variants": [
-      "freedom of assembly"
-     ]
+      "id": "q.demo.capital-us",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "geography",
+      "subcategory": "capitals",
+      "text": "What is the capital of the United States?",
+      "translations": {
+        "es": {
+          "text": "¿Cuál es la capital de Estados Unidos?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "美国的首都是哪里？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ano ang kabisera ng Estados Unidos?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Thủ đô của Hoa Kỳ là gì?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.washington-dc",
+          "official": "Washington, D.C.",
+          "variants": ["Washington DC", "Washington"]
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["New York City", "Philadelphia", "Boston"],
+      "explanation": {
+        "quick": {
+          "en": "Washington, D.C. is the capital. It is not part of any state.",
+          "es": "Washington, D.C. es la capital. No forma parte de ningún estado.",
+          "zh": "华盛顿哥伦比亚特区是首都，它不属于任何一个州。",
+          "tl": "Ang Washington, D.C. ang kabisera. Hindi ito bahagi ng anumang estado.",
+          "vi": "Washington, D.C. là thủ đô. Nơi này không thuộc tiểu bang nào."
+        }
+      },
+      "keywords": ["capital", "Washington"],
+      "difficulty": 1,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "word_order", "fill_blank"]
     },
     {
-     "id": "concept.press",
-     "official": "Press",
-     "variants": [
-      "freedom of the press"
-     ]
+      "id": "q.demo.branches",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "government",
+      "subcategory": "system",
+      "text": "Name one branch or part of the government.",
+      "translations": {
+        "es": {
+          "text": "Nombre una rama o parte del gobierno.",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "说出政府的一个分支或部门。",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Pangalanan ang isang sangay o bahagi ng pamahalaan.",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Hãy nêu một nhánh hoặc bộ phận của chính phủ.",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.legislative",
+          "official": "Congress",
+          "variants": ["legislative", "legislative branch"]
+        },
+        {
+          "id": "concept.executive",
+          "official": "President",
+          "variants": ["executive", "executive branch"]
+        },
+        {
+          "id": "concept.judicial",
+          "official": "The courts",
+          "variants": ["judicial", "judicial branch", "Supreme Court"]
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["The army", "The states", "The banks"],
+      "explanation": {
+        "quick": {
+          "en": "The government has three branches: legislative (Congress), executive (President) and judicial (the courts).",
+          "es": "El gobierno tiene tres ramas: legislativa (Congreso), ejecutiva (Presidente) y judicial (los tribunales).",
+          "zh": "政府有三个分支：立法（国会）、行政（总统）和司法（法院）。",
+          "tl": "May tatlong sangay ang pamahalaan: lehislatibo (Kongreso), ehekutibo (Pangulo) at hudikatura (mga hukuman).",
+          "vi": "Chính phủ có ba nhánh: lập pháp (Quốc hội), hành pháp (Tổng thống) và tư pháp (tòa án)."
+        }
+      },
+      "keywords": ["branch", "Congress", "President", "courts"],
+      "difficulty": 2,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "multi_select", "fill_blank"]
     },
     {
-     "id": "concept.petition",
-     "official": "Petition the government",
-     "variants": [
-      "petition"
-     ]
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "The right to bear arms",
-    "The right to vote at 16",
-    "Freedom from taxes"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "The First Amendment protects speech, religion, the press, assembly and petitions to the government.",
-     "es": "La Primera Enmienda protege la expresión, la religión, la prensa, la reunión y las peticiones al gobierno.",
-     "zh": "第一修正案保护言论、宗教、新闻、集会和向政府请愿的自由。",
-     "tl": "Pinoprotektahan ng Unang Susog ang pananalita, relihiyon, pamamahayag, pagtitipon at petisyon sa pamahalaan.",
-     "vi": "Tu chính án thứ nhất bảo vệ tự do ngôn luận, tôn giáo, báo chí, hội họp và kiến nghị chính phủ."
-    }
-   },
-   "keywords": [
-    "First Amendment",
-    "freedom"
-   ],
-   "difficulty": 2,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "multi_select",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.declaration-rights",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "history",
-   "subcategory": "independence",
-   "text": "What are two rights in the Declaration of Independence?",
-   "translations": {
-    "es": {
-     "text": "¿Cuáles son dos derechos de la Declaración de Independencia?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "《独立宣言》中的两项权利是什么？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ano ang dalawang karapatan sa Deklarasyon ng Kalayaan?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Hai quyền trong Tuyên ngôn Độc lập là gì?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 2,
-   "concepts": [
-    {
-     "id": "concept.life",
-     "official": "Life",
-     "variants": []
+      "id": "q.demo.amendments-count",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "government",
+      "subcategory": "constitution",
+      "text": "How many amendments does the U.S. Constitution have?",
+      "translations": {
+        "es": {
+          "text": "¿Cuántas enmiendas tiene la Constitución de EE. UU.?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "美国宪法有多少条修正案？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ilan ang susog ng Konstitusyon ng Estados Unidos?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Hiến pháp Hoa Kỳ có bao nhiêu tu chính án?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.amendments-27",
+          "official": "Twenty-seven (27)",
+          "variants": ["27", "twenty seven"]
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["Ten (10)", "Fifty (50)", "Thirteen (13)"],
+      "explanation": {
+        "quick": {
+          "en": "An amendment is a change to the Constitution. There are 27 so far.",
+          "es": "Una enmienda es un cambio a la Constitución. Hasta ahora hay 27.",
+          "zh": "修正案是对宪法的修改，目前共有27条。",
+          "tl": "Ang susog ay pagbabago sa Konstitusyon. May 27 sa kasalukuyan.",
+          "vi": "Tu chính án là một thay đổi đối với Hiến pháp. Hiện nay có 27 tu chính án."
+        }
+      },
+      "keywords": ["amendment", "27"],
+      "difficulty": 3,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "word_order", "fill_blank"]
     },
     {
-     "id": "concept.liberty",
-     "official": "Liberty",
-     "variants": [
-      "freedom"
-     ]
+      "id": "q.demo.independence-day",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "holidays",
+      "subcategory": "holidays",
+      "text": "When do we celebrate Independence Day?",
+      "translations": {
+        "es": {
+          "text": "¿Cuándo celebramos el Día de la Independencia?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "我们什么时候庆祝独立日？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Kailan natin ipinagdiriwang ang Araw ng Kalayaan?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Chúng ta kỷ niệm Ngày Độc lập vào ngày nào?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [
+        {
+          "id": "concept.july-4",
+          "official": "July 4",
+          "variants": ["July 4th", "the Fourth of July", "4th of July"]
+        }
+      ],
+      "dynamicAnswer": null,
+      "distractors": ["January 1", "November 11", "December 25"],
+      "explanation": {
+        "quick": {
+          "en": "July 4, 1776 is when the Declaration of Independence was adopted.",
+          "es": "El 4 de julio de 1776 se adoptó la Declaración de Independencia.",
+          "zh": "1776年7月4日通过了《独立宣言》。",
+          "tl": "Noong Hulyo 4, 1776 pinagtibay ang Deklarasyon ng Kalayaan.",
+          "vi": "Ngày 4 tháng 7 năm 1776 là ngày Tuyên ngôn Độc lập được thông qua."
+        }
+      },
+      "keywords": ["Independence Day", "July"],
+      "difficulty": 1,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "true_false", "written_answer", "word_order", "fill_blank"]
     },
     {
-     "id": "concept.pursuit-of-happiness",
-     "official": "Pursuit of happiness",
-     "variants": []
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "Free health care",
-    "The right to drive",
-    "Owning a house"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "The Declaration says all people have the rights to life, liberty and the pursuit of happiness.",
-     "es": "La Declaración dice que todas las personas tienen derecho a la vida, la libertad y la búsqueda de la felicidad.",
-     "zh": "《独立宣言》说，人人享有生命、自由和追求幸福的权利。",
-     "tl": "Sinasabi ng Deklarasyon na lahat ng tao ay may karapatan sa buhay, kalayaan at paghahangad ng kaligayahan.",
-     "vi": "Tuyên ngôn nói rằng mọi người đều có quyền sống, quyền tự do và quyền mưu cầu hạnh phúc."
-    }
-   },
-   "keywords": [
-    "Declaration of Independence",
-    "rights"
-   ],
-   "difficulty": 3,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multi_select",
-    "written_answer",
-    "multiple_choice",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.capital-us",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "geography",
-   "subcategory": "capitals",
-   "text": "What is the capital of the United States?",
-   "translations": {
-    "es": {
-     "text": "¿Cuál es la capital de Estados Unidos?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "美国的首都是哪里？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ano ang kabisera ng Estados Unidos?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Thủ đô của Hoa Kỳ là gì?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
-    {
-     "id": "concept.washington-dc",
-     "official": "Washington, D.C.",
-     "variants": [
-      "Washington DC",
-      "Washington"
-     ]
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "New York City",
-    "Philadelphia",
-    "Boston"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "Washington, D.C. is the capital. It is not part of any state.",
-     "es": "Washington, D.C. es la capital. No forma parte de ningún estado.",
-     "zh": "华盛顿哥伦比亚特区是首都，它不属于任何一个州。",
-     "tl": "Ang Washington, D.C. ang kabisera. Hindi ito bahagi ng anumang estado.",
-     "vi": "Washington, D.C. là thủ đô. Nơi này không thuộc tiểu bang nào."
-    }
-   },
-   "keywords": [
-    "capital",
-    "Washington"
-   ],
-   "difficulty": 1,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "word_order",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.branches",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "government",
-   "subcategory": "system",
-   "text": "Name one branch or part of the government.",
-   "translations": {
-    "es": {
-     "text": "Nombre una rama o parte del gobierno.",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "说出政府的一个分支或部门。",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Pangalanan ang isang sangay o bahagi ng pamahalaan.",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Hãy nêu một nhánh hoặc bộ phận của chính phủ.",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
-    {
-     "id": "concept.legislative",
-     "official": "Congress",
-     "variants": [
-      "legislative",
-      "legislative branch"
-     ]
+      "id": "q.demo.state-capital",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "my-state",
+      "subcategory": "state",
+      "text": "What is the capital of your state?",
+      "translations": {
+        "es": {
+          "text": "¿Cuál es la capital de su estado?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "你所在州的首府是哪里？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Ano ang kabisera ng iyong estado?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Thủ phủ của tiểu bang bạn là gì?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [],
+      "dynamicAnswer": "state_capital",
+      "distractors": [],
+      "explanation": {
+        "quick": {
+          "en": "Each state has its own capital city. The answer depends on where you live.",
+          "es": "Cada estado tiene su propia capital. La respuesta depende de dónde vive.",
+          "zh": "每个州都有自己的首府，答案取决于你住在哪里。",
+          "tl": "Bawat estado ay may sariling kabisera. Nakadepende ang sagot sa kung saan ka nakatira.",
+          "vi": "Mỗi tiểu bang có thủ phủ riêng. Câu trả lời tùy thuộc vào nơi bạn sống."
+        }
+      },
+      "keywords": ["capital", "state"],
+      "difficulty": 2,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["multiple_choice", "written_answer"]
     },
     {
-     "id": "concept.executive",
-     "official": "President",
-     "variants": [
-      "executive",
-      "executive branch"
-     ]
-    },
-    {
-     "id": "concept.judicial",
-     "official": "The courts",
-     "variants": [
-      "judicial",
-      "judicial branch",
-      "Supreme Court"
-     ]
+      "id": "q.demo.state-senator",
+      "officialId": null,
+      "examVersionIds": ["civics-2025", "civics-2008"],
+      "origin": "derived",
+      "category": "my-state",
+      "subcategory": "state",
+      "text": "Who is one of your state's U.S. Senators now?",
+      "translations": {
+        "es": {
+          "text": "¿Quién es uno de los senadores de EE. UU. de su estado actualmente?",
+          "status": "machine"
+        },
+        "zh": {
+          "text": "你所在州现任的一位美国参议员是谁？",
+          "status": "machine"
+        },
+        "tl": {
+          "text": "Sino ang isa sa mga Senador ng U.S. ng iyong estado ngayon?",
+          "status": "machine"
+        },
+        "vi": {
+          "text": "Một Thượng nghị sĩ Hoa Kỳ hiện tại của tiểu bang bạn là ai?",
+          "status": "machine"
+        }
+      },
+      "requiredAnswerCount": 1,
+      "concepts": [],
+      "dynamicAnswer": "senator",
+      "distractors": [],
+      "explanation": {
+        "quick": {
+          "en": "Each state has two U.S. Senators. Check the official Senate website for current names.",
+          "es": "Cada estado tiene dos senadores. Consulte el sitio oficial del Senado para los nombres actuales.",
+          "zh": "每个州有两名美国参议员。请在参议院官方网站查询现任姓名。",
+          "tl": "Bawat estado ay may dalawang Senador. Tingnan ang opisyal na website ng Senado para sa kasalukuyang pangalan.",
+          "vi": "Mỗi tiểu bang có hai Thượng nghị sĩ. Hãy xem trang web chính thức của Thượng viện để biết tên hiện tại."
+        }
+      },
+      "keywords": ["senator", "state"],
+      "difficulty": 3,
+      "source": {
+        "id": "SRC-DEMO",
+        "url": null
+      },
+      "lastVerifiedAt": null,
+      "validationStatus": "demo",
+      "compatibleExerciseTypes": ["written_answer"]
     }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "The army",
-    "The states",
-    "The banks"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "The government has three branches: legislative (Congress), executive (President) and judicial (the courts).",
-     "es": "El gobierno tiene tres ramas: legislativa (Congreso), ejecutiva (Presidente) y judicial (los tribunales).",
-     "zh": "政府有三个分支：立法（国会）、行政（总统）和司法（法院）。",
-     "tl": "May tatlong sangay ang pamahalaan: lehislatibo (Kongreso), ehekutibo (Pangulo) at hudikatura (mga hukuman).",
-     "vi": "Chính phủ có ba nhánh: lập pháp (Quốc hội), hành pháp (Tổng thống) và tư pháp (tòa án)."
-    }
-   },
-   "keywords": [
-    "branch",
-    "Congress",
-    "President",
-    "courts"
-   ],
-   "difficulty": 2,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "multi_select",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.amendments-count",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "government",
-   "subcategory": "constitution",
-   "text": "How many amendments does the U.S. Constitution have?",
-   "translations": {
-    "es": {
-     "text": "¿Cuántas enmiendas tiene la Constitución de EE. UU.?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "美国宪法有多少条修正案？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ilan ang susog ng Konstitusyon ng Estados Unidos?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Hiến pháp Hoa Kỳ có bao nhiêu tu chính án?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
-    {
-     "id": "concept.amendments-27",
-     "official": "Twenty-seven (27)",
-     "variants": [
-      "27",
-      "twenty seven"
-     ]
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "Ten (10)",
-    "Fifty (50)",
-    "Thirteen (13)"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "An amendment is a change to the Constitution. There are 27 so far.",
-     "es": "Una enmienda es un cambio a la Constitución. Hasta ahora hay 27.",
-     "zh": "修正案是对宪法的修改，目前共有27条。",
-     "tl": "Ang susog ay pagbabago sa Konstitusyon. May 27 sa kasalukuyan.",
-     "vi": "Tu chính án là một thay đổi đối với Hiến pháp. Hiện nay có 27 tu chính án."
-    }
-   },
-   "keywords": [
-    "amendment",
-    "27"
-   ],
-   "difficulty": 3,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "word_order",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.independence-day",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "holidays",
-   "subcategory": "holidays",
-   "text": "When do we celebrate Independence Day?",
-   "translations": {
-    "es": {
-     "text": "¿Cuándo celebramos el Día de la Independencia?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "我们什么时候庆祝独立日？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Kailan natin ipinagdiriwang ang Araw ng Kalayaan?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Chúng ta kỷ niệm Ngày Độc lập vào ngày nào?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [
-    {
-     "id": "concept.july-4",
-     "official": "July 4",
-     "variants": [
-      "July 4th",
-      "the Fourth of July",
-      "4th of July"
-     ]
-    }
-   ],
-   "dynamicAnswer": null,
-   "distractors": [
-    "January 1",
-    "November 11",
-    "December 25"
-   ],
-   "explanation": {
-    "quick": {
-     "en": "July 4, 1776 is when the Declaration of Independence was adopted.",
-     "es": "El 4 de julio de 1776 se adoptó la Declaración de Independencia.",
-     "zh": "1776年7月4日通过了《独立宣言》。",
-     "tl": "Noong Hulyo 4, 1776 pinagtibay ang Deklarasyon ng Kalayaan.",
-     "vi": "Ngày 4 tháng 7 năm 1776 là ngày Tuyên ngôn Độc lập được thông qua."
-    }
-   },
-   "keywords": [
-    "Independence Day",
-    "July"
-   ],
-   "difficulty": 1,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "true_false",
-    "written_answer",
-    "word_order",
-    "fill_blank"
-   ]
-  },
-  {
-   "id": "q.demo.state-capital",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "my-state",
-   "subcategory": "state",
-   "text": "What is the capital of your state?",
-   "translations": {
-    "es": {
-     "text": "¿Cuál es la capital de su estado?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "你所在州的首府是哪里？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Ano ang kabisera ng iyong estado?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Thủ phủ của tiểu bang bạn là gì?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [],
-   "dynamicAnswer": "state_capital",
-   "distractors": [],
-   "explanation": {
-    "quick": {
-     "en": "Each state has its own capital city. The answer depends on where you live.",
-     "es": "Cada estado tiene su propia capital. La respuesta depende de dónde vive.",
-     "zh": "每个州都有自己的首府，答案取决于你住在哪里。",
-     "tl": "Bawat estado ay may sariling kabisera. Nakadepende ang sagot sa kung saan ka nakatira.",
-     "vi": "Mỗi tiểu bang có thủ phủ riêng. Câu trả lời tùy thuộc vào nơi bạn sống."
-    }
-   },
-   "keywords": [
-    "capital",
-    "state"
-   ],
-   "difficulty": 2,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "multiple_choice",
-    "written_answer"
-   ]
-  },
-  {
-   "id": "q.demo.state-senator",
-   "officialId": null,
-   "examVersionIds": [
-    "civics-2025",
-    "civics-2008"
-   ],
-   "origin": "derived",
-   "category": "my-state",
-   "subcategory": "state",
-   "text": "Who is one of your state's U.S. Senators now?",
-   "translations": {
-    "es": {
-     "text": "¿Quién es uno de los senadores de EE. UU. de su estado actualmente?",
-     "status": "machine"
-    },
-    "zh": {
-     "text": "你所在州现任的一位美国参议员是谁？",
-     "status": "machine"
-    },
-    "tl": {
-     "text": "Sino ang isa sa mga Senador ng U.S. ng iyong estado ngayon?",
-     "status": "machine"
-    },
-    "vi": {
-     "text": "Một Thượng nghị sĩ Hoa Kỳ hiện tại của tiểu bang bạn là ai?",
-     "status": "machine"
-    }
-   },
-   "requiredAnswerCount": 1,
-   "concepts": [],
-   "dynamicAnswer": "senator",
-   "distractors": [],
-   "explanation": {
-    "quick": {
-     "en": "Each state has two U.S. Senators. Check the official Senate website for current names.",
-     "es": "Cada estado tiene dos senadores. Consulte el sitio oficial del Senado para los nombres actuales.",
-     "zh": "每个州有两名美国参议员。请在参议院官方网站查询现任姓名。",
-     "tl": "Bawat estado ay may dalawang Senador. Tingnan ang opisyal na website ng Senado para sa kasalukuyang pangalan.",
-     "vi": "Mỗi tiểu bang có hai Thượng nghị sĩ. Hãy xem trang web chính thức của Thượng viện để biết tên hiện tại."
-    }
-   },
-   "keywords": [
-    "senator",
-    "state"
-   ],
-   "difficulty": 3,
-   "source": {
-    "id": "SRC-DEMO",
-    "url": null
-   },
-   "lastVerifiedAt": null,
-   "validationStatus": "demo",
-   "compatibleExerciseTypes": [
-    "written_answer"
-   ]
-  }
- ]
+  ]
 }

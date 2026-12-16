@@ -61,7 +61,7 @@ export function RewardsPanel({ attemptId }: { attemptId: string }) {
       {leveled && after && !dismissed && (
         <Sheet title={t('gam.level.up')} onClose={() => setDismissed(true)}>
           <div className="stack center level-up" data-testid="level-up">
-            <Eagle size={96} />
+            <Eagle size={96} emotion="celebrating" enter="pop" />
             <p className="display">{t('gam.level.n', { level: after.level })}</p>
             <p className="speech">{t(`gam.rank.${after.rank}`)}</p>
             <p className="note">
