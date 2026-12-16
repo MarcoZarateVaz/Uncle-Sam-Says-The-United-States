@@ -162,6 +162,8 @@ test.describe('Personajes y tienda (F4)', () => {
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
       if (path === 'store') {
         await page.getByTestId('item-hat.cap').click();
+        // Espera a que acaben las transiciones: axe medía el contraste a mitad de una.
+        await page.waitForTimeout(600);
         r = await scan();
         expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
       }
