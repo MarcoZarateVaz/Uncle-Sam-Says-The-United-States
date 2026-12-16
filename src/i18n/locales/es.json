@@ -203,8 +203,6 @@
       "medals": "Tu colección de medallas: obtenidas, en progreso y pendientes.",
       "streak": "Calendario de rachas con días válidos, días protegidos y próximo hito.",
       "dictionary": "Las palabras que guardes, con significado, pronunciación y ejemplos.",
-      "errors": "Cada pregunta que fallaste, lista para practicarla otra vez.",
-      "individual": "Elige cualquier pregunta y practícala en todos los formatos.",
       "pronunciation": "Di la respuesta en voz alta y mira qué palabras se entendieron.",
       "listening": "Escucha la pregunta y elige o escribe lo que oíste.",
       "words": "Cada palabra se ilumina al leerse o al decirla.",
@@ -213,7 +211,6 @@
       "interviewResults": "Tu resultado por partes, con lo que debes repasar.",
       "levelUp": "Una celebración al alcanzar un nivel nuevo.",
       "chest": "Cofres ganados estudiando, con contenido claro.",
-      "stats": "Tu progreso en el tiempo por tema y habilidad.",
       "audio": "Volumen, efectos de sonido y velocidad de lectura.",
       "voice": "Micrófono y opciones de voz para los ejercicios orales.",
       "report": "Cuéntanos un problema con la app.",
@@ -340,7 +337,8 @@
     "sections": "Elige una sección",
     "accessibility": "Accesibilidad",
     "sectionsBody": "Salta a cualquier sección de la ruta.",
-    "mock": "Simulacro del examen"
+    "mock": "Simulacro del examen",
+    "review": "Repaso inteligente"
   },
   "streak": {
     "current": "Racha actual",
@@ -612,7 +610,11 @@
       "words": "Lee en voz alta y sigue cada palabra.",
       "listening": "Oye preguntas y respuestas a velocidad normal o lenta.",
       "dictionary": "Tus palabras: busca, escucha y marca las difíciles.",
-      "mock": "Practica el examen de civismo con las reglas oficiales de tu versión."
+      "mock": "Practica el examen de civismo con las reglas oficiales de tu versión.",
+      "review": "Preguntas ya estudiadas que toca repasar.",
+      "errors": "Refuerza las preguntas que fallaste.",
+      "individual": "Elige una pregunta y practícala.",
+      "stats": "Tu preparación, progreso y sugerencias."
     },
     "repeatHelp": "Escucha la frase y luego dila. Toca cualquier palabra para oírla lento.",
     "readHelp": "Lee la frase en voz alta. Cada palabra se marca cuando la escuchamos.",
@@ -953,5 +955,72 @@
       "personality": "Mayor amistoso con consejos cívicos. Personaje original.",
       "hello": "Un consejo cívico para ti hoy."
     }
+  },
+  "stats": {
+    "readiness": "Tu preparación",
+    "insufficient": "Todavía no hay evidencia suficiente para estimar tu preparación.",
+    "insufficientHow": "Responde al menos 10 preguntas de civismo en lecciones o práctica y aparecerá una estimación. Las habilidades que no has practicado quedan en blanco.",
+    "coverage": "Esta estimación se apoya en el {{pct}} % de la evidencia que idealmente usaría.",
+    "notProbability": "Es una estimación de práctica, no la probabilidad de aprobar tu entrevista.",
+    "breakdown": "Desglose",
+    "noEvidence": "Sin evidencia todavía",
+    "needMore": "{{have}} de {{need}} necesarias",
+    "component": {
+      "civic": "Conocimiento cívico",
+      "listening": "Comprensión auditiva",
+      "reading": "Lectura",
+      "writing": "Escritura",
+      "speaking": "Expresión oral",
+      "simulations": "Simulacros con formato oficial",
+      "consistency": "Consistencia"
+    },
+    "today": "Hoy",
+    "studied": "Has estudiado {{studied}} de {{total}} preguntas.",
+    "queue": {
+      "due": "Repasos pendientes",
+      "errors": "Errores por reforzar",
+      "new": "Preguntas nuevas",
+      "upcoming": "Próximos días"
+    },
+    "recommendations": "Sugerencias",
+    "noRecommendations": "Aún no hay sugerencias. Sigue estudiando y aparecerán aquí.",
+    "byCategory": "Por categoría",
+    "studiedOf": "{{studied}} de {{total}} estudiadas",
+    "rule": {
+      "weakCategory": "Fallas más preguntas de {{category}}. Una práctica corta de ese tema te ayudaría.",
+      "recognitionNotRecall": "Reconoces las respuestas entre opciones, pero te cuesta escribirlas. Prueba con más respuestas escritas.",
+      "listeningBehind": "Conoces el contenido, pero la comprensión auditiva va por detrás. Prueba más ejercicios de escucha.",
+      "speakingBehind": "Conoces el contenido, pero hablar te cuesta más. Prueba más práctica oral.",
+      "tooManyHints": "Usas muchas pistas. Las iremos reduciendo poco a poco.",
+      "forgotten": "{{count}} preguntas que sabías bien necesitan un repaso.",
+      "masteredTopic": "Dominas {{category}}. Lo mostraremos con menos frecuencia.",
+      "hardWords": "Marcaste {{count}} palabras como difíciles. Practícalas en tu diccionario personal."
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "Repaso inteligente",
+      "body": "Preguntas que ya estudiaste y toca repasar, las más urgentes primero. Aquí no aparece nada nuevo.",
+      "empty": "No hay nada que repasar ahora. Vuelve después de estudiar una lección."
+    },
+    "errors": {
+      "title": "Mis errores",
+      "body": "Preguntas que fallaste hace poco. Acertarlas un par de veces las quita de la lista.",
+      "empty": "No tienes errores por reforzar. Buen trabajo."
+    },
+    "single": {
+      "title": "Practicar una pregunta",
+      "body": "Elige cualquier pregunta y practícala las veces que quieras.",
+      "choose": "Pregunta",
+      "placeholder": "Elige una pregunta",
+      "empty": "No hay preguntas disponibles."
+    },
+    "done": "Terminado: {{ok}} correctas, {{miss}} para volver a repasar.",
+    "noPenalty": "La práctica nunca te quita vidas ni progreso.",
+    "available": "Preguntas listas: {{count}}",
+    "again": "Practicar otra vez",
+    "start": "Empezar",
+    "back": "Volver a Practicar",
+    "progress": "Pregunta {{n}} de {{total}}"
   }
 }

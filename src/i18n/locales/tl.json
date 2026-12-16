@@ -203,8 +203,6 @@
       "medals": "Ang koleksyon mo ng medalya: nakuha, kasalukuyan at hinihintay.",
       "streak": "Kalendaryo ng streak na may balidong araw, protektadong araw at susunod na milestone.",
       "dictionary": "Mga salitang sine-save mo, may kahulugan, pagbigkas at halimbawa.",
-      "errors": "Bawat tanong na namali mo, handang sanayin muli.",
-      "individual": "Pumili ng anumang tanong at sanayin ito sa lahat ng format.",
       "pronunciation": "Sabihin nang malakas ang sagot at tingnan kung aling salita ang naintindihan.",
       "listening": "Pakinggan ang tanong at piliin o isulat ang narinig mo.",
       "words": "Umiilaw ang bawat salita habang binabasa o sinasabi mo.",
@@ -213,7 +211,6 @@
       "interviewResults": "Ang iskor mo ayon sa bahagi, at kung ano ang babalikan.",
       "levelUp": "Pagdiriwang kapag umabot ka sa bagong level.",
       "chest": "Mga chest na nakuha sa pag-aaral, malinaw ang laman.",
-      "stats": "Ang progreso mo sa paglipas ng panahon ayon sa paksa at kasanayan.",
       "audio": "Volume, sound effect at bilis ng pagbasa.",
       "voice": "Mikropono at mga opsyon sa boses para sa pagsasalita.",
       "report": "Sabihin sa amin ang problema sa app.",
@@ -340,7 +337,8 @@
     "sections": "Pumili ng seksyon",
     "accessibility": "Accessibility",
     "sectionsBody": "Pumunta sa anumang seksyon ng landas.",
-    "mock": "Pagsasanay sa pagsusulit"
+    "mock": "Pagsasanay sa pagsusulit",
+    "review": "Matalinong pagbabalik-aral"
   },
   "streak": {
     "current": "Kasalukuyang streak",
@@ -612,7 +610,11 @@
       "words": "Magbasa nang malakas at sundan ang bawat salita.",
       "listening": "Pakinggan ang mga tanong at sagot sa normal o mabagal na bilis.",
       "dictionary": "Ang mga salita mo: maghanap, makinig at markahan ang mahihirap.",
-      "mock": "Magsanay sa civics test gamit ang opisyal na mga tuntunin ng iyong bersyon."
+      "mock": "Magsanay sa civics test gamit ang opisyal na mga tuntunin ng iyong bersyon.",
+      "review": "Mga napag-aralang tanong na dapat balikan.",
+      "errors": "Palakasin ang mga tanong na nagkamali ka.",
+      "individual": "Pumili ng isang tanong at sanayin ito.",
+      "stats": "Ang iyong kahandaan, progreso at mga mungkahi."
     },
     "repeatHelp": "Pakinggan ang parirala, saka sabihin. I-tap ang anumang salita para marinig nang mabagal.",
     "readHelp": "Basahin nang malakas ang parirala. Mamarkahan ang bawat salitang marinig namin.",
@@ -953,5 +955,72 @@
       "personality": "Magiliw na nakatatanda na may mga payong sibiko. Orihinal na tauhan.",
       "hello": "May payong sibiko ako para sa iyo ngayon."
     }
+  },
+  "stats": {
+    "readiness": "Ang iyong kahandaan",
+    "insufficient": "Wala pang sapat na ebidensya para tantiyahin ang iyong kahandaan.",
+    "insufficientHow": "Sumagot ng hindi bababa sa 10 tanong sa sibika sa mga aralin o pagsasanay at lalabas ang pagtataya. Mananatiling blangko ang mga kasanayang hindi mo pa nasasanay.",
+    "coverage": "Ang tantiyang ito ay sinusuportahan ng {{pct}}% ng ebidensyang gagamitin sana.",
+    "notProbability": "Tantiya ito sa pagsasanay, hindi ang posibilidad na makapasa sa iyong panayam.",
+    "breakdown": "Detalye",
+    "noEvidence": "Wala pang ebidensya",
+    "needMore": "{{have}} sa {{need}} na kailangan",
+    "component": {
+      "civic": "Kaalaman sa sibika",
+      "listening": "Pakikinig",
+      "reading": "Pagbasa",
+      "writing": "Pagsulat",
+      "speaking": "Pagsasalita",
+      "simulations": "Mga mock exam na may opisyal na format",
+      "consistency": "Konsistensya"
+    },
+    "today": "Ngayon",
+    "studied": "Napag-aralan mo na ang {{studied}} sa {{total}} na tanong.",
+    "queue": {
+      "due": "Mga dapat balikan",
+      "errors": "Mga pagkakamaling dapat palakasin",
+      "new": "Mga bagong tanong",
+      "upcoming": "Sa susunod na mga araw"
+    },
+    "recommendations": "Mga mungkahi",
+    "noRecommendations": "Wala pang mungkahi. Magpatuloy sa pag-aaral at lalabas ang mga ito rito.",
+    "byCategory": "Ayon sa kategorya",
+    "studiedOf": "{{studied}} sa {{total}} ang napag-aralan",
+    "rule": {
+      "weakCategory": "Mas marami kang mali sa {{category}}. Makakatulong ang maikling pagsasanay doon.",
+      "recognitionNotRecall": "Nakikilala mo ang sagot sa mga opsyon pero nahihirapan kang isulat. Subukan ang mas maraming nakasulat na sagot.",
+      "listeningBehind": "Alam mo ang nilalaman pero nahuhuli ang pakikinig. Subukan ang mas maraming pakikinig.",
+      "speakingBehind": "Alam mo ang nilalaman pero mas nahihirapan ka sa pagsasalita. Subukan ang mas maraming pagsasanay sa pagsasalita.",
+      "tooManyHints": "Marami kang ginagamit na pahiwatig. Unti-unti natin itong babawasan.",
+      "forgotten": "{{count}} tanong na mahusay mong alam ang kailangang balikan.",
+      "masteredTopic": "Gamay mo na ang {{category}}. Mas bihira na natin itong ipapakita.",
+      "hardWords": "Minarkahan mo ang {{count}} salita bilang mahirap. Sanayin ang mga ito sa iyong personal na diksyunaryo."
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "Matalinong pagbabalik-aral",
+      "body": "Mga tanong na napag-aralan mo na at dapat balikan, pinakamahalaga muna. Walang bago rito.",
+      "empty": "Walang babalikan ngayon. Bumalik pagkatapos mag-aral ng aralin."
+    },
+    "errors": {
+      "title": "Mga pagkakamali ko",
+      "body": "Mga tanong na kamakailan mong nagkamali. Mawawala sila sa listahan kapag nakuha mo nang ilang beses.",
+      "empty": "Wala kang pagkakamaling dapat palakasin. Magaling."
+    },
+    "single": {
+      "title": "Magsanay ng isang tanong",
+      "body": "Pumili ng anumang tanong at sanayin ito nang ilang beses.",
+      "choose": "Tanong",
+      "placeholder": "Pumili ng tanong",
+      "empty": "Walang magagamit na tanong."
+    },
+    "done": "Tapos: {{ok}} ang tama, {{miss}} ang babalikan.",
+    "noPenalty": "Hindi ka mawawalan ng buhay o progreso sa pagsasanay.",
+    "available": "Mga tanong na handa: {{count}}",
+    "again": "Magsanay muli",
+    "start": "Magsimula",
+    "back": "Bumalik sa pagsasanay",
+    "progress": "Tanong {{n}} sa {{total}}"
   }
 }

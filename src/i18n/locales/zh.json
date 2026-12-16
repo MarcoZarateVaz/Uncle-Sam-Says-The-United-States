@@ -203,8 +203,6 @@
       "medals": "你的奖章收藏：已获得、进行中和待获得。",
       "streak": "连续学习日历，显示有效天数、受保护的天数和下一个里程碑。",
       "dictionary": "你保存的单词，包括意思、发音和例句。",
-      "errors": "你答错的每道题，随时可以再练习。",
-      "individual": "选择任意问题，用所有题型练习。",
       "pronunciation": "大声说出答案，查看哪些单词被识别。",
       "listening": "听问题，然后选择或写下你听到的内容。",
       "words": "朗读或说出时，每个单词会依次亮起。",
@@ -213,7 +211,6 @@
       "interviewResults": "按部分显示的面试成绩和需要复习的内容。",
       "levelUp": "达到新等级时的庆祝。",
       "chest": "学习获得的宝箱，内容清楚明确。",
-      "stats": "按主题和技能显示你随时间的进步。",
       "audio": "音量、音效和朗读速度。",
       "voice": "口语练习的麦克风和语音选项。",
       "report": "告诉我们应用的问题。",
@@ -340,7 +337,8 @@
     "sections": "选择部分",
     "accessibility": "无障碍",
     "sectionsBody": "跳到学习路径的任意部分。",
-    "mock": "考试模拟"
+    "mock": "考试模拟",
+    "review": "智能复习"
   },
   "streak": {
     "current": "当前连续天数",
@@ -612,7 +610,11 @@
       "words": "大声朗读并跟踪每个单词。",
       "listening": "以正常或慢速收听问题和答案。",
       "dictionary": "你的单词：搜索、收听并标记难词。",
-      "mock": "按你所在版本的官方规则练习公民考试。"
+      "mock": "按你所在版本的官方规则练习公民考试。",
+      "review": "该复习的已学题目。",
+      "errors": "巩固你答错的题。",
+      "individual": "选一道题来练习。",
+      "stats": "你的准备程度、进度和建议。"
     },
     "repeatHelp": "先听句子，再说出来。点击任意单词可慢速收听。",
     "readHelp": "大声朗读句子。我们听到每个单词时会标出。",
@@ -953,5 +955,72 @@
       "personality": "友善的长者，分享公民小贴士。原创角色。",
       "hello": "今天给你一条公民小贴士。"
     }
+  },
+  "stats": {
+    "readiness": "你的准备程度",
+    "insufficient": "目前证据不足，还无法估计你的准备程度。",
+    "insufficientHow": "在课程或练习中至少回答 10 道公民知识题，就会出现估计值。没练过的技能会保持空白。",
+    "coverage": "此估计依据了理想证据的 {{pct}}%。",
+    "notProbability": "这只是练习估计，不代表通过面试的概率。",
+    "breakdown": "明细",
+    "noEvidence": "暂无证据",
+    "needMore": "需要 {{need}}，已有 {{have}}",
+    "component": {
+      "civic": "公民知识",
+      "listening": "听力",
+      "reading": "阅读",
+      "writing": "书写",
+      "speaking": "口语",
+      "simulations": "官方格式模拟考试",
+      "consistency": "稳定性"
+    },
+    "today": "今天",
+    "studied": "你已学习 {{total}} 道题中的 {{studied}} 道。",
+    "queue": {
+      "due": "待复习",
+      "errors": "需要巩固的错误",
+      "new": "新题",
+      "upcoming": "未来几天"
+    },
+    "recommendations": "建议",
+    "noRecommendations": "暂无建议。继续学习，建议会出现在这里。",
+    "byCategory": "按类别",
+    "studiedOf": "已学 {{studied}}/{{total}}",
+    "rule": {
+      "weakCategory": "你在“{{category}}”中错得较多。针对它做一次简短练习会有帮助。",
+      "recognitionNotRecall": "你能从选项中认出答案，但写出来有困难。多做书面作答吧。",
+      "listeningBehind": "你掌握了内容，但听力落后。多做听力练习吧。",
+      "speakingBehind": "你掌握了内容，但口语较弱。多做口语练习吧。",
+      "tooManyHints": "你用了很多提示。我们会逐步减少提示。",
+      "forgotten": "你曾掌握得很好的 {{count}} 道题需要复习。",
+      "masteredTopic": "你已掌握“{{category}}”。我们会减少它出现的频率。",
+      "hardWords": "你把 {{count}} 个单词标为难词。去个人词典里练习吧。"
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "智能复习",
+      "body": "你学过且该复习的题，最紧急的在前。这里不会出现新内容。",
+      "empty": "现在没有需要复习的内容。学完一课后再来。"
+    },
+    "errors": {
+      "title": "我的错误",
+      "body": "你最近答错的题。答对几次就会从清单中移除。",
+      "empty": "没有需要巩固的错误。做得好。"
+    },
+    "single": {
+      "title": "练习一道题",
+      "body": "任选一道题，想练几次就练几次。",
+      "choose": "题目",
+      "placeholder": "选择题目",
+      "empty": "没有可用的题目。"
+    },
+    "done": "完成：答对 {{ok}} 道，{{miss}} 道需再复习。",
+    "noPenalty": "练习不会扣除生命或进度。",
+    "available": "可用题目：{{count}}",
+    "again": "再练一次",
+    "start": "开始",
+    "back": "返回练习",
+    "progress": "第 {{n}} 题，共 {{total}} 题"
   }
 }

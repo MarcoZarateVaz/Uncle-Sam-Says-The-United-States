@@ -155,3 +155,10 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 
 **Decisión.** No hay archivo Rive autorizado ni diseño final aprobado (ADR-015), así que el águila se dibuja en SVG con poses por emoción y animación solo CSS. La interfaz (`emotion`) es la que usará Rive, sin tocar a quien la llama. Con movimiento reducido queda la pose estática, que ya transmite la emoción. Tienda, editor y avatar se cargan bajo demanda para respetar el presupuesto de JS inicial (168,6 KB gzip, límite 170).
 
+
+## ADR-029 · Planificador inspirado en FSRS, dominio y preparación separados
+
+- **Decisión**: repaso con tarjeta por pregunta (estabilidad, dificultad, pasos de 10 min y 1 día, retención deseada 0,9) con pesos iniciales propios y configurables, sin optimizar. El **dominio** (0-100, seis bandas) y la **preparación** (7 componentes) se calculan aparte del XP y de las monedas.
+- **Seguridad**: sin evidencia suficiente la preparación es `null` («evidencia insuficiente»); nunca se presenta como probabilidad de aprobar; solo cuentan simulacros `official`. Errores técnicos y respuestas no evaluables no dejan rastro.
+- **Capas**: los motores están en `src/engines/adaptive/` sin importar contenido, configuración, React ni Dexie; el servicio `src/services/adaptive.ts` los une a IndexedDB (tablas `questionStats`, `simulations`, esquema v4).
+- **Pendiente**: optimizar pesos con datos reales, seguimiento de pistas, SRS por palabra, acciones de recomendación que generen lecciones.

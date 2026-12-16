@@ -125,3 +125,8 @@ S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, númer
 S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
 S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
 S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta
+S26-R01	Implementada parcialmente	src/engines/adaptive/fsrs.ts	Planificador inspirado en FSRS (pesos propios no optimizados, pasos 10 min/1 día); adaptive.test.ts. Sin optimización de pesos
+S27-R01	Implementada y probada	src/engines/adaptive/queues.ts	Colas nuevas/vencidas/próximas/errores/mantenimiento; adaptive.test.ts, adaptive.spec.ts
+S27-R04	Implementada y probada	src/features/adaptive/QuestionPractice.tsx	Repaso sin conexión; e2e/adaptive.spec.ts
+S28-R01	Implementada parcialmente	src/engines/adaptive/mastery.ts	Dominio 0-100 en seis bandas, independiente de XP; sin seguimiento de pistas en lecciones
+S41-R01	Implementada parcialmente	src/engines/adaptive/readiness.ts	Preparación en 7 componentes, null sin evidencia, nunca probabilidad; solo simulacros oficiales; e2e V09

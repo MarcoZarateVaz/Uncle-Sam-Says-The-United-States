@@ -203,8 +203,6 @@
       "medals": "Your medal collection: earned, in progress and pending.",
       "streak": "Streak calendar with valid days, protected days and next milestone.",
       "dictionary": "Words you save, with meaning, pronunciation and examples.",
-      "errors": "Every question you missed, ready to practice again.",
-      "individual": "Pick any question and practice it in every format.",
       "pronunciation": "Say the answer aloud and see which words were understood.",
       "listening": "Hear the question and choose or type what you heard.",
       "words": "Each word lights up as it is read or as you say it.",
@@ -213,7 +211,6 @@
       "interviewResults": "Your interview score by part, with what to review.",
       "levelUp": "A celebration when you reach a new level.",
       "chest": "Open chests earned by studying, with clear contents.",
-      "stats": "Your progress over time by topic and skill.",
       "audio": "Volume, sound effects and speech speed.",
       "voice": "Microphone and voice options for speaking exercises.",
       "report": "Tell us about a problem with the app.",
@@ -340,7 +337,8 @@
     "sections": "Choose a section",
     "accessibility": "Accessibility",
     "sectionsBody": "Jump to any section of the path.",
-    "mock": "Test simulator"
+    "mock": "Test simulator",
+    "review": "Smart review"
   },
   "streak": {
     "current": "Current streak",
@@ -612,7 +610,11 @@
       "words": "Read out loud and follow each word.",
       "listening": "Hear questions and answers at normal or slow speed.",
       "dictionary": "Your words: search, listen and mark the hard ones.",
-      "mock": "Practice the civics test with the official rules of your version."
+      "mock": "Practice the civics test with the official rules of your version.",
+      "review": "Questions you studied that are due to review.",
+      "errors": "Reinforce the questions you missed.",
+      "individual": "Choose one question and practice it.",
+      "stats": "Your readiness, progress and suggestions."
     },
     "repeatHelp": "Listen to the phrase, then say it. Tap any word to hear it slowly.",
     "readHelp": "Read the phrase out loud. Each word lights up as we hear it.",
@@ -953,5 +955,72 @@
       "personality": "Friendly elder with civic tips. An original character.",
       "hello": "A civic tip for you today."
     }
+  },
+  "stats": {
+    "readiness": "Your readiness",
+    "insufficient": "There is not enough evidence yet to estimate your readiness.",
+    "insufficientHow": "Answer at least 10 civics questions in lessons or practice and an estimate will appear. Skills you have not practiced stay blank.",
+    "coverage": "This estimate is backed by {{pct}}% of the evidence it would ideally use.",
+    "notProbability": "This is a practice estimate, not the probability of passing your interview.",
+    "breakdown": "Breakdown",
+    "noEvidence": "No evidence yet",
+    "needMore": "{{have}} of {{need}} needed",
+    "component": {
+      "civic": "Civics knowledge",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing",
+      "speaking": "Speaking",
+      "simulations": "Official-format mock exams",
+      "consistency": "Consistency"
+    },
+    "today": "Today",
+    "studied": "You have studied {{studied}} of {{total}} questions.",
+    "queue": {
+      "due": "Reviews due",
+      "errors": "Mistakes to reinforce",
+      "new": "New questions",
+      "upcoming": "Coming in the next days"
+    },
+    "recommendations": "Suggestions",
+    "noRecommendations": "No suggestions yet. Keep studying and they will appear here.",
+    "byCategory": "By category",
+    "studiedOf": "{{studied}} of {{total}} studied",
+    "rule": {
+      "weakCategory": "You miss more questions in {{category}}. A short practice there would help.",
+      "recognitionNotRecall": "You recognize answers among options but struggle to write them. Try more written answers.",
+      "listeningBehind": "You know the content but listening is behind. Try more listening exercises.",
+      "speakingBehind": "You know the content but speaking is behind. Try more speaking practice.",
+      "tooManyHints": "You use many hints. We will reduce them little by little.",
+      "forgotten": "{{count}} questions you knew well need a refresh.",
+      "masteredTopic": "You master {{category}}. We will show it less often.",
+      "hardWords": "You marked {{count}} words as difficult. Practice them in your personal dictionary."
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "Smart review",
+      "body": "Questions you already studied and are due to review, most urgent first. Nothing new appears here.",
+      "empty": "Nothing to review right now. Come back after studying a lesson."
+    },
+    "errors": {
+      "title": "My mistakes",
+      "body": "Questions you recently missed. Getting them right a couple of times clears them.",
+      "empty": "You have no mistakes to reinforce. Nice work."
+    },
+    "single": {
+      "title": "Practice one question",
+      "body": "Pick any question and practice it as many times as you like.",
+      "choose": "Question",
+      "placeholder": "Choose a question",
+      "empty": "There are no questions available."
+    },
+    "done": "Done: {{ok}} correct, {{miss}} to review again.",
+    "noPenalty": "Practice never costs you lives or progress.",
+    "available": "Questions ready: {{count}}",
+    "again": "Practice again",
+    "start": "Start",
+    "back": "Back to practice",
+    "progress": "Question {{n}} of {{total}}"
   }
 }
