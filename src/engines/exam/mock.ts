@@ -7,6 +7,14 @@ import type { Random } from '../random.ts';
  *  - 65/20 (65 años o más y 20 o más de residencia): 10 preguntas de las 20 marcadas, 6 correctas, en ambas versiones.
  * Un examinador se detiene al llegar al mínimo de aciertos o cuando ya no se puede aprobar.
  */
+/** Reglas de una versión del examen (la capa de motores no importa del contenido). */
+export interface ExamRules {
+  asked: number;
+  passAt: number;
+  asked6520: number;
+  passAt6520: number;
+}
+
 export interface MockLimits {
   asked: number;
   passAt: number;

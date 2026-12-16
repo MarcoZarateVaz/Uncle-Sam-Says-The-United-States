@@ -111,7 +111,7 @@ Todos los enlaces relativos y sus anclas resuelven.
 
 ## Código
 
-Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 130 archivos (21 de pruebas), 33900 líneas, 438 importaciones internas, 126 enlaces archivo → requisito tomados de `status.tsv`.
+Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 130 archivos (21 de pruebas), 33908 líneas, 438 importaciones internas, 126 enlaces archivo → requisito tomados de `status.tsv`.
 
 | Comprobación | Resultado |
 | --- | --- |
