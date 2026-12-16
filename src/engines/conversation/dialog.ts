@@ -53,6 +53,8 @@ export interface Turn {
   attempts: number;
   skill: ConversationSkill;
   feedback?: string;
+  /** La respuesta se dio hablando. */
+  voice?: boolean;
 }
 
 export interface DialogState {
@@ -97,7 +99,7 @@ export type StepResult =
   | { kind: 'recovered'; state: DialogState; model: string };
 
 /** Procesa una respuesta de la persona. Dos fallos seguidos muestran la respuesta modelo y la conversación continúa. */
-export function answer(s: Scenario, st: DialogState, text: string): StepResult {
+export function answer(s: Scenario, st: DialogState, text: string, opts: { voice?: boolean } = {}): StepResult {
   const node = st.node ? s.nodes[st.node] : undefined;
   if (!node) return { kind: 'accepted', state: st };
   const hit = matchAccept(node, text, st.flags);
@@ -110,6 +112,7 @@ export function answer(s: Scenario, st: DialogState, text: string): StepResult {
       attempts: st.attempts + 1,
       skill: node.skill,
       feedback: hit.feedback,
+      ...(opts.voice ? { voice: true } : {}),
     };
     return {
       kind: 'accepted',
@@ -134,6 +137,7 @@ export function answer(s: Scenario, st: DialogState, text: string): StepResult {
     result: 'recovered',
     attempts,
     skill: node.skill,
+    ...(opts.voice ? { voice: true } : {}),
   };
   return {
     kind: 'recovered',
@@ -152,6 +156,8 @@ export interface DialogSummary {
   /** Respuestas válidas a la primera. */
   firstTry: number;
   recovered: number;
+  /** Respuestas dadas hablando. */
+  voice: number;
   bySkill: Partial<Record<ConversationSkill, { turns: number; firstTry: number }>>;
 }
 
@@ -169,6 +175,7 @@ export function summarize(st: DialogState): DialogSummary {
     turns: st.history.length,
     firstTry,
     recovered: st.history.filter((t) => t.result === 'recovered').length,
+    voice: st.history.filter((t) => t.voice).length,
     bySkill,
   };
 }

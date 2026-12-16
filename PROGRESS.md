@@ -8,6 +8,16 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 12 · Fase 5, parte 5: voz e historial (17 dic 2026)
+
+**Alcance**: S39 y S40 (voz) y su historial, sobre `main` (partes 1 a 4 fusionadas). Rama `claude/fase5-parte5`.
+
+**Qué hay**: `VoiceAnswer.tsx` (micrófono bajo petición que rellena el cuadro de respuesta; reutiliza `useMic` y `MicPanel`); `answer()` de conversaciones y `ItemResult` de la entrevista marcan lo hablado; el resumen de la entrevista calcula respuestas habladas y confianza media; `src/services/history.ts` y tabla `practiceRuns` (Dexie v5, en copia de seguridad); historial en las pantallas de conversaciones y entrevista; `stubSpeech` movido a `e2e/helpers.ts`; textos en `scripts/i18n/add-f5e.py` (zh, tl y vi sin revisar).
+
+**Comprobaciones ejecutadas**: `npm run check` OK (228 pruebas, 983 claves); `npm run build` OK, JS inicial 167,3 KB; Playwright 142/142 (con el reconocimiento simulado, no un micrófono real).
+
+**Pendiente (no hecho)**: probar la voz en micrófonos y navegadores reales (compatibilidad S24-R02), repetir con voz en conversaciones, evaluación fonética (fase 7), casos especiales por circunstancia (S40-R03), traducción de los diálogos a zh/tl/vi, modo escritura del centro de práctica, pistas en lecciones, repaso por palabra, revisión humana de textos y frases. La prueba offline V01 es intermitente en CI.
+
 ## Sesión 11 · Fase 5, parte 4: simulador de entrevista (17 dic 2026)
 
 **Alcance**: S40 y S41-R02 sobre `main` (partes 1 a 3 fusionadas). Rama `claude/fase5-parte4`.
@@ -234,7 +244,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la parte 4; prueba en el móvil del propietario. Después, voz en conversaciones y entrevista, y resto de la Fase 5 según [PLAN.md](PLAN.md).
+Revisión del PR de la parte 5; prueba de la voz en el móvil del propietario. Después, resto de la Fase 5 según [PLAN.md](PLAN.md) y estabilizar la prueba offline V01.
 
 ## Cómo mantener este archivo
 

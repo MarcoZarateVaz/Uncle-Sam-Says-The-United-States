@@ -409,7 +409,12 @@
       "writing": "Writing",
       "vocabulary": "Vocabulary",
       "civics": "Civics"
-    }
+    },
+    "useVoice": "Answer by speaking",
+    "typeInstead": "Type instead",
+    "voiceReview": "What we hear goes into the answer box. Check it, fix it if needed and send it.",
+    "spoken": "spoken",
+    "byVoice": "{{count}} by voice"
   },
   "interview": {
     "intro": "Practice a naturalization interview with a virtual officer. Only the realistic mode follows the official format of your test version; the others are training.",
@@ -517,6 +522,10 @@
         "title": "Timed interview",
         "desc": "Set a time limit. What is left unanswered counts as skipped."
       }
-    }
+    },
+    "speechSummary": "{{count}} spoken answers, {{ok}} correct, average confidence {{conf}}%"
+  },
+  "history": {
+    "recent": "Recent practice"
   }
 }

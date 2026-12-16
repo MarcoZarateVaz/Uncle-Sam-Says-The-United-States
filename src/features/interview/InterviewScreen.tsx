@@ -18,6 +18,9 @@ import { newId, systemClock } from '../../services/clock.ts';
 import { noteAnswer, recordSimulation } from '../../services/adaptive.ts';
 import { prepareInterview, type Prepared } from '../../services/interview.ts';
 import { ttsSupported } from '../../services/voice.ts';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { lastRuns, saveRun } from '../../services/history.ts';
+import { VoiceAnswer } from '../voice/VoiceAnswer.tsx';
 import { ListenButtons } from '../voice/VoiceControls.tsx';
 import { Eagle } from '../../components/Eagle.tsx';
 
@@ -52,6 +55,8 @@ export function InterviewScreen() {
   const itemStart = useRef(0);
   const resultsRef = useRef<ItemResult[]>([]);
   const cfg = MODES[mode];
+  const spoken = useRef<{ text: string; confidence: number | null } | null>(null);
+  const runs = useLiveQuery(() => lastRuns('interview', 5), []);
 
   const begin = async () => {
     if (location === undefined) return;
@@ -120,6 +125,28 @@ export function InterviewScreen() {
     });
   }, [phase, summary, prep, cfg.official, results]);
 
+  const logged = useRef(false);
+  useEffect(() => {
+    if (phase !== 'results') {
+      logged.current = false;
+      return;
+    }
+    if (!summary || logged.current) return;
+    logged.current = true;
+    void saveRun({
+      kind: 'interview',
+      ref: mode,
+      data: {
+        official: cfg.official,
+        correct: summary.correct,
+        incorrect: summary.incorrect,
+        omitted: summary.omitted,
+        voice: summary.speech?.items ?? 0,
+        practiceResult: summary.practiceResult,
+      },
+    });
+  }, [phase, summary, mode, cfg.official]);
+
   const advance = (all: ItemResult[]) => {
     if (!prep) return;
     let n = idx + 1;
@@ -154,6 +181,9 @@ export function InterviewScreen() {
       setFeedback(r);
       return;
     }
+    const voice =
+      spoken.current && spoken.current.text === draft.trim() ? { confidence: spoken.current.confidence } : undefined;
+    spoken.current = null;
     const rec: ItemResult = {
       itemId: item.id,
       part: item.part,
@@ -163,6 +193,7 @@ export function InterviewScreen() {
       hints,
       repeats,
       audioOnly: cfg.audioOnly,
+      ...(voice ? { voice } : {}),
     };
     const all = [...resultsRef.current, rec];
     resultsRef.current = all;
@@ -238,6 +269,20 @@ export function InterviewScreen() {
         <button type="button" className="btn btn--primary" onClick={() => void begin()} data-testid="interview-start">
           {t('interview.start')}
         </button>
+        {runs && runs.length > 0 && (
+          <section className="stack" aria-labelledby="int-hist">
+            <h2 id="int-hist">{t('history.recent')}</h2>
+            <ul className="list" data-testid="int-history">
+              {runs.map((r) => (
+                <li key={r.id} className="card">
+                  {t(`interview.mode.${r.ref}.title`, { defaultValue: r.ref })} ·{' '}
+                  {t(r.data.official ? 'interview.official' : 'interview.training')} · {t('interview.dim.correct')}:{' '}
+                  {String(r.data.correct)}, {t('interview.dim.incorrect')}: {String(r.data.incorrect)}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <Link className="btn btn--ghost" to="/practice">
           {t('practiceMode.back')}
         </Link>
@@ -256,7 +301,16 @@ export function InterviewScreen() {
         'listening',
         summary.listening ? `${summary.listening.correct}/${summary.listening.items}` : t('interview.noData'),
       ],
-      ['speech', t('interview.noData')],
+      [
+        'speech',
+        summary.speech
+          ? t('interview.speechSummary', {
+              count: summary.speech.items,
+              ok: summary.speech.correct,
+              conf: summary.speech.avgConfidence === null ? '—' : Math.round(summary.speech.avgConfidence * 100),
+            })
+          : t('interview.noData'),
+      ],
       ['time', t('interview.seconds', { count: seconds(summary.durationMs) })],
     ];
     return (
@@ -403,6 +457,14 @@ export function InterviewScreen() {
           </div>
         )}
       </section>
+      {!item.dictation && !feedback && (
+        <VoiceAnswer
+          onHeard={(h) => {
+            spoken.current = { text: h.transcript.trim(), confidence: h.confidence };
+            setDraft(h.transcript.trim());
+          }}
+        />
+      )}
       <form className="card stack" onSubmit={submit}>
         <label htmlFor="int-answer">{t('mock.answer')}</label>
         <input

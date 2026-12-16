@@ -409,7 +409,12 @@
       "writing": "Escritura",
       "vocabulary": "Vocabulario",
       "civics": "Civismo"
-    }
+    },
+    "useVoice": "Responder hablando",
+    "typeInstead": "Escribir en su lugar",
+    "voiceReview": "Lo que oímos pasa al cuadro de respuesta. Revísalo, corrígelo si hace falta y envíalo.",
+    "spoken": "hablada",
+    "byVoice": "{{count}} por voz"
   },
   "interview": {
     "intro": "Practica una entrevista de naturalización con un oficial virtual. Solo el modo realista sigue el formato oficial de tu versión del examen; los demás son entrenamiento.",
@@ -517,6 +522,10 @@
         "title": "Entrevista con tiempo",
         "desc": "Fija un tiempo límite. Lo que quede sin contestar cuenta como omitido."
       }
-    }
+    },
+    "speechSummary": "{{count}} respuestas habladas, {{ok}} correctas, confianza media {{conf}} %"
+  },
+  "history": {
+    "recent": "Práctica reciente"
   }
 }

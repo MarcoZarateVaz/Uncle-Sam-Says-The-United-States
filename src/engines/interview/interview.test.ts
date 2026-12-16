@@ -146,5 +146,11 @@ describe('resultados', () => {
     expect(s.weak).toEqual(expect.arrayContaining(['History', 'reading']));
     expect(s.recommendations).toEqual(expect.arrayContaining(['errors', 'review', 'reading', 'listening']));
     expect(summarize(p, [], lim).listening).toBeNull();
+    const voiced = [
+      { ...res('q0', 'civics', 'correct'), voice: { confidence: 0.9 } },
+      { ...res('q1', 'civics', 'incorrect'), voice: { confidence: 0.5 } },
+      { ...res('q2', 'civics', 'correct'), voice: { confidence: null } },
+    ];
+    expect(summarize(p, voiced, lim).speech).toEqual({ items: 3, correct: 2, avgConfidence: 0.7 });
   });
 });

@@ -409,7 +409,12 @@
       "writing": "Pagsulat",
       "vocabulary": "Bokabularyo",
       "civics": "Sibika"
-    }
+    },
+    "useVoice": "Sumagot sa pagsasalita",
+    "typeInstead": "Mag-type na lang",
+    "voiceReview": "Ang maririnig namin ay ilalagay sa kahon ng sagot. Suriin, ayusin kung kailangan at ipadala.",
+    "spoken": "binigkas",
+    "byVoice": "{{count}} sa boses"
   },
   "interview": {
     "intro": "Magsanay ng panayam sa naturalisasyon sa isang virtual na opisyal. Ang realistic mode lang ang sumusunod sa opisyal na format ng bersyon ng iyong pagsusulit; pagsasanay ang iba.",
@@ -517,6 +522,10 @@
         "title": "Panayam na may oras",
         "desc": "Magtakda ng limitasyon sa oras. Ang hindi nasagot ay ituturing na nilaktawan."
       }
-    }
+    },
+    "speechSummary": "{{count}} sagot na binigkas, {{ok}} ang tama, average na kumpiyansa {{conf}}%"
+  },
+  "history": {
+    "recent": "Kamakailang pagsasanay"
   }
 }

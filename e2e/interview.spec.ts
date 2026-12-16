@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard } from './helpers.ts';
+import { onboard, stubSpeech } from './helpers.ts';
 
 const exam = async (page: Page) => {
   await page.locator('#exam-version').selectOption('civics-2008');
@@ -77,4 +77,30 @@ test.describe('Simulador de entrevista (F5, S40)', () => {
       expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
   }
+});
+
+test('entrevista: una respuesta hablada se registra en el reconocimiento de voz y en el historial', async ({
+  page,
+}) => {
+  await stubSpeech(page);
+  await onboard(page, { exam });
+  await page.goto('./interview');
+  await page.getByTestId('mode-beginner').check();
+  await page.getByTestId('interview-start').click();
+  await page.evaluate(() => ((window as unknown as Record<string, unknown>).__say = 'fine'));
+  await page.getByTestId('voice-open').click();
+  await page.getByRole('button', { name: 'Hablar' }).click();
+  await expect(page.locator('#int-answer')).toHaveValue('fine');
+  await page.getByTestId('int-submit').click();
+  await page.getByTestId('int-next').click();
+  for (let i = 0; i < 6 && (await page.getByTestId('interview-results').count()) === 0; i++) {
+    await page.locator('#int-answer').fill('purple elephant');
+    await page.getByTestId('int-submit').click();
+    if (await page.getByTestId('int-next').count()) await page.getByTestId('int-next').click();
+  }
+  await expect(page.getByTestId('interview-results')).toBeVisible();
+  await expect(page.getByTestId('dim-speech')).toContainText('1 respuestas habladas');
+  await expect(page.getByTestId('dim-speech')).toContainText('92');
+  await page.getByRole('button', { name: /otra entrevista/i }).click();
+  await expect(page.getByTestId('int-history').locator('li')).toHaveCount(1);
 });

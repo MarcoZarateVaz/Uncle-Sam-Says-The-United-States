@@ -60,6 +60,14 @@ describe('respuestas', () => {
     expect(sum.bySkill.speaking).toEqual({ turns: 1, firstTry: 0 });
   });
 
+  it('marca las respuestas dadas hablando y las cuenta en el resumen', () => {
+    let st = newDialog(s);
+    st = answer(s, st, 'good', { voice: true }).state;
+    st = answer(s, st, 'yes I am ready').state;
+    expect(st.history.map((h) => h.voice ?? false)).toEqual([true, false]);
+    expect(summarize(st).voice).toBe(1);
+  });
+
   it('las condiciones usan las banderas activadas antes', () => {
     const cond: Scenario = {
       id: 't',

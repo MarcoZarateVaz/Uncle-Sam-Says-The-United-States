@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 5): voz e historial
+
+- Responder hablando en conversaciones y en la entrevista: lo oído pasa al cuadro de respuesta para revisarlo y enviarlo. Escribir sigue siempre disponible; sin permiso o sin micrófono se explica y no penaliza. No se guarda audio.
+- Los resultados de la entrevista incluyen las respuestas habladas y la confianza media del reconocimiento (antes «sin datos»).
+- Historial persistente de conversaciones y entrevistas (solo cifras, sin audio ni texto), incluido en la copia de seguridad. Esquema de datos v5 (`practiceRuns`).
+
 ### Añadido · Fase 5 (parte 4): simulador de entrevista
 
 - Diez modos (guiada, principiantes, con pistas, escrita, solo audio, avanzada, aleatoria, adaptativa, realista y con tiempo configurable) con un entrevistador virtual original y un perfil ficticio.
