@@ -41,6 +41,26 @@ export function storedLocale(): Locale | null {
 }
 
 /** El inglés va en el arranque; los otros cuatro idiomas se cargan al elegirlos y quedan en la caché offline. */
+const more: Record<Locale, () => Promise<{ default: object }>> = {
+  en: () => import('./locales/en.more.json'),
+  es: () => import('./locales/es.more.json'),
+  zh: () => import('./locales/zh.more.json'),
+  tl: () => import('./locales/tl.more.json'),
+  vi: () => import('./locales/vi.more.json'),
+};
+
+/**
+ * Textos de las pantallas de carga diferida (tienda, estadísticas, centro de práctica…) del idioma activo.
+ * Las rutas diferidas esperan esta promesa para que ninguna clave se vea sin traducir (presupuesto de JS, S50).
+ */
+export async function featureStrings(): Promise<void> {
+  const locale = currentLocale();
+  if (i18n.hasResourceBundle(locale, 'features')) return;
+  const mod = await more[locale]();
+  i18n.addResourceBundle(locale, 'translation', mod.default, true, false);
+  i18n.addResourceBundle(locale, 'features', {}, false, false);
+}
+
 const loaders: Record<Exclude<Locale, 'en'>, () => Promise<{ default: object }>> = {
   es: () => import('./locales/es.json'),
   zh: () => import('./locales/zh.json'),
@@ -61,6 +81,12 @@ export async function applyLocale(locale: Locale): Promise<void> {
     // Almacenamiento no disponible: el idioma sigue aplicado en esta sesión.
   }
   await ensureLoaded(locale);
+  if (i18n.hasResourceBundle(currentLocale(), 'features')) {
+    // Si las pantallas diferidas ya estaban cargadas, el idioma nuevo necesita las suyas.
+    const mod = await more[locale]();
+    i18n.addResourceBundle(locale, 'translation', mod.default, true, false);
+    i18n.addResourceBundle(locale, 'features', {}, false, false);
+  }
   document.documentElement.lang = LOCALE_TAGS[locale];
   await i18n.changeLanguage(locale);
 }

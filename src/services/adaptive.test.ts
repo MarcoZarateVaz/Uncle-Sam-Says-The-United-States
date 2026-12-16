@@ -3,7 +3,15 @@ import { flatLessons } from '../content/index.ts';
 import { db } from '../database/db.ts';
 import type { Clock } from '../engines/clock.ts';
 import { deleteAllData } from './backup.ts';
-import { gradableRefs, noteAnswer, recordSimulation, selectForPractice, snapshot } from './adaptive.ts';
+import {
+  DURATIONS,
+  gradableRefs,
+  noteAnswer,
+  questionsFor,
+  recordSimulation,
+  selectForPractice,
+  snapshot,
+} from './adaptive.ts';
 import { completeLesson, currentExercise, startOrResume, submitAnswer } from './lessonSession.ts';
 import { correctAnswer, wrongAnswer } from './testHelpers.ts';
 
@@ -73,14 +81,47 @@ describe('registro de aprendizaje adaptativo (F5)', () => {
     expect(nuevo.some((q) => q.id === id)).toBe(false);
   });
   it('un simulacro oficial entra en la preparación; datos de XP no la cambian', async () => {
-    await recordSimulation({ versionId: 'x', study6520: false, correct: 9, incorrect: 1, passed: true, official: true }, clock);
+    await recordSimulation(
+      { versionId: 'x', study6520: false, correct: 9, incorrect: 1, passed: true, official: true },
+      clock,
+    );
     const before = await snapshot(gradableRefs(ctx), clock);
     expect(before.readiness.components.find((c) => c.component === 'simulations')?.score).toBe(90);
     await db.xpLedger.add({
-      id: 'xp', idempotencyKey: 'xp', profileId: 'local', source: 'bonus', amount: 99999, reason: 't',
-      occurredAt: 1, localDate: '2026-12-16', sourceRef: 'x',
+      id: 'xp',
+      idempotencyKey: 'xp',
+      profileId: 'local',
+      source: 'bonus',
+      amount: 99999,
+      reason: 't',
+      occurredAt: 1,
+      localDate: '2026-12-16',
+      sourceRef: 'x',
     });
     const after = await snapshot(gradableRefs(ctx), clock);
     expect(after.readiness).toEqual(before.readiness);
+  });
+
+  it('aleatorio y por tema son reproducibles con semilla y no repiten preguntas', async () => {
+    const pool = gradableRefs(ctx);
+    const snap = await snapshot(pool, clock);
+    const a = selectForPractice('random', pool, snap, { count: 8, seed: 'x' }).map((q) => q.id);
+    const b = selectForPractice('random', pool, snap, { count: 8, seed: 'x' }).map((q) => q.id);
+    const c = selectForPractice('random', pool, snap, { count: 8, seed: 'y' }).map((q) => q.id);
+    expect(a).toEqual(b);
+    expect(a).not.toEqual(c);
+    expect(new Set(a).size).toBe(a.length);
+    const category = pool[0]!.category;
+    const topic = selectForPractice('topic', pool, snap, { count: 50, seed: 'x', category });
+    expect(topic.length).toBeGreaterThan(0);
+    expect(topic.every((q) => q.category === category)).toBe(true);
+    expect(selectForPractice('topic', pool, snap, { count: 5, seed: 'x', category: 'no-existe' })).toEqual([]);
+  });
+
+  it('«pendientes» solo contiene lo vencido y la duración fija el número de preguntas', async () => {
+    const pool = gradableRefs(ctx);
+    const snap = await snapshot(pool, clock);
+    expect(selectForPractice('due', pool, snap, { count: 10, seed: 's' })).toEqual([]);
+    expect(DURATIONS.map(questionsFor)).toEqual([3, 8, 15, 23]);
   });
 });

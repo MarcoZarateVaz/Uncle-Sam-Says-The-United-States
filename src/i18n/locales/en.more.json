@@ -1,0 +1,379 @@
+{
+  "store": {
+    "categoriesLabel": "Categories",
+    "all": "All",
+    "balance": "Stars: {{count}}",
+    "price": "Stars: {{count}}",
+    "virtualOnly": "Everything here costs only virtual stars you earn by studying. There are no real payments.",
+    "boostersEmpty": "There are no boosters yet. Your progress never depends on buying anything.",
+    "noItems": "Nothing in this category.",
+    "owned": "Owned",
+    "free": "Free",
+    "locked": "Locked",
+    "claimable": "Unlock to claim",
+    "preview": "Preview on your avatar",
+    "itemDesc": "Changes this part of your avatar: {{layer}}.",
+    "stock": "You have {{count}} of {{max}}.",
+    "requires": "Requires",
+    "requirement": {
+      "level": "Reach level {{level}}",
+      "streak": "Reach a {{count}}-day streak",
+      "achievement": "Earn the medal «{{name}}»"
+    },
+    "balanceChange": "Balance change",
+    "balanceBefore": "Before",
+    "balanceAfter": "After",
+    "missingCoins": "You need {{count}} more stars.",
+    "earnHint": "Complete lessons and missions to earn more.",
+    "alreadyOwned": "You already own this",
+    "maxStock": "You already have the maximum.",
+    "buy": "Buy for {{count}} stars",
+    "claim": "Claim",
+    "boughtMsg": "Purchase complete. It is saved on this device.",
+    "claimedMsg": "Claimed. It is saved on this device.",
+    "goInventory": "Go to inventory",
+    "tryInEditor": "Try it in the avatar editor",
+    "failed": {
+      "coins": "Not enough stars. Nothing was charged.",
+      "owned": "You already own this. Nothing was charged.",
+      "requirement": "You do not meet the requirement yet.",
+      "max": "You already have the maximum.",
+      "unknown": "That item no longer exists."
+    },
+    "consumable": {
+      "protector": {
+        "name": "Streak protector",
+        "desc": "Covers a day you miss so your streak stays alive. You can hold up to {{max}}."
+      }
+    },
+    "categories": {
+      "clothing": "Clothing",
+      "accessories": "Accessories",
+      "avatars": "Avatars",
+      "backgrounds": "Backgrounds",
+      "animations": "Animations",
+      "protectors": "Streak protectors",
+      "boosters": "Boosters",
+      "special": "Special items"
+    },
+    "layers": {
+      "face": "Face shape",
+      "skin": "Skin tone",
+      "hair": "Hairstyle",
+      "hairColor": "Hair color",
+      "eyes": "Eyes",
+      "brows": "Eyebrows",
+      "nose": "Nose",
+      "mouth": "Mouth",
+      "beard": "Facial hair",
+      "glasses": "Glasses",
+      "hat": "Hats",
+      "clothing": "Clothing",
+      "accessory": "Accessories",
+      "background": "Background",
+      "expression": "Expression",
+      "celebration": "Celebration effect"
+    },
+    "rarity": {
+      "common": "Common",
+      "uncommon": "Uncommon",
+      "rare": "Rare",
+      "epic": "Epic"
+    },
+    "values": {
+      "round": "Round",
+      "oval": "Oval",
+      "square": "Square",
+      "heart": "Heart-shaped",
+      "tone1": "Tone 1",
+      "tone2": "Tone 2",
+      "tone3": "Tone 3",
+      "tone4": "Tone 4",
+      "tone5": "Tone 5",
+      "tone6": "Tone 6",
+      "short": "Short",
+      "long": "Long",
+      "bun": "Bun",
+      "curly": "Curly",
+      "afro": "Afro",
+      "waves": "Waves",
+      "bald": "Bald",
+      "braids": "Braids",
+      "mohawk": "Mohawk",
+      "black": "Black",
+      "brown": "Brown",
+      "auburn": "Auburn",
+      "blonde": "Blonde",
+      "gray": "Gray",
+      "white": "White",
+      "blue": "Blue",
+      "pink": "Pink",
+      "green": "Green",
+      "almond": "Almond",
+      "happy": "Smiling",
+      "star": "Star",
+      "straight": "Straight",
+      "arched": "Arched",
+      "thick": "Thick",
+      "small": "Small",
+      "wide": "Wide",
+      "pointed": "Pointed",
+      "smile": "Smile",
+      "neutral": "Neutral",
+      "open": "Open",
+      "none": "None",
+      "stubble": "Stubble",
+      "full": "Full beard",
+      "mustache": "Mustache",
+      "sun": "Sunglasses",
+      "headscarf": "Headscarf",
+      "turban": "Turban",
+      "kippah": "Kippah",
+      "cap": "Cap",
+      "civic": "Civic hat",
+      "graduation": "Graduation cap",
+      "tophat": "Top hat",
+      "tee": "T-shirt",
+      "hoodie": "Hoodie",
+      "sweater": "Sweater",
+      "dress": "Dress",
+      "suit": "Suit",
+      "flagtee": "Flag T-shirt",
+      "robe": "Robe",
+      "hearing": "Hearing aid",
+      "pin": "Flag pin",
+      "scarf": "Scarf",
+      "medal": "Medal",
+      "torch": "Torch",
+      "paper": "Cardstock",
+      "sky": "Sky",
+      "sunset": "Sunset",
+      "field": "Field",
+      "night": "Night",
+      "flag": "Flag",
+      "wink": "Wink",
+      "surprised": "Surprised",
+      "confetti": "Confetti",
+      "stars": "Stars",
+      "fireworks": "Fireworks"
+    }
+  },
+  "inventory": {
+    "myAvatar": "Your saved avatar",
+    "count": "Items acquired: {{count}}",
+    "protectors": "Streak protectors: {{count}}",
+    "editAvatar": "Edit avatar",
+    "showLabel": "Show",
+    "show": {
+      "acquired": "Acquired",
+      "owned": "Available",
+      "locked": "Locked",
+      "all": "All"
+    },
+    "empty": "You have not acquired anything yet. Earn stars by studying, open chests, or buy something in the store. Free items are under «Available».",
+    "noLocked": "Nothing locked in this view.",
+    "goStore": "Go to the store",
+    "seeStore": "See in store",
+    "equip": "Equip",
+    "unequip": "Remove",
+    "equipped": "Equipped",
+    "displaced": "Removed because they do not go together: {{names}}.",
+    "acquisitions": "Acquisitions",
+    "noAcquisitions": "You have not acquired anything yet.",
+    "acq": {
+      "purchase": "Bought",
+      "unlock": "Unlocked"
+    }
+  },
+  "avatarEditor": {
+    "preview": "Avatar preview",
+    "unsaved": "Changes not saved",
+    "layerLabel": "Part of the avatar",
+    "prev": "Previous option",
+    "next": "Next option",
+    "options": "Options: {{layer}}",
+    "lockedWarn": "These are only a preview and cannot be saved yet: {{names}}.",
+    "save": "Save avatar",
+    "saved": "Avatar saved.",
+    "reset": "Reset avatar",
+    "resetBody": "Your avatar goes back to the one you chose at the start. You keep everything you own.",
+    "resetDone": "Avatar reset."
+  },
+  "characters": {
+    "eagle": {
+      "name": "Eagle guide",
+      "personality": "Friendly and encouraging. Guides you step by step.",
+      "hello": "Hello! Ready to learn together?"
+    },
+    "historian": {
+      "name": "History professor",
+      "personality": "Calm storyteller who connects dates to people.",
+      "hello": "Every date has a story. Let's hear it."
+    },
+    "civics": {
+      "name": "Government specialist",
+      "personality": "Clear and precise about how government works.",
+      "hello": "Let's see who does what in government."
+    },
+    "english": {
+      "name": "English specialist",
+      "personality": "Patient with words, loves clear examples.",
+      "hello": "One word at a time. You can do it."
+    },
+    "pronunciation": {
+      "name": "Pronunciation coach",
+      "personality": "Listens closely and celebrates every try.",
+      "hello": "Say it out loud. I'm listening."
+    },
+    "vocabulary": {
+      "name": "Vocabulary helper",
+      "personality": "Keeps your personal word list tidy.",
+      "hello": "New word? Let's save it."
+    },
+    "talk": {
+      "name": "Conversation partner",
+      "personality": "Relaxed and curious. Asks follow-up questions.",
+      "hello": "Let's chat. There is no rush."
+    },
+    "interviewer": {
+      "name": "Virtual interviewer",
+      "personality": "Professional and polite. Practice only, never a real decision.",
+      "hello": "Welcome. This is practice. Take your time."
+    },
+    "uncle": {
+      "name": "Uncle figure (original design)",
+      "personality": "Friendly elder with civic tips. An original character.",
+      "hello": "A civic tip for you today."
+    }
+  },
+  "stats": {
+    "readiness": "Your readiness",
+    "insufficient": "There is not enough evidence yet to estimate your readiness.",
+    "insufficientHow": "Answer at least 10 civics questions in lessons or practice and an estimate will appear. Skills you have not practiced stay blank.",
+    "coverage": "This estimate is backed by {{pct}}% of the evidence it would ideally use.",
+    "notProbability": "This is a practice estimate, not the probability of passing your interview.",
+    "breakdown": "Breakdown",
+    "noEvidence": "No evidence yet",
+    "needMore": "{{have}} of {{need}} needed",
+    "component": {
+      "civic": "Civics knowledge",
+      "listening": "Listening",
+      "reading": "Reading",
+      "writing": "Writing",
+      "speaking": "Speaking",
+      "simulations": "Official-format mock exams",
+      "consistency": "Consistency"
+    },
+    "today": "Today",
+    "studied": "You have studied {{studied}} of {{total}} questions.",
+    "queue": {
+      "due": "Reviews due",
+      "errors": "Mistakes to reinforce",
+      "new": "New questions",
+      "upcoming": "Coming in the next days"
+    },
+    "recommendations": "Suggestions",
+    "noRecommendations": "No suggestions yet. Keep studying and they will appear here.",
+    "byCategory": "By category",
+    "studiedOf": "{{studied}} of {{total}} studied",
+    "rule": {
+      "weakCategory": "You miss more questions in {{category}}. A short practice there would help.",
+      "recognitionNotRecall": "You recognize answers among options but struggle to write them. Try more written answers.",
+      "listeningBehind": "You know the content but listening is behind. Try more listening exercises.",
+      "speakingBehind": "You know the content but speaking is behind. Try more speaking practice.",
+      "tooManyHints": "You use many hints. We will reduce them little by little.",
+      "forgotten": "{{count}} questions you knew well need a refresh.",
+      "masteredTopic": "You master {{category}}. We will show it less often.",
+      "hardWords": "You marked {{count}} words as difficult. Practice them in your personal dictionary."
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "Smart review",
+      "body": "Questions you already studied and are due to review, most urgent first. Nothing new appears here.",
+      "empty": "Nothing to review right now. Come back after studying a lesson."
+    },
+    "errors": {
+      "title": "My mistakes",
+      "body": "Questions you recently missed. Getting them right a couple of times clears them.",
+      "empty": "You have no mistakes to reinforce. Nice work."
+    },
+    "single": {
+      "title": "Practice one question",
+      "body": "Pick any question and practice it as many times as you like.",
+      "choose": "Question",
+      "placeholder": "Choose a question",
+      "empty": "There are no questions available."
+    },
+    "done": "Done: {{ok}} correct, {{miss}} to review again.",
+    "noPenalty": "Practice never costs you lives or progress.",
+    "available": "Questions ready: {{count}}",
+    "again": "Practice again",
+    "start": "Start",
+    "back": "Back to practice",
+    "progress": "Question {{n}} of {{total}}",
+    "due": {
+      "title": "Pending questions",
+      "body": "Studied questions that are due today.",
+      "empty": "Nothing is due today."
+    },
+    "new": {
+      "title": "Never practiced",
+      "body": "Questions you have not answered yet.",
+      "empty": "You have seen every question."
+    },
+    "quick": {
+      "title": "Quick practice",
+      "body": "A balanced mix of questions chosen for you.",
+      "empty": "There are no questions available."
+    },
+    "random": {
+      "title": "Random questions",
+      "body": "Questions in random order, without repeats in the session.",
+      "empty": "There are no questions available."
+    },
+    "topic": {
+      "title": "Specific topics",
+      "body": "Choose a category and practice only that.",
+      "choose": "Category",
+      "placeholder": "Choose a category",
+      "empty": "Choose a category to begin."
+    }
+  },
+  "practiceCenter": {
+    "daily": "Today's suggestion",
+    "dailyDefault": "Study a lesson or practice a few questions and a personal suggestion will appear here.",
+    "duration": "How long do you have?",
+    "minutes": "{{count}} min",
+    "durationNote": "About {{count}} questions per session.",
+    "soon": "Coming soon",
+    "group": {
+      "questions": "Questions",
+      "skills": "Skills",
+      "progress": "Progress"
+    },
+    "due": {
+      "title": "Pending questions",
+      "desc": "Only what is due today."
+    },
+    "new": {
+      "title": "Never practiced",
+      "desc": "Questions you have not seen yet."
+    },
+    "quick": {
+      "title": "Quick practice",
+      "desc": "A balanced mix chosen for you."
+    },
+    "random": {
+      "title": "Random questions",
+      "desc": "Any question, no priorities."
+    },
+    "topic": {
+      "title": "Specific topics",
+      "desc": "Practice one category of the test."
+    },
+    "myState": {
+      "desc": "Your state's answers, verified and up to date."
+    }
+  }
+}

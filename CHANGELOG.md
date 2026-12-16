@@ -4,6 +4,15 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 2): centro de práctica
+
+- Centro de práctica en `/practice`: sugerencia diaria, duración de 2, 5, 10 o 15 minutos y 16 entradas agrupadas en preguntas, habilidades y progreso.
+- Modos nuevos: preguntas pendientes, nunca practicadas, práctica rápida, aleatorias con semilla y por tema. Una sola ruta `/practice/:mode`.
+
+### Cambiado
+
+- Los textos de tienda, inventario, avatar, personajes, estadísticas y práctica van en `<idioma>.more.json` y se cargan con sus pantallas: el JS inicial baja de 169,9 a 167,2 KB.
+
 ### Añadido · Fase 5 (parte 1): aprendizaje adaptativo
 
 - Cada respuesta de lección o simulacro alimenta estadísticas por pregunta y un planificador de repaso inspirado en FSRS.

@@ -6,7 +6,8 @@ import { questions } from '../../content/index.ts';
 import { db, type VocabularyEntry } from '../../database/db.ts';
 import type { VocabSkill } from '../../engines/learning/vocabulary.ts';
 import { normalizeWord } from '../../engines/speech/align.ts';
-import { loc, useLocale, usePreferences } from '../../app/data.ts';
+import { loc, useAdaptive, useLocale, useLocationProfile, usePreferences } from '../../app/data.ts';
+import { DURATIONS, questionsFor } from '../../services/adaptive.ts';
 import { todayLocal, systemClock } from '../../services/clock.ts';
 import { recordWords, saveWord, speakingResults, toggleFlag } from '../../services/vocabulary.ts';
 import { detectCapabilities, speak, stopAllVoice, type VoiceCapabilities } from '../../services/voice.ts';
@@ -19,40 +20,170 @@ import { IconBook, IconMic, IconRepeat, IconSpeaker, IconStar } from '../../comp
 /** Frases de práctica: las preguntas sin respuesta dinámica (no dependen del perfil). */
 const phrases = () => questions.filter((q) => !q.dynamicAnswer);
 
-/** Práctica libre (S22-R05, S32-R02): sin vidas, sin nota y sin tocar el progreso de las lecciones. */
+/**
+ * Centro de práctica (S42): modos de práctica libre (S22-R05, S32-R02) sin vidas, sin nota y sin tocar el progreso de
+ * las lecciones. La duración elegida (2, 5, 10 o 15 min) fija cuántas preguntas tendrá la sesión (S42-R03).
+ */
 export function PracticeHub() {
   const { t } = useTranslation();
-  const items = [
-    { to: '/practice/review', key: 'review', Icon: IconRepeat },
-    { to: '/practice/errors', key: 'errors', Icon: IconRepeat },
-    { to: '/practice/question', key: 'individual', Icon: IconBook },
-    { to: '/stats', key: 'stats', Icon: IconStar },
-    { to: '/practice/pronunciation', key: 'pronunciation', Icon: IconMic },
-    { to: '/practice/words', key: 'words', Icon: IconMic },
-    { to: '/practice/listening', key: 'listening', Icon: IconSpeaker },
-    { to: '/practice/dictionary', key: 'dictionary', Icon: IconBook },
-    { to: '/practice/mock', key: 'mock', Icon: IconStar },
+  const location = useLocationProfile();
+  const snap = useAdaptive(location === undefined ? undefined : (location?.stateId ?? null));
+  const [minutes, setMinutes] = useState<number>(5);
+  const n = questionsFor(minutes);
+  const withN = (to: string) => `${to}${to.includes('?') ? '&' : '?'}n=${n}`;
+  const rec = snap?.recommendations[0];
+  const groups: {
+    id: string;
+    items: { to: string; title: string; desc: string; Icon: typeof IconBook; sized?: boolean }[];
+  }[] = [
+    {
+      id: 'questions',
+      items: [
+        {
+          to: '/practice/review',
+          title: t('screens.review'),
+          desc: t('practice.desc.review'),
+          Icon: IconRepeat,
+          sized: true,
+        },
+        {
+          to: '/practice/due',
+          title: t('practiceCenter.due.title'),
+          desc: t('practiceCenter.due.desc'),
+          Icon: IconRepeat,
+          sized: true,
+        },
+        {
+          to: '/practice/errors',
+          title: t('practiceMode.errors.title'),
+          desc: t('practice.desc.errors'),
+          Icon: IconRepeat,
+          sized: true,
+        },
+        {
+          to: '/practice/new',
+          title: t('practiceCenter.new.title'),
+          desc: t('practiceCenter.new.desc'),
+          Icon: IconBook,
+          sized: true,
+        },
+        {
+          to: '/practice/quick',
+          title: t('practiceCenter.quick.title'),
+          desc: t('practiceCenter.quick.desc'),
+          Icon: IconStar,
+          sized: true,
+        },
+        {
+          to: '/practice/random',
+          title: t('practiceCenter.random.title'),
+          desc: t('practiceCenter.random.desc'),
+          Icon: IconStar,
+          sized: true,
+        },
+        {
+          to: '/practice/topic',
+          title: t('practiceCenter.topic.title'),
+          desc: t('practiceCenter.topic.desc'),
+          Icon: IconBook,
+          sized: true,
+        },
+        {
+          to: '/practice/question',
+          title: t('screens.individual'),
+          desc: t('practice.desc.individual'),
+          Icon: IconBook,
+        },
+        { to: '/my-state', title: t('profile.myState'), desc: t('practiceCenter.myState.desc'), Icon: IconBook },
+      ],
+    },
+    {
+      id: 'skills',
+      items: [
+        {
+          to: '/practice/pronunciation',
+          title: t('screens.pronunciation'),
+          desc: t('practice.desc.pronunciation'),
+          Icon: IconMic,
+        },
+        { to: '/practice/words', title: t('screens.words'), desc: t('practice.desc.words'), Icon: IconMic },
+        {
+          to: '/practice/listening',
+          title: t('screens.listening'),
+          desc: t('practice.desc.listening'),
+          Icon: IconSpeaker,
+        },
+        {
+          to: '/practice/dictionary',
+          title: t('screens.dictionary'),
+          desc: t('practice.desc.dictionary'),
+          Icon: IconBook,
+        },
+        {
+          to: '/practice/conversation',
+          title: t('screens.conversation'),
+          desc: t('practiceCenter.soon'),
+          Icon: IconSpeaker,
+        },
+      ],
+    },
+    {
+      id: 'progress',
+      items: [
+        { to: '/practice/mock', title: t('screens.mock'), desc: t('practice.desc.mock'), Icon: IconStar },
+        { to: '/stats', title: t('screens.stats'), desc: t('practice.desc.stats'), Icon: IconStar },
+      ],
+    },
   ];
   return (
     <div className="stack">
       <h1>{t('nav.practice')}</h1>
       <p className="note">{t('practice.free')}</p>
-      <ul className="stack practice-list">
-        {items.map(({ to, key, Icon }) => (
-          <li key={to}>
-            <Link to={to} className="card row card-link">
-              <span className="quest__icon" aria-hidden="true">
-                <Icon size={20} />
-              </span>
-              <span className="stack stack--tight">
-                <strong>{t(`screens.${key}`)}</strong>
-                <span className="note">{t(`practice.desc.${key}`)}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <p className="note">{t('practice.more')}</p>
+      <section className="card stack" aria-labelledby="daily-h" data-testid="daily">
+        <h2 id="daily-h">{t('practiceCenter.daily')}</h2>
+        <p>{rec ? t(`stats.rule.${rec.rule}`, rec.params) : t('practiceCenter.dailyDefault')}</p>
+      </section>
+      <fieldset className="stack stack--tight">
+        <legend>{t('practiceCenter.duration')}</legend>
+        <div className="row" role="radiogroup" aria-label={t('practiceCenter.duration')}>
+          {DURATIONS.map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={minutes === m}
+              className={`btn ${minutes === m ? 'btn--primary' : 'btn--ghost'}`}
+              onClick={() => setMinutes(m)}
+              data-testid={`duration-${m}`}
+            >
+              {t('practiceCenter.minutes', { count: m })}
+            </button>
+          ))}
+        </div>
+        <p className="note" data-testid="duration-note">
+          {t('practiceCenter.durationNote', { count: n })}
+        </p>
+      </fieldset>
+      {groups.map((g) => (
+        <section key={g.id} className="stack" aria-labelledby={`g-${g.id}`}>
+          <h2 id={`g-${g.id}`}>{t(`practiceCenter.group.${g.id}`)}</h2>
+          <ul className="stack practice-list">
+            {g.items.map(({ to, title, desc, Icon, sized }) => (
+              <li key={to}>
+                <Link to={sized ? withN(to) : to} className="card row card-link">
+                  <span className="quest__icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <span className="stack stack--tight">
+                    <strong>{title}</strong>
+                    <span className="note">{desc}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

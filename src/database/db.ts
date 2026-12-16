@@ -292,7 +292,9 @@ export class UssDatabase extends Dexie {
     this.version(4)
       .stores({ questionStats: 'questionId, category, lastSeenAt', simulations: 'id, at' })
       .upgrade(async (tx) => {
-        await tx.table('migrations').put({ id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' });
+        await tx
+          .table('migrations')
+          .put({ id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' });
       });
     this.on('populate', (tx) => {
       void tx.table('migrations').bulkAdd([

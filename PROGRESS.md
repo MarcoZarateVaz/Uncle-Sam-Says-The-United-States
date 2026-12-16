@@ -8,6 +8,16 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 9 · Fase 5, parte 2: centro de práctica (16 dic 2026)
+
+**Alcance**: S42 (centro de práctica) sobre `main` con la parte 1 ya fusionada. Rama `claude/fase5-parte2`.
+
+**Qué hay**: `PracticeHub` convertido en centro (sugerencia diaria, duración 2/5/10/15 min → 3/8/15/23 preguntas, 16 entradas); modos `due`, `new`, `quick`, `random` y `topic` en `selectForPractice`; ruta única `/practice/:mode`; textos de pantallas diferidas en `locales/<l>.more.json` (`featureStrings()` en `src/i18n/index.ts`, comprobado por `i18n-keys.ts`); `scripts/i18n/add-f5b.py` (histórico: escribe en el JSON principal, hay que repartir a `.more.json`). Corregidas las filas S26-R01 y S41-R01 de la parte 1, que apuntaban a requisitos distintos.
+
+**Comprobaciones ejecutadas**: `npm run check` OK (207 pruebas); `npm run build` OK, JS inicial 167,2 KB gzip (límite 170); Playwright 118/118 en la última pasada completa salvo una prueba nueva ajustada y repetida en verde (26/26 en `adaptive.spec.ts`).
+
+**Pendiente (no hecho)**: conversaciones (S39), simulador de 10 modos y entrevista (S40), modo escritura y duración personalizada, unidad menos dominada y palabras difíciles como práctica de preguntas, entrenamiento adaptativo con etiqueta en simulacros (S41-R02), formatos restantes de S19, pistas y SRS por palabra. Nota: esas dos últimas áreas necesitan contenido nuevo (diálogos, perfiles ficticios) que debe revisarse.
+
 ## Sesión 8 · Fase 5, parte 1: aprendizaje adaptativo (16 dic 2026)
 
 **Alcance**: Fase 5 de PLAN.md (apartados S26, S27, S28, S41), rama `claude/fase5-aprendizaje` desde `main` (PR 4 y PR 5 ya fusionados). ADR-029.
@@ -204,7 +214,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la Fase 5 (parte 1); prueba en el móvil del propietario. Después, resto de la Fase 5 según [PLAN.md](PLAN.md).
+Revisión del PR de la parte 2; prueba en el móvil del propietario. Después, conversaciones (S39) y simulador de entrevista (S40) según [PLAN.md](PLAN.md).
 
 ## Cómo mantener este archivo
 

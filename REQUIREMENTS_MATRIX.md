@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 55 · Implementada y probada 73 · Pendiente 115
+**Estados** · Demostración 2 · Implementada parcialmente 59 · Implementada y probada 77 · Pendiente 107
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -313,8 +313,8 @@ Depende de S20, S25, S28 · Límite: Distinguir incidencias técnicas de debilid
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S26-R01 | Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad). | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/fsrs.ts` | Planificador inspirado en FSRS (pesos propios no optimizados, pasos 10 min/1 día); adaptive.test.ts. Sin optimización de pesos |
-| S26-R02 | Ocho reglas de ejemplo implementadas como reglas configurables documentadas. | Aprendizaje adaptativo | F5 | Unitaria | Pendiente | — | — |
+| S26-R01 | Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad). | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/stats.ts` | Aciertos, errores, recencia, frecuencia, tipo, habilidades y errores técnicos excluidos; sin tiempo ni pistas; adaptive.test.ts |
+| S26-R02 | Ocho reglas de ejemplo implementadas como reglas configurables documentadas. | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/fsrs.ts` | Planificador inspirado en FSRS (pesos propios sin optimizar); adaptive.test.ts |
 | S26-R03 | Motor local sin IA externa obligatoria. | Aprendizaje adaptativo | F5 | Unitaria | Pendiente | — | — |
 
 ### [S27 · Repetición espaciada](docs/09-ADAPTIVE.md#s27)
@@ -335,9 +335,9 @@ Depende de S20, S27 · Incidencias G03 · Límite: Indicador orientativo, sin ga
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S28-R01 | Dominio por concepto 0–100 con 6 bandas y 12 factores, incluida evidencia mínima. | Dominio y Readiness | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/mastery.ts` | Dominio 0-100 en seis bandas, independiente de XP; sin seguimiento de pistas en lecciones |
-| S28-R02 | Independiente de XP (variar XP no cambia dominio). | Dominio y Readiness | F5 | Unitaria | Pendiente | — | — |
-| S28-R03 | Readiness Score con desglose por cívico, escucha, lectura, escritura, oral, evaluaciones, simulaciones y consistencia; «evidencia insuficiente» cuando proceda. | Dominio y Readiness | F5 | E2E | Pendiente | — | — |
-| S28-R04 | Nunca datos inventados ni probabilidad certificada de aprobar. | Dominio y Readiness | F5 | Revisión documental | Pendiente | — | — |
+| S28-R02 | Independiente de XP (variar XP no cambia dominio). | Dominio y Readiness | F5 | Unitaria | Implementada y probada | `src/services/adaptive.test.ts` | Un simulacro oficial cuenta y el XP no cambia la preparación |
+| S28-R03 | Readiness Score con desglose por cívico, escucha, lectura, escritura, oral, evaluaciones, simulaciones y consistencia; «evidencia insuficiente» cuando proceda. | Dominio y Readiness | F5 | E2E | Implementada parcialmente | `src/engines/adaptive/readiness.ts` | Desglose en 7 componentes; sin componente de evaluaciones; e2e V09 |
+| S28-R04 | Nunca datos inventados ni probabilidad certificada de aprobar. | Dominio y Readiness | F5 | Revisión documental | Implementada y probada | `src/features/adaptive/StatsScreen.tsx` | null sin evidencia y aviso «no es probabilidad»; e2e V09 |
 
 ### [S29 · Experiencia y bonificaciones](docs/06-GAMIFICATION.md#s29)
 
@@ -470,9 +470,9 @@ Depende de S27 · Incidencias C05 · Límite: La simulación realista conserva s
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S41-R01 | Registro de 9 señales por pregunta y prioridad: nunca vistas, más antiguas, bajo dominio, incorrectas, categorías poco practicadas. | Rotación de preguntas | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/readiness.ts` | Preparación en 7 componentes, null sin evidencia, nunca probabilidad; solo simulacros oficiales; e2e V09 |
+| S41-R01 | Registro de 9 señales por pregunta y prioridad: nunca vistas, más antiguas, bajo dominio, incorrectas, categorías poco practicadas. | Rotación de preguntas | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/rotation.ts` | Prioridad: nunca vistas, antiguas, bajo dominio, errores, categorías poco practicadas; adaptive.test.ts |
 | S41-R02 | Simulación realista respeta el formato oficial; si la rotación lo altera, se etiqueta como entrenamiento adaptativo. | Rotación de preguntas | F5 | Unitaria | Pendiente | — | — |
-| S41-R03 | Selección reproducible con semilla; sin repeticiones en sesión salvo actividad específica. | Rotación de preguntas | F5 | Unitaria | Pendiente | — | — |
+| S41-R03 | Selección reproducible con semilla; sin repeticiones en sesión salvo actividad específica. | Rotación de preguntas | F5 | Unitaria | Implementada y probada | `src/services/adaptive.ts` | Selección con semilla y sin repeticiones en la sesión; adaptive.test.ts |
 
 ### [S42 · Centro de práctica](docs/03-LEARNING.md#s42)
 
@@ -480,9 +480,9 @@ Depende de S26, S27 · Límite: El modo contrarreloj queda como opción futura.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S42-R01 | Centro de práctica independiente con 17 modos mínimos. | Centro de práctica | F5 | E2E | Pendiente | — | — |
-| S42-R02 | Recomendación diaria según historial y consulta de categoría/unidad/preguntas/palabras/habilidades débiles. | Centro de práctica | F5 | Unitaria | Pendiente | — | — |
-| S42-R03 | Duración 2/5/10/15/personalizada; Time Attack solo como opción futura. | Centro de práctica | F5 | E2E | Pendiente | — | — |
+| S42-R01 | Centro de práctica independiente con 17 modos mínimos. | Centro de práctica | F5 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones y escritura pendientes; adaptive.spec.ts |
+| S42-R02 | Recomendación diaria según historial y consulta de categoría/unidad/preguntas/palabras/habilidades débiles. | Centro de práctica | F5 | Unitaria | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Recomendación diaria con la primera regla del historial y práctica por tema; sin unidad menos dominada |
+| S42-R03 | Duración 2/5/10/15/personalizada; Time Attack solo como opción futura. | Centro de práctica | F5 | E2E | Implementada y probada | `src/services/adaptive.ts` | 2/5/10/15 min fijan 3/8/15/23 preguntas (40 s cada una); sin personalizada ni Time Attack; adaptive.spec.ts |
 
 ### [S43 · Repaso individual sin penalización](docs/03-LEARNING.md#s43)
 

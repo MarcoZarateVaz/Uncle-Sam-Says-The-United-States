@@ -125,8 +125,16 @@ S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, númer
 S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
 S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
 S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta
-S26-R01	Implementada parcialmente	src/engines/adaptive/fsrs.ts	Planificador inspirado en FSRS (pesos propios no optimizados, pasos 10 min/1 día); adaptive.test.ts. Sin optimización de pesos
+S26-R01	Implementada parcialmente	src/engines/adaptive/stats.ts	Aciertos, errores, recencia, frecuencia, tipo, habilidades y errores técnicos excluidos; sin tiempo ni pistas; adaptive.test.ts
 S27-R01	Implementada y probada	src/engines/adaptive/queues.ts	Colas nuevas/vencidas/próximas/errores/mantenimiento; adaptive.test.ts, adaptive.spec.ts
 S27-R04	Implementada y probada	src/features/adaptive/QuestionPractice.tsx	Repaso sin conexión; e2e/adaptive.spec.ts
 S28-R01	Implementada parcialmente	src/engines/adaptive/mastery.ts	Dominio 0-100 en seis bandas, independiente de XP; sin seguimiento de pistas en lecciones
-S41-R01	Implementada parcialmente	src/engines/adaptive/readiness.ts	Preparación en 7 componentes, null sin evidencia, nunca probabilidad; solo simulacros oficiales; e2e V09
+S41-R01	Implementada parcialmente	src/engines/adaptive/rotation.ts	Prioridad: nunca vistas, antiguas, bajo dominio, errores, categorías poco practicadas; adaptive.test.ts
+S26-R02	Implementada parcialmente	src/engines/adaptive/fsrs.ts	Planificador inspirado en FSRS (pesos propios sin optimizar); adaptive.test.ts
+S28-R02	Implementada y probada	src/services/adaptive.test.ts	Un simulacro oficial cuenta y el XP no cambia la preparación
+S28-R03	Implementada parcialmente	src/engines/adaptive/readiness.ts	Desglose en 7 componentes; sin componente de evaluaciones; e2e V09
+S28-R04	Implementada y probada	src/features/adaptive/StatsScreen.tsx	null sin evidencia y aviso «no es probabilidad»; e2e V09
+S41-R03	Implementada y probada	src/services/adaptive.ts	Selección con semilla y sin repeticiones en la sesión; adaptive.test.ts
+S42-R01	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones y escritura pendientes; adaptive.spec.ts
+S42-R02	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Recomendación diaria con la primera regla del historial y práctica por tema; sin unidad menos dominada
+S42-R03	Implementada y probada	src/services/adaptive.ts	2/5/10/15 min fijan 3/8/15/23 preguntas (40 s cada una); sin personalizada ni Time Attack; adaptive.spec.ts

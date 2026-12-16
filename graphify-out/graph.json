@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 712,
-   "links": 2492,
+   "nodes": 717,
+   "links": 2522,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -149,21 +149,21 @@
     "evento": 12,
     "incidencia": 24,
     "prueba": 24,
-    "archivo": 120
+    "archivo": 125
    },
    "by_origin": {
-    "explícito": 1217,
-    "inferido": 785,
+    "explícito": 1242,
+    "inferido": 790,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 144,
+   "files": 149,
    "tests": 24,
-   "imports": 501,
-   "loc": 36161,
-   "implements": 131,
+   "imports": 508,
+   "loc": 36792,
+   "implements": 149,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5507,7 +5507,7 @@
    "label": "adaptive.spec.ts",
    "file": "e2e/adaptive.spec.ts",
    "layer": "e2e",
-   "loc": 90,
+   "loc": 122,
    "exports": []
   },
   {
@@ -5556,7 +5556,7 @@
    "label": "store.spec.ts",
    "file": "e2e/store.spec.ts",
    "layer": "e2e",
-   "loc": 171,
+   "loc": 173,
    "exports": []
   },
   {
@@ -5592,7 +5592,7 @@
    "label": "i18n-keys.ts",
    "file": "scripts/content-validation/i18n-keys.ts",
    "layer": "scripts",
-   "loc": 59,
+   "loc": 66,
    "exports": []
   },
   {
@@ -5657,7 +5657,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 258,
+   "loc": 253,
    "exports": [
     "AppRoutes",
     "App"
@@ -6123,7 +6123,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 333,
+   "loc": 335,
    "exports": [
     "Profile",
     "Preferences",
@@ -6783,9 +6783,10 @@
    "label": "QuestionPractice.tsx",
    "file": "src/features/adaptive/QuestionPractice.tsx",
    "layer": "features",
-   "loc": 181,
+   "loc": 222,
    "exports": [
-    "QuestionPractice"
+    "QuestionPractice",
+    "ModeRoute"
    ]
   },
   {
@@ -6884,7 +6885,7 @@
    "label": "PracticeScreens.tsx",
    "file": "src/features/practice/PracticeScreens.tsx",
    "layer": "features",
-   "loc": 520,
+   "loc": 651,
    "exports": [
     "PracticeHub",
     "PronunciationScreen",
@@ -7065,13 +7066,14 @@
    "label": "index.ts",
    "file": "src/i18n/index.ts",
    "layer": "i18n",
-   "loc": 91,
+   "loc": 117,
    "exports": [
     "LOCALE_NAMES",
     "LOCALE_TAGS",
     "isLocale",
     "detectLocale",
     "storedLocale",
+    "featureStrings",
     "applyLocale",
     "i18nReady",
     "currentLocale"
@@ -7083,7 +7085,16 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 1027,
+   "loc": 713,
+   "exports": []
+  },
+  {
+   "id": "F:src/i18n/locales/en.more.json",
+   "type": "archivo",
+   "label": "en.more.json",
+   "file": "src/i18n/locales/en.more.json",
+   "layer": "i18n",
+   "loc": 380,
    "exports": []
   },
   {
@@ -7092,7 +7103,16 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 1027,
+   "loc": 713,
+   "exports": []
+  },
+  {
+   "id": "F:src/i18n/locales/es.more.json",
+   "type": "archivo",
+   "label": "es.more.json",
+   "file": "src/i18n/locales/es.more.json",
+   "layer": "i18n",
+   "loc": 380,
    "exports": []
   },
   {
@@ -7101,7 +7121,16 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 1027,
+   "loc": 713,
+   "exports": []
+  },
+  {
+   "id": "F:src/i18n/locales/tl.more.json",
+   "type": "archivo",
+   "label": "tl.more.json",
+   "file": "src/i18n/locales/tl.more.json",
+   "layer": "i18n",
+   "loc": 380,
    "exports": []
   },
   {
@@ -7110,7 +7139,16 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 1027,
+   "loc": 713,
+   "exports": []
+  },
+  {
+   "id": "F:src/i18n/locales/vi.more.json",
+   "type": "archivo",
+   "label": "vi.more.json",
+   "file": "src/i18n/locales/vi.more.json",
+   "layer": "i18n",
+   "loc": 380,
    "exports": []
   },
   {
@@ -7119,7 +7157,16 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 1027,
+   "loc": 713,
+   "exports": []
+  },
+  {
+   "id": "F:src/i18n/locales/zh.more.json",
+   "type": "archivo",
+   "label": "zh.more.json",
+   "file": "src/i18n/locales/zh.more.json",
+   "layer": "i18n",
+   "loc": 380,
    "exports": []
   },
   {
@@ -7137,7 +7184,7 @@
    "label": "adaptive.test.ts",
    "file": "src/services/adaptive.test.ts",
    "layer": "services",
-   "loc": 87,
+   "loc": 128,
    "exports": []
   },
   {
@@ -7146,7 +7193,7 @@
    "label": "adaptive.ts",
    "file": "src/services/adaptive.ts",
    "layer": "services",
-   "loc": 133,
+   "loc": 155,
    "exports": [
     "ADAPTIVE_TABLES",
     "noteAnswer",
@@ -7156,7 +7203,9 @@
     "snapshot",
     "PracticeMode",
     "selectForPractice",
-    "gradableRefs"
+    "gradableRefs",
+    "DURATIONS",
+    "questionsFor"
    ]
   },
   {
@@ -7165,7 +7214,7 @@
    "label": "backup.ts",
    "file": "src/services/backup.ts",
    "layer": "services",
-   "loc": 152,
+   "loc": 154,
    "exports": [
     "BACKUP_FORMAT",
     "APP_VERSION",
@@ -19927,7 +19976,21 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/i18n/locales/en.more.json",
+   "target": "M-i18n",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/i18n/locales/es.json",
+   "target": "M-i18n",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/i18n/locales/es.more.json",
    "target": "M-i18n",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -19941,6 +20004,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/i18n/locales/tl.more.json",
+   "target": "M-i18n",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/i18n/locales/vi.json",
    "target": "M-i18n",
    "rel": "pertenece a",
@@ -19948,7 +20018,21 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/i18n/locales/vi.more.json",
+   "target": "M-i18n",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/i18n/locales/zh.json",
+   "target": "M-i18n",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/i18n/locales/zh.more.json",
    "target": "M-i18n",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -22119,6 +22203,13 @@
   },
   {
    "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "F:src/services/adaptive.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
    "target": "F:src/services/clock.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -22735,7 +22826,21 @@
   },
   {
    "source": "F:src/i18n/index.ts",
+   "target": "F:src/i18n/locales/en.more.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/i18n/index.ts"
+  },
+  {
+   "source": "F:src/i18n/index.ts",
    "target": "F:src/i18n/locales/es.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/i18n/index.ts"
+  },
+  {
+   "source": "F:src/i18n/index.ts",
+   "target": "F:src/i18n/locales/es.more.json",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/i18n/index.ts"
@@ -22749,6 +22854,13 @@
   },
   {
    "source": "F:src/i18n/index.ts",
+   "target": "F:src/i18n/locales/tl.more.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/i18n/index.ts"
+  },
+  {
+   "source": "F:src/i18n/index.ts",
    "target": "F:src/i18n/locales/vi.json",
    "rel": "importa",
    "origin": "explícito",
@@ -22756,7 +22868,21 @@
   },
   {
    "source": "F:src/i18n/index.ts",
+   "target": "F:src/i18n/locales/vi.more.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/i18n/index.ts"
+  },
+  {
+   "source": "F:src/i18n/index.ts",
    "target": "F:src/i18n/locales/zh.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/i18n/index.ts"
+  },
+  {
+   "source": "F:src/i18n/index.ts",
+   "target": "F:src/i18n/locales/zh.more.json",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/i18n/index.ts"
@@ -22904,6 +23030,13 @@
   {
    "source": "F:src/services/adaptive.ts",
    "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/random.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/adaptive.ts"
@@ -23994,7 +24127,21 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
+   "source": "F:src/i18n/locales/en.more.json",
+   "target": "S06-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
    "source": "F:src/i18n/locales/es.json",
+   "target": "S06-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/i18n/locales/es.more.json",
    "target": "S06-R05",
    "rel": "implementa",
    "origin": "explícito",
@@ -24008,6 +24155,13 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
+   "source": "F:src/i18n/locales/tl.more.json",
+   "target": "S06-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
    "source": "F:src/i18n/locales/vi.json",
    "target": "S06-R05",
    "rel": "implementa",
@@ -24015,7 +24169,21 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
+   "source": "F:src/i18n/locales/vi.more.json",
+   "target": "S06-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
    "source": "F:src/i18n/locales/zh.json",
+   "target": "S06-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/i18n/locales/zh.more.json",
    "target": "S06-R05",
    "rel": "implementa",
    "origin": "explícito",
@@ -24148,7 +24316,21 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
+   "source": "F:src/i18n/locales/en.more.json",
+   "target": "S10-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
    "source": "F:src/i18n/locales/es.json",
+   "target": "S10-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/i18n/locales/es.more.json",
    "target": "S10-R01",
    "rel": "implementa",
    "origin": "explícito",
@@ -24162,6 +24344,13 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
+   "source": "F:src/i18n/locales/tl.more.json",
+   "target": "S10-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
    "source": "F:src/i18n/locales/vi.json",
    "target": "S10-R01",
    "rel": "implementa",
@@ -24169,7 +24358,21 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
+   "source": "F:src/i18n/locales/vi.more.json",
+   "target": "S10-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
    "source": "F:src/i18n/locales/zh.json",
+   "target": "S10-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/i18n/locales/zh.more.json",
    "target": "S10-R01",
    "rel": "implementa",
    "origin": "explícito",
@@ -24848,7 +25051,7 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
-   "source": "F:src/engines/adaptive/fsrs.ts",
+   "source": "F:src/engines/adaptive/stats.ts",
    "target": "S26-R01",
    "rel": "implementa",
    "origin": "explícito",
@@ -24876,11 +25079,67 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
-   "source": "F:src/engines/adaptive/readiness.ts",
+   "source": "F:src/engines/adaptive/rotation.ts",
    "target": "S41-R01",
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/adaptive/fsrs.ts",
+   "target": "S26-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "S28-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/adaptive/readiness.ts",
+   "target": "S28-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/adaptive/StatsScreen.tsx",
+   "target": "S28-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "S41-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "S42-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "S42-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "S42-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   }
  ]
 }

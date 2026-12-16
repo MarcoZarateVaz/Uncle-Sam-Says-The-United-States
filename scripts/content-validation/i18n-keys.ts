@@ -12,7 +12,14 @@ const flat = (t: Tree, p = ''): Record<string, string> =>
     {},
   );
 const data = Object.fromEntries(
-  LOCALES.map((l) => [l, flat(JSON.parse(readFileSync(new URL(`${l}.json`, dir), 'utf8')) as Tree)]),
+  // Cada idioma se reparte en `<l>.json` (arranque) y `<l>.more.json` (pantallas de carga diferida).
+  LOCALES.map((l) => [
+    l,
+    {
+      ...flat(JSON.parse(readFileSync(new URL(`${l}.json`, dir), 'utf8')) as Tree),
+      ...flat(JSON.parse(readFileSync(new URL(`${l}.more.json`, dir), 'utf8')) as Tree),
+    },
+  ]),
 );
 const vars = (s: string) =>
   [...s.matchAll(/\{\{(\w+)\}\}/g)]
