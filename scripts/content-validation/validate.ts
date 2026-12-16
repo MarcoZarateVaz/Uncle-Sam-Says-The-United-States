@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { z } from 'zod';
 import { CourseSchema, ExamVersionSchema, GovernmentDataSchema, QuestionSchema } from '../../src/content/schema.ts';
 import { KIND_NEEDS } from '../../src/engines/learning/exercises.ts';
+import { evaluate } from '../../src/engines/assessment/evaluate.ts';
+import { buildOfficialContent, type OfficialBank } from '../../src/content/official.ts';
 
 const root = new URL('../../src/content/', import.meta.url);
 const read = (name: string): unknown => JSON.parse(readFileSync(new URL(name, root), 'utf8'));
@@ -112,9 +114,91 @@ for (let i = 1; i < ranges.length; i++) {
   if (cur[0] < prev[1]) fail(`versiones de examen solapadas: ${prev[2]} y ${cur[2]}`);
 }
 
+// Bancos oficiales de USCIS (2008 y 2025): identificadores únicos, marca 65/20, respuestas y curso derivado.
+const BANKS: { file: string; count: number; exam: string }[] = [
+  { file: 'banks/uscis-2008.json', count: 100, exam: 'civics-2008' },
+  { file: 'banks/uscis-2025.json', count: 128, exam: 'civics-2025' },
+];
+const officialSummary: string[] = [];
+for (const b of BANKS) {
+  const bank = read(b.file) as OfficialBank;
+  const tag = `banco ${bank.versionKey}`;
+  if (bank.examVersionId !== b.exam) fail(`${tag}: versión ${bank.examVersionId}, se esperaba ${b.exam}`);
+  if (bank.questions.length !== b.count) fail(`${tag}: ${bank.questions.length} preguntas, se esperaban ${b.count}`);
+  const ids = new Set(bank.questions.map((q) => q.id));
+  if (ids.size !== bank.questions.length) fail(`${tag}: identificadores oficiales repetidos`);
+  bank.questions.forEach((q, i) => {
+    if (q.number !== i + 1) fail(`${tag}: la pregunta ${i + 1} tiene número ${q.number}`);
+    if (!q.id.startsWith(`${bank.versionKey}-`)) fail(`${tag}: ${q.id} no pertenece a esta versión`);
+    if (q.answerSource === 'fixed') {
+      if (q.answers.length < q.requiredAnswerCount)
+        fail(`${q.id}: pide ${q.requiredAnswerCount} y hay ${q.answers.length}`);
+      if (q.validationStatus !== 'verified') fail(`${q.id}: respuesta fija sin verificar`);
+    } else {
+      if (q.answers.length) fail(`${q.id}: una respuesta variable no puede llevar lista fija`);
+      if (q.validationStatus !== 'pending') fail(`${q.id}: respuesta variable marcada como verificada`);
+    }
+  });
+  const star = bank.questions.filter((q) => q.study6520).length;
+  if (star !== 20) fail(`${tag}: ${star} preguntas 65/20, se esperaban 20`);
+  if (!bank.source.verifiedAt || !bank.source.studyUrl) fail(`${tag}: falta fuente o fecha de verificación`);
+  const exam = exams.find((e) => e.id === bank.examVersionId);
+  if (!exam?.rules) fail(`${tag}: la versión de examen no declara reglas`);
+  else if (exam.questionCount !== bank.questionCount) fail(`${tag}: recuento distinto en exam-versions.json`);
+
+  const built = buildOfficialContent(bank);
+  const qs = parse(`${tag} preguntas`, z.array(QuestionSchema), built.questions) ?? [];
+  const crs = parse(`${tag} curso`, CourseSchema, built.course);
+  const byId = new Map(qs.map((q) => [q.id, q]));
+  for (const q of qs) {
+    if (q.origin !== 'official' || q.examVersionIds.join() !== bank.examVersionId)
+      fail(`${q.id}: origen o versión incorrectos`);
+    for (const c of q.concepts) {
+      // Cada respuesta oficial debe calificarse como correcta y no con otro concepto a la vez.
+      const hit = evaluate({
+        policy: 'civics',
+        answer: c.official,
+        concepts: q.concepts.map((x) => ({ id: x.id, answers: [x.official, ...x.variants] })),
+        requiredCount: 1,
+        knownWrong: q.distractors,
+      });
+      if (hit.outcome !== 'correct')
+        fail(`${q.id}: la respuesta oficial «${c.official}» no se califica como correcta (${hit.outcome})`);
+      else if (q.requiredAnswerCount > 1 && hit.matchedConceptIds.join() !== c.id)
+        fail(`${q.id}: «${c.official}» cuenta como más de una respuesta (${hit.matchedConceptIds.join(', ')})`);
+    }
+    for (const d of q.distractors) {
+      const hit = evaluate({
+        policy: 'civics',
+        answer: d,
+        concepts: q.concepts.map((x) => ({ id: x.id, answers: [x.official, ...x.variants] })),
+        requiredCount: 1,
+      });
+      if (hit.outcome === 'correct') fail(`${q.id}: el distractor «${d}» se califica como correcto`);
+    }
+  }
+  const used = new Set<string>();
+  for (const s of crs?.sections ?? [])
+    for (const u of s.units)
+      for (const l of u.lessons)
+        for (const id of l.questionIds) {
+          used.add(id);
+          const q = byId.get(id);
+          if (!q) fail(`${l.id}: pregunta inexistente ${id}`);
+          else if (q.answerSource === 'testupdates')
+            fail(`${l.id}: contiene una respuesta variable sin verificar (${id})`);
+        }
+  const missing = qs.filter((q) => q.answerSource !== 'testupdates' && !used.has(q.id));
+  if (missing.length) fail(`${tag}: preguntas fuera de las lecciones: ${missing.map((q) => q.id).join(', ')}`);
+  officialSummary.push(
+    `${bank.versionKey}: ${bank.questions.length} preguntas, ${star} marcadas 65/20, ${bank.questions.filter((q) => q.answerSource !== 'fixed').length} sin calificar (variables o locales)`,
+  );
+}
+
 console.log(
   `Contenido: ${questions.length} preguntas, ${course?.sections.length ?? 0} secciones, ${gov?.states.length ?? 0} jurisdicciones, ${exams.length} versiones de examen.`,
 );
+for (const l of officialSummary) console.log(`Banco oficial ${l}`);
 if (qFile.validationStatus === 'demo')
   console.log('Aviso: el banco es de DEMOSTRACIÓN y la app lo indica en pantalla.');
 console.log(`${warnings.length} avisos (traducciones automáticas pendientes de revisión).`);

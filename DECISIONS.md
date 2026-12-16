@@ -126,3 +126,13 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 ## ADR-024 · Vocabulario con dominio por habilidad
 
 **Decisión.** La tabla `vocabulary` (Dexie v3) guarda una fila por palabra normalizada con los 20 campos de S25-R01 más estadísticas separadas de significado, escucha, escritura y habla. Una habilidad se domina con 3 aciertos seguidos y al menos 80 % de acierto; la palabra queda «dominada» solo con dos habilidades dominadas y 6 aciertos o más, así que un acierto aislado nunca basta (S25-R02). Los ejercicios alimentan el vocabulario en la misma transacción que guarda la respuesta. Guardar una palabra desde «Palabras para practicar» la marca como difícil. Todavía no hay traducción de palabras sueltas: el diccionario muestra la frase de ejemplo traducida, porque las traducciones de palabras tendrían que revisarse a mano.
+
+## ADR-025 · Bancos oficiales por versión, separados del DEMO
+
+**Decisión.** Cada versión del examen tiene su banco en `src/content/banks/` con solo lo que dice el documento oficial de USCIS (ID, texto, respuestas, cuántas piden, marca 65/20, notas, fuente y fecha). Conceptos, distractores, curso y lecciones se derivan en `src/content/official.ts`; traducciones y explicaciones son aparte y hoy están vacías (no se inventan). Los identificadores llevan la versión (`q.2008.017`, `lesson.2025.s2.3`), así que el mismo número en dos versiones nunca se mezcla y el progreso queda separado.
+
+**Versión.** Sale de la fecha de presentación de la N-400 o de una elección explícita; sin ninguna de las dos no se asume y se muestra el DEMO con aviso. El DEMO nunca completa un banco oficial.
+
+**Respuestas que cambian.** Las que remiten a `testupdates` (cargos, partido, nº de jueces) y las locales quedan `pending`: no se califican, no entran en lecciones ni simulacro y la lección enlaza a la página de actualizaciones. Se activan solo cuando alguien las verifique y anote fecha y fuente.
+
+**Carga.** Los bancos son fragmentos aparte que el service worker precarga; el arranque solo descarga el de la versión elegida. Si no se puede cargar, la app lo dice en vez de usar el DEMO.

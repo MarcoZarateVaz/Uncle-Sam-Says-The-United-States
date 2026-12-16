@@ -13,7 +13,8 @@
     "updateReady": "A new version is ready.",
     "updateNow": "Update now",
     "updateAfterLesson": "Update will apply when you finish this lesson.",
-    "demoContent": "Demo content: these questions are not yet verified against official USCIS sources. Do not rely on them for your interview yet."
+    "demoContent": "Demo content: these questions are not yet verified against official USCIS sources. Do not rely on them for your interview yet.",
+    "retry": "Try again"
   },
   "nav": {
     "learn": "Learn",
@@ -164,11 +165,13 @@
       "senators": "We do not have verified senator names yet. Look them up on the official Senate website and keep studying.",
       "governor": "We do not have a verified governor name yet.",
       "state_capital": "We do not have this capital yet.",
-      "representative": "Enter your representative in My State."
+      "representative": "Enter your representative in My State.",
+      "official_update": "This answer changes with elections or appointments. It is not graded until it is verified against the official update page."
     },
     "goToMyState": "Open My State",
     "skip": "Skip for now",
-    "resumed": "We restored the lesson where you left it."
+    "resumed": "We restored the lesson where you left it.",
+    "openTestUpdates": "Open the USCIS updates page"
   },
   "results": {
     "title": "Lesson complete",
@@ -305,7 +308,9 @@
     "onOff": {
       "on": "On",
       "off": "Off"
-    }
+    },
+    "pendingAnswers": "{{count}} answers that change are not graded until they are verified.",
+    "officialSource": "Official list: {{doc}}. Checked {{date}}."
   },
   "avatar": {
     "choose": "Avatar {{n}}"
@@ -337,7 +342,8 @@
     "updates": "Content updates",
     "sections": "Choose a section",
     "accessibility": "Accessibility",
-    "sectionsBody": "Jump to any section of the path."
+    "sectionsBody": "Jump to any section of the path.",
+    "mock": "Test simulator"
   },
   "streak": {
     "current": "Current streak",
@@ -608,7 +614,8 @@
       "pronunciation": "Listen and repeat with word-by-word feedback.",
       "words": "Read out loud and follow each word.",
       "listening": "Hear questions and answers at normal or slow speed.",
-      "dictionary": "Your words: search, listen and mark the hard ones."
+      "dictionary": "Your words: search, listen and mark the hard ones.",
+      "mock": "Practice the civics test with the official rules of your version."
     },
     "repeatHelp": "Listen to the phrase, then say it. Tap any word to hear it slowly.",
     "readHelp": "Read the phrase out loud. Each word lights up as we hear it.",
@@ -671,5 +678,36 @@
       "competent": "Competent",
       "mastered": "Mastered"
     }
+  },
+  "exam": {
+    "chooseLabel": "Choose your test version",
+    "choose": {
+      "none": "Decide later (demo content only)",
+      "civics-2008": "2008 test: 100 questions (N-400 filed before October 20, 2025)",
+      "civics-2025": "2025 test: 128 questions (N-400 filed on October 20, 2025 or later)"
+    },
+    "chooseHelp": "No filing date? Pick the version yourself. We never assume one for you. Your progress is kept separately for each version.",
+    "needVersion": "Choose your test version to study the official questions. Until then you only see demo content.",
+    "needVersionAction": "Choose your test version",
+    "byDate": "This version comes from your filing date: {{name}}.",
+    "loadFailed": "We could not load the question bank for your test version. Check your connection and try again."
+  },
+  "mock": {
+    "rules": "{{asked}} questions; you need {{pass}} correct to pass. Version: {{name}}.",
+    "study6520": "I am 65 or older and have been a permanent resident for 20 years or more (65/20): {{asked}} questions from the 20 marked, {{pass}} correct to pass.",
+    "excluded": "{{count}} questions are left out because their answer changes with elections, appointments or where you live and is not verified yet. See uscis.gov/citizenship/testupdates.",
+    "noGrade": "Practice only: nothing here changes your lesson progress.",
+    "start": "Start the simulator",
+    "again": "Try again",
+    "question": "Question {{n}} of {{total}}",
+    "score": "{{correct}} correct, {{incorrect}} incorrect",
+    "needMany": "This question needs {{count}} different answers.",
+    "answer": "Your answer",
+    "submit": "Check answer",
+    "accepted": "Accepted answer:",
+    "next": "Next question",
+    "retry": "Answer again",
+    "passed": "You passed this practice test",
+    "failed": "Not passed yet. Keep practicing."
   }
 }

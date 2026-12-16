@@ -27,6 +27,8 @@ export function resolveQuestion(q: Question, ctx: ProfileContext): ResolvedQuest
   };
   const tr = ctx.locale && ctx.locale !== 'en' ? q.translations[ctx.locale]?.text : undefined;
   if (tr) base.translation = tr;
+  // Respuesta que cambia con elecciones o nombramientos y aún no está verificada: nunca se califica (S13).
+  if (q.answerSource === 'testupdates') return { ...base, missingProfileData: 'official_update' };
   if (!q.dynamicAnswer) return base;
   const state = ctx.stateId ? government.states.find((s) => s.id === ctx.stateId) : undefined;
   if (!state) return { ...base, missingProfileData: 'state' };

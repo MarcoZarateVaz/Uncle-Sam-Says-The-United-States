@@ -1,7 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { course, examVersionForFiledDate, flatLessons, government, questionById } from '../../content/index.ts';
+import {
+  activateExamVersion,
+  course,
+  examVersionForFiledDate,
+  flatLessons,
+  government,
+  questionById,
+} from '../../content/index.ts';
+import { ExamVersionPicker } from '../../components/ExamVersionPicker.tsx';
 import { learningConfig } from '../../config/learning.ts';
 import { generateExercises, type ExerciseInstance } from '../../engines/learning/exercises.ts';
 import { createRandom } from '../../engines/random.ts';
@@ -25,6 +33,7 @@ export function Onboarding() {
   const [goal, setGoal] = useState(10);
   const [examChoice, setExamChoice] = useState<'date' | 'not_filed' | 'unknown'>('unknown');
   const [filed, setFiled] = useState('');
+  const [manualVersion, setManualVersion] = useState<string | null>(null);
   const [stateId, setStateId] = useState('');
   const [level, setLevel] = useState<'beginner' | 'intermediate' | 'advanced' | ''>('');
   const [comfort, setComfort] = useState<'low' | 'medium' | 'high' | ''>('');
@@ -34,15 +43,18 @@ export function Onboarding() {
   const [placement, setPlacement] = useState(0);
 
   const exam = examChoice === 'date' ? examVersionForFiledDate(filed || null) : null;
+  const chosenVersion = exam?.id ?? manualVersion;
   const total = STEPS.length - 1;
 
   async function finish(placementIndex: number) {
+    await activateExamVersion(chosenVersion);
     await saveLocation({ stateId: stateId || null });
     await saveProfile({
       onboardingCompleted: true,
       dailyGoalMinutes: goal,
       examChoice,
       examFiledDate: examChoice === 'date' && filed ? filed : null,
+      examVersionId: exam ? null : manualVersion,
       englishLevel: level || null,
       speakingComfort: comfort || null,
       interviewDate: interview || null,
@@ -165,7 +177,12 @@ export function Onboarding() {
               <span>{t('onboarding.examUnknown')}</span>
             </label>
           </div>
-          <button type="button" className="btn btn--primary btn--block" onClick={next}>
+          {!exam && <ExamVersionPicker value={manualVersion} onChange={setManualVersion} />}
+          <button
+            type="button"
+            className="btn btn--primary btn--block"
+            onClick={() => void activateExamVersion(chosenVersion).then(next)}
+          >
             {t('app.continue')}
           </button>
         </fieldset>

@@ -1,4 +1,14 @@
-import { Component, lazy, Suspense, useEffect, type ComponentType, type ErrorInfo, type ReactNode } from 'react';
+import {
+  Component,
+  Fragment,
+  lazy,
+  Suspense,
+  useEffect,
+  useState,
+  type ComponentType,
+  type ErrorInfo,
+  type ReactNode,
+} from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AppShell } from '../components/AppShell.tsx';
@@ -32,10 +42,12 @@ const ListeningScreen = named(practice, 'ListeningScreen');
 const DictionaryScreen = named(practice, 'DictionaryScreen');
 const VoiceSettingsScreen = named(practice, 'VoiceSettingsScreen');
 const AudioSettingsScreen = named(practice, 'AudioSettingsScreen');
+const MockExamScreen = named(practice, 'MockExamScreen');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
 import { applyLocale, currentLocale } from '../i18n/index.ts';
+import { activateExamVersion, contentEpoch, examVersionForProfile } from '../content/index.ts';
 
 /** Aplica tema, tamaño de texto y movimiento guardados (S44). */
 function PreferencesApplier() {
@@ -158,6 +170,7 @@ export function AppRoutes() {
         <Route path="/practice/words" element={<ReadAloudScreen />} />
         <Route path="/practice/listening" element={<ListeningScreen />} />
         <Route path="/practice/dictionary" element={<DictionaryScreen />} />
+        <Route path="/practice/mock" element={<MockExamScreen />} />
         <Route path="/sources" element={<SourcesScreen />} />
         <Route path="/install" element={<InstallScreen />} />
         <Route path="/streak" element={<CalendarScreen />} />
@@ -178,6 +191,39 @@ export function AppRoutes() {
   );
 }
 
+/**
+ * Mantiene el contenido activo (banco oficial de la versión elegida, o DEMO) alineado con el perfil y repinta la app
+ * cuando cambia. Si el banco no se puede cargar, lo dice: nunca rellena con el DEMO.
+ */
+function ContentGate({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
+  const profile = useProfile();
+  const want = profile === undefined ? undefined : profile ? (examVersionForProfile(profile)?.id ?? null) : null;
+  const [epoch, setEpoch] = useState<number | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (want === undefined) return;
+    let live = true;
+    activateExamVersion(want)
+      .then(() => live && (setFailed(false), setEpoch(contentEpoch)))
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+    };
+  }, [want]);
+  if (failed)
+    return (
+      <div className="main stack" role="alert">
+        <p>{t('exam.loadFailed')}</p>
+        <button type="button" className="btn" onClick={() => window.location.reload()}>
+          {t('app.retry')}
+        </button>
+      </div>
+    );
+  if (epoch === null) return <Loading />;
+  return <Fragment key={epoch}>{children}</Fragment>;
+}
+
 export function App() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return (
@@ -185,9 +231,11 @@ export function App() {
       <PreferencesApplier />
       <BrowserRouter basename={base || '/'}>
         <ScrollToHash />
-        <Suspense fallback={<Loading />}>
-          <AppRoutes />
-        </Suspense>
+        <ContentGate>
+          <Suspense fallback={<Loading />}>
+            <AppRoutes />
+          </Suspense>
+        </ContentGate>
       </BrowserRouter>
     </ErrorBoundary>
   );

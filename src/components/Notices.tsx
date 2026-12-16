@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { contentIsDemo } from '../content/index.ts';
 import { usePwa } from '../app/pwa.ts';
@@ -10,7 +11,9 @@ export function DemoNotice() {
   return (
     <p className="notice" role="note">
       <IconInfo size={20} />
-      <span>{t('app.demoContent')}</span>
+      <span>
+        {t('app.demoContent')} <Link to="/profile">{t('exam.needVersionAction')}</Link>
+      </span>
     </p>
   );
 }

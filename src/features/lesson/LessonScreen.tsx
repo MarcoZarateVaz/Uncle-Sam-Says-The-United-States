@@ -300,7 +300,7 @@ export function LessonScreen() {
 
   const ex = cur.exercise;
   const question = questionById.get(ex.questionId);
-  const translation = locale !== 'en' && question ? question.translations[locale].text : null;
+  const translation = locale !== 'en' && question ? (question.translations[locale]?.text ?? null) : null;
   const trVisible = showTr ?? prefs?.showTranslations ?? true;
   const answer = draftToAnswer(ex, draft);
   const progress = attempt.queue.length ? attempt.position / attempt.queue.length : 0;
@@ -408,9 +408,20 @@ export function LessonScreen() {
         {ex.kind === 'profile_needed' ? (
           <div className="card stack">
             <p>{t(`lesson.profileMissing.${ex.missing}`)}</p>
-            <button type="button" className="btn" onClick={() => navigate('/my-state')}>
-              {t('lesson.goToMyState')}
-            </button>
+            {ex.missing === 'official_update' ? (
+              <a
+                className="btn"
+                href="https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('lesson.openTestUpdates')}
+              </a>
+            ) : (
+              <button type="button" className="btn" onClick={() => navigate('/my-state')}>
+                {t('lesson.goToMyState')}
+              </button>
+            )}
           </div>
         ) : (
           <ExerciseView
@@ -432,7 +443,7 @@ export function LessonScreen() {
                 {t('lesson.validAnswer')} <strong lang="en">{validAnswer(ex, ctx)}</strong>
               </p>
             )}
-            {question && outcome !== 'ambiguous' && ex.kind !== 'profile_needed' && (
+            {question?.explanation && outcome !== 'ambiguous' && ex.kind !== 'profile_needed' && (
               <p className="feedback__text">
                 <strong>{t('lesson.explanation')}:</strong> {loc(question.explanation.quick, locale)}
               </p>

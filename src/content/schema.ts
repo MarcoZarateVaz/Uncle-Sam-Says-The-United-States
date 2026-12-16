@@ -10,7 +10,8 @@ export const ValidationStatus = z.enum(['demo', 'pending', 'verified', 'obsolete
 export const TranslationStatus = z.enum(['machine', 'reviewed', 'verified']);
 
 const Translated = z.object({ text: z.string().min(1), status: TranslationStatus });
-const Translations = z.object({ es: Translated, zh: Translated, tl: Translated, vi: Translated });
+// Las preguntas oficiales llegan sin traducción: se añaden aparte, nunca dentro del texto oficial.
+const Translations = z.object({ es: Translated, zh: Translated, tl: Translated, vi: Translated }).partial();
 const LocalizedText = z.object({
   en: z.string().min(1),
   es: z.string().min(1),
@@ -59,13 +60,16 @@ export const QuestionSchema = z.object({
   concepts: z.array(ConceptSchema),
   dynamicAnswer: DynamicAnswerType.nullable(),
   distractors: z.array(z.string().min(1)),
-  explanation: z.object({ quick: LocalizedText, detailed: LocalizedText.optional() }),
+  explanation: z.object({ quick: LocalizedText, detailed: LocalizedText.optional() }).nullable(),
   keywords: z.array(z.string()),
   difficulty: z.number().int().min(1).max(5),
   source: z.object({ id: z.string(), url: z.string().url().nullable() }),
   lastVerifiedAt: z.string().nullable(),
   validationStatus: ValidationStatus,
   compatibleExerciseTypes: z.array(ExerciseType).min(1),
+  /** Banco oficial: marca 65/20, de dónde sale la respuesta y reglas de calificación. */
+  study6520: z.boolean().default(false),
+  answerSource: z.enum(['demo', 'fixed', 'profile', 'testupdates']).default('demo'),
 });
 export type Question = z.infer<typeof QuestionSchema>;
 
@@ -112,8 +116,18 @@ export const ExamVersionSchema = z.object({
   appliesTo: z.object({ filedFrom: z.string().nullable(), filedBefore: z.string().nullable() }),
   sourceId: z.string(),
   validationStatus: ValidationStatus,
+  /** Reglas del examen de civismo de esta versión (listas oficiales de USCIS). */
+  rules: z
+    .object({
+      asked: z.number().int(),
+      passAt: z.number().int(),
+      asked6520: z.number().int(),
+      passAt6520: z.number().int(),
+    })
+    .optional(),
 });
 export type ExamVersion = z.infer<typeof ExamVersionSchema>;
+export type ExamRules = NonNullable<ExamVersion['rules']>;
 
 export const StateSchema = z.object({
   id: z.string().length(2),

@@ -23,6 +23,7 @@ export function defaultProfile(clock: Clock = systemClock): Profile {
     dailyGoalMinutes: 10,
     examFiledDate: null,
     examChoice: 'unknown',
+    examVersionId: null,
     englishLevel: null,
     speakingComfort: null,
     interviewDate: null,

@@ -1,0 +1,4018 @@
+{
+  "examVersionId": "civics-2025",
+  "versionKey": "2025",
+  "questionCount": 128,
+  "rules": {
+    "asked": 20,
+    "passAt": 12,
+    "asked6520": 10,
+    "passAt6520": 6
+  },
+  "source": {
+    "id": "SRC-USCIS-2025",
+    "document": "128 Civics Questions and Answers (2025 version), M-1778 (09/25)",
+    "file": "content-sources/uscis/2025-civics-128-questions-M-1778-09-25.md",
+    "studyUrl": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/study-for-the-test",
+    "updatesUrl": "https://www.uscis.gov/citizenship/find-study-materials-and-resources/check-for-test-updates",
+    "provenance": "Lista oficial de USCIS aportada por el propietario del proyecto (www.uscis.gov no era accesible desde el entorno de desarrollo).",
+    "verifiedAt": "2026-12-16",
+    "verifiedNote": "Texto y respuestas fijas copiados del documento oficial. Respuestas variables y locales: pendientes, no se califican."
+  },
+  "questions": [
+    {
+      "id": "2025-001",
+      "number": 1,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "What is the form of government of the United States?",
+      "answers": [
+        {
+          "text": "Republic",
+          "accepted": ["Republic"]
+        },
+        {
+          "text": "Constitution-based federal republic",
+          "accepted": ["Constitution-based federal republic"]
+        },
+        {
+          "text": "Representative democracy",
+          "accepted": ["Representative democracy"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-002",
+      "number": 2,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "What is the supreme law of the land?",
+      "answers": [
+        {
+          "text": "(U.S.) Constitution",
+          "accepted": ["(U.S.) Constitution", "Constitution", "U.S. Constitution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-003",
+      "number": 3,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "Name one thing the U.S. Constitution does.",
+      "answers": [
+        {
+          "text": "Forms the government",
+          "accepted": ["Forms the government"]
+        },
+        {
+          "text": "Defines powers of government",
+          "accepted": ["Defines powers of government"]
+        },
+        {
+          "text": "Defines the parts of government",
+          "accepted": ["Defines the parts of government"]
+        },
+        {
+          "text": "Protects the rights of the people",
+          "accepted": ["Protects the rights of the people"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-004",
+      "number": 4,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "The U.S. Constitution starts with the words “We the People.” What does “We the People” mean?",
+      "answers": [
+        {
+          "text": "Self-government",
+          "accepted": ["Self-government"]
+        },
+        {
+          "text": "Popular sovereignty",
+          "accepted": ["Popular sovereignty"]
+        },
+        {
+          "text": "Consent of the governed",
+          "accepted": ["Consent of the governed"]
+        },
+        {
+          "text": "People should govern themselves",
+          "accepted": ["People should govern themselves"]
+        },
+        {
+          "text": "(Example of) social contract",
+          "accepted": ["(Example of) social contract", "social contract", "Example of social contract"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-005",
+      "number": 5,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "How are changes made to the U.S. Constitution?",
+      "answers": [
+        {
+          "text": "Amendments",
+          "accepted": ["Amendments"]
+        },
+        {
+          "text": "The amendment process",
+          "accepted": ["The amendment process"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-006",
+      "number": 6,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "What does the Bill of Rights protect?",
+      "answers": [
+        {
+          "text": "(The basic) rights of Americans",
+          "accepted": ["(The basic) rights of Americans", "rights of Americans", "The basic rights of Americans"]
+        },
+        {
+          "text": "(The basic) rights of people living in the United States",
+          "accepted": [
+            "(The basic) rights of people living in the United States",
+            "rights of people living in the United States",
+            "The basic rights of people living in the United States"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-007",
+      "number": 7,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "How many amendments does the U.S. Constitution have?",
+      "answers": [
+        {
+          "text": "Twenty-seven (27)",
+          "accepted": ["Twenty-seven (27)", "Twenty-seven", "Twenty-seven 27", "27"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-008",
+      "number": 8,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "Why is the Declaration of Independence important?",
+      "answers": [
+        {
+          "text": "It says America is free from British control.",
+          "accepted": ["It says America is free from British control"]
+        },
+        {
+          "text": "It says all people are created equal.",
+          "accepted": ["It says all people are created equal"]
+        },
+        {
+          "text": "It identifies inherent rights.",
+          "accepted": ["It identifies inherent rights"]
+        },
+        {
+          "text": "It identifies individual freedoms.",
+          "accepted": ["It identifies individual freedoms"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-009",
+      "number": 9,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "What founding document said the American colonies were free from Britain?",
+      "answers": [
+        {
+          "text": "Declaration of Independence",
+          "accepted": ["Declaration of Independence"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-010",
+      "number": 10,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "Name two important ideas from the Declaration of Independence and the U.S. Constitution.",
+      "answers": [
+        {
+          "text": "Equality",
+          "accepted": ["Equality"]
+        },
+        {
+          "text": "Liberty",
+          "accepted": ["Liberty"]
+        },
+        {
+          "text": "Social contract",
+          "accepted": ["Social contract"]
+        },
+        {
+          "text": "Natural rights",
+          "accepted": ["Natural rights"]
+        },
+        {
+          "text": "Limited government",
+          "accepted": ["Limited government"]
+        },
+        {
+          "text": "Self-government",
+          "accepted": ["Self-government"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-011",
+      "number": 11,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "The words “Life, Liberty, and the pursuit of Happiness” are in what founding document?",
+      "answers": [
+        {
+          "text": "Declaration of Independence",
+          "accepted": ["Declaration of Independence"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-012",
+      "number": 12,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "What is the economic system of the United States?",
+      "answers": [
+        {
+          "text": "Capitalism",
+          "accepted": ["Capitalism"]
+        },
+        {
+          "text": "Free market economy",
+          "accepted": ["Free market economy"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-013",
+      "number": 13,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "What is the rule of law?",
+      "answers": [
+        {
+          "text": "Everyone must follow the law.",
+          "accepted": ["Everyone must follow the law"]
+        },
+        {
+          "text": "Leaders must obey the law.",
+          "accepted": ["Leaders must obey the law"]
+        },
+        {
+          "text": "Government must obey the law.",
+          "accepted": ["Government must obey the law"]
+        },
+        {
+          "text": "No one is above the law.",
+          "accepted": ["No one is above the law"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-014",
+      "number": 14,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "Many documents influenced the U.S. Constitution. Name one.",
+      "answers": [
+        {
+          "text": "Declaration of Independence",
+          "accepted": ["Declaration of Independence"]
+        },
+        {
+          "text": "Articles of Confederation",
+          "accepted": ["Articles of Confederation"]
+        },
+        {
+          "text": "Federalist Papers",
+          "accepted": ["Federalist Papers"]
+        },
+        {
+          "text": "Anti-Federalist Papers",
+          "accepted": ["Anti-Federalist Papers"]
+        },
+        {
+          "text": "Virginia Declaration of Rights",
+          "accepted": ["Virginia Declaration of Rights"]
+        },
+        {
+          "text": "Fundamental Orders of Connecticut",
+          "accepted": ["Fundamental Orders of Connecticut"]
+        },
+        {
+          "text": "Mayflower Compact",
+          "accepted": ["Mayflower Compact"]
+        },
+        {
+          "text": "Iroquois Great Law of Peace",
+          "accepted": ["Iroquois Great Law of Peace"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-015",
+      "number": 15,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "A: Principles of American Government",
+      "text": "There are three branches of government. Why?",
+      "answers": [
+        {
+          "text": "So one part does not become too powerful",
+          "accepted": ["So one part does not become too powerful"]
+        },
+        {
+          "text": "Checks and balances",
+          "accepted": ["Checks and balances"]
+        },
+        {
+          "text": "Separation of powers",
+          "accepted": ["Separation of powers"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-016",
+      "number": 16,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name the three branches of government.",
+      "answers": [
+        {
+          "text": "Legislative, executive, and judicial",
+          "accepted": ["Legislative, executive, and judicial"]
+        },
+        {
+          "text": "Congress, president, and the courts",
+          "accepted": ["Congress, president, and the courts"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-017",
+      "number": 17,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "The President of the United States is in charge of which branch of government?",
+      "answers": [
+        {
+          "text": "Executive branch",
+          "accepted": ["Executive branch"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-018",
+      "number": 18,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What part of the federal government writes laws?",
+      "answers": [
+        {
+          "text": "(U.S.) Congress",
+          "accepted": ["(U.S.) Congress", "Congress", "U.S. Congress"]
+        },
+        {
+          "text": "(U.S. or national) legislature",
+          "accepted": ["(U.S. or national) legislature", "legislature", "U.S. or national legislature"]
+        },
+        {
+          "text": "Legislative branch",
+          "accepted": ["Legislative branch"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-019",
+      "number": 19,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What are the two parts of the U.S. Congress?",
+      "answers": [
+        {
+          "text": "Senate and House (of Representatives)",
+          "accepted": [
+            "Senate and House (of Representatives)",
+            "Senate and House",
+            "Senate and House of Representatives"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-020",
+      "number": 20,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name one power of the U.S. Congress.",
+      "answers": [
+        {
+          "text": "Writes laws",
+          "accepted": ["Writes laws"]
+        },
+        {
+          "text": "Declares war",
+          "accepted": ["Declares war"]
+        },
+        {
+          "text": "Makes the federal budget",
+          "accepted": ["Makes the federal budget"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-021",
+      "number": 21,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many U.S. senators are there?",
+      "answers": [
+        {
+          "text": "One hundred (100)",
+          "accepted": ["One hundred (100)", "One hundred", "One hundred 100", "100"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-022",
+      "number": 22,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How long is a term for a U.S. senator?",
+      "answers": [
+        {
+          "text": "Six (6) years",
+          "accepted": ["Six (6) years", "Six years", "Six 6 years", "6"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-023",
+      "number": 23,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is one of your state’s U.S. senators now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "profile",
+      "dynamicAnswer": "senator",
+      "officialNotes": [
+        "Answers will vary. [District of Columbia residents and residents of U.S. territories should answer that D.C. (or the territory where the applicant lives) has no U.S. senators.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-024",
+      "number": 24,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many voting members are in the House of Representatives?",
+      "answers": [
+        {
+          "text": "Four hundred thirty-five (435)",
+          "accepted": [
+            "Four hundred thirty-five (435)",
+            "Four hundred thirty-five",
+            "Four hundred thirty-five 435",
+            "435"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-025",
+      "number": 25,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How long is a term for a member of the House of Representatives?",
+      "answers": [
+        {
+          "text": "Two (2) years",
+          "accepted": ["Two (2) years", "Two years", "Two 2 years", "2"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-026",
+      "number": 26,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Why do U.S. representatives serve shorter terms than U.S. senators?",
+      "answers": [
+        {
+          "text": "To more closely follow public opinion",
+          "accepted": ["To more closely follow public opinion"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-027",
+      "number": 27,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many senators does each state have?",
+      "answers": [
+        {
+          "text": "Two (2)",
+          "accepted": ["Two (2)", "Two", "Two 2", "2"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-028",
+      "number": 28,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Why does each state have two senators?",
+      "answers": [
+        {
+          "text": "Equal representation (for small states)",
+          "accepted": [
+            "Equal representation (for small states)",
+            "Equal representation",
+            "Equal representation for small states"
+          ]
+        },
+        {
+          "text": "The Great Compromise (Connecticut Compromise)",
+          "accepted": [
+            "The Great Compromise (Connecticut Compromise)",
+            "The Great Compromise",
+            "The Great Compromise Connecticut Compromise"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-029",
+      "number": 29,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name your U.S. representative.",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "profile",
+      "dynamicAnswer": "representative",
+      "officialNotes": [
+        "Answers will vary. [Residents of territories with nonvoting Delegates or Resident Commissioners may provide the name of that Delegate or Commissioner. Also acceptable is any statement that the territory has no (voting) representatives in Congress.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-030",
+      "number": 30,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the name of the Speaker of the House of Representatives now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Speaker of the House of Representatives."
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-031",
+      "number": 31,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who does a U.S. senator represent?",
+      "answers": [
+        {
+          "text": "Citizens of their state",
+          "accepted": ["Citizens of their state"]
+        },
+        {
+          "text": "People of their state",
+          "accepted": ["People of their state"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-032",
+      "number": 32,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who elects U.S. senators?",
+      "answers": [
+        {
+          "text": "Citizens from their state",
+          "accepted": ["Citizens from their state"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-033",
+      "number": 33,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who does a member of the House of Representatives represent?",
+      "answers": [
+        {
+          "text": "Citizens in their (congressional) district",
+          "accepted": [
+            "Citizens in their (congressional) district",
+            "Citizens in their district",
+            "Citizens in their congressional district"
+          ]
+        },
+        {
+          "text": "Citizens in their district",
+          "accepted": ["Citizens in their district"]
+        },
+        {
+          "text": "People from their (congressional) district",
+          "accepted": [
+            "People from their (congressional) district",
+            "People from their district",
+            "People from their congressional district"
+          ]
+        },
+        {
+          "text": "People in their district",
+          "accepted": ["People in their district"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-034",
+      "number": 34,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who elects members of the House of Representatives?",
+      "answers": [
+        {
+          "text": "Citizens from their (congressional) district",
+          "accepted": [
+            "Citizens from their (congressional) district",
+            "Citizens from their district",
+            "Citizens from their congressional district"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-035",
+      "number": 35,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Some states have more representatives than other states. Why?",
+      "answers": [
+        {
+          "text": "(Because of) the state’s population",
+          "accepted": [
+            "(Because of) the state’s population",
+            "the state’s population",
+            "Because of the state’s population"
+          ]
+        },
+        {
+          "text": "(Because) they have more people",
+          "accepted": ["(Because) they have more people", "they have more people", "Because they have more people"]
+        },
+        {
+          "text": "(Because) some states have more people",
+          "accepted": [
+            "(Because) some states have more people",
+            "some states have more people",
+            "Because some states have more people"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-036",
+      "number": 36,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "The President of the United States is elected for how many years?",
+      "answers": [
+        {
+          "text": "Four (4) years",
+          "accepted": ["Four (4) years", "Four years", "Four 4 years", "4"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-037",
+      "number": 37,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "The President of the United States can serve only two terms. Why?",
+      "answers": [
+        {
+          "text": "(Because of) the 22nd Amendment",
+          "accepted": ["(Because of) the 22nd Amendment", "the 22nd Amendment", "Because of the 22nd Amendment"]
+        },
+        {
+          "text": "To keep the president from becoming too powerful",
+          "accepted": ["To keep the president from becoming too powerful"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-038",
+      "number": 38,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the name of the President of the United States now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": ["Visit uscis.gov/citizenship/testupdates for the name of the President of the United States."],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-039",
+      "number": 39,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the name of the Vice President of the United States now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Vice President of the United States."
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-040",
+      "number": 40,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "If the president can no longer serve, who becomes president?",
+      "answers": [
+        {
+          "text": "The Vice President (of the United States)",
+          "accepted": [
+            "The Vice President (of the United States)",
+            "The Vice President",
+            "The Vice President of the United States"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-041",
+      "number": 41,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name one power of the president.",
+      "answers": [
+        {
+          "text": "Signs bills into law",
+          "accepted": ["Signs bills into law"]
+        },
+        {
+          "text": "Vetoes bills",
+          "accepted": ["Vetoes bills"]
+        },
+        {
+          "text": "Enforces laws",
+          "accepted": ["Enforces laws"]
+        },
+        {
+          "text": "Commander in Chief (of the military)",
+          "accepted": [
+            "Commander in Chief (of the military)",
+            "Commander in Chief",
+            "Commander in Chief of the military"
+          ]
+        },
+        {
+          "text": "Chief diplomat",
+          "accepted": ["Chief diplomat"]
+        },
+        {
+          "text": "Appoints federal judges",
+          "accepted": ["Appoints federal judges"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-042",
+      "number": 42,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is Commander in Chief of the U.S. military?",
+      "answers": [
+        {
+          "text": "The President (of the United States)",
+          "accepted": ["The President (of the United States)", "The President", "The President of the United States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-043",
+      "number": 43,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who signs bills to become laws?",
+      "answers": [
+        {
+          "text": "The President (of the United States)",
+          "accepted": ["The President (of the United States)", "The President", "The President of the United States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-044",
+      "number": 44,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who vetoes bills?",
+      "answers": [
+        {
+          "text": "The President (of the United States)",
+          "accepted": ["The President (of the United States)", "The President", "The President of the United States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-045",
+      "number": 45,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who appoints federal judges?",
+      "answers": [
+        {
+          "text": "The President (of the United States)",
+          "accepted": ["The President (of the United States)", "The President", "The President of the United States"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-046",
+      "number": 46,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "The executive branch has many parts. Name one.",
+      "answers": [
+        {
+          "text": "President (of the United States)",
+          "accepted": ["President (of the United States)", "President", "President of the United States"]
+        },
+        {
+          "text": "Cabinet",
+          "accepted": ["Cabinet"]
+        },
+        {
+          "text": "Federal departments and agencies",
+          "accepted": ["Federal departments and agencies"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-047",
+      "number": 47,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What does the President’s Cabinet do?",
+      "answers": [
+        {
+          "text": "Advises the President (of the United States)",
+          "accepted": [
+            "Advises the President (of the United States)",
+            "Advises the President",
+            "Advises the President of the United States"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-048",
+      "number": 48,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What are two Cabinet-level positions?",
+      "answers": [
+        {
+          "text": "Attorney General",
+          "accepted": ["Attorney General"]
+        },
+        {
+          "text": "Secretary of Agriculture",
+          "accepted": ["Secretary of Agriculture"]
+        },
+        {
+          "text": "Secretary of Commerce",
+          "accepted": ["Secretary of Commerce"]
+        },
+        {
+          "text": "Secretary of Education",
+          "accepted": ["Secretary of Education"]
+        },
+        {
+          "text": "Secretary of Energy",
+          "accepted": ["Secretary of Energy"]
+        },
+        {
+          "text": "Secretary of Health and Human Services",
+          "accepted": ["Secretary of Health and Human Services"]
+        },
+        {
+          "text": "Secretary of Homeland Security",
+          "accepted": ["Secretary of Homeland Security"]
+        },
+        {
+          "text": "Secretary of Housing and Urban Development",
+          "accepted": ["Secretary of Housing and Urban Development"]
+        },
+        {
+          "text": "Secretary of the Interior",
+          "accepted": ["Secretary of the Interior"]
+        },
+        {
+          "text": "Secretary of Labor",
+          "accepted": ["Secretary of Labor"]
+        },
+        {
+          "text": "Secretary of State",
+          "accepted": ["Secretary of State"]
+        },
+        {
+          "text": "Secretary of Transportation",
+          "accepted": ["Secretary of Transportation"]
+        },
+        {
+          "text": "Secretary of the Treasury",
+          "accepted": ["Secretary of the Treasury"]
+        },
+        {
+          "text": "Secretary of Veterans Affairs",
+          "accepted": ["Secretary of Veterans Affairs"]
+        },
+        {
+          "text": "Secretary of War (Defense)",
+          "accepted": ["Secretary of War (Defense)", "Secretary of War", "Secretary of War Defense"]
+        },
+        {
+          "text": "Vice-President",
+          "accepted": ["Vice-President"]
+        },
+        {
+          "text": "Administrator of the Environmental Protection Agency",
+          "accepted": ["Administrator of the Environmental Protection Agency"]
+        },
+        {
+          "text": "Administrator of the Small Business Administration",
+          "accepted": ["Administrator of the Small Business Administration"]
+        },
+        {
+          "text": "Director of the Central Intelligence Agency",
+          "accepted": ["Director of the Central Intelligence Agency"]
+        },
+        {
+          "text": "Director of the Office of Management and Budget",
+          "accepted": ["Director of the Office of Management and Budget"]
+        },
+        {
+          "text": "Director of National Intelligence",
+          "accepted": ["Director of National Intelligence"]
+        },
+        {
+          "text": "United States Trade Representative",
+          "accepted": ["United States Trade Representative"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-049",
+      "number": 49,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Why is the Electoral College important?",
+      "answers": [
+        {
+          "text": "It decides who is elected president.",
+          "accepted": ["It decides who is elected president"]
+        },
+        {
+          "text": "It provides a compromise between the popular election of the president and congressional selection.",
+          "accepted": [
+            "It provides a compromise between the popular election of the president and congressional selection"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-050",
+      "number": 50,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is one part of the judicial branch?",
+      "answers": [
+        {
+          "text": "Supreme Court",
+          "accepted": ["Supreme Court"]
+        },
+        {
+          "text": "Federal Courts",
+          "accepted": ["Federal Courts"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-051",
+      "number": 51,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What does the judicial branch do?",
+      "answers": [
+        {
+          "text": "Reviews laws",
+          "accepted": ["Reviews laws"]
+        },
+        {
+          "text": "Explains laws",
+          "accepted": ["Explains laws"]
+        },
+        {
+          "text": "Resolves disputes (disagreements) about the law",
+          "accepted": [
+            "Resolves disputes (disagreements) about the law",
+            "Resolves disputes about the law",
+            "Resolves disputes disagreements about the law"
+          ]
+        },
+        {
+          "text": "Decides if a law goes against the (U.S.) Constitution",
+          "accepted": [
+            "Decides if a law goes against the (U.S.) Constitution",
+            "Decides if a law goes against the Constitution",
+            "Decides if a law goes against the U.S. Constitution"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-052",
+      "number": 52,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the highest court in the United States?",
+      "answers": [
+        {
+          "text": "Supreme Court",
+          "accepted": ["Supreme Court"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-053",
+      "number": 53,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many seats are on the Supreme Court?",
+      "answers": [
+        {
+          "text": "Nine (9)",
+          "accepted": ["Nine (9)", "Nine", "Nine 9", "9"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-054",
+      "number": 54,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How many Supreme Court justices are usually needed to decide a case?",
+      "answers": [
+        {
+          "text": "Five (5)",
+          "accepted": ["Five (5)", "Five", "Five 5", "5"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-055",
+      "number": 55,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "How long do Supreme Court justices serve?",
+      "answers": [
+        {
+          "text": "(For) life",
+          "accepted": ["(For) life", "life", "For life"]
+        },
+        {
+          "text": "Lifetime appointment",
+          "accepted": ["Lifetime appointment"]
+        },
+        {
+          "text": "(Until) retirement",
+          "accepted": ["(Until) retirement", "retirement", "Until retirement"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-056",
+      "number": 56,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Supreme Court justices serve for life. Why?",
+      "answers": [
+        {
+          "text": "To be independent (of politics)",
+          "accepted": ["To be independent (of politics)", "To be independent", "To be independent of politics"]
+        },
+        {
+          "text": "To limit outside (political) influence",
+          "accepted": [
+            "To limit outside (political) influence",
+            "To limit outside influence",
+            "To limit outside political influence"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-057",
+      "number": 57,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is the Chief Justice of the United States now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "testupdates",
+      "dynamicAnswer": null,
+      "officialNotes": [
+        "Visit uscis.gov/citizenship/testupdates for the name of the Chief Justice of the United States."
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-058",
+      "number": 58,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name one power that is only for the federal government.",
+      "answers": [
+        {
+          "text": "Print paper money",
+          "accepted": ["Print paper money"]
+        },
+        {
+          "text": "Mint coins",
+          "accepted": ["Mint coins"]
+        },
+        {
+          "text": "Declare war",
+          "accepted": ["Declare war"]
+        },
+        {
+          "text": "Create an army",
+          "accepted": ["Create an army"]
+        },
+        {
+          "text": "Make treaties",
+          "accepted": ["Make treaties"]
+        },
+        {
+          "text": "Set foreign policy",
+          "accepted": ["Set foreign policy"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-059",
+      "number": 59,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Name one power that is only for the states.",
+      "answers": [
+        {
+          "text": "Provide schooling and education",
+          "accepted": ["Provide schooling and education"]
+        },
+        {
+          "text": "Provide protection (police)",
+          "accepted": ["Provide protection (police)", "Provide protection", "Provide protection police"]
+        },
+        {
+          "text": "Provide safety (fire departments)",
+          "accepted": ["Provide safety (fire departments)", "Provide safety", "Provide safety fire departments"]
+        },
+        {
+          "text": "Give a driver’s license",
+          "accepted": ["Give a driver’s license"]
+        },
+        {
+          "text": "Approve zoning and land use",
+          "accepted": ["Approve zoning and land use"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-060",
+      "number": 60,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the purpose of the 10th Amendment?",
+      "answers": [
+        {
+          "text": "(It states that the) powers not given to the federal government belong to the states or to the people.",
+          "accepted": [
+            "(It states that the) powers not given to the federal government belong to the states or to the people",
+            "powers not given to the federal government belong to the states or to the people",
+            "It states that the powers not given to the federal government belong to the states or to the people"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-061",
+      "number": 61,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "Who is the governor of your state now?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "profile",
+      "dynamicAnswer": "governor",
+      "officialNotes": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. does not have a governor.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-062",
+      "number": 62,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "B: System of Government",
+      "text": "What is the capital of your state?",
+      "answers": [],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "profile",
+      "dynamicAnswer": "state_capital",
+      "officialNotes": [
+        "Answers will vary. [District of Columbia residents should answer that D.C. is not a state and does not have a capital. Residents of U.S. territories should name the capital of the territory.]"
+      ],
+      "notes": [],
+      "validationStatus": "pending"
+    },
+    {
+      "id": "2025-063",
+      "number": 63,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "There are four amendments to the U.S. Constitution about who can vote. Describe one of them.",
+      "answers": [
+        {
+          "text": "Citizens eighteen (18) and older (can vote).",
+          "accepted": [
+            "Citizens eighteen (18) and older (can vote)",
+            "Citizens eighteen and older",
+            "Citizens eighteen 18 and older can vote",
+            "18"
+          ]
+        },
+        {
+          "text": "You don’t have to pay (a poll tax) to vote.",
+          "accepted": [
+            "You don’t have to pay (a poll tax) to vote",
+            "You don’t have to pay to vote",
+            "You don’t have to pay a poll tax to vote"
+          ]
+        },
+        {
+          "text": "Any citizen can vote. (Women and men can vote.)",
+          "accepted": [
+            "Any citizen can vote. (Women and men can vote.)",
+            "Any citizen can vote",
+            "Any citizen can vote. Women and men can vote"
+          ]
+        },
+        {
+          "text": "A male citizen of any race (can vote).",
+          "accepted": [
+            "A male citizen of any race (can vote)",
+            "A male citizen of any race",
+            "A male citizen of any race can vote"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-064",
+      "number": 64,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "Who can vote in federal elections, run for federal office, and serve on a jury in the United States?",
+      "answers": [
+        {
+          "text": "Citizens",
+          "accepted": ["Citizens"]
+        },
+        {
+          "text": "Citizens of the United States",
+          "accepted": ["Citizens of the United States"]
+        },
+        {
+          "text": "U.S. citizens",
+          "accepted": ["U.S. citizens"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-065",
+      "number": 65,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What are three rights of everyone living in the United States?",
+      "answers": [
+        {
+          "text": "Freedom of expression",
+          "accepted": ["Freedom of expression"]
+        },
+        {
+          "text": "Freedom of speech",
+          "accepted": ["Freedom of speech"]
+        },
+        {
+          "text": "Freedom of assembly",
+          "accepted": ["Freedom of assembly"]
+        },
+        {
+          "text": "Freedom to petition the government",
+          "accepted": ["Freedom to petition the government"]
+        },
+        {
+          "text": "Freedom of religion",
+          "accepted": ["Freedom of religion"]
+        },
+        {
+          "text": "The right to bear arms",
+          "accepted": ["The right to bear arms"]
+        }
+      ],
+      "requiredAnswerCount": 3,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-066",
+      "number": 66,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What do we show loyalty to when we say the Pledge of Allegiance?",
+      "answers": [
+        {
+          "text": "The United States",
+          "accepted": ["The United States"]
+        },
+        {
+          "text": "The flag",
+          "accepted": ["The flag"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-067",
+      "number": 67,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "Name two promises that new citizens make in the Oath of Allegiance.",
+      "answers": [
+        {
+          "text": "Give up loyalty to other countries",
+          "accepted": ["Give up loyalty to other countries"]
+        },
+        {
+          "text": "Defend the (U.S.) Constitution",
+          "accepted": ["Defend the (U.S.) Constitution", "Defend the Constitution", "Defend the U.S. Constitution"]
+        },
+        {
+          "text": "Obey the laws of the United States",
+          "accepted": ["Obey the laws of the United States"]
+        },
+        {
+          "text": "Serve in the military (if needed)",
+          "accepted": ["Serve in the military (if needed)", "Serve in the military", "Serve in the military if needed"]
+        },
+        {
+          "text": "Serve (help, do important work for) the nation (if needed)",
+          "accepted": [
+            "Serve (help, do important work for) the nation (if needed)",
+            "Serve the nation",
+            "Serve help, do important work for the nation if needed"
+          ]
+        },
+        {
+          "text": "Be loyal to the United States",
+          "accepted": ["Be loyal to the United States"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-068",
+      "number": 68,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "How can people become United States citizens?",
+      "answers": [
+        {
+          "text": "Be born in the United States, under the conditions set by the 14th Amendment",
+          "accepted": ["Be born in the United States, under the conditions set by the 14th Amendment"]
+        },
+        {
+          "text": "Naturalize",
+          "accepted": ["Naturalize"]
+        },
+        {
+          "text": "Derive citizenship (under conditions set by Congress)",
+          "accepted": [
+            "Derive citizenship (under conditions set by Congress)",
+            "Derive citizenship",
+            "Derive citizenship under conditions set by Congress"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-069",
+      "number": 69,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What are two examples of civic participation in the United States?",
+      "answers": [
+        {
+          "text": "Vote",
+          "accepted": ["Vote"]
+        },
+        {
+          "text": "Run for office",
+          "accepted": ["Run for office"]
+        },
+        {
+          "text": "Join a political party",
+          "accepted": ["Join a political party"]
+        },
+        {
+          "text": "Help with a campaign",
+          "accepted": ["Help with a campaign"]
+        },
+        {
+          "text": "Join a civic group",
+          "accepted": ["Join a civic group"]
+        },
+        {
+          "text": "Join a community group",
+          "accepted": ["Join a community group"]
+        },
+        {
+          "text": "Give an elected official your opinion (on an issue)",
+          "accepted": [
+            "Give an elected official your opinion (on an issue)",
+            "Give an elected official your opinion",
+            "Give an elected official your opinion on an issue"
+          ]
+        },
+        {
+          "text": "Contact elected officials",
+          "accepted": ["Contact elected officials"]
+        },
+        {
+          "text": "Support or oppose an issue or policy",
+          "accepted": ["Support or oppose an issue or policy"]
+        },
+        {
+          "text": "Write to a newspaper",
+          "accepted": ["Write to a newspaper"]
+        }
+      ],
+      "requiredAnswerCount": 2,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-070",
+      "number": 70,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "What is one way Americans can serve their country?",
+      "answers": [
+        {
+          "text": "Vote",
+          "accepted": ["Vote"]
+        },
+        {
+          "text": "Pay taxes",
+          "accepted": ["Pay taxes"]
+        },
+        {
+          "text": "Obey the law",
+          "accepted": ["Obey the law"]
+        },
+        {
+          "text": "Serve in the military",
+          "accepted": ["Serve in the military"]
+        },
+        {
+          "text": "Run for office",
+          "accepted": ["Run for office"]
+        },
+        {
+          "text": "Work for local, state, or federal government",
+          "accepted": ["Work for local, state, or federal government"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-071",
+      "number": 71,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "Why is it important to pay federal taxes?",
+      "answers": [
+        {
+          "text": "Required by law",
+          "accepted": ["Required by law"]
+        },
+        {
+          "text": "All people pay to fund the federal government",
+          "accepted": ["All people pay to fund the federal government"]
+        },
+        {
+          "text": "Required by the (U.S.) Constitution (16th Amendment)",
+          "accepted": [
+            "Required by the (U.S.) Constitution (16th Amendment)",
+            "Required by the Constitution",
+            "Required by the U.S. Constitution 16th Amendment"
+          ]
+        },
+        {
+          "text": "Civic duty",
+          "accepted": ["Civic duty"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-072",
+      "number": 72,
+      "examVersionId": "civics-2025",
+      "section": "American Government",
+      "subsection": "C: Rights and Responsibilities",
+      "text": "It is important for all men age 18 through 25 to register for the Selective Service. Name one reason why.",
+      "answers": [
+        {
+          "text": "Required by law",
+          "accepted": ["Required by law"]
+        },
+        {
+          "text": "Civic duty",
+          "accepted": ["Civic duty"]
+        },
+        {
+          "text": "Makes the draft fair, if needed",
+          "accepted": ["Makes the draft fair, if needed"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-073",
+      "number": 73,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "The colonists came to America for many reasons. Name one.",
+      "answers": [
+        {
+          "text": "Freedom",
+          "accepted": ["Freedom"]
+        },
+        {
+          "text": "Political liberty",
+          "accepted": ["Political liberty"]
+        },
+        {
+          "text": "Religious freedom",
+          "accepted": ["Religious freedom"]
+        },
+        {
+          "text": "Economic opportunity",
+          "accepted": ["Economic opportunity"]
+        },
+        {
+          "text": "Escape persecution",
+          "accepted": ["Escape persecution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-074",
+      "number": 74,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Who lived in America before the Europeans arrived?",
+      "answers": [
+        {
+          "text": "American Indians",
+          "accepted": ["American Indians"]
+        },
+        {
+          "text": "Native Americans",
+          "accepted": ["Native Americans"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-075",
+      "number": 75,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What group of people was taken and sold as slaves?",
+      "answers": [
+        {
+          "text": "Africans",
+          "accepted": ["Africans"]
+        },
+        {
+          "text": "People from Africa",
+          "accepted": ["People from Africa"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-076",
+      "number": 76,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What war did the Americans fight to win independence from Britain?",
+      "answers": [
+        {
+          "text": "American Revolution",
+          "accepted": ["American Revolution"]
+        },
+        {
+          "text": "The (American) Revolutionary War",
+          "accepted": ["The (American) Revolutionary War", "The Revolutionary War", "The American Revolutionary War"]
+        },
+        {
+          "text": "War for (American) Independence",
+          "accepted": ["War for (American) Independence", "War for Independence", "War for American Independence"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-077",
+      "number": 77,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Name one reason why the Americans declared independence from Britain.",
+      "answers": [
+        {
+          "text": "High taxes",
+          "accepted": ["High taxes"]
+        },
+        {
+          "text": "Taxation without representation",
+          "accepted": ["Taxation without representation"]
+        },
+        {
+          "text": "British soldiers stayed in Americans’ houses (boarding, quartering)",
+          "accepted": [
+            "British soldiers stayed in Americans’ houses (boarding, quartering)",
+            "British soldiers stayed in Americans’ houses",
+            "British soldiers stayed in Americans’ houses boarding, quartering"
+          ]
+        },
+        {
+          "text": "They did not have self-government",
+          "accepted": ["They did not have self-government"]
+        },
+        {
+          "text": "Boston Massacre",
+          "accepted": ["Boston Massacre"]
+        },
+        {
+          "text": "Boston Tea Party (Tea Act)",
+          "accepted": ["Boston Tea Party (Tea Act)", "Boston Tea Party", "Boston Tea Party Tea Act"]
+        },
+        {
+          "text": "Stamp Act",
+          "accepted": ["Stamp Act"]
+        },
+        {
+          "text": "Sugar Act",
+          "accepted": ["Sugar Act"]
+        },
+        {
+          "text": "Townshend Acts",
+          "accepted": ["Townshend Acts"]
+        },
+        {
+          "text": "Intolerable (Coercive) Acts",
+          "accepted": ["Intolerable (Coercive) Acts", "Intolerable Acts", "Intolerable Coercive Acts"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-078",
+      "number": 78,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Who wrote the Declaration of Independence?",
+      "answers": [
+        {
+          "text": "(Thomas) Jefferson",
+          "accepted": ["(Thomas) Jefferson", "Jefferson", "Thomas Jefferson"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-079",
+      "number": 79,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "When was the Declaration of Independence adopted?",
+      "answers": [
+        {
+          "text": "July 4, 1776",
+          "accepted": ["July 4, 1776"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-080",
+      "number": 80,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "The American Revolution had many important events. Name one.",
+      "answers": [
+        {
+          "text": "(Battle of) Bunker Hill",
+          "accepted": ["(Battle of) Bunker Hill", "Bunker Hill", "Battle of Bunker Hill"]
+        },
+        {
+          "text": "Declaration of Independence",
+          "accepted": ["Declaration of Independence"]
+        },
+        {
+          "text": "Washington Crossing the Delaware (Battle of Trenton)",
+          "accepted": [
+            "Washington Crossing the Delaware (Battle of Trenton)",
+            "Washington Crossing the Delaware",
+            "Washington Crossing the Delaware Battle of Trenton"
+          ]
+        },
+        {
+          "text": "(Battle of) Saratoga",
+          "accepted": ["(Battle of) Saratoga", "Saratoga", "Battle of Saratoga"]
+        },
+        {
+          "text": "Valley Forge (Encampment)",
+          "accepted": ["Valley Forge (Encampment)", "Valley Forge", "Valley Forge Encampment"]
+        },
+        {
+          "text": "(Battle of) Yorktown (British surrender at Yorktown)",
+          "accepted": [
+            "(Battle of) Yorktown (British surrender at Yorktown)",
+            "Yorktown",
+            "Battle of Yorktown British surrender at Yorktown"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-081",
+      "number": 81,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "There were 13 original states. Name five.",
+      "answers": [
+        {
+          "text": "New Hampshire",
+          "accepted": ["New Hampshire"]
+        },
+        {
+          "text": "Massachusetts",
+          "accepted": ["Massachusetts"]
+        },
+        {
+          "text": "Rhode Island",
+          "accepted": ["Rhode Island"]
+        },
+        {
+          "text": "Connecticut",
+          "accepted": ["Connecticut"]
+        },
+        {
+          "text": "New York",
+          "accepted": ["New York"]
+        },
+        {
+          "text": "New Jersey",
+          "accepted": ["New Jersey"]
+        },
+        {
+          "text": "Pennsylvania",
+          "accepted": ["Pennsylvania"]
+        },
+        {
+          "text": "Delaware",
+          "accepted": ["Delaware"]
+        },
+        {
+          "text": "Maryland",
+          "accepted": ["Maryland"]
+        },
+        {
+          "text": "Virginia",
+          "accepted": ["Virginia"]
+        },
+        {
+          "text": "North Carolina",
+          "accepted": ["North Carolina"]
+        },
+        {
+          "text": "South Carolina",
+          "accepted": ["South Carolina"]
+        },
+        {
+          "text": "Georgia",
+          "accepted": ["Georgia"]
+        }
+      ],
+      "requiredAnswerCount": 5,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-082",
+      "number": 82,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "What founding document was written in 1787?",
+      "answers": [
+        {
+          "text": "(U.S.) Constitution",
+          "accepted": ["(U.S.) Constitution", "Constitution", "U.S. Constitution"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-083",
+      "number": 83,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "The Federalist Papers supported the passage of the U.S. Constitution. Name one of the writers.",
+      "answers": [
+        {
+          "text": "(James) Madison",
+          "accepted": ["(James) Madison", "Madison", "James Madison"]
+        },
+        {
+          "text": "(Alexander) Hamilton",
+          "accepted": ["(Alexander) Hamilton", "Hamilton", "Alexander Hamilton"]
+        },
+        {
+          "text": "(John) Jay",
+          "accepted": ["(John) Jay", "Jay", "John Jay"]
+        },
+        {
+          "text": "Publius",
+          "accepted": ["Publius"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-084",
+      "number": 84,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Why were the Federalist Papers important?",
+      "answers": [
+        {
+          "text": "They helped people understand the (U.S.) Constitution.",
+          "accepted": [
+            "They helped people understand the (U.S.) Constitution",
+            "They helped people understand the Constitution",
+            "They helped people understand the U.S. Constitution"
+          ]
+        },
+        {
+          "text": "They supported passing the (U.S.) Constitution.",
+          "accepted": [
+            "They supported passing the (U.S.) Constitution",
+            "They supported passing the Constitution",
+            "They supported passing the U.S. Constitution"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-085",
+      "number": 85,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Benjamin Franklin is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "Founded the first free public libraries",
+          "accepted": ["Founded the first free public libraries"]
+        },
+        {
+          "text": "First Postmaster General of the United States",
+          "accepted": ["First Postmaster General of the United States"]
+        },
+        {
+          "text": "Helped write the Declaration of Independence",
+          "accepted": ["Helped write the Declaration of Independence"]
+        },
+        {
+          "text": "Inventor",
+          "accepted": ["Inventor"]
+        },
+        {
+          "text": "U.S. diplomat",
+          "accepted": ["U.S. diplomat"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-086",
+      "number": 86,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "George Washington is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "“Father of Our Country”",
+          "accepted": ["“Father of Our Country”"]
+        },
+        {
+          "text": "First president of the United States",
+          "accepted": ["First president of the United States"]
+        },
+        {
+          "text": "General of the Continental Army",
+          "accepted": ["General of the Continental Army"]
+        },
+        {
+          "text": "President of the Constitutional Convention",
+          "accepted": ["President of the Constitutional Convention"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-087",
+      "number": 87,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Thomas Jefferson is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "Writer of the Declaration of Independence",
+          "accepted": ["Writer of the Declaration of Independence"]
+        },
+        {
+          "text": "Third president of the United States",
+          "accepted": ["Third president of the United States"]
+        },
+        {
+          "text": "Doubled the size of the United States (Louisiana Purchase)",
+          "accepted": [
+            "Doubled the size of the United States (Louisiana Purchase)",
+            "Doubled the size of the United States",
+            "Doubled the size of the United States Louisiana Purchase"
+          ]
+        },
+        {
+          "text": "First Secretary of State",
+          "accepted": ["First Secretary of State"]
+        },
+        {
+          "text": "Founded the University of Virginia",
+          "accepted": ["Founded the University of Virginia"]
+        },
+        {
+          "text": "Writer of the Virginia Statute on Religious Freedom",
+          "accepted": ["Writer of the Virginia Statute on Religious Freedom"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-088",
+      "number": 88,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "James Madison is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "“Father of the Constitution”",
+          "accepted": ["“Father of the Constitution”"]
+        },
+        {
+          "text": "Fourth president of the United States",
+          "accepted": ["Fourth president of the United States"]
+        },
+        {
+          "text": "President during the War of 1812",
+          "accepted": ["President during the War of 1812"]
+        },
+        {
+          "text": "One of the writers of the Federalist Papers",
+          "accepted": ["One of the writers of the Federalist Papers"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-089",
+      "number": 89,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "A: Colonial Period and Independence",
+      "text": "Alexander Hamilton is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "First Secretary of the Treasury",
+          "accepted": ["First Secretary of the Treasury"]
+        },
+        {
+          "text": "One of the writers of the Federalist Papers",
+          "accepted": ["One of the writers of the Federalist Papers"]
+        },
+        {
+          "text": "Helped establish the First Bank of the United States",
+          "accepted": ["Helped establish the First Bank of the United States"]
+        },
+        {
+          "text": "Aide to General George Washington",
+          "accepted": ["Aide to General George Washington"]
+        },
+        {
+          "text": "Member of the Continental Congress",
+          "accepted": ["Member of the Continental Congress"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-090",
+      "number": 90,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What territory did the United States buy from France in 1803?",
+      "answers": [
+        {
+          "text": "Louisiana Territory",
+          "accepted": ["Louisiana Territory"]
+        },
+        {
+          "text": "Louisiana",
+          "accepted": ["Louisiana"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-091",
+      "number": 91,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Name one war fought by the United States in the 1800s.",
+      "answers": [
+        {
+          "text": "War of 1812",
+          "accepted": ["War of 1812"]
+        },
+        {
+          "text": "Mexican-American War",
+          "accepted": ["Mexican-American War"]
+        },
+        {
+          "text": "Civil War",
+          "accepted": ["Civil War"]
+        },
+        {
+          "text": "Spanish-American War",
+          "accepted": ["Spanish-American War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-092",
+      "number": 92,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Name the U.S. war between the North and the South.",
+      "answers": [
+        {
+          "text": "The Civil War",
+          "accepted": ["The Civil War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-093",
+      "number": 93,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "The Civil War had many important events. Name one.",
+      "answers": [
+        {
+          "text": "(Battle of) Fort Sumter",
+          "accepted": ["(Battle of) Fort Sumter", "Fort Sumter", "Battle of Fort Sumter"]
+        },
+        {
+          "text": "Emancipation Proclamation",
+          "accepted": ["Emancipation Proclamation"]
+        },
+        {
+          "text": "(Battle of) Vicksburg",
+          "accepted": ["(Battle of) Vicksburg", "Vicksburg", "Battle of Vicksburg"]
+        },
+        {
+          "text": "(Battle of) Gettysburg",
+          "accepted": ["(Battle of) Gettysburg", "Gettysburg", "Battle of Gettysburg"]
+        },
+        {
+          "text": "Sherman’s March",
+          "accepted": ["Sherman’s March"]
+        },
+        {
+          "text": "(Surrender at) Appomattox",
+          "accepted": ["(Surrender at) Appomattox", "Appomattox", "Surrender at Appomattox"]
+        },
+        {
+          "text": "(Battle of) Antietam/Sharpsburg",
+          "accepted": ["(Battle of) Antietam/Sharpsburg", "Antietam/Sharpsburg", "Battle of Antietam/Sharpsburg"]
+        },
+        {
+          "text": "Lincoln was assassinated.",
+          "accepted": ["Lincoln was assassinated"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-094",
+      "number": 94,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Abraham Lincoln is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "Freed the slaves (Emancipation Proclamation)",
+          "accepted": [
+            "Freed the slaves (Emancipation Proclamation)",
+            "Freed the slaves",
+            "Freed the slaves Emancipation Proclamation"
+          ]
+        },
+        {
+          "text": "Saved (or preserved) the Union",
+          "accepted": ["Saved (or preserved) the Union", "Saved the Union", "Saved or preserved the Union"]
+        },
+        {
+          "text": "Led the United States during the Civil War",
+          "accepted": ["Led the United States during the Civil War"]
+        },
+        {
+          "text": "16th president of the United States",
+          "accepted": ["16th president of the United States"]
+        },
+        {
+          "text": "Delivered the Gettysburg Address",
+          "accepted": ["Delivered the Gettysburg Address"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-095",
+      "number": 95,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What did the Emancipation Proclamation do?",
+      "answers": [
+        {
+          "text": "Freed the slaves",
+          "accepted": ["Freed the slaves"]
+        },
+        {
+          "text": "Freed slaves in the Confederacy",
+          "accepted": ["Freed slaves in the Confederacy"]
+        },
+        {
+          "text": "Freed slaves in the Confederate states",
+          "accepted": ["Freed slaves in the Confederate states"]
+        },
+        {
+          "text": "Freed slaves in most Southern states",
+          "accepted": ["Freed slaves in most Southern states"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-096",
+      "number": 96,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What U.S. war ended slavery?",
+      "answers": [
+        {
+          "text": "The Civil War",
+          "accepted": ["The Civil War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-097",
+      "number": 97,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "What amendment says all persons born or naturalized in the United States, and subject to the jurisdiction thereof, are U.S. citizens?",
+      "answers": [
+        {
+          "text": "14th Amendment",
+          "accepted": ["14th Amendment"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-098",
+      "number": 98,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "When did all men get the right to vote?",
+      "answers": [
+        {
+          "text": "After the Civil War",
+          "accepted": ["After the Civil War"]
+        },
+        {
+          "text": "During Reconstruction",
+          "accepted": ["During Reconstruction"]
+        },
+        {
+          "text": "(With the) 15th Amendment",
+          "accepted": ["(With the) 15th Amendment", "15th Amendment", "With the 15th Amendment"]
+        },
+        {
+          "text": "1870",
+          "accepted": ["1870"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-099",
+      "number": 99,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "B: 1800s",
+      "text": "Name one leader of the women’s rights movement in the 1800s.",
+      "answers": [
+        {
+          "text": "Susan B. Anthony",
+          "accepted": ["Susan B. Anthony"]
+        },
+        {
+          "text": "Elizabeth Cady Stanton",
+          "accepted": ["Elizabeth Cady Stanton"]
+        },
+        {
+          "text": "Sojourner Truth",
+          "accepted": ["Sojourner Truth"]
+        },
+        {
+          "text": "Harriet Tubman",
+          "accepted": ["Harriet Tubman"]
+        },
+        {
+          "text": "Lucretia Mott",
+          "accepted": ["Lucretia Mott"]
+        },
+        {
+          "text": "Lucy Stone",
+          "accepted": ["Lucy Stone"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-100",
+      "number": 100,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Name one war fought by the United States in the 1900s.",
+      "answers": [
+        {
+          "text": "World War I",
+          "accepted": ["World War I"]
+        },
+        {
+          "text": "World War II",
+          "accepted": ["World War II"]
+        },
+        {
+          "text": "Korean War",
+          "accepted": ["Korean War"]
+        },
+        {
+          "text": "Vietnam War",
+          "accepted": ["Vietnam War"]
+        },
+        {
+          "text": "(Persian) Gulf War",
+          "accepted": ["(Persian) Gulf War", "Gulf War", "Persian Gulf War"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-101",
+      "number": 101,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Why did the United States enter World War I?",
+      "answers": [
+        {
+          "text": "Because Germany attacked U.S. (civilian) ships",
+          "accepted": [
+            "Because Germany attacked U.S. (civilian) ships",
+            "Because Germany attacked U.S. ships",
+            "Because Germany attacked U.S. civilian ships"
+          ]
+        },
+        {
+          "text": "To support the Allied Powers (England, France, Italy, and Russia)",
+          "accepted": [
+            "To support the Allied Powers (England, France, Italy, and Russia)",
+            "To support the Allied Powers",
+            "To support the Allied Powers England, France, Italy, and Russia"
+          ]
+        },
+        {
+          "text": "To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)",
+          "accepted": [
+            "To oppose the Central Powers (Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria)",
+            "To oppose the Central Powers",
+            "To oppose the Central Powers Germany, Austria-Hungary, the Ottoman Empire, and Bulgaria"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-102",
+      "number": 102,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "When did all women get the right to vote?",
+      "answers": [
+        {
+          "text": "1920",
+          "accepted": ["1920"]
+        },
+        {
+          "text": "After World War I",
+          "accepted": ["After World War I"]
+        },
+        {
+          "text": "(With the) 19th Amendment",
+          "accepted": ["(With the) 19th Amendment", "19th Amendment", "With the 19th Amendment"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-103",
+      "number": 103,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "What was the Great Depression?",
+      "answers": [
+        {
+          "text": "Longest economic recession in modern history",
+          "accepted": ["Longest economic recession in modern history"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-104",
+      "number": 104,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "When did the Great Depression start?",
+      "answers": [
+        {
+          "text": "The Great Crash (1929)",
+          "accepted": ["The Great Crash (1929)", "The Great Crash", "The Great Crash 1929", "1929"]
+        },
+        {
+          "text": "Stock market crash of 1929",
+          "accepted": ["Stock market crash of 1929"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-105",
+      "number": 105,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Who was president during the Great Depression and World War II?",
+      "answers": [
+        {
+          "text": "(Franklin) Roosevelt",
+          "accepted": ["(Franklin) Roosevelt", "Roosevelt", "Franklin Roosevelt"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-106",
+      "number": 106,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Why did the United States enter World War II?",
+      "answers": [
+        {
+          "text": "(Bombing of) Pearl Harbor",
+          "accepted": ["(Bombing of) Pearl Harbor", "Pearl Harbor", "Bombing of Pearl Harbor"]
+        },
+        {
+          "text": "Japanese attacked Pearl Harbor",
+          "accepted": ["Japanese attacked Pearl Harbor"]
+        },
+        {
+          "text": "To support the Allied Powers (England, France, and Russia)",
+          "accepted": [
+            "To support the Allied Powers (England, France, and Russia)",
+            "To support the Allied Powers",
+            "To support the Allied Powers England, France, and Russia"
+          ]
+        },
+        {
+          "text": "To oppose the Axis Powers (Germany, Italy, and Japan)",
+          "accepted": [
+            "To oppose the Axis Powers (Germany, Italy, and Japan)",
+            "To oppose the Axis Powers",
+            "To oppose the Axis Powers Germany, Italy, and Japan"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-107",
+      "number": 107,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Dwight Eisenhower is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "General during World War II",
+          "accepted": ["General during World War II"]
+        },
+        {
+          "text": "President at the end of (during) the Korean War",
+          "accepted": [
+            "President at the end of (during) the Korean War",
+            "President at the end of the Korean War",
+            "President at the end of during the Korean War"
+          ]
+        },
+        {
+          "text": "34th president of the United States",
+          "accepted": ["34th president of the United States"]
+        },
+        {
+          "text": "Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)",
+          "accepted": [
+            "Signed the Federal-Aid Highway Act of 1956 (Created the Interstate System)",
+            "Signed the Federal-Aid Highway Act of 1956",
+            "Signed the Federal-Aid Highway Act of 1956 Created the Interstate System"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-108",
+      "number": 108,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Who was the United States’ main rival during the Cold War?",
+      "answers": [
+        {
+          "text": "Soviet Union",
+          "accepted": ["Soviet Union"]
+        },
+        {
+          "text": "USSR",
+          "accepted": ["USSR"]
+        },
+        {
+          "text": "Russia",
+          "accepted": ["Russia"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-109",
+      "number": 109,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "During the Cold War, what was one main concern of the United States?",
+      "answers": [
+        {
+          "text": "Communism",
+          "accepted": ["Communism"]
+        },
+        {
+          "text": "Nuclear war",
+          "accepted": ["Nuclear war"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-110",
+      "number": 110,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Why did the United States enter the Korean War?",
+      "answers": [
+        {
+          "text": "To stop the spread of communism",
+          "accepted": ["To stop the spread of communism"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-111",
+      "number": 111,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Why did the United States enter the Vietnam War?",
+      "answers": [
+        {
+          "text": "To stop the spread of communism",
+          "accepted": ["To stop the spread of communism"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-112",
+      "number": 112,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "What did the civil rights movement do?",
+      "answers": [
+        {
+          "text": "Fought to end racial discrimination",
+          "accepted": ["Fought to end racial discrimination"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-113",
+      "number": 113,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Martin Luther King, Jr. is famous for many things. Name one.",
+      "answers": [
+        {
+          "text": "Fought for civil rights",
+          "accepted": ["Fought for civil rights"]
+        },
+        {
+          "text": "Worked for equality for all Americans",
+          "accepted": ["Worked for equality for all Americans"]
+        },
+        {
+          "text": "Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”",
+          "accepted": [
+            "Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-114",
+      "number": 114,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Why did the United States enter the Persian Gulf War?",
+      "answers": [
+        {
+          "text": "To force the Iraqi military from Kuwait",
+          "accepted": ["To force the Iraqi military from Kuwait"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-115",
+      "number": 115,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "What major event happened on September 11, 2001 in the United States?",
+      "answers": [
+        {
+          "text": "Terrorists attacked the United States",
+          "accepted": ["Terrorists attacked the United States"]
+        },
+        {
+          "text": "Terrorists took over two planes and crashed them into the World Trade Center in New York City",
+          "accepted": ["Terrorists took over two planes and crashed them into the World Trade Center in New York City"]
+        },
+        {
+          "text": "Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia",
+          "accepted": ["Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia"]
+        },
+        {
+          "text": "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania",
+          "accepted": [
+            "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-116",
+      "number": 116,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Name one U.S. military conflict after the September 11, 2001 attacks.",
+      "answers": [
+        {
+          "text": "(Global) War on Terror",
+          "accepted": ["(Global) War on Terror", "War on Terror", "Global War on Terror"]
+        },
+        {
+          "text": "War in Afghanistan",
+          "accepted": ["War in Afghanistan"]
+        },
+        {
+          "text": "War in Iraq",
+          "accepted": ["War in Iraq"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-117",
+      "number": 117,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "Name one American Indian tribe in the United States.",
+      "answers": [
+        {
+          "text": "Apache",
+          "accepted": ["Apache"]
+        },
+        {
+          "text": "Blackfeet",
+          "accepted": ["Blackfeet"]
+        },
+        {
+          "text": "Cayuga",
+          "accepted": ["Cayuga"]
+        },
+        {
+          "text": "Cherokee",
+          "accepted": ["Cherokee"]
+        },
+        {
+          "text": "Cheyenne",
+          "accepted": ["Cheyenne"]
+        },
+        {
+          "text": "Chippewa",
+          "accepted": ["Chippewa"]
+        },
+        {
+          "text": "Choctaw",
+          "accepted": ["Choctaw"]
+        },
+        {
+          "text": "Creek",
+          "accepted": ["Creek"]
+        },
+        {
+          "text": "Crow",
+          "accepted": ["Crow"]
+        },
+        {
+          "text": "Hopi",
+          "accepted": ["Hopi"]
+        },
+        {
+          "text": "Huron",
+          "accepted": ["Huron"]
+        },
+        {
+          "text": "Inupiat",
+          "accepted": ["Inupiat"]
+        },
+        {
+          "text": "Lakota",
+          "accepted": ["Lakota"]
+        },
+        {
+          "text": "Mohawk",
+          "accepted": ["Mohawk"]
+        },
+        {
+          "text": "Mohegan",
+          "accepted": ["Mohegan"]
+        },
+        {
+          "text": "Navajo",
+          "accepted": ["Navajo"]
+        },
+        {
+          "text": "Oneida",
+          "accepted": ["Oneida"]
+        },
+        {
+          "text": "Onondaga",
+          "accepted": ["Onondaga"]
+        },
+        {
+          "text": "Pueblo",
+          "accepted": ["Pueblo"]
+        },
+        {
+          "text": "Seminole",
+          "accepted": ["Seminole"]
+        },
+        {
+          "text": "Seneca",
+          "accepted": ["Seneca"]
+        },
+        {
+          "text": "Shawnee",
+          "accepted": ["Shawnee"]
+        },
+        {
+          "text": "Sioux",
+          "accepted": ["Sioux"]
+        },
+        {
+          "text": "Teton",
+          "accepted": ["Teton"]
+        },
+        {
+          "text": "Tuscarora",
+          "accepted": ["Tuscarora"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-118",
+      "number": 118,
+      "examVersionId": "civics-2025",
+      "section": "American History",
+      "subsection": "C: Recent American History and Other Important Historical Information",
+      "text": "For a complete list of tribes, please visit bia.gov. 118. Name one example of an American innovation.",
+      "answers": [
+        {
+          "text": "Light bulb",
+          "accepted": ["Light bulb"]
+        },
+        {
+          "text": "Automobile (cars, internal combustion engine)",
+          "accepted": [
+            "Automobile (cars, internal combustion engine)",
+            "Automobile",
+            "Automobile cars, internal combustion engine"
+          ]
+        },
+        {
+          "text": "Skyscrapers",
+          "accepted": ["Skyscrapers"]
+        },
+        {
+          "text": "Airplane",
+          "accepted": ["Airplane"]
+        },
+        {
+          "text": "Assembly line",
+          "accepted": ["Assembly line"]
+        },
+        {
+          "text": "Landing on the moon",
+          "accepted": ["Landing on the moon"]
+        },
+        {
+          "text": "Integrated circuit (IC)",
+          "accepted": ["Integrated circuit (IC)", "Integrated circuit", "Integrated circuit IC"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-119",
+      "number": 119,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "A: Symbols",
+      "text": "What is the capital of the United States?",
+      "answers": [
+        {
+          "text": "Washington, D.C.",
+          "accepted": ["Washington, D.C"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-120",
+      "number": 120,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "A: Symbols",
+      "text": "Where is the Statue of Liberty?",
+      "answers": [
+        {
+          "text": "New York (Harbor)",
+          "accepted": ["New York (Harbor)", "New York", "New York Harbor"]
+        },
+        {
+          "text": "Liberty Island",
+          "accepted": ["Liberty Island"]
+        },
+        {
+          "text": "New Jersey / near New York City / on the Hudson (River)",
+          "accepted": ["New Jersey", "near New York City", "Hudson (River)", "Hudson", "Hudson River"],
+          "fromNote": true
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": ["[Also acceptable are New Jersey, near New York City, and on the Hudson (River).]"],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-121",
+      "number": 121,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "A: Symbols",
+      "text": "Why does the flag have 13 stripes?",
+      "answers": [
+        {
+          "text": "(Because there were) 13 original colonies",
+          "accepted": [
+            "(Because there were) 13 original colonies",
+            "13 original colonies",
+            "Because there were 13 original colonies"
+          ]
+        },
+        {
+          "text": "(Because the stripes) represent the original colonies",
+          "accepted": [
+            "(Because the stripes) represent the original colonies",
+            "represent the original colonies",
+            "Because the stripes represent the original colonies"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-122",
+      "number": 122,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "A: Symbols",
+      "text": "Why does the flag have 50 stars?",
+      "answers": [
+        {
+          "text": "(Because there is) one star for each state",
+          "accepted": [
+            "(Because there is) one star for each state",
+            "one star for each state",
+            "Because there is one star for each state"
+          ]
+        },
+        {
+          "text": "(Because) each star represents a state",
+          "accepted": [
+            "(Because) each star represents a state",
+            "each star represents a state",
+            "Because each star represents a state"
+          ]
+        },
+        {
+          "text": "(Because there are) 50 states",
+          "accepted": ["(Because there are) 50 states", "50 states", "Because there are 50 states"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-123",
+      "number": 123,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "A: Symbols",
+      "text": "What is the name of the national anthem?",
+      "answers": [
+        {
+          "text": "The Star-Spangled Banner",
+          "accepted": ["The Star-Spangled Banner"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-124",
+      "number": 124,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "A: Symbols",
+      "text": "The Nation’s first motto was “E Pluribus Unum.” What does that mean?",
+      "answers": [
+        {
+          "text": "Out of many, one",
+          "accepted": ["Out of many, one"]
+        },
+        {
+          "text": "We all become one",
+          "accepted": ["We all become one"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-125",
+      "number": 125,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "B: Holidays",
+      "text": "What is Independence Day?",
+      "answers": [
+        {
+          "text": "A holiday to celebrate U.S. independence (from Britain)",
+          "accepted": [
+            "A holiday to celebrate U.S. independence (from Britain)",
+            "A holiday to celebrate U.S. independence",
+            "A holiday to celebrate U.S. independence from Britain"
+          ]
+        },
+        {
+          "text": "The country’s birthday",
+          "accepted": ["The country’s birthday"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-126",
+      "number": 126,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "B: Holidays",
+      "text": "Name three national U.S. holidays.",
+      "answers": [
+        {
+          "text": "New Year’s Day",
+          "accepted": ["New Year’s Day"]
+        },
+        {
+          "text": "Martin Luther King, Jr. Day",
+          "accepted": ["Martin Luther King, Jr. Day"]
+        },
+        {
+          "text": "Presidents Day (Washington’s Birthday)",
+          "accepted": [
+            "Presidents Day (Washington’s Birthday)",
+            "Presidents Day",
+            "Presidents Day Washington’s Birthday"
+          ]
+        },
+        {
+          "text": "Memorial Day",
+          "accepted": ["Memorial Day"]
+        },
+        {
+          "text": "Juneteenth",
+          "accepted": ["Juneteenth"]
+        },
+        {
+          "text": "Independence Day",
+          "accepted": ["Independence Day"]
+        },
+        {
+          "text": "Labor Day",
+          "accepted": ["Labor Day"]
+        },
+        {
+          "text": "Columbus Day",
+          "accepted": ["Columbus Day"]
+        },
+        {
+          "text": "Veterans Day",
+          "accepted": ["Veterans Day"]
+        },
+        {
+          "text": "Thanksgiving Day",
+          "accepted": ["Thanksgiving Day"]
+        },
+        {
+          "text": "Christmas Day",
+          "accepted": ["Christmas Day"]
+        }
+      ],
+      "requiredAnswerCount": 3,
+      "study6520": true,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-127",
+      "number": 127,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "B: Holidays",
+      "text": "What is Memorial Day?",
+      "answers": [
+        {
+          "text": "A holiday to honor soldiers who died in military service",
+          "accepted": ["A holiday to honor soldiers who died in military service"]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    },
+    {
+      "id": "2025-128",
+      "number": 128,
+      "examVersionId": "civics-2025",
+      "section": "Symbols and Holidays",
+      "subsection": "B: Holidays",
+      "text": "What is Veterans Day?",
+      "answers": [
+        {
+          "text": "A holiday to honor people in the (U.S.) military",
+          "accepted": [
+            "A holiday to honor people in the (U.S.) military",
+            "A holiday to honor people in the military",
+            "A holiday to honor people in the U.S. military"
+          ]
+        },
+        {
+          "text": "A holiday to honor people who have served (in the U.S. military)",
+          "accepted": [
+            "A holiday to honor people who have served (in the U.S. military)",
+            "A holiday to honor people who have served",
+            "A holiday to honor people who have served in the U.S. military"
+          ]
+        }
+      ],
+      "requiredAnswerCount": 1,
+      "study6520": false,
+      "answerSource": "fixed",
+      "dynamicAnswer": null,
+      "officialNotes": [],
+      "notes": [],
+      "validationStatus": "verified"
+    }
+  ]
+}

@@ -13,7 +13,8 @@
     "updateReady": "May bagong bersyon.",
     "updateNow": "I-update ngayon",
     "updateAfterLesson": "Ilalapat ang update pagkatapos ng araling ito.",
-    "demoContent": "Demo na nilalaman: hindi pa nabe-verify ang mga tanong na ito sa opisyal na mga sanggunian ng USCIS. Huwag munang umasa sa mga ito para sa iyong interview."
+    "demoContent": "Demo na nilalaman: hindi pa nabe-verify ang mga tanong na ito sa opisyal na mga sanggunian ng USCIS. Huwag munang umasa sa mga ito para sa iyong interview.",
+    "retry": "Subukan muli"
   },
   "nav": {
     "learn": "Matuto",
@@ -164,11 +165,13 @@
       "senators": "Wala pa kaming na-verify na pangalan ng mga senador. Tingnan ang opisyal na site ng Senado at magpatuloy sa pag-aaral.",
       "governor": "Wala pa kaming na-verify na pangalan ng gobernador.",
       "state_capital": "Wala pa kaming kabisera para rito.",
-      "representative": "Isulat ang iyong kinatawan sa Aking estado."
+      "representative": "Isulat ang iyong kinatawan sa Aking estado.",
+      "official_update": "Nagbabago ang sagot na ito dahil sa halalan o paghirang. Hindi ito mamarkahan hanggang ma-verify sa opisyal na pahina ng mga update."
     },
     "goToMyState": "Buksan ang Aking estado",
     "skip": "Laktawan muna",
-    "resumed": "Ibinalik namin ang aralin kung saan ka huminto."
+    "resumed": "Ibinalik namin ang aralin kung saan ka huminto.",
+    "openTestUpdates": "Buksan ang pahina ng mga update ng USCIS"
   },
   "results": {
     "title": "Tapos ang aralin",
@@ -305,7 +308,9 @@
     "onOff": {
       "on": "Naka-on",
       "off": "Naka-off"
-    }
+    },
+    "pendingAnswers": "{{count}} sagot na nagbabago ang hindi mamarkahan hanggang ma-verify.",
+    "officialSource": "Opisyal na listahan: {{doc}}. Sinuri noong {{date}}."
   },
   "avatar": {
     "choose": "Avatar {{n}}"
@@ -337,7 +342,8 @@
     "updates": "Mga update sa nilalaman",
     "sections": "Pumili ng seksyon",
     "accessibility": "Accessibility",
-    "sectionsBody": "Pumunta sa anumang seksyon ng landas."
+    "sectionsBody": "Pumunta sa anumang seksyon ng landas.",
+    "mock": "Pagsasanay sa pagsusulit"
   },
   "streak": {
     "current": "Kasalukuyang streak",
@@ -608,7 +614,8 @@
       "pronunciation": "Makinig at ulitin na may feedback bawat salita.",
       "words": "Magbasa nang malakas at sundan ang bawat salita.",
       "listening": "Pakinggan ang mga tanong at sagot sa normal o mabagal na bilis.",
-      "dictionary": "Ang mga salita mo: maghanap, makinig at markahan ang mahihirap."
+      "dictionary": "Ang mga salita mo: maghanap, makinig at markahan ang mahihirap.",
+      "mock": "Magsanay sa civics test gamit ang opisyal na mga tuntunin ng iyong bersyon."
     },
     "repeatHelp": "Pakinggan ang parirala, saka sabihin. I-tap ang anumang salita para marinig nang mabagal.",
     "readHelp": "Basahin nang malakas ang parirala. Mamarkahan ang bawat salitang marinig namin.",
@@ -671,5 +678,36 @@
       "competent": "Sanay",
       "mastered": "Kabisado"
     }
+  },
+  "exam": {
+    "chooseLabel": "Piliin ang bersyon ng iyong pagsusulit",
+    "choose": {
+      "none": "Magpasya mamaya (demo na nilalaman lamang)",
+      "civics-2008": "Pagsusulit 2008: 100 tanong (N-400 na isinumite bago ang Oktubre 20, 2025)",
+      "civics-2025": "Pagsusulit 2025: 128 tanong (N-400 na isinumite noong o pagkatapos ng Oktubre 20, 2025)"
+    },
+    "chooseHelp": "Walang petsa ng pagsusumite? Ikaw ang pumili ng bersyon. Hindi namin ito huhulaan para sa iyo. Hiwalay na naka-save ang iyong progreso sa bawat bersyon.",
+    "needVersion": "Piliin ang bersyon ng iyong pagsusulit para mapag-aralan ang mga opisyal na tanong. Hanggang noon, demo na nilalaman lamang ang makikita.",
+    "needVersionAction": "Piliin ang bersyon ng pagsusulit",
+    "byDate": "Galing sa petsa ng pagsusumite mo ang bersyong ito: {{name}}.",
+    "loadFailed": "Hindi namin ma-load ang bangko ng tanong ng iyong bersyon. Tingnan ang koneksyon at subukan muli."
+  },
+  "mock": {
+    "rules": "{{asked}} tanong; kailangan mo ng {{pass}} tamang sagot para pumasa. Bersyon: {{name}}.",
+    "study6520": "65 taong gulang pataas ako at 20 taon o higit na permanenteng residente (65/20): {{asked}} tanong mula sa 20 may marka, {{pass}} tama para pumasa.",
+    "excluded": "{{count}} tanong ang hindi isinama dahil nagbabago ang sagot depende sa halalan, paghirang o tirahan at hindi pa na-verify. Tingnan ang uscis.gov/citizenship/testupdates.",
+    "noGrade": "Pagsasanay lamang: walang magbabago sa progreso ng iyong mga aralin.",
+    "start": "Simulan ang pagsasanay",
+    "again": "Subukan muli",
+    "question": "Tanong {{n}} sa {{total}}",
+    "score": "{{correct}} tama, {{incorrect}} mali",
+    "needMany": "Kailangan ng tanong na ito ng {{count}} magkakaibang sagot.",
+    "answer": "Ang iyong sagot",
+    "submit": "Suriin ang sagot",
+    "accepted": "Tinatanggap na sagot:",
+    "next": "Susunod na tanong",
+    "retry": "Sumagot muli",
+    "passed": "Pumasa ka sa pagsasanay na ito",
+    "failed": "Hindi pa pumapasa. Magpatuloy sa pagsasanay."
   }
 }
