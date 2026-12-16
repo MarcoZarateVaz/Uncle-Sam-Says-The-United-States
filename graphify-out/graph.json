@@ -134,7 +134,7 @@
   },
   "counts": {
    "nodes": 698,
-   "links": 2412,
+   "links": 2410,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -152,7 +152,7 @@
     "archivo": 109
    },
    "by_origin": {
-    "explícito": 1151,
+    "explícito": 1149,
     "inferido": 771,
     "derivado": 490
    },
@@ -161,27 +161,10 @@
   "code": {
    "files": 130,
    "tests": 21,
-   "imports": 440,
-   "loc": 35302,
+   "imports": 438,
+   "loc": 33900,
    "implements": 126,
-   "layer_violations": [
-    [
-     "src/engines/characters/cast.ts",
-     "src/content/characters.json"
-    ],
-    [
-     "src/engines/exam/mock.ts",
-     "src/content/schema.ts"
-    ],
-    [
-     "src/engines/store/catalog.ts",
-     "src/config/gamification.ts"
-    ],
-    [
-     "src/engines/store/catalog.ts",
-     "src/content/catalog.json"
-    ]
-   ],
+   "layer_violations": [],
    "cycles": [],
    "orphans": [
     "src/config/flags.ts"
@@ -5951,24 +5934,6 @@
    "exports": []
   },
   {
-   "id": "F:src/content/catalog.json",
-   "type": "archivo",
-   "label": "catalog.json",
-   "file": "src/content/catalog.json",
-   "layer": "content",
-   "loc": 1010,
-   "exports": []
-  },
-  {
-   "id": "F:src/content/characters.json",
-   "type": "archivo",
-   "label": "characters.json",
-   "file": "src/content/characters.json",
-   "layer": "content",
-   "loc": 233,
-   "exports": []
-  },
-  {
    "id": "F:src/content/content.test.ts",
    "type": "prueba",
    "label": "content.test.ts",
@@ -5983,7 +5948,7 @@
    "label": "course.demo.json",
    "file": "src/content/course.demo.json",
    "layer": "content",
-   "loc": 414,
+   "loc": 347,
    "exports": []
   },
   {
@@ -6001,7 +5966,7 @@
    "label": "government.json",
    "file": "src/content/government.json",
    "layer": "content",
-   "loc": 570,
+   "loc": 571,
    "exports": []
   },
   {
@@ -6071,7 +6036,7 @@
    "label": "officials.json",
    "file": "src/content/officials.json",
    "layer": "content",
-   "loc": 4120,
+   "loc": 2955,
    "exports": []
   },
   {
@@ -6109,7 +6074,7 @@
    "label": "questions.demo.json",
    "file": "src/content/questions.demo.json",
    "layer": "content",
-   "loc": 777,
+   "loc": 601,
    "exports": []
   },
   {
@@ -6244,6 +6209,15 @@
    ]
   },
   {
+   "id": "F:src/engines/characters/characters.data.json",
+   "type": "archivo",
+   "label": "characters.data.json",
+   "file": "src/engines/characters/characters.data.json",
+   "layer": "engines",
+   "loc": 233,
+   "exports": []
+  },
+  {
    "id": "F:src/engines/characters/emotions.test.ts",
    "type": "prueba",
    "label": "emotions.test.ts",
@@ -6295,9 +6269,10 @@
    "label": "mock.ts",
    "file": "src/engines/exam/mock.ts",
    "layer": "engines",
-   "loc": 48,
+   "loc": 55,
    "exports": [
     "MockLimits",
+    "MockRules",
     "mockLimits",
     "MockStatus",
     "MockProgress",
@@ -6598,12 +6573,21 @@
    ]
   },
   {
+   "id": "F:src/engines/store/catalog.data.json",
+   "type": "archivo",
+   "label": "catalog.data.json",
+   "file": "src/engines/store/catalog.data.json",
+   "layer": "engines",
+   "loc": 1010,
+   "exports": []
+  },
+  {
    "id": "F:src/engines/store/catalog.ts",
    "type": "archivo",
    "label": "catalog.ts",
    "file": "src/engines/store/catalog.ts",
    "layer": "engines",
-   "loc": 144,
+   "loc": 142,
    "exports": [
     "Rarity",
     "Unlock",
@@ -19169,20 +19153,6 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
-   "source": "F:src/content/catalog.json",
-   "target": "M-content",
-   "rel": "pertenece a",
-   "origin": "inferido",
-   "evidence": "code_layer.MODULE_MAP"
-  },
-  {
-   "source": "F:src/content/characters.json",
-   "target": "M-content",
-   "rel": "pertenece a",
-   "origin": "inferido",
-   "evidence": "code_layer.MODULE_MAP"
-  },
-  {
    "source": "F:src/content/content.test.ts",
    "target": "M-content",
    "rel": "pertenece a",
@@ -19310,6 +19280,13 @@
   },
   {
    "source": "F:src/engines/characters/cast.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/characters/characters.data.json",
    "target": "M-architecture",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -19471,6 +19448,13 @@
   },
   {
    "source": "F:src/engines/store/avatar.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/store/catalog.data.json",
    "target": "M-architecture",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20780,7 +20764,7 @@
   },
   {
    "source": "F:src/engines/characters/cast.ts",
-   "target": "F:src/content/characters.json",
+   "target": "F:src/engines/characters/characters.data.json",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/engines/characters/cast.ts"
@@ -20812,13 +20796,6 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/engines/characters/emotions.ts"
-  },
-  {
-   "source": "F:src/engines/exam/mock.ts",
-   "target": "F:src/content/schema.ts",
-   "rel": "importa",
-   "origin": "explícito",
-   "evidence": "src/engines/exam/mock.ts"
   },
   {
    "source": "F:src/engines/exam/mock.ts",
@@ -21053,14 +21030,7 @@
   },
   {
    "source": "F:src/engines/store/catalog.ts",
-   "target": "F:src/config/gamification.ts",
-   "rel": "importa",
-   "origin": "explícito",
-   "evidence": "src/engines/store/catalog.ts"
-  },
-  {
-   "source": "F:src/engines/store/catalog.ts",
-   "target": "F:src/content/catalog.json",
+   "target": "F:src/engines/store/catalog.data.json",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/engines/store/catalog.ts"
@@ -23320,7 +23290,7 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
-   "source": "F:src/content/characters.json",
+   "source": "F:src/engines/characters/characters.data.json",
    "target": "S07-R03",
    "rel": "implementa",
    "origin": "explícito",
@@ -23950,7 +23920,7 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
-   "source": "F:src/content/catalog.json",
+   "source": "F:src/engines/store/catalog.data.json",
    "target": "S37-R03",
    "rel": "implementa",
    "origin": "explícito",

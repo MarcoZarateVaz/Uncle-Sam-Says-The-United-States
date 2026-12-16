@@ -1,8 +1,8 @@
 /**
  * Reparto de personajes (S07): configuración y recursos independientes del código.
- * Añadir un personaje es añadir un objeto a characters.json y sus textos a i18n; no se toca ningún componente.
+ * Añadir un personaje es añadir un objeto a characters.data.json y sus textos a i18n; no se toca ningún componente.
  */
-import data from '../../content/characters.json';
+import data from './characters.data.json';
 import { EMOTIONS, type Emotion } from './emotions.ts';
 
 export interface CharacterDef {

@@ -8,7 +8,7 @@ S05-R05	Implementada y probada	vite.config.ts	Build con base /Uncle-Sam-Says-The
 S06-R05	Implementada y probada	src/i18n/locales/*.json	Aviso de app independiente en bienvenida, barra lateral, perfil y fuentes; axe E2E
 S07-R01	Implementada parcialmente	src/components/Eagle.tsx	Águila calva original en SVG con 19 poses; el diseño final y el archivo Rive esperan la aprobación del propietario (ADR-028)
 S07-R02	Implementada parcialmente	src/app/character.ts	Reacciona en lección, resultados, premios, cofre, nivel y micrófono; E2E comprueba su presencia y emoción inicial. Faltan conversación y entrevista (F5)
-S07-R03	Implementada parcialmente	src/content/characters.json	9 personajes con todos los campos, validados en emotions.test.ts; solo el águila tiene dibujo; voces y diálogos son provisionales
+S07-R03	Implementada parcialmente	src/engines/characters/characters.data.json	9 personajes con todos los campos, validados en emotions.test.ts; solo el águila tiene dibujo; voces y diálogos son provisionales
 S07-R04	Implementada parcialmente	src/engines/characters/cast.ts	validateCast acepta personajes nuevos solo con configuración (emotions.test.ts); falta el cargador de recursos de dibujo por personaje
 S07-R05	Implementada parcialmente	src/components/Eagle.tsx	Dibujo propio sin copiar personajes existentes; revisión del propietario pendiente
 S08-R01	Implementada y probada	src/engines/characters/emotions.ts	19 emociones y reglas por evento; emotions.test.ts
@@ -95,7 +95,7 @@ S36-R02	Implementada y probada	src/services/gamification.ts	earnedKeys solo con 
 S36-R03	Implementada y probada	src/features/rewards/RewardScreens.tsx	Colección única desde Misiones y Perfil; V05 E2E tras recargar
 S37-R01	Implementada y probada	src/engines/store/catalog.ts	15 capas SVG paramétricas con id, categoría, valor, orden, rareza, desbloqueo y precio; store.test.ts
 S37-R02	Implementada y probada	src/features/store/AvatarScreen.tsx	Vista previa, rotación, guardar, cancelar, restablecer y persistencia; E2E V07 (store.spec.ts) y unitarias
-S37-R03	Implementada parcialmente	src/content/catalog.json	6 tonos de piel, tocados y audífono gratuitos; desbloqueos por monedas, nivel, medalla y racha. Sin desafíos todavía; revisión de representación por el propietario pendiente
+S37-R03	Implementada parcialmente	src/engines/store/catalog.data.json	6 tonos de piel, tocados y audífono gratuitos; desbloqueos por monedas, nivel, medalla y racha. Sin desafíos todavía; revisión de representación por el propietario pendiente
 S38-R01	Implementada parcialmente	src/features/store/StoreScreen.tsx	8 categorías con ficha, vista previa y confirmación (E2E V06); Potenciadores está vacía porque no hay mecánica definida
 S38-R02	Implementada y probada	src/services/store.ts	Saldo, propiedad y requisitos validados en una transacción del ledger; sin pagos reales; store.test.ts
 S38-R03	Implementada parcialmente	src/features/store/InventoryScreen.tsx	Filtros, equipar, quitar, bloqueados, adquisiciones y estado vacío; E2E V07 cubre equipar y quitar, no el estado vacío

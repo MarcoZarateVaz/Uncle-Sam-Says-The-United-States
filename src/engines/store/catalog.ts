@@ -1,9 +1,8 @@
 /**
- * Catálogo de la tienda y del avatar (S37, S38): datos en catalog.json, reglas puras aquí.
+ * Catálogo de la tienda y del avatar (S37, S38): datos en catalog.data.json, reglas puras aquí.
  * Sin reloj ni base de datos: el estado del jugador llega por parámetro.
  */
-import data from '../../content/catalog.json';
-import type { ChestRarity } from '../../config/gamification.ts';
+import data from './catalog.data.json';
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic';
 export type Unlock =
@@ -140,4 +139,3 @@ export function checkPurchase(item: CatalogItem | ConsumableItem, p: PlayerState
 }
 
 export const RARITY_ORDER: readonly Rarity[] = ['common', 'uncommon', 'rare', 'epic'];
-export type { ChestRarity };

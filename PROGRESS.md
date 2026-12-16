@@ -12,7 +12,7 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 
 **Alcance**: Fase 4 de PLAN.md, autorizada por el propietario. Rama `claude/fase4-personajes` desde `claude/bancos-uscis` (sin rehacer bancos ni Fase 3). Apartados: S07, S08, S09-R06, S37, S38 (S33-R01 en uso).
 
-**Qué hay**: motor de emociones y reparto (`src/engines/characters/`, `characters.json`); catálogo, compra y avatar (`src/engines/store/`, `catalog.json`, `src/services/store.ts`); águila con 19 poses (`Eagle.tsx`); avatar por capas (`AvatarLayers.tsx`); pantallas Tienda, Inventario y Avatar (`src/features/store/`) que sustituyen a «próximamente»; textos en los 5 idiomas (`scripts/i18n/add-f4.py`; zh, tl y vi son borradores sin revisar). ADR-027 y ADR-028.
+**Qué hay**: motor de emociones y reparto (`src/engines/characters/`, `characters.data.json`); catálogo, compra y avatar (`src/engines/store/`, `catalog.data.json`, `src/services/store.ts`); águila con 19 poses (`Eagle.tsx`); avatar por capas (`AvatarLayers.tsx`); pantallas Tienda, Inventario y Avatar (`src/features/store/`) que sustituyen a «próximamente»; textos en los 5 idiomas (`scripts/i18n/add-f4.py`; zh, tl y vi son borradores sin revisar). ADR-027 y ADR-028.
 
 **Comprobaciones ejecutadas** (16 dic 2026, en este contenedor): `npm run check` OK; `npm run build` OK (JS inicial 168,6 KB gzip, límite 170); Playwright 92/92 en la pasada final. E2E nuevos: V06 (compra), V07 (avatar sin conexión) y axe en /store, /inventory, /avatar.
 

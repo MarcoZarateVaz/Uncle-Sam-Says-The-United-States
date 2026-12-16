@@ -7,7 +7,7 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 ### Añadido · Fase 4: personajes y personalización
 
 - Águila SVG con 19 emociones y motor de eventos con prioridades, bucles y variantes con semilla; reacciona en lecciones, resultados, premios, cofres, nivel y micrófono, y se detiene con movimiento reducido.
-- Reparto de 9 personajes por configuración (`characters.json`); solo el águila tiene dibujo.
+- Reparto de 9 personajes por configuración (`characters.data.json`); solo el águila tiene dibujo.
 - Avatar por capas SVG (15 capas, 6 tonos de piel, tocados inclusivos), editor con vista previa, rotación, guardar, cancelar y restablecer.
 - Tienda (8 categorías), inventario y compras con ledger idempotente: doble pulsación o reintento cobran una vez. Solo monedas virtuales.
 
