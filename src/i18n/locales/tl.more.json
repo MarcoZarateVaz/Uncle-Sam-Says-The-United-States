@@ -377,6 +377,9 @@
     },
     "conversation": {
       "desc": "Maiikling gabay na usapan sa isang karakter na opisyal."
+    },
+    "interview": {
+      "desc": "Panayam sa virtual na opisyal sa 10 mode."
     }
   },
   "conversation": {
@@ -406,6 +409,114 @@
       "writing": "Pagsulat",
       "vocabulary": "Bokabularyo",
       "civics": "Sibika"
+    }
+  },
+  "interview": {
+    "intro": "Magsanay ng panayam sa naturalisasyon sa isang virtual na opisyal. Ang realistic mode lang ang sumusunod sa opisyal na format ng bersyon ng iyong pagsusulit; pagsasanay ang iba.",
+    "fictional": "Mga gawa-gawang detalye lang ang gamitin. Hindi kailanman hihingi ang pagsasanay na ito ng totoong dokumento o personal na datos.",
+    "chooseMode": "Pumili ng mode",
+    "official": "Opisyal na format",
+    "training": "Pagsasanay",
+    "minutes": "Limitasyon ng oras (minuto)",
+    "study6520": "Kwalipikado ako sa 65/20",
+    "start": "Simulan ang panayam",
+    "problem": {
+      "version": "Piliin muna ang bersyon ng pagsusulit sa profile. Nakadepende rito ang mga patakaran.",
+      "few": "Kulang ang mga beripikadong tanong ngayon para sundin ang opisyal na format. Gumamit ng training mode."
+    },
+    "officer": "Opisyal",
+    "part": {
+      "greeting": "Pagbati",
+      "civics": "Tanong sa sibika",
+      "reading": "Pagbasa",
+      "writing": "Pagsulat"
+    },
+    "progress": "Aytem {{n}} sa {{total}}",
+    "left": "may {{count}} s pa",
+    "dictation": "Makinig at isulat ang pangungusap.",
+    "showText": "Ipakita ang teksto",
+    "hint": "Pahiwatig",
+    "seconds": "{{count}} s",
+    "noData": "Walang datos",
+    "resultsTitle": "Resulta ng panayam",
+    "officialLabel": "Opisyal na format · {{name}}",
+    "trainingLabel": "Pagsasanay, hindi opisyal na format · {{name}}",
+    "practiceResult": {
+      "met": "Sa pagsasanay na ito, naabot mo ang bilang ng tamang sagot na hinihingi ng mga patakaran.",
+      "not_met": "Sa pagsasanay na ito, hindi mo naabot ang tamang sagot na hinihingi. Balikan at subukan muli.",
+      "incomplete": "Hindi natapos ang panayam kaya walang resulta."
+    },
+    "notAPrediction": "Pagsasanay lang ito. Hindi nito hinuhulaan ang resulta ng totoong panayam.",
+    "dim": {
+      "correct": "Tama",
+      "incorrect": "Mali",
+      "incomplete": "Hindi kumpleto",
+      "omitted": "Nilaktawan",
+      "notEvaluable": "Hindi masusuri",
+      "listening": "Pag-unawa sa pakikinig",
+      "speech": "Pagkilala ng boses",
+      "time": "Oras"
+    },
+    "byCategory": "Ayon sa kategorya",
+    "cat": {
+      "greeting": "Pagbati",
+      "reading": "Pagbasa",
+      "writing": "Pagsulat"
+    },
+    "weak": "Mahihinang bahagi",
+    "noWeak": "Walang natukoy na mahinang bahagi sa pagsasanay na ito.",
+    "recommendations": "Ano ang susunod",
+    "noRecs": "Walang apurahan. Magpatuloy sa pagsasanay.",
+    "rec": {
+      "review": "Balikan ang mahihinang kategorya",
+      "errors": "Sanayin ang iyong mga mali",
+      "listening": "Magsanay sa pakikinig",
+      "reading": "Magsanay sa pagbasa",
+      "writing": "Magsanay sa pagsulat",
+      "conversation": "Magsanay ng usapan"
+    },
+    "again": "Magsanay ng panibagong panayam",
+    "mode": {
+      "guided": {
+        "title": "Ginabayang panayam",
+        "desc": "Limang tanong na may pahiwatig at salin."
+      },
+      "beginner": {
+        "title": "Panayam para sa baguhan",
+        "desc": "Isang pagbati at tatlong tanong na may tulong."
+      },
+      "hints": {
+        "title": "Panayam na may pahiwatig",
+        "desc": "Lahat ng bahagi; humingi ng pahiwatig kung kailangan."
+      },
+      "written": {
+        "title": "Nakasulat na panayam",
+        "desc": "Sibika, pagbasa at pagsulat, sinasagot sa pag-type."
+      },
+      "verbal": {
+        "title": "Panayam na audio lang",
+        "desc": "Maririnig mo ang mga tanong nang hindi binabasa. Magta-type ka pa rin ng sagot."
+      },
+      "advanced": {
+        "title": "Advanced na panayam",
+        "desc": "Walang pahiwatig o sagot; feedback sa dulo."
+      },
+      "random": {
+        "title": "Random na panayam",
+        "desc": "Mga random na tanong na may lahat ng bahagi."
+      },
+      "adaptive": {
+        "title": "Adaptive na panayam",
+        "desc": "Inuuna ang hindi mo pa nakikita, nakalimutan o nami-miss. Pagsasanay."
+      },
+      "realistic": {
+        "title": "Makatotohanang panayam",
+        "desc": "Opisyal na bilang ng tanong at tuntunin ng paghinto. Walang pahiwatig, salin o sagot; feedback sa dulo."
+      },
+      "timed": {
+        "title": "Panayam na may oras",
+        "desc": "Magtakda ng limitasyon sa oras. Ang hindi nasagot ay ituturing na nilaktawan."
+      }
     }
   }
 }

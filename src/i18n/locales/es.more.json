@@ -377,6 +377,9 @@
     },
     "conversation": {
       "desc": "Charlas guiadas cortas con un personaje oficial."
+    },
+    "interview": {
+      "desc": "Una entrevista con oficial virtual en 10 modos."
     }
   },
   "conversation": {
@@ -406,6 +409,114 @@
       "writing": "Escritura",
       "vocabulary": "Vocabulario",
       "civics": "Civismo"
+    }
+  },
+  "interview": {
+    "intro": "Practica una entrevista de naturalización con un oficial virtual. Solo el modo realista sigue el formato oficial de tu versión del examen; los demás son entrenamiento.",
+    "fictional": "Usa solo datos inventados. Esta práctica nunca pide documentos reales ni datos personales.",
+    "chooseMode": "Elige un modo",
+    "official": "Formato oficial",
+    "training": "Entrenamiento",
+    "minutes": "Tiempo límite (minutos)",
+    "study6520": "Me corresponde la excepción 65/20",
+    "start": "Empezar entrevista",
+    "problem": {
+      "version": "Primero elige tu versión del examen en el perfil. Las reglas dependen de ella.",
+      "few": "Hoy no hay suficientes preguntas verificadas para seguir el formato oficial. Usa un modo de entrenamiento."
+    },
+    "officer": "Oficial",
+    "part": {
+      "greeting": "Saludo",
+      "civics": "Pregunta de civismo",
+      "reading": "Lectura",
+      "writing": "Escritura"
+    },
+    "progress": "Elemento {{n}} de {{total}}",
+    "left": "quedan {{count}} s",
+    "dictation": "Escucha y escribe la oración.",
+    "showText": "Mostrar el texto",
+    "hint": "Pista",
+    "seconds": "{{count}} s",
+    "noData": "Sin datos",
+    "resultsTitle": "Resultados de la entrevista",
+    "officialLabel": "Formato oficial · {{name}}",
+    "trainingLabel": "Entrenamiento, no el formato oficial · {{name}}",
+    "practiceResult": {
+      "met": "En esta práctica llegaste al número de aciertos que piden las reglas.",
+      "not_met": "En esta práctica no llegaste a los aciertos que piden las reglas. Repasa y vuelve a intentarlo.",
+      "incomplete": "La entrevista no terminó, así que no hay resultado."
+    },
+    "notAPrediction": "Es solo práctica. No predice el resultado de una entrevista real.",
+    "dim": {
+      "correct": "Correctas",
+      "incorrect": "Incorrectas",
+      "incomplete": "Incompletas",
+      "omitted": "Omitidas",
+      "notEvaluable": "No evaluables",
+      "listening": "Comprensión auditiva",
+      "speech": "Reconocimiento de voz",
+      "time": "Tiempo"
+    },
+    "byCategory": "Por categoría",
+    "cat": {
+      "greeting": "Saludo",
+      "reading": "Lectura",
+      "writing": "Escritura"
+    },
+    "weak": "Áreas débiles",
+    "noWeak": "No se detectó ninguna área débil en esta práctica.",
+    "recommendations": "Qué hacer ahora",
+    "noRecs": "Nada urgente. Sigue practicando.",
+    "rec": {
+      "review": "Repasa las categorías débiles",
+      "errors": "Practica tus errores",
+      "listening": "Practica la comprensión auditiva",
+      "reading": "Practica la lectura",
+      "writing": "Practica la escritura",
+      "conversation": "Practica conversaciones"
+    },
+    "again": "Practicar otra entrevista",
+    "mode": {
+      "guided": {
+        "title": "Entrevista guiada",
+        "desc": "Cinco preguntas con pistas y traducción."
+      },
+      "beginner": {
+        "title": "Entrevista para principiantes",
+        "desc": "Un saludo y tres preguntas con ayuda."
+      },
+      "hints": {
+        "title": "Entrevista con pistas",
+        "desc": "Todas las partes; pide una pista cuando la necesites."
+      },
+      "written": {
+        "title": "Entrevista escrita",
+        "desc": "Civismo, lectura y escritura, respondidas escribiendo."
+      },
+      "verbal": {
+        "title": "Entrevista solo con audio",
+        "desc": "Oyes las preguntas sin leerlas. Sigues escribiendo la respuesta."
+      },
+      "advanced": {
+        "title": "Entrevista avanzada",
+        "desc": "Sin pistas ni respuestas; resultados al final."
+      },
+      "random": {
+        "title": "Entrevista aleatoria",
+        "desc": "Preguntas al azar con todas las partes."
+      },
+      "adaptive": {
+        "title": "Entrevista adaptativa",
+        "desc": "Prioriza lo que no has visto, olvidaste o fallas. Entrenamiento."
+      },
+      "realistic": {
+        "title": "Entrevista realista",
+        "desc": "Número de preguntas y regla de parada oficiales. Sin pistas, traducción ni respuestas; resultados al final."
+      },
+      "timed": {
+        "title": "Entrevista con tiempo",
+        "desc": "Fija un tiempo límite. Lo que quede sin contestar cuenta como omitido."
+      }
     }
   }
 }

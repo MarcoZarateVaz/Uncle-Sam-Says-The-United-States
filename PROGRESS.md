@@ -8,6 +8,16 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 11 · Fase 5, parte 4: simulador de entrevista (17 dic 2026)
+
+**Alcance**: S40 y S41-R02 sobre `main` (partes 1 a 3 fusionadas). Rama `claude/fase5-parte4`.
+
+**Qué hay**: `src/engines/interview/` (10 modos, plan, pistas, resultados, parada anticipada; 11 pruebas) con `sentences.data.json` (6 lecturas y 6 frases de escritura originales); `src/services/interview.ts` (reglas de la versión activa, preguntas calificables hoy, orden por modo); `InterviewScreen.tsx` en `/interview`; textos en `scripts/i18n/add-f5d.py` (zh, tl y vi sin revisar); `e2e/interview.spec.ts` (12 pruebas, con axe en 3 vistas). El realista guarda un simulacro oficial en `simulations`; el entrenamiento nunca cuenta.
+
+**Comprobaciones ejecutadas**: `npm run check` OK (225 pruebas, 976 claves); `npm run build` OK, JS inicial 167,3 KB; Playwright 136/136.
+
+**Pendiente (no hecho)**: responder por voz y registrar reconocimiento de voz (hoy «sin datos»), temporizador por pregunta, más frases de lectura y escritura con fuente oficial (las actuales son originales de práctica), casos especiales por circunstancia de la persona (S40-R03), historial persistente de entrevistas, revisión humana de textos y de las frases, modo escritura del centro y pistas en lecciones.
+
 ## Sesión 10 · Fase 5, parte 3: conversaciones (17 dic 2026)
 
 **Alcance**: S39 sobre `main` (partes 1 y 2 fusionadas). Rama `claude/fase5-parte3`. El simulador de entrevista (S40) no se tocó.
@@ -224,7 +234,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la parte 3; prueba en el móvil del propietario. Después, simulador de entrevista (S40) según [PLAN.md](PLAN.md), con las reglas oficiales verificadas.
+Revisión del PR de la parte 4; prueba en el móvil del propietario. Después, voz en conversaciones y entrevista, y resto de la Fase 5 según [PLAN.md](PLAN.md).
 
 ## Cómo mantener este archivo
 

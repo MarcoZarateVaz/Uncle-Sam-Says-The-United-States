@@ -377,6 +377,9 @@
     },
     "conversation": {
       "desc": "与官员角色的简短引导对话。"
+    },
+    "interview": {
+      "desc": "与虚拟官员的面试，共 10 种模式。"
     }
   },
   "conversation": {
@@ -406,6 +409,114 @@
       "writing": "书写",
       "vocabulary": "词汇",
       "civics": "公民知识"
+    }
+  },
+  "interview": {
+    "intro": "与虚拟官员练习入籍面试。只有“真实”模式遵循你所选考试版本的官方格式，其余为训练。",
+    "fictional": "只使用虚构信息。本练习绝不会索要真实证件或个人数据。",
+    "chooseMode": "选择模式",
+    "official": "官方格式",
+    "training": "训练",
+    "minutes": "时间限制（分钟）",
+    "study6520": "我适用 65/20 例外",
+    "start": "开始面试",
+    "problem": {
+      "version": "请先在个人资料中选择考试版本。规则取决于它。",
+      "few": "今天已核实的题目不足，无法遵循官方格式。请使用训练模式。"
+    },
+    "officer": "官员",
+    "part": {
+      "greeting": "问候",
+      "civics": "公民知识题",
+      "reading": "阅读",
+      "writing": "书写"
+    },
+    "progress": "第 {{n}} 项，共 {{total}} 项",
+    "left": "剩余 {{count}} 秒",
+    "dictation": "听并写出这句话。",
+    "showText": "显示文字",
+    "hint": "提示",
+    "seconds": "{{count}} 秒",
+    "noData": "无数据",
+    "resultsTitle": "面试结果",
+    "officialLabel": "官方格式 · {{name}}",
+    "trainingLabel": "训练，非官方格式 · {{name}}",
+    "practiceResult": {
+      "met": "本次练习中你达到了规则要求的正确题数。",
+      "not_met": "本次练习中你没有达到规则要求的正确题数。复习后再试。",
+      "incomplete": "面试未完成，因此没有结果。"
+    },
+    "notAPrediction": "这只是练习，不能预测真实面试的结果。",
+    "dim": {
+      "correct": "正确",
+      "incorrect": "错误",
+      "incomplete": "不完整",
+      "omitted": "跳过",
+      "notEvaluable": "无法评估",
+      "listening": "听力理解",
+      "speech": "语音识别",
+      "time": "用时"
+    },
+    "byCategory": "按类别",
+    "cat": {
+      "greeting": "问候",
+      "reading": "阅读",
+      "writing": "书写"
+    },
+    "weak": "薄弱环节",
+    "noWeak": "本次练习未发现薄弱环节。",
+    "recommendations": "接下来做什么",
+    "noRecs": "没有紧急事项。继续练习。",
+    "rec": {
+      "review": "复习薄弱类别",
+      "errors": "练习你的错题",
+      "listening": "练习听力",
+      "reading": "练习阅读",
+      "writing": "练习书写",
+      "conversation": "练习对话"
+    },
+    "again": "再练一次面试",
+    "mode": {
+      "guided": {
+        "title": "引导式面试",
+        "desc": "五道题，带提示和翻译。"
+      },
+      "beginner": {
+        "title": "初学者面试",
+        "desc": "一次问候和三道题，有帮助。"
+      },
+      "hints": {
+        "title": "带提示的面试",
+        "desc": "所有部分；需要时可请求提示。"
+      },
+      "written": {
+        "title": "书面面试",
+        "desc": "公民知识、阅读和书写，用键盘作答。"
+      },
+      "verbal": {
+        "title": "纯音频面试",
+        "desc": "你只听问题不看文字，仍需键入答案。"
+      },
+      "advanced": {
+        "title": "进阶面试",
+        "desc": "无提示和答案；结束时给出反馈。"
+      },
+      "random": {
+        "title": "随机面试",
+        "desc": "随机题目，包含所有部分。"
+      },
+      "adaptive": {
+        "title": "自适应面试",
+        "desc": "优先安排你没见过、忘记或常错的内容。训练模式。"
+      },
+      "realistic": {
+        "title": "真实面试",
+        "desc": "官方题数和停止规则。无提示、翻译或答案；结束时反馈。"
+      },
+      "timed": {
+        "title": "限时面试",
+        "desc": "设定时间限制。未回答的算作跳过。"
+      }
     }
   }
 }

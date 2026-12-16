@@ -130,6 +130,7 @@ export function PracticeHub() {
     {
       id: 'progress',
       items: [
+        { to: '/interview', title: t('screens.interview'), desc: t('practiceCenter.interview.desc'), Icon: IconMic },
         { to: '/practice/mock', title: t('screens.mock'), desc: t('practice.desc.mock'), Icon: IconStar },
         { to: '/stats', title: t('screens.stats'), desc: t('practice.desc.stats'), Icon: IconStar },
       ],
