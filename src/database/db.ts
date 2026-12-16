@@ -5,6 +5,7 @@ import type { Outcome } from '../engines/assessment/types.ts';
 import type { RewardEntry } from '../engines/gamification/rewards.ts';
 import type { ChestRarity } from '../config/gamification.ts';
 import type { SkillMap, VocabState } from '../engines/learning/vocabulary.ts';
+import type { QuestionStats } from '../engines/adaptive/stats.ts';
 
 /** Perfil local único en F1 (S07). Nunca guarda dirección ni datos sensibles. */
 export interface Profile {
@@ -140,6 +141,18 @@ export interface CoinTransaction extends XpTransaction {
 }
 
 /** Inventario como ledger: los protectores de racha suman y restan (S31). */
+/** Un simulacro terminado. `official` = con la regla oficial de la versión elegida (S41-R02). */
+export interface SimulationRecord {
+  id: string;
+  at: number;
+  versionId: string;
+  study6520: boolean;
+  correct: number;
+  incorrect: number;
+  passed: boolean;
+  official: boolean;
+}
+
 export interface InventoryTransaction {
   id: string;
   idempotencyKey: string;
@@ -216,7 +229,7 @@ export interface VocabularyEntry {
   savedAt: number;
 }
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 
 export class UssDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
@@ -236,6 +249,8 @@ export class UssDatabase extends Dexie {
   userQuests!: EntityTable<UserQuest, 'id'>;
   userAchievements!: EntityTable<UserAchievement, 'id'>;
   vocabulary!: EntityTable<VocabularyEntry, 'id'>;
+  questionStats!: EntityTable<QuestionStats, 'questionId'>;
+  simulations!: EntityTable<SimulationRecord, 'id'>;
 
   constructor(name = 'uss-user') {
     super(name);
@@ -273,11 +288,18 @@ export class UssDatabase extends Dexie {
       .upgrade(async (tx) => {
         await tx.table('migrations').put({ id: 3, appliedAt: 0, description: 'Voz F3: vocabulario personal' });
       });
+    // Versión 4 (F5): registro por pregunta (repetición espaciada, dominio, rotación) y simulacros.
+    this.version(4)
+      .stores({ questionStats: 'questionId, category, lastSeenAt', simulations: 'id, at' })
+      .upgrade(async (tx) => {
+        await tx.table('migrations').put({ id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' });
+      });
     this.on('populate', (tx) => {
       void tx.table('migrations').bulkAdd([
         { id: 1, appliedAt: 0, description: 'Esquema inicial F1' },
         { id: 2, appliedAt: 0, description: 'Gamificación F2: ledgers, misiones y medallas' },
         { id: 3, appliedAt: 0, description: 'Voz F3: vocabulario personal' },
+        { id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' },
       ]);
     });
   }
@@ -302,6 +324,8 @@ export const USER_TABLES = [
   'userQuests',
   'userAchievements',
   'vocabulary',
+  'questionStats',
+  'simulations',
 ] as const;
 export type UserTable = (typeof USER_TABLES)[number];
 

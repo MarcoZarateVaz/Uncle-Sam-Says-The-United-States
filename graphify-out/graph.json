@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 698,
-   "links": 2410,
+   "nodes": 712,
+   "links": 2492,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 21,
-    "archivo": 109
+    "prueba": 24,
+    "archivo": 120
    },
    "by_origin": {
-    "explícito": 1149,
-    "inferido": 771,
+    "explícito": 1217,
+    "inferido": 785,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 130,
-   "tests": 21,
-   "imports": 438,
-   "loc": 33908,
-   "implements": 126,
+   "files": 144,
+   "tests": 24,
+   "imports": 501,
+   "loc": 36161,
+   "implements": 131,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5502,6 +5502,15 @@
    "proposal": "Modelar respuestas especiales por jurisdicción tras verificación oficial."
   },
   {
+   "id": "F:e2e/adaptive.spec.ts",
+   "type": "prueba",
+   "label": "adaptive.spec.ts",
+   "file": "e2e/adaptive.spec.ts",
+   "layer": "e2e",
+   "loc": 90,
+   "exports": []
+  },
+  {
    "id": "F:e2e/gamification.spec.ts",
    "type": "prueba",
    "label": "gamification.spec.ts",
@@ -5648,7 +5657,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 249,
+   "loc": 258,
    "exports": [
     "AppRoutes",
     "App"
@@ -5672,7 +5681,7 @@
    "label": "data.ts",
    "file": "src/app/data.ts",
    "layer": "app",
-   "loc": 118,
+   "loc": 129,
    "exports": [
     "useProfile",
     "usePreferences",
@@ -5686,7 +5695,8 @@
     "Wallet",
     "useWallet",
     "useAvatarLook",
-    "usePlayerState"
+    "usePlayerState",
+    "useAdaptive"
    ]
   },
   {
@@ -5729,7 +5739,7 @@
    "label": "routes.ts",
    "file": "src/app/routes.ts",
    "layer": "app",
-   "loc": 15,
+   "loc": 12,
    "exports": [
     "COMING_SOON"
    ]
@@ -6113,7 +6123,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 309,
+   "loc": 333,
    "exports": [
     "Profile",
     "Preferences",
@@ -6127,14 +6137,160 @@
     "MigrationRecord",
     "XpTransaction",
     "CoinTransaction",
+    "SimulationRecord",
     "InventoryTransaction",
     "StreakProtection",
     "Chest",
     "UserQuest",
     "UserAchievement",
     "VocabularyEntry",
-    "SCHEMA_VERSION",
-    "UssDatabase"
+    "SCHEMA_VERSION"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/adaptive.test.ts",
+   "type": "prueba",
+   "label": "adaptive.test.ts",
+   "file": "src/engines/adaptive/adaptive.test.ts",
+   "layer": "engines",
+   "loc": 365,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/adaptive/fsrs.ts",
+   "type": "archivo",
+   "label": "fsrs.ts",
+   "file": "src/engines/adaptive/fsrs.ts",
+   "layer": "engines",
+   "loc": 168,
+   "exports": [
+    "Rating",
+    "CardState",
+    "ReviewLog",
+    "Card",
+    "FsrsConfig",
+    "fsrsConfig",
+    "newCard",
+    "retrievability",
+    "intervalFor",
+    "review",
+    "isDue"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/mastery.ts",
+   "type": "archivo",
+   "label": "mastery.ts",
+   "file": "src/engines/adaptive/mastery.ts",
+   "layer": "engines",
+   "loc": 66,
+   "exports": [
+    "BANDS",
+    "Band",
+    "MasteryConfig",
+    "masteryConfig",
+    "bandOf",
+    "masteryOf"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/queues.ts",
+   "type": "archivo",
+   "label": "queues.ts",
+   "file": "src/engines/adaptive/queues.ts",
+   "layer": "engines",
+   "loc": 69,
+   "exports": [
+    "QueueConfig",
+    "queueConfig",
+    "Queues",
+    "buildQueues"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/readiness.ts",
+   "type": "archivo",
+   "label": "readiness.ts",
+   "file": "src/engines/adaptive/readiness.ts",
+   "layer": "engines",
+   "loc": 156,
+   "exports": [
+    "COMPONENTS",
+    "Component",
+    "ReadinessConfig",
+    "readinessConfig",
+    "SimulationResult",
+    "ComponentScore",
+    "Readiness",
+    "ReadinessInput",
+    "consistencyOf",
+    "readiness"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/recommend.ts",
+   "type": "archivo",
+   "label": "recommend.ts",
+   "file": "src/engines/adaptive/recommend.ts",
+   "layer": "engines",
+   "loc": 153,
+   "exports": [
+    "RuleId",
+    "RecommendConfig",
+    "recommendConfig",
+    "Recommendation",
+    "recommend"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/rotation.ts",
+   "type": "archivo",
+   "label": "rotation.ts",
+   "file": "src/engines/adaptive/rotation.ts",
+   "layer": "engines",
+   "loc": 107,
+   "exports": [
+    "QuestionRef",
+    "RotationConfig",
+    "rotationConfig",
+    "PickOptions",
+    "scoreQuestion",
+    "thinness",
+    "pickQuestions"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/skills.ts",
+   "type": "archivo",
+   "label": "skills.ts",
+   "file": "src/engines/adaptive/skills.ts",
+   "layer": "engines",
+   "loc": 42,
+   "exports": [
+    "SKILLS",
+    "Skill",
+    "KIND_SKILLS",
+    "FREE_RECALL",
+    "skillsOf",
+    "Evidence",
+    "evidenceOf"
+   ]
+  },
+  {
+   "id": "F:src/engines/adaptive/stats.ts",
+   "type": "archivo",
+   "label": "stats.ts",
+   "file": "src/engines/adaptive/stats.ts",
+   "layer": "engines",
+   "loc": 101,
+   "exports": [
+    "SkillTally",
+    "QuestionStats",
+    "RECENT_LIMIT",
+    "newStats",
+    "Answered",
+    "ratingOf",
+    "recordAnswer"
    ]
   },
   {
@@ -6622,6 +6778,28 @@
    "exports": []
   },
   {
+   "id": "F:src/features/adaptive/QuestionPractice.tsx",
+   "type": "archivo",
+   "label": "QuestionPractice.tsx",
+   "file": "src/features/adaptive/QuestionPractice.tsx",
+   "layer": "features",
+   "loc": 181,
+   "exports": [
+    "QuestionPractice"
+   ]
+  },
+  {
+   "id": "F:src/features/adaptive/StatsScreen.tsx",
+   "type": "archivo",
+   "label": "StatsScreen.tsx",
+   "file": "src/features/adaptive/StatsScreen.tsx",
+   "layer": "features",
+   "loc": 123,
+   "exports": [
+    "StatsScreen"
+   ]
+  },
+  {
    "id": "F:src/features/coming/ComingSoon.tsx",
    "type": "archivo",
    "label": "ComingSoon.tsx",
@@ -6695,7 +6873,7 @@
    "label": "MockExam.tsx",
    "file": "src/features/practice/MockExam.tsx",
    "layer": "features",
-   "loc": 183,
+   "loc": 200,
    "exports": [
     "MockExamScreen"
    ]
@@ -6706,7 +6884,7 @@
    "label": "PracticeScreens.tsx",
    "file": "src/features/practice/PracticeScreens.tsx",
    "layer": "features",
-   "loc": 516,
+   "loc": 520,
    "exports": [
     "PracticeHub",
     "PronunciationScreen",
@@ -6905,7 +7083,7 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 958,
+   "loc": 1027,
    "exports": []
   },
   {
@@ -6914,7 +7092,7 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 958,
+   "loc": 1027,
    "exports": []
   },
   {
@@ -6923,7 +7101,7 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 958,
+   "loc": 1027,
    "exports": []
   },
   {
@@ -6932,7 +7110,7 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 958,
+   "loc": 1027,
    "exports": []
   },
   {
@@ -6941,7 +7119,7 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 958,
+   "loc": 1027,
    "exports": []
   },
   {
@@ -6954,12 +7132,40 @@
    "exports": []
   },
   {
+   "id": "F:src/services/adaptive.test.ts",
+   "type": "prueba",
+   "label": "adaptive.test.ts",
+   "file": "src/services/adaptive.test.ts",
+   "layer": "services",
+   "loc": 87,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/adaptive.ts",
+   "type": "archivo",
+   "label": "adaptive.ts",
+   "file": "src/services/adaptive.ts",
+   "layer": "services",
+   "loc": 133,
+   "exports": [
+    "ADAPTIVE_TABLES",
+    "noteAnswer",
+    "recordSimulation",
+    "loadStats",
+    "Snapshot",
+    "snapshot",
+    "PracticeMode",
+    "selectForPractice",
+    "gradableRefs"
+   ]
+  },
+  {
    "id": "F:src/services/backup.ts",
    "type": "archivo",
    "label": "backup.ts",
    "file": "src/services/backup.ts",
    "layer": "services",
-   "loc": 149,
+   "loc": 152,
    "exports": [
     "BACKUP_FORMAT",
     "APP_VERSION",
@@ -7037,7 +7243,7 @@
    "label": "lessonSession.ts",
    "file": "src/services/lessonSession.ts",
    "layer": "services",
-   "loc": 299,
+   "loc": 301,
    "exports": [
     "startOrResume",
     "currentExercise",
@@ -18916,6 +19122,13 @@
    "evidence": "curated.ISSUES"
   },
   {
+   "source": "F:e2e/adaptive.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/gamification.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19252,6 +19465,69 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/fsrs.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/mastery.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/readiness.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/recommend.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/rotation.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/skills.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/adaptive/stats.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/assessment/evaluate.test.ts",
    "target": "M-assessment",
    "rel": "pertenece a",
@@ -19476,6 +19752,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/adaptive/StatsScreen.tsx",
+   "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/features/coming/ComingSoon.tsx",
    "target": "M-navigation",
    "rel": "pertenece a",
@@ -19672,6 +19962,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/backup.ts",
    "target": "M-persistence",
    "rel": "pertenece a",
@@ -19819,6 +20123,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/adaptive.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/adaptive.spec.ts"
+  },
+  {
    "source": "F:e2e/gamification.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -19933,6 +20244,20 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/adaptive/QuestionPractice.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/adaptive/StatsScreen.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -20143,6 +20468,13 @@
   {
    "source": "F:src/app/data.ts",
    "target": "F:src/i18n/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/data.ts"
+  },
+  {
+   "source": "F:src/app/data.ts",
+   "target": "F:src/services/adaptive.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/data.ts"
@@ -20709,6 +21041,13 @@
   },
   {
    "source": "F:src/database/db.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/database/db.ts"
+  },
+  {
+   "source": "F:src/database/db.ts",
    "target": "F:src/engines/assessment/types.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -20734,6 +21073,195 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/database/db.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/mastery.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/queues.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/readiness.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/recommend.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/rotation.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/skills.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/adaptive.test.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/mastery.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/mastery.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/mastery.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/mastery.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/queues.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "F:src/engines/adaptive/mastery.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/queues.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "F:src/engines/adaptive/rotation.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/queues.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/queues.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/readiness.ts",
+   "target": "F:src/engines/adaptive/mastery.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/readiness.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/readiness.ts",
+   "target": "F:src/engines/adaptive/skills.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/readiness.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/readiness.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/readiness.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/recommend.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/recommend.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/recommend.ts",
+   "target": "F:src/engines/adaptive/mastery.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/recommend.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/recommend.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/recommend.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/rotation.ts",
+   "target": "F:src/engines/adaptive/mastery.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/rotation.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/rotation.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/rotation.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/rotation.ts",
+   "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/rotation.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/skills.ts",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/skills.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/stats.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/stats.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/stats.ts",
+   "target": "F:src/engines/adaptive/skills.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/stats.ts"
+  },
+  {
+   "source": "F:src/engines/adaptive/stats.ts",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/adaptive/stats.ts"
   },
   {
    "source": "F:src/engines/assessment/evaluate.test.ts",
@@ -21049,6 +21577,83 @@
    "rel": "prueba",
    "origin": "explícito",
    "evidence": "src/engines/store/store.test.ts"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/components/Eagle.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/services/adaptive.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "F:src/services/questions.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/QuestionPractice.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/StatsScreen.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/StatsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/StatsScreen.tsx",
+   "target": "F:src/components/Eagle.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/StatsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/adaptive/StatsScreen.tsx",
+   "target": "F:src/engines/adaptive/readiness.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/adaptive/StatsScreen.tsx"
   },
   {
    "source": "F:src/features/coming/ComingSoon.tsx",
@@ -21417,6 +22022,13 @@
   {
    "source": "F:src/features/practice/MockExam.tsx",
    "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/MockExam.tsx"
+  },
+  {
+   "source": "F:src/features/practice/MockExam.tsx",
+   "target": "F:src/services/adaptive.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/practice/MockExam.tsx"
@@ -22185,6 +22797,132 @@
    "evidence": "src/main.tsx"
   },
   {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/services/adaptive.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/services/lessonSession.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.test.ts",
+   "target": "F:src/services/testHelpers.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.test.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/adaptive/queues.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/adaptive/readiness.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/adaptive/recommend.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/adaptive/rotation.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/adaptive/stats.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
+   "source": "F:src/services/adaptive.ts",
+   "target": "F:src/services/questions.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/adaptive.ts"
+  },
+  {
    "source": "F:src/services/backup.ts",
    "target": "F:src/content/index.ts",
    "rel": "importa",
@@ -22467,6 +23205,13 @@
   {
    "source": "F:src/services/lessonSession.ts",
    "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/lessonSession.ts"
+  },
+  {
+   "source": "F:src/services/lessonSession.ts",
+   "target": "F:src/services/adaptive.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/lessonSession.ts"
@@ -24101,6 +24846,41 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/adaptive/fsrs.ts",
+   "target": "S26-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "S27-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/adaptive/QuestionPractice.tsx",
+   "target": "S27-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/adaptive/mastery.ts",
+   "target": "S28-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/adaptive/readiness.ts",
+   "target": "S41-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   }
  ]
 }

@@ -14,6 +14,7 @@ import {
 import { accuracy } from '../engines/learning/path.ts';
 import { createRandom } from '../engines/random.ts';
 import { newId, systemClock } from './clock.ts';
+import { noteAnswer } from './adaptive.ts';
 import { evaluateExercise, resolveById, type Answer, type ProfileContext } from './questions.ts';
 import { recordWords, wordResults } from './vocabulary.ts';
 import { grantLessonRewards, REWARD_TABLES, withRewardsLock } from './gamification.ts';
@@ -142,7 +143,7 @@ export async function submitAnswer(
   ctx: ProfileContext,
   clock: Clock = systemClock,
 ): Promise<AnswerOutcome> {
-  return db.transaction('rw', db.lessonAttempts, db.exerciseAttempts, db.vocabulary, async () => {
+  return db.transaction('rw', db.lessonAttempts, db.exerciseAttempts, db.vocabulary, db.questionStats, async () => {
     const attempt = await db.lessonAttempts.get(attemptId);
     if (!attempt) throw new Error('Intento de lección no encontrado');
     const previous = await db.exerciseAttempts.get(idempotencyKey);
@@ -182,6 +183,7 @@ export async function submitAnswer(
       mode: 'learn',
     };
     await db.exerciseAttempts.add(record);
+    await noteAnswer({ questionId: exercise.questionId, kind: exercise.kind, outcome: result.outcome }, clock);
     await recordWords(wordResults(exercise, answer, result), {
       questionId: exercise.questionId,
       now,

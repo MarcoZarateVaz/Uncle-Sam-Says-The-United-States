@@ -4,6 +4,13 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 1): aprendizaje adaptativo
+
+- Cada respuesta de lección o simulacro alimenta estadísticas por pregunta y un planificador de repaso inspirado en FSRS.
+- Pantalla `/stats`: preparación en 7 componentes (o «evidencia insuficiente»), colas, recomendaciones y dominio por categoría.
+- Modos de práctica «Repaso inteligente», «Mis errores» y «Una pregunta», disponibles sin conexión.
+- Esquema de datos v4 (`questionStats`, `simulations`) incluido en la copia de seguridad.
+
 ### Añadido · Fase 4: personajes y personalización
 
 - Águila SVG con 19 emociones y motor de eventos con prioridades, bucles y variantes con semilla; reacciona en lecciones, resultados, premios, cofres, nivel y micrófono, y se detiene con movimiento reducido.

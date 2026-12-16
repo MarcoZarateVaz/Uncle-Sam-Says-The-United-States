@@ -8,6 +8,16 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 8 · Fase 5, parte 1: aprendizaje adaptativo (16 dic 2026)
+
+**Alcance**: Fase 5 de PLAN.md (apartados S26, S27, S28, S41), rama `claude/fase5-aprendizaje` desde `main` (PR 4 y PR 5 ya fusionados). ADR-029.
+
+**Qué hay**: motores `src/engines/adaptive/` (fsrs, skills, stats, mastery, rotation con semilla, queues, readiness, recommend; 28 pruebas); servicio `src/services/adaptive.ts` (6 pruebas); Dexie v4; ganchos en `lessonSession.ts` y `MockExam.tsx`; pantallas `/stats`, `/practice/review`, `/practice/errors`, `/practice/question`; textos en 5 idiomas (`scripts/i18n/add-f5.py`).
+
+**Comprobaciones ejecutadas**: `npm run check` OK; `npm run build` OK (JS inicial 169,9 KB de 170: margen mínimo, hay que vigilarlo); Playwright 105/106 en la pasada completa, el fallo (axe en /store, móvil) pasó al repetirlo; E2E nuevos en `e2e/adaptive.spec.ts` (V09, errores, repaso sin conexión, axe en 4 rutas). La prueba `voice.test.ts` de Fase 3 es intermitente.
+
+**Pendiente (no hecho)**: centro de práctica de 17 modos, conversaciones, simulador de 10 modos y entrevista; entrenamiento adaptativo con semilla en simulacros; formatos restantes de S19; componente de evaluaciones en la preparación; seguimiento de pistas (las lecciones no tienen, `hintsUsed` = 0); SRS por palabra; recomendaciones que fuercen lecciones; optimizar pesos. Presupuesto de JS casi agotado: dividir el bundle antes de la parte 2.
+
 ## Sesión 7 · Fase 4: personajes y personalización (16 dic 2026)
 
 **Alcance**: Fase 4 de PLAN.md, autorizada por el propietario. Rama `claude/fase4-personajes` desde `claude/bancos-uscis` (sin rehacer bancos ni Fase 3). Apartados: S07, S08, S09-R06, S37, S38 (S33-R01 en uso).
@@ -194,7 +204,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la Fase 4 y de los bancos oficiales; prueba en el móvil del propietario. Después, Fase 5 (aprendizaje avanzado) según [PLAN.md](PLAN.md), previa autorización.
+Revisión del PR de la Fase 5 (parte 1); prueba en el móvil del propietario. Después, resto de la Fase 5 según [PLAN.md](PLAN.md).
 
 ## Cómo mantener este archivo
 

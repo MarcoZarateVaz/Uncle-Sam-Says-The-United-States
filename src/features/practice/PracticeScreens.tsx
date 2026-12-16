@@ -14,7 +14,7 @@ import { savePreferences } from '../../services/profile.ts';
 import { useMic } from '../voice/useMic.ts';
 import { KaraokeWords, ListenButtons, MicPanel, useAlignment } from '../voice/VoiceControls.tsx';
 import { Radio } from '../../components/Radio.tsx';
-import { IconBook, IconMic, IconSpeaker, IconStar } from '../../components/Icons.tsx';
+import { IconBook, IconMic, IconRepeat, IconSpeaker, IconStar } from '../../components/Icons.tsx';
 
 /** Frases de práctica: las preguntas sin respuesta dinámica (no dependen del perfil). */
 const phrases = () => questions.filter((q) => !q.dynamicAnswer);
@@ -23,6 +23,10 @@ const phrases = () => questions.filter((q) => !q.dynamicAnswer);
 export function PracticeHub() {
   const { t } = useTranslation();
   const items = [
+    { to: '/practice/review', key: 'review', Icon: IconRepeat },
+    { to: '/practice/errors', key: 'errors', Icon: IconRepeat },
+    { to: '/practice/question', key: 'individual', Icon: IconBook },
+    { to: '/stats', key: 'stats', Icon: IconStar },
     { to: '/practice/pronunciation', key: 'pronunciation', Icon: IconMic },
     { to: '/practice/words', key: 'words', Icon: IconMic },
     { to: '/practice/listening', key: 'listening', Icon: IconSpeaker },

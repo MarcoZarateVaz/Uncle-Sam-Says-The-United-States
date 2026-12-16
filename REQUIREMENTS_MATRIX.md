@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 52 · Implementada y probada 71 · Pendiente 120
+**Estados** · Demostración 2 · Implementada parcialmente 55 · Implementada y probada 73 · Pendiente 115
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -313,7 +313,7 @@ Depende de S20, S25, S28 · Límite: Distinguir incidencias técnicas de debilid
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S26-R01 | Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad). | Aprendizaje adaptativo | F5 | Unitaria | Pendiente | — | — |
+| S26-R01 | Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad). | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/fsrs.ts` | Planificador inspirado en FSRS (pesos propios no optimizados, pasos 10 min/1 día); adaptive.test.ts. Sin optimización de pesos |
 | S26-R02 | Ocho reglas de ejemplo implementadas como reglas configurables documentadas. | Aprendizaje adaptativo | F5 | Unitaria | Pendiente | — | — |
 | S26-R03 | Motor local sin IA externa obligatoria. | Aprendizaje adaptativo | F5 | Unitaria | Pendiente | — | — |
 
@@ -323,10 +323,10 @@ Depende de S26 · Límite: Intervalos ilustrativos sujetos al desempeño.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S27-R01 | Programación individual por pregunta, palabra o concepto (FSRS/SM-2 justificado) con 9 campos registrados. | Repetición espaciada | F5 | Unitaria | Pendiente | — | — |
+| S27-R01 | Programación individual por pregunta, palabra o concepto (FSRS/SM-2 justificado) con 9 campos registrados. | Repetición espaciada | F5 | Unitaria | Implementada y probada | `src/engines/adaptive/queues.ts` | Colas nuevas/vencidas/próximas/errores/mantenimiento; adaptive.test.ts, adaptive.spec.ts |
 | S27-R02 | Fallo reprograma; intervalos adaptativos (ejemplo 10 min–30 días configurables). | Repetición espaciada | F5 | Unitaria | Pendiente | — | — |
 | S27-R03 | Repaso solo con contenido estudiado; separar nuevas, pendientes, programados, refuerzo, mantenimiento, evaluaciones. | Repetición espaciada | F5 | Unitaria | Pendiente | — | — |
-| S27-R04 | Funciona offline. | Repetición espaciada | F5 | E2E | Pendiente | — | — |
+| S27-R04 | Funciona offline. | Repetición espaciada | F5 | E2E | Implementada y probada | `src/features/adaptive/QuestionPractice.tsx` | Repaso sin conexión; e2e/adaptive.spec.ts |
 
 ### [S28 · Dominio y preparación](docs/09-ADAPTIVE.md#s28)
 
@@ -334,7 +334,7 @@ Depende de S20, S27 · Incidencias G03 · Límite: Indicador orientativo, sin ga
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S28-R01 | Dominio por concepto 0–100 con 6 bandas y 12 factores, incluida evidencia mínima. | Dominio y Readiness | F5 | Unitaria | Pendiente | — | — |
+| S28-R01 | Dominio por concepto 0–100 con 6 bandas y 12 factores, incluida evidencia mínima. | Dominio y Readiness | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/mastery.ts` | Dominio 0-100 en seis bandas, independiente de XP; sin seguimiento de pistas en lecciones |
 | S28-R02 | Independiente de XP (variar XP no cambia dominio). | Dominio y Readiness | F5 | Unitaria | Pendiente | — | — |
 | S28-R03 | Readiness Score con desglose por cívico, escucha, lectura, escritura, oral, evaluaciones, simulaciones y consistencia; «evidencia insuficiente» cuando proceda. | Dominio y Readiness | F5 | E2E | Pendiente | — | — |
 | S28-R04 | Nunca datos inventados ni probabilidad certificada de aprobar. | Dominio y Readiness | F5 | Revisión documental | Pendiente | — | — |
@@ -470,7 +470,7 @@ Depende de S27 · Incidencias C05 · Límite: La simulación realista conserva s
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S41-R01 | Registro de 9 señales por pregunta y prioridad: nunca vistas, más antiguas, bajo dominio, incorrectas, categorías poco practicadas. | Rotación de preguntas | F5 | Unitaria | Pendiente | — | — |
+| S41-R01 | Registro de 9 señales por pregunta y prioridad: nunca vistas, más antiguas, bajo dominio, incorrectas, categorías poco practicadas. | Rotación de preguntas | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/readiness.ts` | Preparación en 7 componentes, null sin evidencia, nunca probabilidad; solo simulacros oficiales; e2e V09 |
 | S41-R02 | Simulación realista respeta el formato oficial; si la rotación lo altera, se etiqueta como entrenamiento adaptativo. | Rotación de preguntas | F5 | Unitaria | Pendiente | — | — |
 | S41-R03 | Selección reproducible con semilla; sin repeticiones en sesión salvo actividad específica. | Rotación de preguntas | F5 | Unitaria | Pendiente | — | — |
 

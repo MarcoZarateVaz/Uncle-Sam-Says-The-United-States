@@ -10,6 +10,7 @@ import { createRandom } from '../../engines/random.ts';
 import { useLocationProfile, useProfile } from '../../app/data.ts';
 import { newId } from '../../services/clock.ts';
 import { resolveQuestion } from '../../services/questions.ts';
+import { noteAnswer, recordSimulation } from '../../services/adaptive.ts';
 
 /**
  * Simulacro del examen de civismo con las reglas oficiales de la versión elegida (2008: 10 preguntas, 6 aciertos;
@@ -79,14 +80,30 @@ export function MockExamScreen() {
       knownWrong: resolved.distractors,
     });
     setFeedback({ result, answer: draft });
+    void noteAnswer({ questionId: resolved.id, kind: 'free_written', outcome: result.outcome });
   };
 
   const next = () => {
     if (!feedback) return;
     const o = feedback.result.outcome;
     // «No se pudo saber» no cuenta ni a favor ni en contra: se vuelve a preguntar lo mismo.
-    if (isPassing(o)) setResults([...results, true]);
-    else if (countsAsAcademicError(o)) setResults([...results, false]);
+    const graded = isPassing(o) ? true : countsAsAcademicError(o) ? false : null;
+    if (graded !== null) {
+      const all = [...results, graded];
+      setResults(all);
+      // Al terminar queda constancia del simulacro oficial para el indicador de preparación (S28).
+      const end = mockProgress(limits, all);
+      if (end.status !== 'running' && exam) {
+        void recordSimulation({
+          versionId: exam.id,
+          study6520,
+          correct: end.correct,
+          incorrect: end.incorrect,
+          passed: end.status === 'passed',
+          official: true,
+        });
+      }
+    }
     setFeedback(null);
     setDraft('');
   };

@@ -10,7 +10,7 @@ import {
 } from '../database/db.ts';
 import { computeStreak, type StreakSummary } from '../engines/progress/streak.ts';
 import { computePath, type LessonProgress, type PathNode } from '../engines/learning/path.ts';
-import { flatLessons } from '../content/index.ts';
+import { contentEpoch, flatLessons } from '../content/index.ts';
 import { learningConfig } from '../config/learning.ts';
 import { todayLocal } from '../services/clock.ts';
 import type { Locale } from '../content/schema.ts';
@@ -18,6 +18,7 @@ import { isLocale } from '../i18n/index.ts';
 import { streakInputs, totalXp, coinBalance } from '../services/wallet.ts';
 import { levelFromXp, type LevelInfo } from '../engines/gamification/levels.ts';
 import { gamificationConfig } from '../config/gamification.ts';
+import type { Snapshot } from '../services/adaptive.ts';
 import type { PlayerState } from '../engines/store/catalog.ts';
 import type { AvatarLook } from '../components/AvatarLayers.tsx';
 
@@ -114,4 +115,14 @@ export function usePlayerState(): PlayerState | undefined {
     await Promise.all([db.coinLedger.count(), db.inventoryLedger.count(), db.xpLedger.count()]);
     return (await import('../services/store.ts')).loadPlayerState();
   }, []);
+}
+
+/** Instantánea adaptativa (preparación, colas y recomendaciones). Se recalcula al responder cualquier pregunta. */
+export function useAdaptive(stateId: string | null | undefined): Snapshot | undefined {
+  return useLiveQuery(async () => {
+    if (stateId === undefined) return undefined;
+    await Promise.all([db.questionStats.count(), db.simulations.count()]);
+    const { gradableRefs, snapshot } = await import('../services/adaptive.ts');
+    return snapshot(gradableRefs({ stateId }));
+  }, [stateId, contentEpoch]);
 }
