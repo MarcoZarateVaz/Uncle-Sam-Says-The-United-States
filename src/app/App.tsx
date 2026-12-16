@@ -17,7 +17,7 @@ import { ComingSoon } from '../features/coming/ComingSoon.tsx';
 
 // Carga diferida por pantalla: el arranque solo trae la estructura y la ruta (PLAN § 5).
 const named = <K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) =>
-  lazy(() => load().then((m) => ({ default: m[name] })));
+  lazy(() => Promise.all([load(), featureStrings()]).then(([m]) => ({ default: m[name] })));
 const Onboarding = named(() => import('../features/onboarding/Onboarding.tsx'), 'Onboarding');
 const SectionsScreen = named(() => import('../features/path/SectionsScreen.tsx'), 'SectionsScreen');
 const LessonScreen = named(() => import('../features/lesson/LessonScreen.tsx'), 'LessonScreen');
@@ -47,14 +47,11 @@ const StoreScreen = named(() => import('../features/store/StoreScreen.tsx'), 'St
 const InventoryScreen = named(() => import('../features/store/InventoryScreen.tsx'), 'InventoryScreen');
 const AvatarScreen = named(() => import('../features/store/AvatarScreen.tsx'), 'AvatarScreen');
 const StatsScreen = named(() => import('../features/adaptive/StatsScreen.tsx'), 'StatsScreen');
-const practiceMode = () => import('../features/adaptive/QuestionPractice.tsx');
-const ReviewScreen = lazy(() => practiceMode().then((m) => ({ default: () => <m.QuestionPractice mode="review" /> })));
-const ErrorsScreen = lazy(() => practiceMode().then((m) => ({ default: () => <m.QuestionPractice mode="errors" /> })));
-const SingleScreen = lazy(() => practiceMode().then((m) => ({ default: () => <m.QuestionPractice mode="single" /> })));
+const ModeRoute = named(() => import('../features/adaptive/QuestionPractice.tsx'), 'ModeRoute');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
-import { applyLocale, currentLocale } from '../i18n/index.ts';
+import { applyLocale, currentLocale, featureStrings } from '../i18n/index.ts';
 import { activateExamVersion, contentEpoch, examVersionForProfile } from '../content/index.ts';
 
 /** Aplica tema, tamaño de texto y movimiento guardados (S44). */
@@ -179,6 +176,7 @@ export function AppRoutes() {
         <Route path="/practice/listening" element={<ListeningScreen />} />
         <Route path="/practice/dictionary" element={<DictionaryScreen />} />
         <Route path="/practice/mock" element={<MockExamScreen />} />
+        <Route path="/practice/:mode" element={<ModeRoute />} />
         <Route path="/sources" element={<SourcesScreen />} />
         <Route path="/install" element={<InstallScreen />} />
         <Route path="/streak" element={<CalendarScreen />} />
@@ -187,9 +185,6 @@ export function AppRoutes() {
         <Route path="/chest" element={<ChestScreen />} />
         <Route path="/level-up" element={<LevelScreen />} />
         <Route path="/stats" element={<StatsScreen />} />
-        <Route path="/practice/review" element={<ReviewScreen />} />
-        <Route path="/practice/errors" element={<ErrorsScreen />} />
-        <Route path="/practice/question" element={<SingleScreen />} />
         <Route path="/store" element={<StoreScreen />} />
         <Route path="/inventory" element={<InventoryScreen />} />
         <Route path="/avatar" element={<AvatarScreen />} />

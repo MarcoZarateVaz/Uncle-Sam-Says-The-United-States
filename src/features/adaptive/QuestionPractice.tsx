@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAdaptive, useLocationProfile } from '../../app/data.ts';
 import { questionById } from '../../content/index.ts';
@@ -10,7 +10,7 @@ import { newId } from '../../services/clock.ts';
 import { gradableRefs, noteAnswer, selectForPractice, type PracticeMode } from '../../services/adaptive.ts';
 import { resolveQuestion } from '../../services/questions.ts';
 
-const SESSION_SIZE = 10;
+const DEFAULT_SIZE = 10;
 
 /**
  * Práctica fuera de la lección (S25, S27, S41): repaso de lo estudiado que toca hoy, errores a reforzar o una
@@ -18,6 +18,9 @@ const SESSION_SIZE = 10;
  */
 export function QuestionPractice({ mode }: { mode: PracticeMode | 'single' }) {
   const { t } = useTranslation();
+  const [params, setParams] = useSearchParams();
+  const size = Math.min(40, Math.max(1, Number(params.get('n')) || DEFAULT_SIZE));
+  const category = params.get('cat') ?? '';
   const location = useLocationProfile();
   const stateId = location === undefined ? undefined : (location?.stateId ?? null);
   const snap = useAdaptive(stateId);
@@ -41,16 +44,22 @@ export function QuestionPractice({ mode }: { mode: PracticeMode | 'single' }) {
   };
   const begin = () => {
     if (mode === 'single') return chosen && start([chosen]);
-    const picked = selectForPractice(mode, pool, snap, { count: SESSION_SIZE, seed: newId() });
+    const picked = selectForPractice(mode, pool, snap, { count: size, seed: newId(), category });
     if (picked.length) start(picked.map((q) => q.id));
   };
 
   const available =
     mode === 'review'
       ? new Set([...snap.queues.due, ...snap.queues.maintenance, ...snap.queues.upcoming]).size
-      : mode === 'errors'
-        ? snap.queues.errors.length
-        : pool.length;
+      : mode === 'due'
+        ? snap.queues.due.length
+        : mode === 'errors'
+          ? snap.queues.errors.length
+          : mode === 'new'
+            ? snap.queues.new.length
+            : mode === 'topic'
+              ? pool.filter((p) => p.category === category).length
+              : pool.length;
 
   const finished = run !== null && pos >= run.ids.length;
   const currentId = run && !finished ? run.ids[pos] : undefined;
@@ -106,15 +115,37 @@ export function QuestionPractice({ mode }: { mode: PracticeMode | 'single' }) {
             </select>
           </div>
         ) : (
-          <p className="note" data-testid="available">
-            {available > 0 ? t('practiceMode.available', { count: available }) : t(`practiceMode.${mode}.empty`)}
-          </p>
+          <>
+            {mode === 'topic' && (
+              <div className="stack">
+                <label htmlFor="pick-cat">{t('practiceMode.topic.choose')}</label>
+                <select
+                  id="pick-cat"
+                  className="input"
+                  value={category}
+                  onChange={(e) =>
+                    setParams({ ...(size !== DEFAULT_SIZE ? { n: String(size) } : {}), cat: e.target.value })
+                  }
+                >
+                  <option value="">{t('practiceMode.topic.placeholder')}</option>
+                  {[...new Set(pool.map((p) => p.category))].map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+            <p className="note" data-testid="available">
+              {available > 0 ? t('practiceMode.available', { count: available }) : t(`practiceMode.${mode}.empty`)}
+            </p>
+          </>
         )}
         <button
           type="button"
           className="btn btn--primary"
           onClick={begin}
-          disabled={mode === 'single' ? !chosen : available === 0}
+          disabled={mode === 'single' ? !chosen : mode === 'topic' ? !category || available === 0 : available === 0}
           data-testid="practice-start"
         >
           {t(finished ? 'practiceMode.again' : 'practiceMode.start')}
@@ -177,4 +208,14 @@ export function QuestionPractice({ mode }: { mode: PracticeMode | 'single' }) {
       )}
     </div>
   );
+}
+
+const MODES = ['review', 'due', 'errors', 'new', 'quick', 'random', 'topic'] as const;
+
+/** Ruta única de las prácticas por pregunta: `/practice/:mode` (`question` es la práctica de una pregunta). */
+export function ModeRoute() {
+  const { mode } = useParams();
+  if (mode === 'question') return <QuestionPractice mode="single" />;
+  const known = MODES.find((m) => m === mode);
+  return known ? <QuestionPractice mode={known} key={known} /> : <Navigate to="/practice" replace />;
 }

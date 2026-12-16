@@ -1,0 +1,379 @@
+{
+  "store": {
+    "categoriesLabel": "分类",
+    "all": "全部",
+    "balance": "星星：{{count}}",
+    "price": "星星：{{count}}",
+    "virtualOnly": "这里的一切只需要通过学习获得的虚拟星星，没有任何真实付款。",
+    "boostersEmpty": "暂时没有增益道具。你的进步从不依赖购买。",
+    "noItems": "此分类下没有物品。",
+    "owned": "已拥有",
+    "free": "免费",
+    "locked": "未解锁",
+    "claimable": "解锁后领取",
+    "preview": "在你的形象上预览",
+    "itemDesc": "更改你形象的这一部分：{{layer}}。",
+    "stock": "你有 {{count}}/{{max}} 个。",
+    "requires": "需要",
+    "requirement": {
+      "level": "达到 {{level}} 级",
+      "streak": "连续学习 {{count}} 天",
+      "achievement": "获得奖牌“{{name}}”"
+    },
+    "balanceChange": "余额变化",
+    "balanceBefore": "购买前",
+    "balanceAfter": "购买后",
+    "missingCoins": "还差 {{count}} 颗星星。",
+    "earnHint": "完成课程和任务即可赚取更多。",
+    "alreadyOwned": "你已拥有",
+    "maxStock": "已达到上限。",
+    "buy": "用 {{count}} 颗星星购买",
+    "claim": "领取",
+    "boughtMsg": "购买完成，已保存在此设备上。",
+    "claimedMsg": "已领取，已保存在此设备上。",
+    "goInventory": "前往物品栏",
+    "tryInEditor": "在形象编辑器中试用",
+    "failed": {
+      "coins": "星星不足，未扣除任何星星。",
+      "owned": "你已拥有，未扣除任何星星。",
+      "requirement": "你还没有满足条件。",
+      "max": "已达到上限。",
+      "unknown": "该物品已不存在。"
+    },
+    "consumable": {
+      "protector": {
+        "name": "连续学习保护器",
+        "desc": "遗漏一天时自动保护，让连续记录不中断。最多可持有 {{max}} 个。"
+      }
+    },
+    "categories": {
+      "clothing": "服装",
+      "accessories": "配饰",
+      "avatars": "形象",
+      "backgrounds": "背景",
+      "animations": "动画",
+      "protectors": "连续学习保护器",
+      "boosters": "增益道具",
+      "special": "特殊物品"
+    },
+    "layers": {
+      "face": "脸型",
+      "skin": "肤色",
+      "hair": "发型",
+      "hairColor": "发色",
+      "eyes": "眼睛",
+      "brows": "眉毛",
+      "nose": "鼻子",
+      "mouth": "嘴巴",
+      "beard": "胡须",
+      "glasses": "眼镜",
+      "hat": "帽子",
+      "clothing": "衣服",
+      "accessory": "配饰",
+      "background": "背景",
+      "expression": "表情",
+      "celebration": "庆祝效果"
+    },
+    "rarity": {
+      "common": "普通",
+      "uncommon": "少见",
+      "rare": "稀有",
+      "epic": "史诗"
+    },
+    "values": {
+      "round": "圆形",
+      "oval": "椭圆形",
+      "square": "方形",
+      "heart": "心形",
+      "tone1": "色调 1",
+      "tone2": "色调 2",
+      "tone3": "色调 3",
+      "tone4": "色调 4",
+      "tone5": "色调 5",
+      "tone6": "色调 6",
+      "short": "短发",
+      "long": "长发",
+      "bun": "发髻",
+      "curly": "卷发",
+      "afro": "爆炸头",
+      "waves": "波浪发",
+      "bald": "光头",
+      "braids": "辫子",
+      "mohawk": "莫霍克",
+      "black": "黑色",
+      "brown": "棕色",
+      "auburn": "赤褐色",
+      "blonde": "金色",
+      "gray": "灰色",
+      "white": "白色",
+      "blue": "蓝色",
+      "pink": "粉色",
+      "green": "绿色",
+      "almond": "杏仁眼",
+      "happy": "笑眼",
+      "star": "星星",
+      "straight": "平直",
+      "arched": "弓形",
+      "thick": "浓密",
+      "small": "小巧",
+      "wide": "宽",
+      "pointed": "高挺",
+      "smile": "微笑",
+      "neutral": "平静",
+      "open": "张开",
+      "none": "无",
+      "stubble": "胡茬",
+      "full": "络腮胡",
+      "mustache": "小胡子",
+      "sun": "太阳镜",
+      "headscarf": "头巾",
+      "turban": "缠头巾",
+      "kippah": "圆顶小帽",
+      "cap": "棒球帽",
+      "civic": "公民礼帽",
+      "graduation": "学位帽",
+      "tophat": "高顶礼帽",
+      "tee": "T恤",
+      "hoodie": "连帽衫",
+      "sweater": "毛衣",
+      "dress": "连衣裙",
+      "suit": "西装",
+      "flagtee": "旗帜T恤",
+      "robe": "长袍",
+      "hearing": "助听器",
+      "pin": "旗帜徽章",
+      "scarf": "围巾",
+      "medal": "奖牌",
+      "torch": "火炬",
+      "paper": "卡纸",
+      "sky": "天空",
+      "sunset": "日落",
+      "field": "田野",
+      "night": "夜晚",
+      "flag": "旗帜",
+      "wink": "眨眼",
+      "surprised": "惊讶",
+      "confetti": "彩纸",
+      "stars": "星星雨",
+      "fireworks": "烟花"
+    }
+  },
+  "inventory": {
+    "myAvatar": "你保存的形象",
+    "count": "已获得的物品：{{count}}",
+    "protectors": "连续学习保护器：{{count}}",
+    "editAvatar": "编辑形象",
+    "showLabel": "显示",
+    "show": {
+      "acquired": "已获得",
+      "owned": "可用",
+      "locked": "未解锁",
+      "all": "全部"
+    },
+    "empty": "你还没有获得任何物品。通过学习赚取星星、打开宝箱，或去商店购买。免费物品在“可用”中。",
+    "noLocked": "此视图中没有未解锁的物品。",
+    "goStore": "前往商店",
+    "seeStore": "在商店查看",
+    "equip": "装备",
+    "unequip": "取下",
+    "equipped": "已装备",
+    "displaced": "因无法搭配而取下：{{names}}。",
+    "acquisitions": "获得记录",
+    "noAcquisitions": "你还没有获得任何物品。",
+    "acq": {
+      "purchase": "已购买",
+      "unlock": "已解锁"
+    }
+  },
+  "avatarEditor": {
+    "preview": "形象预览",
+    "unsaved": "更改未保存",
+    "layerLabel": "形象部位",
+    "prev": "上一个选项",
+    "next": "下一个选项",
+    "options": "选项：{{layer}}",
+    "lockedWarn": "这些只是预览，暂时无法保存：{{names}}。",
+    "save": "保存形象",
+    "saved": "形象已保存。",
+    "reset": "重置形象",
+    "resetBody": "你的形象将恢复为最初选择的样子，已拥有的物品都会保留。",
+    "resetDone": "形象已重置。"
+  },
+  "characters": {
+    "eagle": {
+      "name": "老鹰向导",
+      "personality": "友好、鼓舞人心，一步步带你前进。",
+      "hello": "你好！准备好一起学习了吗？"
+    },
+    "historian": {
+      "name": "历史教授",
+      "personality": "沉稳的讲述者，把日期和人物联系起来。",
+      "hello": "每个日期都有故事，一起来听听。"
+    },
+    "civics": {
+      "name": "政府专家",
+      "personality": "清晰、准确地讲解政府如何运作。",
+      "hello": "来看看政府里谁负责什么。"
+    },
+    "english": {
+      "name": "英语专家",
+      "personality": "对词语很有耐心，喜欢清楚的例子。",
+      "hello": "一次一个词，你可以的。"
+    },
+    "pronunciation": {
+      "name": "发音教练",
+      "personality": "认真倾听，为每次尝试喝彩。",
+      "hello": "大声说出来，我在听。"
+    },
+    "vocabulary": {
+      "name": "词汇助手",
+      "personality": "帮你整理个人单词表。",
+      "hello": "有新单词吗？我们把它存起来。"
+    },
+    "talk": {
+      "name": "对话伙伴",
+      "personality": "轻松好奇，会追问后续问题。",
+      "hello": "我们聊聊吧，不着急。"
+    },
+    "interviewer": {
+      "name": "虚拟面试官",
+      "personality": "专业有礼，仅用于练习，不会做真实决定。",
+      "hello": "欢迎。这只是练习，慢慢来。"
+    },
+    "uncle": {
+      "name": "“大叔”形象（原创设计）",
+      "personality": "友善的长者，分享公民小贴士。原创角色。",
+      "hello": "今天给你一条公民小贴士。"
+    }
+  },
+  "stats": {
+    "readiness": "你的准备程度",
+    "insufficient": "目前证据不足，还无法估计你的准备程度。",
+    "insufficientHow": "在课程或练习中至少回答 10 道公民知识题，就会出现估计值。没练过的技能会保持空白。",
+    "coverage": "此估计依据了理想证据的 {{pct}}%。",
+    "notProbability": "这只是练习估计，不代表通过面试的概率。",
+    "breakdown": "明细",
+    "noEvidence": "暂无证据",
+    "needMore": "需要 {{need}}，已有 {{have}}",
+    "component": {
+      "civic": "公民知识",
+      "listening": "听力",
+      "reading": "阅读",
+      "writing": "书写",
+      "speaking": "口语",
+      "simulations": "官方格式模拟考试",
+      "consistency": "稳定性"
+    },
+    "today": "今天",
+    "studied": "你已学习 {{total}} 道题中的 {{studied}} 道。",
+    "queue": {
+      "due": "待复习",
+      "errors": "需要巩固的错误",
+      "new": "新题",
+      "upcoming": "未来几天"
+    },
+    "recommendations": "建议",
+    "noRecommendations": "暂无建议。继续学习，建议会出现在这里。",
+    "byCategory": "按类别",
+    "studiedOf": "已学 {{studied}}/{{total}}",
+    "rule": {
+      "weakCategory": "你在“{{category}}”中错得较多。针对它做一次简短练习会有帮助。",
+      "recognitionNotRecall": "你能从选项中认出答案，但写出来有困难。多做书面作答吧。",
+      "listeningBehind": "你掌握了内容，但听力落后。多做听力练习吧。",
+      "speakingBehind": "你掌握了内容，但口语较弱。多做口语练习吧。",
+      "tooManyHints": "你用了很多提示。我们会逐步减少提示。",
+      "forgotten": "你曾掌握得很好的 {{count}} 道题需要复习。",
+      "masteredTopic": "你已掌握“{{category}}”。我们会减少它出现的频率。",
+      "hardWords": "你把 {{count}} 个单词标为难词。去个人词典里练习吧。"
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "智能复习",
+      "body": "你学过且该复习的题，最紧急的在前。这里不会出现新内容。",
+      "empty": "现在没有需要复习的内容。学完一课后再来。"
+    },
+    "errors": {
+      "title": "我的错误",
+      "body": "你最近答错的题。答对几次就会从清单中移除。",
+      "empty": "没有需要巩固的错误。做得好。"
+    },
+    "single": {
+      "title": "练习一道题",
+      "body": "任选一道题，想练几次就练几次。",
+      "choose": "题目",
+      "placeholder": "选择题目",
+      "empty": "没有可用的题目。"
+    },
+    "done": "完成：答对 {{ok}} 道，{{miss}} 道需再复习。",
+    "noPenalty": "练习不会扣除生命或进度。",
+    "available": "可用题目：{{count}}",
+    "again": "再练一次",
+    "start": "开始",
+    "back": "返回练习",
+    "progress": "第 {{n}} 题，共 {{total}} 题",
+    "due": {
+      "title": "待复习题目",
+      "body": "今天到期的已学题目。",
+      "empty": "今天没有到期内容。"
+    },
+    "new": {
+      "title": "从未练习",
+      "body": "你还没回答过的题。",
+      "empty": "你已见过所有题目。"
+    },
+    "quick": {
+      "title": "快速练习",
+      "body": "为你挑选的均衡题目组合。",
+      "empty": "没有可用的题目。"
+    },
+    "random": {
+      "title": "随机题目",
+      "body": "随机顺序的题目，本次不重复。",
+      "empty": "没有可用的题目。"
+    },
+    "topic": {
+      "title": "特定主题",
+      "body": "选择一个类别，只练习它。",
+      "choose": "类别",
+      "placeholder": "选择类别",
+      "empty": "选择类别以开始。"
+    }
+  },
+  "practiceCenter": {
+    "daily": "今日建议",
+    "dailyDefault": "学一课或练习几道题，这里就会出现个性化建议。",
+    "duration": "你有多少时间？",
+    "minutes": "{{count}} 分钟",
+    "durationNote": "每次约 {{count}} 道题。",
+    "soon": "即将推出",
+    "group": {
+      "questions": "题目",
+      "skills": "技能",
+      "progress": "进度"
+    },
+    "due": {
+      "title": "待复习题目",
+      "desc": "仅今天到期的内容。"
+    },
+    "new": {
+      "title": "从未练习",
+      "desc": "你还没见过的题。"
+    },
+    "quick": {
+      "title": "快速练习",
+      "desc": "为你挑选的均衡组合。"
+    },
+    "random": {
+      "title": "随机题目",
+      "desc": "任意题目，不分优先级。"
+    },
+    "topic": {
+      "title": "特定主题",
+      "desc": "练习考试的某一类别。"
+    },
+    "myState": {
+      "desc": "你所在州的答案，已核实并保持最新。"
+    }
+  }
+}

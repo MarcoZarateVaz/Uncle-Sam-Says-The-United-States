@@ -1,3 +1,4 @@
+import { createRandom } from '../engines/random.ts';
 /**
  * Registro y consulta del aprendizaje adaptativo (S26–S28, S41). Cada respuesta evaluable de una lección,
  * de la práctica o del simulacro actualiza la ficha de su pregunta: repetición espaciada, dominio y rotación
@@ -88,26 +89,43 @@ export async function snapshot(pool: readonly QuestionRef[], clock: Clock = syst
   };
 }
 
-export type PracticeMode = 'review' | 'errors' | 'new' | 'mixed';
+export type PracticeMode = 'review' | 'errors' | 'new' | 'mixed' | 'random' | 'topic' | 'due' | 'quick';
 
 /** Elige las preguntas de una práctica. El repaso y los errores solo usan contenido ya estudiado. */
 export function selectForPractice(
   mode: PracticeMode,
   pool: readonly QuestionRef[],
   snap: Pick<Snapshot, 'queues' | 'stats' | 'now'>,
-  opts: { count: number; seed: string; exclude?: ReadonlySet<string> },
+  opts: { count: number; seed: string; exclude?: ReadonlySet<string>; category?: string },
 ): QuestionRef[] {
+  if (mode === 'random') {
+    // Azar puro con semilla (S41-R03): sin prioridades, sin repetir dentro de la sesión.
+    return createRandom(`random:${opts.seed}`)
+      .shuffle(pool.filter((q) => !opts.exclude?.has(q.id)))
+      .slice(0, opts.count);
+  }
+  if (mode === 'topic') {
+    const inTopic = pool.filter((q) => q.category === opts.category);
+    return pickQuestions(inTopic, snap.stats, {
+      count: opts.count,
+      seed: opts.seed,
+      now: snap.now,
+      exclude: opts.exclude,
+    });
+  }
   const byId = new Map(pool.map((q) => [q.id, q]));
   const ids =
     mode === 'review'
       ? [...snap.queues.due, ...snap.queues.maintenance, ...snap.queues.upcoming]
-      : mode === 'errors'
-        ? snap.queues.errors
-        : mode === 'new'
-          ? snap.queues.new
-          : null;
+      : mode === 'due'
+        ? snap.queues.due
+        : mode === 'errors'
+          ? snap.queues.errors
+          : mode === 'new'
+            ? snap.queues.new
+            : null;
   const from = ids ? [...new Set(ids)].map((id) => byId.get(id)).filter((q): q is QuestionRef => !!q) : pool;
-  if (mode === 'review' || mode === 'errors') {
+  if (mode === 'review' || mode === 'errors' || mode === 'due') {
     // Respeta el orden de prioridad de las colas (vencidas primero) en vez de reordenar al azar.
     return from.filter((q) => !opts.exclude?.has(q.id)).slice(0, opts.count);
   }
@@ -130,3 +148,7 @@ export function gradableRefs(ctx: ProfileContext): QuestionRef[] {
       return { id: r.id, category: q?.category ?? '', difficulty: q?.difficulty ?? 3 };
     });
 }
+
+/** Duraciones del centro de práctica (S42-R03) y su número de preguntas: unos 40 s por pregunta escrita. */
+export const DURATIONS = [2, 5, 10, 15] as const;
+export const questionsFor = (minutes: number): number => Math.max(1, Math.round((minutes * 60) / 40));

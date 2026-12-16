@@ -61,7 +61,9 @@ const TablesSchema = z.object({
   // F3
   vocabulary: z.array(z.looseObject({ id: z.string().min(1), word: z.string().min(1) })).default([]),
   // F5
-  questionStats: z.array(z.looseObject({ questionId: z.string().min(1), appearances: z.number().int().min(0) })).default([]),
+  questionStats: z
+    .array(z.looseObject({ questionId: z.string().min(1), appearances: z.number().int().min(0) }))
+    .default([]),
   simulations: z.array(z.looseObject({ id: z.string().min(1), at: z.number() })).default([]),
 });
 

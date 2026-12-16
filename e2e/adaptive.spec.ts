@@ -87,3 +87,35 @@ test.describe('Aprendizaje adaptativo (F5)', () => {
     });
   }
 });
+
+test.describe('Centro de práctica (F5)', () => {
+  test('S42: duración, modos y práctica por tema', async ({ page }) => {
+    await onboard(page);
+    await page.goto('./practice');
+    await expect(page.getByTestId('daily')).toBeVisible();
+    await page.getByTestId('duration-2').click();
+    await expect(page.getByTestId('duration-note')).toContainText('3');
+    await page.getByTestId('duration-10').click();
+    await expect(page.getByTestId('duration-note')).toContainText('15');
+    await page.getByRole('link', { name: /preguntas aleatorias/i }).click();
+    await expect(page).toHaveURL(/practice\/random\?n=15/);
+    await page.getByTestId('practice-start').click();
+    await expect(page.locator('#practice-answer')).toBeVisible();
+    await expect(page.getByText(/Pregunta 1 de \d+/).first()).toBeVisible();
+
+    await page.goto('./practice/topic');
+    await expect(page.getByTestId('practice-start')).toBeDisabled();
+    await page.locator('#pick-cat').selectOption({ index: 1 });
+    await expect(page.getByTestId('practice-start')).toBeEnabled();
+  });
+
+  for (const path of ['practice', 'practice/topic', 'practice/random', 'practice/new', 'practice/due']) {
+    test(`accesibilidad WCAG 2.2 AA en /${path}`, async ({ page }) => {
+      await onboard(page);
+      await page.goto(`./${path}`);
+      await page.waitForLoadState('networkidle');
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    });
+  }
+});

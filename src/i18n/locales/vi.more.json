@@ -1,0 +1,379 @@
+{
+  "store": {
+    "categoriesLabel": "Danh mục",
+    "all": "Tất cả",
+    "balance": "Sao: {{count}}",
+    "price": "Sao: {{count}}",
+    "virtualOnly": "Mọi thứ ở đây chỉ tốn sao ảo bạn kiếm được khi học. Không có thanh toán thật.",
+    "boostersEmpty": "Chưa có vật tăng cường nào. Tiến bộ của bạn không bao giờ phụ thuộc vào việc mua.",
+    "noItems": "Danh mục này chưa có gì.",
+    "owned": "Đã sở hữu",
+    "free": "Miễn phí",
+    "locked": "Đang khóa",
+    "claimable": "Nhận khi mở khóa",
+    "preview": "Xem trước trên avatar của bạn",
+    "itemDesc": "Thay đổi phần này của avatar: {{layer}}.",
+    "stock": "Bạn có {{count}}/{{max}}.",
+    "requires": "Yêu cầu",
+    "requirement": {
+      "level": "Đạt cấp {{level}}",
+      "streak": "Đạt chuỗi {{count}} ngày",
+      "achievement": "Giành huy chương «{{name}}»"
+    },
+    "balanceChange": "Thay đổi số dư",
+    "balanceBefore": "Trước",
+    "balanceAfter": "Sau",
+    "missingCoins": "Bạn còn thiếu {{count}} sao.",
+    "earnHint": "Hoàn thành bài học và nhiệm vụ để kiếm thêm.",
+    "alreadyOwned": "Bạn đã có món này",
+    "maxStock": "Bạn đã có tối đa.",
+    "buy": "Mua với {{count}} sao",
+    "claim": "Nhận",
+    "boughtMsg": "Đã mua xong. Đã lưu trên thiết bị này.",
+    "claimedMsg": "Đã nhận. Đã lưu trên thiết bị này.",
+    "goInventory": "Đến kho đồ",
+    "tryInEditor": "Thử trong trình chỉnh sửa avatar",
+    "failed": {
+      "coins": "Không đủ sao. Chưa trừ gì cả.",
+      "owned": "Bạn đã có món này. Chưa trừ gì cả.",
+      "requirement": "Bạn chưa đáp ứng yêu cầu.",
+      "max": "Bạn đã có tối đa.",
+      "unknown": "Món này không còn nữa."
+    },
+    "consumable": {
+      "protector": {
+        "name": "Bảo vệ chuỗi",
+        "desc": "Che chắn cho một ngày bạn bỏ lỡ để chuỗi không bị đứt. Giữ được tối đa {{max}}."
+      }
+    },
+    "categories": {
+      "clothing": "Quần áo",
+      "accessories": "Phụ kiện",
+      "avatars": "Nhân vật đại diện",
+      "backgrounds": "Hình nền",
+      "animations": "Hiệu ứng",
+      "protectors": "Bảo vệ chuỗi",
+      "boosters": "Vật tăng cường",
+      "special": "Vật phẩm đặc biệt"
+    },
+    "layers": {
+      "face": "Khuôn mặt",
+      "skin": "Màu da",
+      "hair": "Kiểu tóc",
+      "hairColor": "Màu tóc",
+      "eyes": "Mắt",
+      "brows": "Lông mày",
+      "nose": "Mũi",
+      "mouth": "Miệng",
+      "beard": "Râu",
+      "glasses": "Kính",
+      "hat": "Mũ",
+      "clothing": "Quần áo",
+      "accessory": "Phụ kiện",
+      "background": "Nền",
+      "expression": "Biểu cảm",
+      "celebration": "Hiệu ứng ăn mừng"
+    },
+    "rarity": {
+      "common": "Phổ thông",
+      "uncommon": "Ít gặp",
+      "rare": "Hiếm",
+      "epic": "Sử thi"
+    },
+    "values": {
+      "round": "Tròn",
+      "oval": "Bầu dục",
+      "square": "Vuông",
+      "heart": "Hình trái tim",
+      "tone1": "Tông 1",
+      "tone2": "Tông 2",
+      "tone3": "Tông 3",
+      "tone4": "Tông 4",
+      "tone5": "Tông 5",
+      "tone6": "Tông 6",
+      "short": "Ngắn",
+      "long": "Dài",
+      "bun": "Búi tóc",
+      "curly": "Xoăn",
+      "afro": "Afro",
+      "waves": "Gợn sóng",
+      "bald": "Hói",
+      "braids": "Tết tóc",
+      "mohawk": "Mohawk",
+      "black": "Đen",
+      "brown": "Nâu",
+      "auburn": "Nâu đỏ",
+      "blonde": "Vàng",
+      "gray": "Xám",
+      "white": "Trắng",
+      "blue": "Xanh dương",
+      "pink": "Hồng",
+      "green": "Xanh lá",
+      "almond": "Hạnh nhân",
+      "happy": "Cười",
+      "star": "Ngôi sao",
+      "straight": "Thẳng",
+      "arched": "Cong",
+      "thick": "Dày",
+      "small": "Nhỏ",
+      "wide": "Rộng",
+      "pointed": "Cao",
+      "smile": "Mỉm cười",
+      "neutral": "Bình thường",
+      "open": "Mở",
+      "none": "Không",
+      "stubble": "Râu ngắn",
+      "full": "Râu đầy",
+      "mustache": "Ria mép",
+      "sun": "Kính râm",
+      "headscarf": "Khăn trùm đầu",
+      "turban": "Khăn xếp",
+      "kippah": "Mũ kippah",
+      "cap": "Mũ lưỡi trai",
+      "civic": "Mũ công dân",
+      "graduation": "Mũ tốt nghiệp",
+      "tophat": "Mũ chóp cao",
+      "tee": "Áo phông",
+      "hoodie": "Áo hoodie",
+      "sweater": "Áo len",
+      "dress": "Váy",
+      "suit": "Bộ vest",
+      "flagtee": "Áo phông cờ",
+      "robe": "Áo choàng",
+      "hearing": "Máy trợ thính",
+      "pin": "Huy hiệu cờ",
+      "scarf": "Khăn quàng",
+      "medal": "Huy chương",
+      "torch": "Ngọn đuốc",
+      "paper": "Giấy bìa",
+      "sky": "Bầu trời",
+      "sunset": "Hoàng hôn",
+      "field": "Cánh đồng",
+      "night": "Đêm",
+      "flag": "Lá cờ",
+      "wink": "Nháy mắt",
+      "surprised": "Ngạc nhiên",
+      "confetti": "Giấy rải",
+      "stars": "Những ngôi sao",
+      "fireworks": "Pháo hoa"
+    }
+  },
+  "inventory": {
+    "myAvatar": "Avatar đã lưu của bạn",
+    "count": "Số món đã nhận: {{count}}",
+    "protectors": "Bảo vệ chuỗi: {{count}}",
+    "editAvatar": "Chỉnh sửa avatar",
+    "showLabel": "Hiển thị",
+    "show": {
+      "acquired": "Đã nhận",
+      "owned": "Có thể dùng",
+      "locked": "Đang khóa",
+      "all": "Tất cả"
+    },
+    "empty": "Bạn chưa nhận món nào. Hãy kiếm sao khi học, mở rương hoặc mua ở cửa hàng. Món miễn phí nằm trong «Có thể dùng».",
+    "noLocked": "Không có món nào bị khóa trong chế độ này.",
+    "goStore": "Đến cửa hàng",
+    "seeStore": "Xem ở cửa hàng",
+    "equip": "Trang bị",
+    "unequip": "Gỡ",
+    "equipped": "Đang dùng",
+    "displaced": "Đã gỡ vì không kết hợp được: {{names}}.",
+    "acquisitions": "Lịch sử nhận",
+    "noAcquisitions": "Bạn chưa nhận món nào.",
+    "acq": {
+      "purchase": "Đã mua",
+      "unlock": "Đã mở khóa"
+    }
+  },
+  "avatarEditor": {
+    "preview": "Xem trước avatar",
+    "unsaved": "Thay đổi chưa lưu",
+    "layerLabel": "Bộ phận của avatar",
+    "prev": "Lựa chọn trước",
+    "next": "Lựa chọn sau",
+    "options": "Lựa chọn: {{layer}}",
+    "lockedWarn": "Đây chỉ là xem trước và chưa thể lưu: {{names}}.",
+    "save": "Lưu avatar",
+    "saved": "Đã lưu avatar.",
+    "reset": "Đặt lại avatar",
+    "resetBody": "Avatar sẽ trở về avatar bạn chọn lúc đầu. Bạn vẫn giữ mọi thứ đã có.",
+    "resetDone": "Đã đặt lại avatar."
+  },
+  "characters": {
+    "eagle": {
+      "name": "Đại bàng dẫn đường",
+      "personality": "Thân thiện và khích lệ. Dẫn bạn từng bước.",
+      "hello": "Xin chào! Sẵn sàng học cùng nhau chưa?"
+    },
+    "historian": {
+      "name": "Giáo sư lịch sử",
+      "personality": "Người kể chuyện điềm tĩnh, gắn ngày tháng với con người.",
+      "hello": "Mỗi ngày tháng đều có một câu chuyện. Cùng nghe nhé."
+    },
+    "civics": {
+      "name": "Chuyên gia về chính phủ",
+      "personality": "Rõ ràng, chính xác về cách chính phủ vận hành.",
+      "hello": "Hãy xem ai làm gì trong chính phủ."
+    },
+    "english": {
+      "name": "Chuyên gia tiếng Anh",
+      "personality": "Kiên nhẫn với từ ngữ, thích ví dụ rõ ràng.",
+      "hello": "Từng từ một. Bạn làm được."
+    },
+    "pronunciation": {
+      "name": "Huấn luyện viên phát âm",
+      "personality": "Lắng nghe kỹ và ăn mừng mỗi lần thử.",
+      "hello": "Hãy nói to lên. Tôi đang nghe."
+    },
+    "vocabulary": {
+      "name": "Trợ lý từ vựng",
+      "personality": "Giữ danh sách từ cá nhân của bạn gọn gàng.",
+      "hello": "Có từ mới? Hãy lưu lại."
+    },
+    "talk": {
+      "name": "Bạn trò chuyện",
+      "personality": "Thoải mái và tò mò. Hay hỏi tiếp.",
+      "hello": "Cùng trò chuyện nhé. Không vội."
+    },
+    "interviewer": {
+      "name": "Người phỏng vấn ảo",
+      "personality": "Chuyên nghiệp và lịch sự. Chỉ để luyện tập, không phải quyết định thật.",
+      "hello": "Chào mừng. Đây là buổi luyện tập. Cứ thong thả."
+    },
+    "uncle": {
+      "name": "Nhân vật «chú» (thiết kế gốc)",
+      "personality": "Người lớn tuổi thân thiện với lời khuyên công dân. Nhân vật gốc.",
+      "hello": "Hôm nay có một lời khuyên công dân cho bạn."
+    }
+  },
+  "stats": {
+    "readiness": "Mức độ sẵn sàng của bạn",
+    "insufficient": "Chưa đủ bằng chứng để ước tính mức độ sẵn sàng của bạn.",
+    "insufficientHow": "Hãy trả lời ít nhất 10 câu hỏi công dân trong bài học hoặc luyện tập để có ước tính. Kỹ năng chưa luyện sẽ để trống.",
+    "coverage": "Ước tính này dựa trên {{pct}}% bằng chứng lý tưởng.",
+    "notProbability": "Đây chỉ là ước tính khi luyện tập, không phải xác suất đậu phỏng vấn.",
+    "breakdown": "Chi tiết",
+    "noEvidence": "Chưa có bằng chứng",
+    "needMore": "{{have}} trên {{need}} cần thiết",
+    "component": {
+      "civic": "Kiến thức công dân",
+      "listening": "Nghe",
+      "reading": "Đọc",
+      "writing": "Viết",
+      "speaking": "Nói",
+      "simulations": "Thi thử theo định dạng chính thức",
+      "consistency": "Tính ổn định"
+    },
+    "today": "Hôm nay",
+    "studied": "Bạn đã học {{studied}} trên {{total}} câu hỏi.",
+    "queue": {
+      "due": "Cần ôn lại",
+      "errors": "Lỗi cần củng cố",
+      "new": "Câu hỏi mới",
+      "upcoming": "Những ngày tới"
+    },
+    "recommendations": "Gợi ý",
+    "noRecommendations": "Chưa có gợi ý. Cứ học tiếp và gợi ý sẽ xuất hiện ở đây.",
+    "byCategory": "Theo danh mục",
+    "studiedOf": "Đã học {{studied}}/{{total}}",
+    "rule": {
+      "weakCategory": "Bạn sai nhiều hơn ở {{category}}. Một buổi luyện ngắn về chủ đề này sẽ giúp ích.",
+      "recognitionNotRecall": "Bạn nhận ra đáp án trong các lựa chọn nhưng khó viết ra. Hãy thử thêm câu trả lời viết.",
+      "listeningBehind": "Bạn nắm nội dung nhưng kỹ năng nghe còn chậm. Hãy luyện nghe nhiều hơn.",
+      "speakingBehind": "Bạn nắm nội dung nhưng nói còn khó. Hãy luyện nói nhiều hơn.",
+      "tooManyHints": "Bạn dùng nhiều gợi ý. Chúng tôi sẽ giảm dần.",
+      "forgotten": "{{count}} câu bạn từng biết rõ cần ôn lại.",
+      "masteredTopic": "Bạn đã thành thạo {{category}}. Chúng tôi sẽ hiển thị ít hơn.",
+      "hardWords": "Bạn đã đánh dấu {{count}} từ là khó. Hãy luyện chúng trong từ điển cá nhân."
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "Ôn tập thông minh",
+      "body": "Các câu bạn đã học và cần ôn, câu gấp nhất trước. Ở đây không có nội dung mới.",
+      "empty": "Hiện chưa có gì để ôn. Hãy quay lại sau khi học một bài."
+    },
+    "errors": {
+      "title": "Lỗi của tôi",
+      "body": "Các câu bạn vừa sai. Trả lời đúng vài lần sẽ xóa chúng khỏi danh sách.",
+      "empty": "Bạn không có lỗi nào cần củng cố. Làm tốt lắm."
+    },
+    "single": {
+      "title": "Luyện một câu hỏi",
+      "body": "Chọn một câu hỏi bất kỳ và luyện bao nhiêu lần tùy ý.",
+      "choose": "Câu hỏi",
+      "placeholder": "Chọn câu hỏi",
+      "empty": "Không có câu hỏi nào."
+    },
+    "done": "Xong: đúng {{ok}}, cần ôn lại {{miss}}.",
+    "noPenalty": "Luyện tập không bao giờ làm mất mạng hay tiến độ.",
+    "available": "Số câu sẵn sàng: {{count}}",
+    "again": "Luyện lại",
+    "start": "Bắt đầu",
+    "back": "Quay lại luyện tập",
+    "progress": "Câu {{n}} trên {{total}}",
+    "due": {
+      "title": "Câu hỏi đến hạn",
+      "body": "Các câu đã học đến hạn ôn hôm nay.",
+      "empty": "Hôm nay không có câu nào đến hạn."
+    },
+    "new": {
+      "title": "Chưa từng luyện",
+      "body": "Các câu bạn chưa trả lời.",
+      "empty": "Bạn đã gặp mọi câu hỏi."
+    },
+    "quick": {
+      "title": "Luyện nhanh",
+      "body": "Một bộ câu cân bằng được chọn cho bạn.",
+      "empty": "Không có câu hỏi nào."
+    },
+    "random": {
+      "title": "Câu hỏi ngẫu nhiên",
+      "body": "Câu hỏi thứ tự ngẫu nhiên, không lặp trong buổi.",
+      "empty": "Không có câu hỏi nào."
+    },
+    "topic": {
+      "title": "Chủ đề cụ thể",
+      "body": "Chọn một mục và chỉ luyện mục đó.",
+      "choose": "Mục",
+      "placeholder": "Chọn một mục",
+      "empty": "Chọn một mục để bắt đầu."
+    }
+  },
+  "practiceCenter": {
+    "daily": "Gợi ý hôm nay",
+    "dailyDefault": "Học một bài hoặc luyện vài câu, gợi ý riêng sẽ xuất hiện ở đây.",
+    "duration": "Bạn có bao nhiêu thời gian?",
+    "minutes": "{{count}} phút",
+    "durationNote": "Khoảng {{count}} câu mỗi buổi.",
+    "soon": "Sắp có",
+    "group": {
+      "questions": "Câu hỏi",
+      "skills": "Kỹ năng",
+      "progress": "Tiến độ"
+    },
+    "due": {
+      "title": "Câu hỏi đến hạn",
+      "desc": "Chỉ những câu đến hạn hôm nay."
+    },
+    "new": {
+      "title": "Chưa từng luyện",
+      "desc": "Các câu bạn chưa gặp."
+    },
+    "quick": {
+      "title": "Luyện nhanh",
+      "desc": "Một bộ câu cân bằng được chọn cho bạn."
+    },
+    "random": {
+      "title": "Câu hỏi ngẫu nhiên",
+      "desc": "Câu bất kỳ, không ưu tiên."
+    },
+    "topic": {
+      "title": "Chủ đề cụ thể",
+      "desc": "Luyện một mục của bài thi."
+    },
+    "myState": {
+      "desc": "Đáp án của tiểu bang bạn, đã xác minh và cập nhật."
+    }
+  }
+}

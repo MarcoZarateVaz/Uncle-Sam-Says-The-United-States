@@ -1,0 +1,379 @@
+{
+  "store": {
+    "categoriesLabel": "Categorías",
+    "all": "Todo",
+    "balance": "Estrellas: {{count}}",
+    "price": "Estrellas: {{count}}",
+    "virtualOnly": "Todo aquí cuesta solo estrellas virtuales que ganas estudiando. No hay pagos reales.",
+    "boostersEmpty": "Todavía no hay potenciadores. Tu progreso nunca depende de comprar algo.",
+    "noItems": "No hay nada en esta categoría.",
+    "owned": "Tuyo",
+    "free": "Gratis",
+    "locked": "Bloqueado",
+    "claimable": "Se reclama al desbloquear",
+    "preview": "Vista previa en tu avatar",
+    "itemDesc": "Cambia esta parte de tu avatar: {{layer}}.",
+    "stock": "Tienes {{count}} de {{max}}.",
+    "requires": "Requiere",
+    "requirement": {
+      "level": "Llega al nivel {{level}}",
+      "streak": "Logra una racha de {{count}} días",
+      "achievement": "Gana la medalla «{{name}}»"
+    },
+    "balanceChange": "Cambio de saldo",
+    "balanceBefore": "Antes",
+    "balanceAfter": "Después",
+    "missingCoins": "Te faltan {{count}} estrellas.",
+    "earnHint": "Completa lecciones y misiones para ganar más.",
+    "alreadyOwned": "Ya lo tienes",
+    "maxStock": "Ya tienes el máximo.",
+    "buy": "Comprar por {{count}} estrellas",
+    "claim": "Reclamar",
+    "boughtMsg": "Compra hecha. Queda guardada en este dispositivo.",
+    "claimedMsg": "Reclamado. Queda guardado en este dispositivo.",
+    "goInventory": "Ir al inventario",
+    "tryInEditor": "Probar en el editor de avatar",
+    "failed": {
+      "coins": "No alcanzan las estrellas. No se cobró nada.",
+      "owned": "Ya lo tienes. No se cobró nada.",
+      "requirement": "Todavía no cumples el requisito.",
+      "max": "Ya tienes el máximo.",
+      "unknown": "Ese objeto ya no existe."
+    },
+    "consumable": {
+      "protector": {
+        "name": "Protector de racha",
+        "desc": "Cubre un día que falles para que tu racha siga viva. Puedes tener hasta {{max}}."
+      }
+    },
+    "categories": {
+      "clothing": "Ropa",
+      "accessories": "Accesorios",
+      "avatars": "Avatares",
+      "backgrounds": "Fondos",
+      "animations": "Animaciones",
+      "protectors": "Protectores de racha",
+      "boosters": "Potenciadores",
+      "special": "Objetos especiales"
+    },
+    "layers": {
+      "face": "Forma del rostro",
+      "skin": "Tono de piel",
+      "hair": "Peinado",
+      "hairColor": "Color de cabello",
+      "eyes": "Ojos",
+      "brows": "Cejas",
+      "nose": "Nariz",
+      "mouth": "Boca",
+      "beard": "Vello facial",
+      "glasses": "Lentes",
+      "hat": "Sombreros",
+      "clothing": "Ropa",
+      "accessory": "Accesorios",
+      "background": "Fondo",
+      "expression": "Expresión",
+      "celebration": "Efecto de celebración"
+    },
+    "rarity": {
+      "common": "Común",
+      "uncommon": "Poco común",
+      "rare": "Raro",
+      "epic": "Épico"
+    },
+    "values": {
+      "round": "Redondo",
+      "oval": "Ovalado",
+      "square": "Cuadrado",
+      "heart": "Corazón",
+      "tone1": "Tono 1",
+      "tone2": "Tono 2",
+      "tone3": "Tono 3",
+      "tone4": "Tono 4",
+      "tone5": "Tono 5",
+      "tone6": "Tono 6",
+      "short": "Corto",
+      "long": "Largo",
+      "bun": "Moño",
+      "curly": "Rizado",
+      "afro": "Afro",
+      "waves": "Ondulado",
+      "bald": "Calvo",
+      "braids": "Trenzas",
+      "mohawk": "Cresta",
+      "black": "Negro",
+      "brown": "Castaño",
+      "auburn": "Caoba",
+      "blonde": "Rubio",
+      "gray": "Gris",
+      "white": "Blanco",
+      "blue": "Azul",
+      "pink": "Rosa",
+      "green": "Verde",
+      "almond": "Almendrados",
+      "happy": "Sonrientes",
+      "star": "Estrella",
+      "straight": "Rectas",
+      "arched": "Arqueadas",
+      "thick": "Gruesas",
+      "small": "Pequeña",
+      "wide": "Ancha",
+      "pointed": "Puntiaguda",
+      "smile": "Sonrisa",
+      "neutral": "Neutra",
+      "open": "Abierta",
+      "none": "Ninguno",
+      "stubble": "Barba corta",
+      "full": "Barba completa",
+      "mustache": "Bigote",
+      "sun": "Gafas de sol",
+      "headscarf": "Pañuelo",
+      "turban": "Turbante",
+      "kippah": "Kipá",
+      "cap": "Gorra",
+      "civic": "Sombrero cívico",
+      "graduation": "Birrete",
+      "tophat": "Sombrero de copa",
+      "tee": "Camiseta",
+      "hoodie": "Sudadera",
+      "sweater": "Suéter",
+      "dress": "Vestido",
+      "suit": "Traje",
+      "flagtee": "Camiseta de bandera",
+      "robe": "Túnica",
+      "hearing": "Audífono",
+      "pin": "Pin de bandera",
+      "scarf": "Bufanda",
+      "medal": "Medalla",
+      "torch": "Antorcha",
+      "paper": "Cartulina",
+      "sky": "Cielo",
+      "sunset": "Atardecer",
+      "field": "Campo",
+      "night": "Noche",
+      "flag": "Bandera",
+      "wink": "Guiño",
+      "surprised": "Sorpresa",
+      "confetti": "Confeti",
+      "stars": "Estrellas",
+      "fireworks": "Fuegos artificiales"
+    }
+  },
+  "inventory": {
+    "myAvatar": "Tu avatar guardado",
+    "count": "Objetos adquiridos: {{count}}",
+    "protectors": "Protectores de racha: {{count}}",
+    "editAvatar": "Editar avatar",
+    "showLabel": "Mostrar",
+    "show": {
+      "acquired": "Adquiridos",
+      "owned": "Disponibles",
+      "locked": "Bloqueados",
+      "all": "Todos"
+    },
+    "empty": "Todavía no has adquirido nada. Gana estrellas estudiando, abre cofres o compra algo en la tienda. Los objetos gratuitos están en «Disponibles».",
+    "noLocked": "No hay nada bloqueado en esta vista.",
+    "goStore": "Ir a la tienda",
+    "seeStore": "Ver en la tienda",
+    "equip": "Equipar",
+    "unequip": "Quitar",
+    "equipped": "Puesto",
+    "displaced": "Se quitó porque no combinan: {{names}}.",
+    "acquisitions": "Adquisiciones",
+    "noAcquisitions": "Todavía no has adquirido nada.",
+    "acq": {
+      "purchase": "Comprado",
+      "unlock": "Desbloqueado"
+    }
+  },
+  "avatarEditor": {
+    "preview": "Vista previa del avatar",
+    "unsaved": "Cambios sin guardar",
+    "layerLabel": "Parte del avatar",
+    "prev": "Opción anterior",
+    "next": "Opción siguiente",
+    "options": "Opciones: {{layer}}",
+    "lockedWarn": "Son solo una vista previa y aún no se pueden guardar: {{names}}.",
+    "save": "Guardar avatar",
+    "saved": "Avatar guardado.",
+    "reset": "Restablecer avatar",
+    "resetBody": "Tu avatar vuelve al que elegiste al principio. Conservas todo lo que tienes.",
+    "resetDone": "Avatar restablecido."
+  },
+  "characters": {
+    "eagle": {
+      "name": "Águila guía",
+      "personality": "Amable y motivadora. Te guía paso a paso.",
+      "hello": "¡Hola! ¿Listo para aprender juntos?"
+    },
+    "historian": {
+      "name": "Profesor de historia",
+      "personality": "Narrador tranquilo que une fechas y personas.",
+      "hello": "Cada fecha tiene una historia. Vamos a oírla."
+    },
+    "civics": {
+      "name": "Especialista en gobierno",
+      "personality": "Claro y preciso sobre cómo funciona el gobierno.",
+      "hello": "Veamos quién hace qué en el gobierno."
+    },
+    "english": {
+      "name": "Especialista en inglés",
+      "personality": "Paciente con las palabras, ama los ejemplos claros.",
+      "hello": "Una palabra a la vez. Tú puedes."
+    },
+    "pronunciation": {
+      "name": "Entrenador de pronunciación",
+      "personality": "Escucha con atención y celebra cada intento.",
+      "hello": "Dilo en voz alta. Te escucho."
+    },
+    "vocabulary": {
+      "name": "Ayudante de vocabulario",
+      "personality": "Mantiene ordenada tu lista personal de palabras.",
+      "hello": "¿Palabra nueva? Vamos a guardarla."
+    },
+    "talk": {
+      "name": "Compañero de conversación",
+      "personality": "Relajado y curioso. Hace preguntas de seguimiento.",
+      "hello": "Conversemos. No hay prisa."
+    },
+    "interviewer": {
+      "name": "Entrevistador virtual",
+      "personality": "Profesional y cortés. Solo práctica, nunca una decisión real.",
+      "hello": "Bienvenido. Esto es práctica. Tómate tu tiempo."
+    },
+    "uncle": {
+      "name": "Figura de «tío» (diseño original)",
+      "personality": "Mayor amistoso con consejos cívicos. Personaje original.",
+      "hello": "Un consejo cívico para ti hoy."
+    }
+  },
+  "stats": {
+    "readiness": "Tu preparación",
+    "insufficient": "Todavía no hay evidencia suficiente para estimar tu preparación.",
+    "insufficientHow": "Responde al menos 10 preguntas de civismo en lecciones o práctica y aparecerá una estimación. Las habilidades que no has practicado quedan en blanco.",
+    "coverage": "Esta estimación se apoya en el {{pct}} % de la evidencia que idealmente usaría.",
+    "notProbability": "Es una estimación de práctica, no la probabilidad de aprobar tu entrevista.",
+    "breakdown": "Desglose",
+    "noEvidence": "Sin evidencia todavía",
+    "needMore": "{{have}} de {{need}} necesarias",
+    "component": {
+      "civic": "Conocimiento cívico",
+      "listening": "Comprensión auditiva",
+      "reading": "Lectura",
+      "writing": "Escritura",
+      "speaking": "Expresión oral",
+      "simulations": "Simulacros con formato oficial",
+      "consistency": "Consistencia"
+    },
+    "today": "Hoy",
+    "studied": "Has estudiado {{studied}} de {{total}} preguntas.",
+    "queue": {
+      "due": "Repasos pendientes",
+      "errors": "Errores por reforzar",
+      "new": "Preguntas nuevas",
+      "upcoming": "Próximos días"
+    },
+    "recommendations": "Sugerencias",
+    "noRecommendations": "Aún no hay sugerencias. Sigue estudiando y aparecerán aquí.",
+    "byCategory": "Por categoría",
+    "studiedOf": "{{studied}} de {{total}} estudiadas",
+    "rule": {
+      "weakCategory": "Fallas más preguntas de {{category}}. Una práctica corta de ese tema te ayudaría.",
+      "recognitionNotRecall": "Reconoces las respuestas entre opciones, pero te cuesta escribirlas. Prueba con más respuestas escritas.",
+      "listeningBehind": "Conoces el contenido, pero la comprensión auditiva va por detrás. Prueba más ejercicios de escucha.",
+      "speakingBehind": "Conoces el contenido, pero hablar te cuesta más. Prueba más práctica oral.",
+      "tooManyHints": "Usas muchas pistas. Las iremos reduciendo poco a poco.",
+      "forgotten": "{{count}} preguntas que sabías bien necesitan un repaso.",
+      "masteredTopic": "Dominas {{category}}. Lo mostraremos con menos frecuencia.",
+      "hardWords": "Marcaste {{count}} palabras como difíciles. Practícalas en tu diccionario personal."
+    }
+  },
+  "practiceMode": {
+    "review": {
+      "title": "Repaso inteligente",
+      "body": "Preguntas que ya estudiaste y toca repasar, las más urgentes primero. Aquí no aparece nada nuevo.",
+      "empty": "No hay nada que repasar ahora. Vuelve después de estudiar una lección."
+    },
+    "errors": {
+      "title": "Mis errores",
+      "body": "Preguntas que fallaste hace poco. Acertarlas un par de veces las quita de la lista.",
+      "empty": "No tienes errores por reforzar. Buen trabajo."
+    },
+    "single": {
+      "title": "Practicar una pregunta",
+      "body": "Elige cualquier pregunta y practícala las veces que quieras.",
+      "choose": "Pregunta",
+      "placeholder": "Elige una pregunta",
+      "empty": "No hay preguntas disponibles."
+    },
+    "done": "Terminado: {{ok}} correctas, {{miss}} para volver a repasar.",
+    "noPenalty": "La práctica nunca te quita vidas ni progreso.",
+    "available": "Preguntas listas: {{count}}",
+    "again": "Practicar otra vez",
+    "start": "Empezar",
+    "back": "Volver a Practicar",
+    "progress": "Pregunta {{n}} de {{total}}",
+    "due": {
+      "title": "Preguntas pendientes",
+      "body": "Preguntas estudiadas que toca repasar hoy.",
+      "empty": "Hoy no hay nada pendiente."
+    },
+    "new": {
+      "title": "Nunca practicadas",
+      "body": "Preguntas que aún no has respondido.",
+      "empty": "Ya has visto todas las preguntas."
+    },
+    "quick": {
+      "title": "Práctica rápida",
+      "body": "Una mezcla equilibrada de preguntas elegida por ti.",
+      "empty": "No hay preguntas disponibles."
+    },
+    "random": {
+      "title": "Preguntas aleatorias",
+      "body": "Preguntas en orden aleatorio, sin repetir en la sesión.",
+      "empty": "No hay preguntas disponibles."
+    },
+    "topic": {
+      "title": "Temas específicos",
+      "body": "Elige una categoría y practica solo eso.",
+      "choose": "Categoría",
+      "placeholder": "Elige una categoría",
+      "empty": "Elige una categoría para empezar."
+    }
+  },
+  "practiceCenter": {
+    "daily": "Sugerencia de hoy",
+    "dailyDefault": "Estudia una lección o practica unas preguntas y aquí aparecerá una sugerencia personal.",
+    "duration": "¿Cuánto tiempo tienes?",
+    "minutes": "{{count}} min",
+    "durationNote": "Unas {{count}} preguntas por sesión.",
+    "soon": "Próximamente",
+    "group": {
+      "questions": "Preguntas",
+      "skills": "Habilidades",
+      "progress": "Progreso"
+    },
+    "due": {
+      "title": "Preguntas pendientes",
+      "desc": "Solo lo que toca hoy."
+    },
+    "new": {
+      "title": "Nunca practicadas",
+      "desc": "Preguntas que aún no has visto."
+    },
+    "quick": {
+      "title": "Práctica rápida",
+      "desc": "Una mezcla equilibrada elegida por ti."
+    },
+    "random": {
+      "title": "Preguntas aleatorias",
+      "desc": "Cualquier pregunta, sin prioridades."
+    },
+    "topic": {
+      "title": "Temas específicos",
+      "desc": "Practica una categoría del examen."
+    },
+    "myState": {
+      "desc": "Las respuestas de tu estado, verificadas y al día."
+    }
+  }
+}
