@@ -4,7 +4,7 @@ import { examVersionForProfile } from '../../content/index.ts';
 import { ExamVersionPicker } from '../../components/ExamVersionPicker.tsx';
 import { saveProfile } from '../../services/profile.ts';
 import { useProfile, useProgress, useStudyDayCount } from '../../app/data.ts';
-import { Avatar } from '../../components/Avatar.tsx';
+import { MyAvatar } from '../../components/Avatar.tsx';
 import { IconChevron } from '../../components/Icons.tsx';
 
 const LINKS = [
@@ -13,6 +13,7 @@ const LINKS = [
   { to: '/medals', key: 'profile.medals' },
   { to: '/level-up', key: 'gam.level.title' },
   { to: '/chest', key: 'gam.chests.title' },
+  { to: '/avatar', key: 'screens.avatar' },
   { to: '/inventory', key: 'profile.inventory' },
   { to: '/settings', key: 'profile.settings' },
   { to: '/settings/data', key: 'profile.data' },
@@ -32,7 +33,7 @@ export function ProfileScreen() {
   return (
     <div className="stack">
       <div className="row">
-        <Avatar id={profile.avatarId} size={72} />
+        <MyAvatar size={72} />
         <h1>{t('profile.title')}</h1>
       </div>
       <dl className="stat-grid">

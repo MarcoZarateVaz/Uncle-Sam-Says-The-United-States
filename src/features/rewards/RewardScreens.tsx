@@ -21,6 +21,7 @@ import {
   IconShield,
   IconStar,
 } from '../../components/Icons.tsx';
+import { Eagle } from '../../components/Eagle.tsx';
 import { Sheet } from '../../components/Sheet.tsx';
 
 const fmtDate = (lang: string, date: string, opts: Intl.DateTimeFormatOptions) =>
@@ -358,6 +359,7 @@ export function ChestScreen() {
       {opened && (
         <Sheet title={t(`gam.chests.kind.${opened.rarity}`)} onClose={() => setOpened(null)}>
           <div className="stack center">
+            <Eagle size={64} emotion={animating ? 'surprised' : 'celebrating'} enter="pop" />
             <span className="chest-open" data-animating={animating} data-rarity={opened.rarity} aria-hidden="true">
               <IconChest size={72} />
             </span>

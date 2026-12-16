@@ -1,16 +1,26 @@
 # id	estado (S55)	archivo	evidencia
 S02-R04	Implementada y probada	src/content/questions.demo.json	content.test.ts; validate.ts (demo marcado, nunca «official»)
 S04-R02	Implementada y probada	src/services/lessonSession.ts	technical_error no cuenta como fallo (summarize); lessonSession.test.ts
+S04-R03	Implementada y probada	DECISIONS.md	ADR-021: revisión anti-manipulación de F2 (sin culpa, sin urgencia falsa, sin pago, cofres no comprables)
 S05-R03	Implementada parcialmente	eslint.config.js	ESLint impide a engines/ importar UI, servicios o BD; sin comprobación de ciclos aún
 S05-R04	Implementada parcialmente	src/config/learning.ts	Sin credenciales ni servicios de pago; parámetros centralizados solo del motor educativo
 S05-R05	Implementada y probada	vite.config.ts	Build con base /Uncle-Sam-Says-The-United-States/, 404.html; E2E sobre vite preview
 S06-R05	Implementada y probada	src/i18n/locales/*.json	Aviso de app independiente en bienvenida, barra lateral, perfil y fuentes; axe E2E
+S07-R01	Implementada parcialmente	src/components/Eagle.tsx	Águila calva original en SVG con 19 poses; el diseño final y el archivo Rive esperan la aprobación del propietario (ADR-028)
+S07-R02	Implementada parcialmente	src/app/character.ts	Reacciona en lección, resultados, premios, cofre, nivel y micrófono; E2E comprueba su presencia y emoción inicial. Faltan conversación y entrevista (F5)
+S07-R03	Implementada parcialmente	src/content/characters.json	9 personajes con todos los campos, validados en emotions.test.ts; solo el águila tiene dibujo; voces y diálogos son provisionales
+S07-R04	Implementada parcialmente	src/engines/characters/cast.ts	validateCast acepta personajes nuevos solo con configuración (emotions.test.ts); falta el cargador de recursos de dibujo por personaje
+S07-R05	Implementada parcialmente	src/components/Eagle.tsx	Dibujo propio sin copiar personajes existentes; revisión del propietario pendiente
+S08-R01	Implementada y probada	src/engines/characters/emotions.ts	19 emociones y reglas por evento; emotions.test.ts
+S08-R02	Implementada y probada	src/engines/characters/emotions.ts	Eventos, prioridades, bucles que se sueltan, variantes con semilla sin repetir; emotions.test.ts
+S08-R03	Implementada parcialmente	src/app/character.ts	Animación separada de la lógica; entradas, bucles y sincronía con la síntesis de voz (useSpeechSync). Sin prueba E2E de la sincronía
+S08-R04	Implementada parcialmente	src/styles/base.css	Pose estática por emoción y animación CSS anulada con movimiento reducido; axe sin infracciones; sin prueba E2E con movimiento reducido
 S09-R01	Implementada y probada	src/i18n/index.ts	E2E: cambio a chino, html lang zh-Hans; persistencia en preferencias
 S09-R02	Implementada parcialmente	src/features/onboarding/Onboarding.tsx	Nivel de inglés, comodidad oral y fecha de entrevista; faltan otras preguntas de S09
 S09-R03	Demostración	src/content/exam-versions.json	Elección por fecha probada (content.test.ts); reglas oficiales pendientes de verificación
 S09-R04	Implementada y probada	src/features/onboarding/Onboarding.tsx	E2E V01 con estado CA
 S09-R05	Implementada parcialmente	src/services/profile.ts	5, 10, 15, 20, 30 min; falta valor personalizado
-S09-R06	Implementada y probada	src/components/Avatar.tsx	Seis avatares prediseñados; E2E onboarding
+S09-R06	Implementada y probada	src/components/Avatar.tsx	Seis avatares prediseñados expresados como capas (presetAvatar); E2E onboarding
 S09-R07	Implementada parcialmente	src/features/onboarding/Onboarding.tsx	Diagnóstico cívico opcional y omitible (placementIndex, learning.test.ts); faltan vocabulario, lectura, escucha y oral
 S09-R08	Implementada y probada	src/database/db.ts	El perfil no tiene campos migratorios sensibles; todo es opcional
 S10-R01	Implementada parcialmente	src/i18n/locales	Interfaz completa en 5 idiomas (borradores automáticos pendientes de revisión humana); E2E de lección en 5 idiomas
@@ -36,57 +46,6 @@ S19-R02	Implementada parcialmente	src/engines/learning/exercises.ts	15 de 25 for
 S19-R04	Implementada y probada	src/engines/learning/exercises.ts	Generación desde conceptos con semilla; learning.test.ts
 S20-R03	Implementada y probada	src/engines/assessment/types.ts	Siete resultados; evaluate.test.ts
 S20-R04	Implementada parcialmente	src/engines/assessment/evaluate.ts	Políticas civismo y escritura activas; dictado, traducción y pronunciación en F3
-S48-R02	Implementada parcialmente	src/styles/components.css	Claro/oscuro, responsive, objetivos ≥ 24 px (axe), áreas seguras
-S48-R03	Implementada y probada	src/components/AppShell.tsx	E2E móvil
-S48-R04	Implementada parcialmente	src/components/AppShell.tsx	Racha real → calendario; monedas, vidas y XP en F2
-S48-R05	Implementada parcialmente	src/components/AppShell.tsx	Barra lateral y panel derecho desde 1024 px
-S49-R01	Implementada parcialmente	src/app/routes.ts	Las 50 pantallas tienen ruta; 25 son «Próximamente» honesto
-S49-R02	Implementada parcialmente	src/features/lesson/LessonScreen.tsx	Progreso, salida, instrucción, comprobar, feedback; sin vidas (flag) ni personaje animado
-S49-R03	Implementada parcialmente	src/features/lesson/LessonScreen.tsx	Respuesta válida, explicación, repetición; sonido y reportar en fases posteriores
-S49-R04	Implementada parcialmente	src/features/results/ResultsScreen.tsx	Precisión, tiempo, aciertos, errores, repaso; XP y recompensas en F2
-S50-R02	Implementada parcialmente	e2e/v01.spec.ts	axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real
-S50-R03	Implementada parcialmente	src/app/App.tsx	Carga diferida por pantalla e idioma
-S50-R04	Implementada parcialmente	PLAN.md	JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI
-S51-R01	Implementada parcialmente	vite.config.ts	Manifest, SW, iconos, splash, conectividad, instalación; E2E offline
-S51-R02	Implementada parcialmente	e2e/offline.spec.ts	Ruta y lección completas sin conexión
-S51-R04	Implementada parcialmente	src/app/pwa.ts	La actualización espera y no se ofrece durante la lección; sin prueba automática
-S51-R05	Implementada parcialmente	src/database/db.ts	IndexedDB (Dexie); localStorage solo para el idioma
-S51-R06	Implementada y probada	src/services/backup.ts	Exportar, importar validado, borrar; lessonSession.test.ts
-S51-R07	Implementada y probada	src/database/db.ts	Sin cuenta; sin migración de v16
-S53-R02	Implementada parcialmente	vite.config.ts	CSP en producción, validación de copias; sin HTML de usuario
-S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, números ni dirección
-S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
-S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
-S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta
-S04-R03	Implementada y probada	DECISIONS.md	ADR-021: revisión anti-manipulación de F2 (sin culpa, sin urgencia falsa, sin pago, cofres no comprables)
-S29-R01	Implementada y probada	src/config/gamification.ts	Tabla de XP de S29 y bonificaciones (combo, perfecta, objetivo diario); gamification.test.ts
-S29-R02	Implementada y probada	src/database/db.ts	XpTransaction con id, perfil, origen, cantidad, fecha, motivo, sourceRef (sesión) e idempotencyKey único
-S29-R03	Implementada y probada	src/engines/gamification/rewards.ts	Antifarmeo (repetición mismo día, mínimo evaluable, sin aciertos sin XP), sin XP por recarga; V02 unitario y E2E
-S30-R01	Implementada y probada	src/engines/gamification/levels.ts	Curva configurable de 100 niveles y 10 rangos provisionales; gamification.test.ts
-S30-R02	Implementada parcialmente	src/features/rewards/RewardScreens.tsx	Nivel, XP total y necesario, barra, próximas recompensas y celebración; sin historial ni desbloqueos cosméticos (F4)
-S30-R03	Implementada y probada	src/engines/learning/path.ts	El nivel no interviene en computePath; texto en la pantalla de nivel
-S31-R01	Implementada y probada	src/features/rewards/RewardScreens.tsx	Racha, récord, calendario, objetivo, protectores e hitos 3–365; e2e/gamification.spec.ts
-S31-R02	Implementada y probada	src/engines/progress/streak.ts	planProtections con protector de bienvenida y por hitos; minLessonsPerDay configurable; V04
-S31-R03	Implementada y probada	src/engines/progress/streak.ts	Día local con Intl: 23:30, DST, cambio de zona; gamification.test.ts V03 y E2E
-S31-R04	Implementada y probada	src/i18n/locales/es.json	Mensajes sin culpa (gam.cal.rest, suggest); revisado en ADR-021
-S31-R05	Implementada y probada	src/features/rewards/RewardScreens.tsx	Calendario con 5 estados, leyenda, símbolos y texto accesible; axe en /streak
-S32-R01	Implementada parcialmente	src/engines/gamification/energy.ts	Motor de vidas (máx. 5, recuperación) detrás de la bandera energy; sin interfaz aún
-S32-R03	Implementada y probada	src/engines/gamification/energy.ts	Solo errores académicos restan; gamification.test.ts
-S32-R04	Implementada y probada	src/config/flags.ts	energy desactivada por defecto; sin indicador superior
-S33-R01	Implementada parcialmente	src/services/wallet.ts	Moneda provisional «Estrellas» por lecciones, rachas, misiones, logros, niveles y cofres; usos en F4
-S33-R02	Implementada y probada	src/services/gamification.ts	CoinTransaction con balanceAfter, sourceRef e idempotencyKey; nunca negativo; gamification.test.ts
-S33-R03	Implementada y probada	src/engines/gamification/chests.ts	Sin dinero real; cofres no comprables, contenido fijado por clave
-S34-R01	Implementada parcialmente	src/services/gamification.ts	Cofres por objetivo diario, misiones, hitos de racha y niveles; contenido: monedas y protectores
-S34-R02	Implementada y probada	src/features/rewards/RewardScreens.tsx	Animación omitible, sonido opcional, rareza, vista previa honesta; E2E cofre
-S34-R03	Implementada y probada	src/engines/gamification/chests.ts	Cofres educativos, no comprables, nada indispensable para estudiar
-S35-R01	Implementada parcialmente	src/config/gamification.ts	Misiones diarias y semanales con sus campos; mensuales y especiales en fases posteriores
-S35-R02	Implementada y probada	src/engines/gamification/quests.ts	selectQuests filtra por capacidades; ninguna exige micrófono; gamification.test.ts
-S35-R03	Implementada y probada	src/engines/gamification/quests.ts	Periodo por día local (lunes para semanas); progreso recalculado desde datos locales
-S36-R01	Implementada parcialmente	src/config/gamification.ts	7 logros progresivos en 5 categorías; catálogo extensible por configuración
-S36-R02	Implementada y probada	src/services/gamification.ts	earnedKeys solo con métricas recalculadas; V05 unitario y E2E
-S36-R03	Implementada y probada	src/features/rewards/RewardScreens.tsx	Colección única desde Misiones y Perfil; V05 E2E tras recargar
-S47-R02	Implementada y probada	src/config/flags.ts	social desactivada; sin usuarios falsos
-S50-R01	Implementada parcialmente	src/services/feedback.ts	Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen
 S21-R01	Implementada parcialmente	src/features/voice/useMic.ts	permiso, inicio, cancelación, parciales, finales, silencio, errores y alternativa escrita (speech.test.ts, voice.spec.ts); sin detección de ruido ni actividad vocal propia
 S21-R02	Implementada y probada	src/engines/speech/micState.ts	10 estados y transiciones (speech.test.ts)
 S21-R03	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	pregunta, estado del micrófono, reconocido, resultado y alternativas (voice.spec.ts karaoke); sin explicación por palabra
@@ -108,4 +67,61 @@ S24-R05	Implementada y probada	src/adapters/speech/webSpeech.ts	revisión: solo 
 S25-R01	Implementada y probada	src/database/db.ts	VocabularyEntry con los 20 campos, Dexie v3 (voice.test.ts)
 S25-R02	Implementada y probada	src/engines/learning/vocabulary.ts	6 estados y dominio por habilidad; un acierto nunca domina (speech.test.ts)
 S25-R03	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	buscador, filtros, categorías, audio, ejemplos con traducción, historial, favorita y difícil (voice.spec.ts); sin traducción de palabra suelta ni ejercicios desde el diccionario
+S29-R01	Implementada y probada	src/config/gamification.ts	Tabla de XP de S29 y bonificaciones (combo, perfecta, objetivo diario); gamification.test.ts
+S29-R02	Implementada y probada	src/database/db.ts	XpTransaction con id, perfil, origen, cantidad, fecha, motivo, sourceRef (sesión) e idempotencyKey único
+S29-R03	Implementada y probada	src/engines/gamification/rewards.ts	Antifarmeo (repetición mismo día, mínimo evaluable, sin aciertos sin XP), sin XP por recarga; V02 unitario y E2E
+S30-R01	Implementada y probada	src/engines/gamification/levels.ts	Curva configurable de 100 niveles y 10 rangos provisionales; gamification.test.ts
+S30-R02	Implementada parcialmente	src/features/rewards/RewardScreens.tsx	Nivel, XP total y necesario, barra, próximas recompensas y celebración; sin historial ni desbloqueos cosméticos (F4)
+S30-R03	Implementada y probada	src/engines/learning/path.ts	El nivel no interviene en computePath; texto en la pantalla de nivel
+S31-R01	Implementada y probada	src/features/rewards/RewardScreens.tsx	Racha, récord, calendario, objetivo, protectores e hitos 3–365; e2e/gamification.spec.ts
+S31-R02	Implementada y probada	src/engines/progress/streak.ts	planProtections con protector de bienvenida y por hitos; minLessonsPerDay configurable; V04
+S31-R03	Implementada y probada	src/engines/progress/streak.ts	Día local con Intl: 23:30, DST, cambio de zona; gamification.test.ts V03 y E2E
+S31-R04	Implementada y probada	src/i18n/locales/es.json	Mensajes sin culpa (gam.cal.rest, suggest); revisado en ADR-021
+S31-R05	Implementada y probada	src/features/rewards/RewardScreens.tsx	Calendario con 5 estados, leyenda, símbolos y texto accesible; axe en /streak
+S32-R01	Implementada parcialmente	src/engines/gamification/energy.ts	Motor de vidas (máx. 5, recuperación) detrás de la bandera energy; sin interfaz aún
+S32-R03	Implementada y probada	src/engines/gamification/energy.ts	Solo errores académicos restan; gamification.test.ts
+S32-R04	Implementada y probada	src/config/flags.ts	energy desactivada por defecto; sin indicador superior
+S33-R01	Implementada parcialmente	src/services/wallet.ts	Moneda provisional «Estrellas» por lecciones, rachas, misiones, logros, niveles y cofres; ahora también se gasta en la tienda (F4)
+S33-R02	Implementada y probada	src/services/gamification.ts	CoinTransaction con balanceAfter, sourceRef e idempotencyKey; nunca negativo; gamification.test.ts
+S33-R03	Implementada y probada	src/engines/gamification/chests.ts	Sin dinero real; cofres no comprables, contenido fijado por clave
+S34-R01	Implementada parcialmente	src/services/gamification.ts	Cofres por objetivo diario, misiones, hitos de racha y niveles; contenido: monedas y protectores
+S34-R02	Implementada y probada	src/features/rewards/RewardScreens.tsx	Animación omitible, sonido opcional, rareza, vista previa honesta; E2E cofre
+S34-R03	Implementada y probada	src/engines/gamification/chests.ts	Cofres educativos, no comprables, nada indispensable para estudiar
+S35-R01	Implementada parcialmente	src/config/gamification.ts	Misiones diarias y semanales con sus campos; mensuales y especiales en fases posteriores
+S35-R02	Implementada y probada	src/engines/gamification/quests.ts	selectQuests filtra por capacidades; ninguna exige micrófono; gamification.test.ts
+S35-R03	Implementada y probada	src/engines/gamification/quests.ts	Periodo por día local (lunes para semanas); progreso recalculado desde datos locales
+S36-R01	Implementada parcialmente	src/config/gamification.ts	7 logros progresivos en 5 categorías; catálogo extensible por configuración
+S36-R02	Implementada y probada	src/services/gamification.ts	earnedKeys solo con métricas recalculadas; V05 unitario y E2E
+S36-R03	Implementada y probada	src/features/rewards/RewardScreens.tsx	Colección única desde Misiones y Perfil; V05 E2E tras recargar
+S37-R01	Implementada y probada	src/engines/store/catalog.ts	15 capas SVG paramétricas con id, categoría, valor, orden, rareza, desbloqueo y precio; store.test.ts
+S37-R02	Implementada y probada	src/features/store/AvatarScreen.tsx	Vista previa, rotación, guardar, cancelar, restablecer y persistencia; E2E V07 (store.spec.ts) y unitarias
+S37-R03	Implementada parcialmente	src/content/catalog.json	6 tonos de piel, tocados y audífono gratuitos; desbloqueos por monedas, nivel, medalla y racha. Sin desafíos todavía; revisión de representación por el propietario pendiente
+S38-R01	Implementada parcialmente	src/features/store/StoreScreen.tsx	8 categorías con ficha, vista previa y confirmación (E2E V06); Potenciadores está vacía porque no hay mecánica definida
+S38-R02	Implementada y probada	src/services/store.ts	Saldo, propiedad y requisitos validados en una transacción del ledger; sin pagos reales; store.test.ts
+S38-R03	Implementada parcialmente	src/features/store/InventoryScreen.tsx	Filtros, equipar, quitar, bloqueados, adquisiciones y estado vacío; E2E V07 cubre equipar y quitar, no el estado vacío
+S38-R04	Implementada y probada	src/services/store.ts	Clave de idempotencia por intención: doble pulsación y reintento cobran una vez; store.test.ts y E2E V06
+S47-R02	Implementada y probada	src/config/flags.ts	social desactivada; sin usuarios falsos
+S48-R02	Implementada parcialmente	src/styles/components.css	Claro/oscuro, responsive, objetivos ≥ 24 px (axe), áreas seguras
+S48-R03	Implementada y probada	src/components/AppShell.tsx	E2E móvil
+S48-R04	Implementada parcialmente	src/components/AppShell.tsx	Racha real → calendario; monedas, vidas y XP en F2
+S48-R05	Implementada parcialmente	src/components/AppShell.tsx	Barra lateral y panel derecho desde 1024 px
+S49-R01	Implementada parcialmente	src/app/routes.ts	Las 50 pantallas tienen ruta; 25 son «Próximamente» honesto
+S49-R02	Implementada parcialmente	src/features/lesson/LessonScreen.tsx	Progreso, salida, instrucción, comprobar, feedback; sin vidas (flag) ni personaje animado
+S49-R03	Implementada parcialmente	src/features/lesson/LessonScreen.tsx	Respuesta válida, explicación, repetición; sonido y reportar en fases posteriores
+S49-R04	Implementada parcialmente	src/features/results/ResultsScreen.tsx	Precisión, tiempo, aciertos, errores, repaso; XP y recompensas en F2
+S50-R01	Implementada parcialmente	src/services/feedback.ts	Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen
+S50-R02	Implementada parcialmente	e2e/v01.spec.ts	axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real
+S50-R03	Implementada parcialmente	src/app/App.tsx	Carga diferida por pantalla e idioma
+S50-R04	Implementada parcialmente	PLAN.md	JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI
+S51-R01	Implementada parcialmente	vite.config.ts	Manifest, SW, iconos, splash, conectividad, instalación; E2E offline
+S51-R02	Implementada parcialmente	e2e/offline.spec.ts	Ruta y lección completas sin conexión
+S51-R04	Implementada parcialmente	src/app/pwa.ts	La actualización espera y no se ofrece durante la lección; sin prueba automática
+S51-R05	Implementada parcialmente	src/database/db.ts	IndexedDB (Dexie); localStorage solo para el idioma
+S51-R06	Implementada y probada	src/services/backup.ts	Exportar, importar validado, borrar; lessonSession.test.ts
+S51-R07	Implementada y probada	src/database/db.ts	Sin cuenta; sin migración de v16
+S53-R02	Implementada parcialmente	vite.config.ts	CSP en producción, validación de copias; sin HTML de usuario
 S53-R03	Implementada y probada	src/features/voice/VoiceControls.tsx	micrófono solo al pulsar, indicador visible, sin grabar audio (voice.spec.ts V08)
+S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, números ni dirección
+S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
+S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
+S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta

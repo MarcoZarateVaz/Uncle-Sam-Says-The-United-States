@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 42 · Implementada y probada 65 · Pendiente 136
+**Estados** · Demostración 2 · Implementada parcialmente 52 · Implementada y probada 71 · Pendiente 120
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -84,11 +84,11 @@ Depende de S06 · Incidencias G03 · Límite: Diseños y voces configurables, co
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S07-R01 | Águila calva original como centro de la identidad: amigable, expresiva, reconocible, carismática, motivadora, apta para todas las edades, fácil de animar y de iconizar. | Personajes y emociones | F4 | Revisión documental | Pendiente | — | — |
-| S07-R02 | El águila da la bienvenida, presenta lecciones, explica, celebra, motiva tras errores, acompaña, reacciona en voz, presenta recompensas, conversa, aparece en hitos y en onboarding. | Personajes y emociones | F4 | E2E | Pendiente | — | — |
-| S07-R03 | Universo de 9 personajes (águila, historia, gobierno, inglés, pronunciación, vocabulario, conversación, entrevistador, figura inspirada en Uncle Sam original) con id, nombre, rol, personalidad, apariencia, estilo, expresiones, animaciones, voz, diálogos, reacciones y recursos. | Personajes y emociones | F4 | Unitaria | Pendiente | — | — |
-| S07-R04 | Nuevos personajes se añaden por configuración y recursos, sin código. | Personajes y emociones | F4 | Unitaria | Pendiente | — | — |
-| S07-R05 | Ninguna copia del búho ni de los personajes de Duolingo. | Personajes y emociones | F4 | Revisión documental | Pendiente | — | — |
+| S07-R01 | Águila calva original como centro de la identidad: amigable, expresiva, reconocible, carismática, motivadora, apta para todas las edades, fácil de animar y de iconizar. | Personajes y emociones | F4 | Revisión documental | Implementada parcialmente | `src/components/Eagle.tsx` | Águila calva original en SVG con 19 poses; el diseño final y el archivo Rive esperan la aprobación del propietario (ADR-028) |
+| S07-R02 | El águila da la bienvenida, presenta lecciones, explica, celebra, motiva tras errores, acompaña, reacciona en voz, presenta recompensas, conversa, aparece en hitos y en onboarding. | Personajes y emociones | F4 | E2E | Implementada parcialmente | `src/app/character.ts` | Reacciona en lección, resultados, premios, cofre, nivel y micrófono; E2E comprueba su presencia y emoción inicial. Faltan conversación y entrevista (F5) |
+| S07-R03 | Universo de 9 personajes (águila, historia, gobierno, inglés, pronunciación, vocabulario, conversación, entrevistador, figura inspirada en Uncle Sam original) con id, nombre, rol, personalidad, apariencia, estilo, expresiones, animaciones, voz, diálogos, reacciones y recursos. | Personajes y emociones | F4 | Unitaria | Implementada parcialmente | `src/content/characters.json` | 9 personajes con todos los campos, validados en emotions.test.ts; solo el águila tiene dibujo; voces y diálogos son provisionales |
+| S07-R04 | Nuevos personajes se añaden por configuración y recursos, sin código. | Personajes y emociones | F4 | Unitaria | Implementada parcialmente | `src/engines/characters/cast.ts` | validateCast acepta personajes nuevos solo con configuración (emotions.test.ts); falta el cargador de recursos de dibujo por personaje |
+| S07-R05 | Ninguna copia del búho ni de los personajes de Duolingo. | Personajes y emociones | F4 | Revisión documental | Implementada parcialmente | `src/components/Eagle.tsx` | Dibujo propio sin copiar personajes existentes; revisión del propietario pendiente |
 
 ### [S08 · Emociones y animaciones](docs/07-CHARACTERS.md#s08)
 
@@ -96,10 +96,10 @@ Depende de S07 · Incidencias C05 · Límite: La animación debe dejar avanzar.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S08-R01 | Máquina de estados con las 19 emociones mínimas (idle … volando). | Personajes y emociones | F4 | Unitaria | Pendiente | — | — |
-| S08-R02 | Mapa evento→reacción (correcta, incorrecta, racha de aciertos, nivel, micrófono, voz, cofre, logro, entrevista, regreso) con prioridades, cancelación y variantes aleatorias con semilla. | Personajes y emociones | F4 | Unitaria | Pendiente | — | — |
-| S08-R03 | Animación separada de la lógica educativa; entradas, salidas, transiciones, bucles, sincronía básica con voz. | Personajes y emociones | F4 | Unitaria | Pendiente | — | — |
-| S08-R04 | Alternativa SVG/CSS/estática; respeta prefers-reduced-motion; la app funciona con animaciones desactivadas. | Personajes y emociones | F4 | Accesibilidad | Pendiente | — | — |
+| S08-R01 | Máquina de estados con las 19 emociones mínimas (idle … volando). | Personajes y emociones | F4 | Unitaria | Implementada y probada | `src/engines/characters/emotions.ts` | 19 emociones y reglas por evento; emotions.test.ts |
+| S08-R02 | Mapa evento→reacción (correcta, incorrecta, racha de aciertos, nivel, micrófono, voz, cofre, logro, entrevista, regreso) con prioridades, cancelación y variantes aleatorias con semilla. | Personajes y emociones | F4 | Unitaria | Implementada y probada | `src/engines/characters/emotions.ts` | Eventos, prioridades, bucles que se sueltan, variantes con semilla sin repetir; emotions.test.ts |
+| S08-R03 | Animación separada de la lógica educativa; entradas, salidas, transiciones, bucles, sincronía básica con voz. | Personajes y emociones | F4 | Unitaria | Implementada parcialmente | `src/app/character.ts` | Animación separada de la lógica; entradas, bucles y sincronía con la síntesis de voz (useSpeechSync). Sin prueba E2E de la sincronía |
+| S08-R04 | Alternativa SVG/CSS/estática; respeta prefers-reduced-motion; la app funciona con animaciones desactivadas. | Personajes y emociones | F4 | Accesibilidad | Implementada parcialmente | `src/styles/base.css` | Pose estática por emoción y animación CSS anulada con movimiento reducido; axe sin infracciones; sin prueba E2E con movimiento reducido |
 
 ### [S09 · Bienvenida y perfil inicial](docs/02-DESIGN.md#s09)
 
@@ -112,7 +112,7 @@ Depende de S10, S13, S37 · Límite: Datos personales opcionales cuando proceda.
 | S09-R03 | Determinar versión del examen por fecha de presentación de la solicitud con reglas oficiales verificadas; nunca asumir una versión única. | Onboarding | F1 | Unitaria | Demostración | `src/content/exam-versions.json` | Elección por fecha probada (content.test.ts); reglas oficiales pendientes de verificación |
 | S09-R04 | Pedir estado de residencia para personalizar el contenido gubernamental. | Onboarding | F1 | E2E | Implementada y probada | `src/features/onboarding/Onboarding.tsx` | E2E V01 con estado CA |
 | S09-R05 | Meta diaria: 5, 10, 15, 20, 30 minutos o personalizada. | Onboarding | F1 | Unitaria | Implementada parcialmente | `src/services/profile.ts` | 5, 10, 15, 20, 30 min; falta valor personalizado |
-| S09-R06 | Avatar inicial creado o prediseñado. | Onboarding | F1 | E2E | Implementada y probada | `src/components/Avatar.tsx` | Seis avatares prediseñados; E2E onboarding |
+| S09-R06 | Avatar inicial creado o prediseñado. | Onboarding | F1 | E2E | Implementada y probada | `src/components/Avatar.tsx` | Seis avatares prediseñados expresados como capas (presetAvatar); E2E onboarding |
 | S09-R07 | Diagnóstico opcional (cívico, vocabulario, lectura, escucha, formulación, oral si hay compatibilidad), omitible; recomienda ruta modificable. | Onboarding | F1 | E2E | Implementada parcialmente | `src/features/onboarding/Onboarding.tsx` | Diagnóstico cívico opcional y omitible (placementIndex, learning.test.ts); faltan vocabulario, lectura, escucha y oral |
 | S09-R08 | Nunca obligar a compartir información migratoria sensible. | Privacidad | F1 | Revisión documental | Implementada y probada | `src/database/db.ts` | El perfil no tiene campos migratorios sensibles; todo es opcional |
 
@@ -388,7 +388,7 @@ Depende de S52 · Incidencias C06, C07, G03 · Límite: Economía virtual en la 
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S33-R01 | Moneda propia (nombre por definir) con fuentes y usos listados. | Monedas | F2 | Unitaria | Implementada parcialmente | `src/services/wallet.ts` | Moneda provisional «Estrellas» por lecciones, rachas, misiones, logros, niveles y cofres; usos en F4 |
+| S33-R01 | Moneda propia (nombre por definir) con fuentes y usos listados. | Monedas | F2 | Unitaria | Implementada parcialmente | `src/services/wallet.ts` | Moneda provisional «Estrellas» por lecciones, rachas, misiones, logros, niveles y cofres; ahora también se gasta en la tienda (F4) |
 | S33-R02 | CurrencyTransaction con id, tipo, cantidad, fecha, actividad, motivo, saldo, referencia, idempotencia; sin saldo negativo ni compra duplicada; entrega atómica. | Monedas | F2 | Unitaria | Implementada y probada | `src/services/gamification.ts` | CoinTransaction con balanceAfter, sourceRef e idempotencyKey; nunca negativo; gamification.test.ts |
 | S33-R03 | Sin dinero real, sin apuestas, sin aleatorios comprados con dinero real. | Monedas | F2 | Revisión documental | Implementada y probada | `src/engines/gamification/chests.ts` | Sin dinero real; cofres no comprables, contenido fijado por clave |
 
@@ -428,9 +428,9 @@ Depende de S38 · Límite: El catálogo define desbloqueos y compatibilidades.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S37-R01 | 15 elementos personalizables en capas SVG; item con id, categoría, recurso, compatibilidad, orden, rareza, desbloqueo y precio opcional. | Avatares | F4 | Unitaria | Pendiente | — | — |
-| S37-R02 | Vista previa, rotación, guardar, cancelar, restablecer, inventario, equipamiento y persistencia. | Avatares | F4 | E2E | Pendiente | — | — |
-| S37-R03 | Representación inclusiva; desbloqueos por monedas, XP, logros y desafíos. | Avatares | F4 | Revisión documental | Pendiente | — | — |
+| S37-R01 | 15 elementos personalizables en capas SVG; item con id, categoría, recurso, compatibilidad, orden, rareza, desbloqueo y precio opcional. | Avatares | F4 | Unitaria | Implementada y probada | `src/engines/store/catalog.ts` | 15 capas SVG paramétricas con id, categoría, valor, orden, rareza, desbloqueo y precio; store.test.ts |
+| S37-R02 | Vista previa, rotación, guardar, cancelar, restablecer, inventario, equipamiento y persistencia. | Avatares | F4 | E2E | Implementada y probada | `src/features/store/AvatarScreen.tsx` | Vista previa, rotación, guardar, cancelar, restablecer y persistencia; E2E V07 (store.spec.ts) y unitarias |
+| S37-R03 | Representación inclusiva; desbloqueos por monedas, XP, logros y desafíos. | Avatares | F4 | Revisión documental | Implementada parcialmente | `src/content/catalog.json` | 6 tonos de piel, tocados y audífono gratuitos; desbloqueos por monedas, nivel, medalla y racha. Sin desafíos todavía; revisión de representación por el propietario pendiente |
 
 ### [S38 · Tienda e inventario](docs/08-STORE.md#s38)
 
@@ -438,10 +438,10 @@ Depende de S33 · Límite: Respetar requisitos y acumulabilidad de cada objeto.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S38-R01 | Tienda en 8 categorías; ficha con imagen, nombre, descripción, precio, rareza, requisitos, propiedad, vista previa y confirmación. | Tienda | F4 | E2E | Pendiente | — | — |
-| S38-R02 | Validar saldo, propiedad y requisitos; no duplicar no acumulables; persistir compras; sin pagos reales. | Tienda | F4 | Unitaria | Pendiente | — | — |
-| S38-R03 | Inventario propio: consultar, filtrar, equipar, desequipar, bloqueados, adquisiciones, combinaciones; estado vacío explicativo (refuerzo). | Inventario | F4 | E2E | Pendiente | — | — |
-| S38-R04 | Doble pulsación o reintento tras cierre producen una sola compra (refuerzo). | Tienda | F4 | E2E | Pendiente | — | — |
+| S38-R01 | Tienda en 8 categorías; ficha con imagen, nombre, descripción, precio, rareza, requisitos, propiedad, vista previa y confirmación. | Tienda | F4 | E2E | Implementada parcialmente | `src/features/store/StoreScreen.tsx` | 8 categorías con ficha, vista previa y confirmación (E2E V06); Potenciadores está vacía porque no hay mecánica definida |
+| S38-R02 | Validar saldo, propiedad y requisitos; no duplicar no acumulables; persistir compras; sin pagos reales. | Tienda | F4 | Unitaria | Implementada y probada | `src/services/store.ts` | Saldo, propiedad y requisitos validados en una transacción del ledger; sin pagos reales; store.test.ts |
+| S38-R03 | Inventario propio: consultar, filtrar, equipar, desequipar, bloqueados, adquisiciones, combinaciones; estado vacío explicativo (refuerzo). | Inventario | F4 | E2E | Implementada parcialmente | `src/features/store/InventoryScreen.tsx` | Filtros, equipar, quitar, bloqueados, adquisiciones y estado vacío; E2E V07 cubre equipar y quitar, no el estado vacío |
+| S38-R04 | Doble pulsación o reintento tras cierre producen una sola compra (refuerzo). | Tienda | F4 | E2E | Implementada y probada | `src/services/store.ts` | Clave de idempotencia por intención: doble pulsación y reintento cobran una vez; store.test.ts y E2E V06 |
 
 ### [S39 · Conversaciones](docs/03-LEARNING.md#s39)
 

@@ -1,6 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePreferences } from '../../app/data.ts';
+import { useEmotion } from '../../app/character.ts';
+import { Eagle } from '../../components/Eagle.tsx';
 import { alignWords, displayTokens, type Alignment, type WordState } from '../../engines/speech/align.ts';
 import { MIC_OPEN } from '../../engines/speech/micState.ts';
 import { onVoiceChange, speak, ttsSupported, voiceStatus } from '../../services/voice.ts';
@@ -121,10 +123,19 @@ export function MicPanel({
 }) {
   const { t } = useTranslation();
   const open = MIC_OPEN.includes(mic.state);
+  const eagle = useEmotion('mic');
+  const emit = eagle.emit;
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (open) emit('mic_on');
+    else if (wasOpen.current) emit('mic_off');
+    wasOpen.current = open;
+  }, [open, emit]);
   const problem = mic.state === 'unsupported' || mic.state === 'denied' || mic.state === 'error';
   return (
     <div className="card stack mic" data-state={mic.state}>
       <div className="row mic__status">
+        <Eagle size={44} emotion={open ? eagle.emotion : 'neutral'} enter={eagle.enter} />
         <span className="mic__dot" aria-hidden="true" data-on={mic.state === 'listening'} />
         <p role="status" aria-live="polite" className="mic__text" data-testid="mic-state">
           {t(`voice.state.${mic.state}`)}

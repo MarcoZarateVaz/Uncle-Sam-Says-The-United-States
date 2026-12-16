@@ -1139,3 +1139,239 @@ input[type='range'] {
   min-block-size: var(--tap);
   accent-color: var(--ink);
 }
+
+/* ── Águila: poses por emoción y animación solo CSS (S08). El movimiento reducido lo anula en base.css. ── */
+.eagle {
+  display: block;
+  overflow: visible;
+}
+.eagle__wing {
+  transform: rotate(var(--a, 0deg));
+  transition: transform 0.28s ease;
+}
+.eagle__wing--l {
+  transform-origin: 15px 40px;
+}
+.eagle__wing--r {
+  transform-origin: 49px 40px;
+}
+.eagle__head {
+  transform-origin: 32px 44px;
+  transition: transform 0.28s ease;
+}
+.eagle__beak {
+  transform-origin: 32px 32px;
+}
+.eagle__all {
+  transform-origin: 32px 60px;
+}
+.eagle--bob .eagle__all {
+  animation: eagle-bob 2.6s ease-in-out infinite;
+}
+.eagle--hop .eagle__all {
+  animation: eagle-hop 0.7s ease-in-out infinite alternate;
+}
+.eagle--fly .eagle__all {
+  animation: eagle-hop 0.9s ease-in-out infinite alternate;
+}
+.eagle--fly .eagle__wing {
+  animation: eagle-flap 0.45s ease-in-out infinite alternate;
+}
+.eagle--puff .eagle__all {
+  animation: eagle-puff 1.8s ease-in-out infinite;
+}
+.eagle--tilt .eagle__head {
+  animation: eagle-tilt 2.4s ease-in-out infinite;
+}
+.eagle--talk .eagle__beak {
+  animation: eagle-talk 0.32s ease-in-out infinite alternate;
+}
+.eagle--wave .eagle__wing--r {
+  animation: eagle-wave 0.7s ease-in-out infinite alternate;
+}
+.eagle--clap .eagle__wing--l {
+  animation: eagle-clap-l 0.5s ease-in-out infinite alternate;
+}
+.eagle--clap .eagle__wing--r {
+  animation: eagle-clap-r 0.5s ease-in-out infinite alternate;
+}
+.eagle--enter-pop {
+  animation: eagle-pop 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.eagle--enter-fade {
+  animation: eagle-fade 0.3s ease both;
+}
+.eagle__fx {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eagle-fx 0.4s ease both;
+}
+@keyframes eagle-bob {
+  50% {
+    transform: translateY(1.2px);
+  }
+}
+@keyframes eagle-hop {
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes eagle-puff {
+  50% {
+    transform: scale(1.04);
+  }
+}
+@keyframes eagle-tilt {
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes eagle-talk {
+  to {
+    transform: scaleY(0.72);
+  }
+}
+@keyframes eagle-wave {
+  to {
+    transform: rotate(calc(var(--a) + 24deg));
+  }
+}
+@keyframes eagle-clap-l {
+  to {
+    transform: rotate(-52deg);
+  }
+}
+@keyframes eagle-clap-r {
+  to {
+    transform: rotate(52deg);
+  }
+}
+@keyframes eagle-flap {
+  to {
+    transform: rotate(calc(var(--a) - 55deg));
+  }
+}
+@keyframes eagle-pop {
+  from {
+    transform: scale(0.82);
+    opacity: 0.4;
+  }
+}
+@keyframes eagle-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes eagle-fx {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+.eagle-coach {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+/* ── Tienda, inventario y editor de avatar (S37, S38) ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.store__grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.store-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 72px;
+  text-align: start;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+li.store-item {
+  cursor: default;
+}
+.store-item__text {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.store-item__meta {
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+.store-item[data-owned='true'] {
+  border-color: var(--grow, var(--rule));
+}
+.store-item[data-worn='true'] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 1px var(--action);
+}
+.thumb--icon {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper-2);
+  color: var(--brand-navy);
+}
+.price {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-weight: 800;
+}
+.store__balance {
+  align-items: center;
+  gap: var(--s2);
+}
+.badge[data-rarity='rare'],
+.badge[data-rarity='epic'] {
+  border: 1px solid currentColor;
+}
+.option-grid {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+.option {
+  display: grid;
+  justify-items: center;
+  gap: var(--s1);
+  width: 100%;
+  padding: var(--s2);
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+}
+.option[aria-pressed='true'] {
+  border-color: var(--action);
+  box-shadow: inset 0 0 0 2px var(--action);
+}
+.avatar-editor__rotate {
+  justify-content: space-between;
+  align-items: center;
+}
+.inventory__me {
+  align-items: center;
+  gap: var(--s4);
+}
+.avatar-stage {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+}
+.item-sheet {
+  justify-items: center;
+}
+.item-sheet > .stat-grid {
+  width: 100%;
+}

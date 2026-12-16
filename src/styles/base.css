@@ -95,3 +95,15 @@ svg {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
+
+/* El águila no se anima con movimiento reducido: queda la pose estática, que ya transmite la emoción (S08-R04). */
+:root[data-motion='reduced'] .eagle,
+:root[data-motion='reduced'] .eagle * {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eagle,
+  .eagle * {
+    animation: none !important;
+  }
+}

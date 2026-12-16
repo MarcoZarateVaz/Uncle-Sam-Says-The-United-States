@@ -8,6 +8,16 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 7 · Fase 4: personajes y personalización (16 dic 2026)
+
+**Alcance**: Fase 4 de PLAN.md, autorizada por el propietario. Rama `claude/fase4-personajes` desde `claude/bancos-uscis` (sin rehacer bancos ni Fase 3). Apartados: S07, S08, S09-R06, S37, S38 (S33-R01 en uso).
+
+**Qué hay**: motor de emociones y reparto (`src/engines/characters/`, `characters.json`); catálogo, compra y avatar (`src/engines/store/`, `catalog.json`, `src/services/store.ts`); águila con 19 poses (`Eagle.tsx`); avatar por capas (`AvatarLayers.tsx`); pantallas Tienda, Inventario y Avatar (`src/features/store/`) que sustituyen a «próximamente»; textos en los 5 idiomas (`scripts/i18n/add-f4.py`; zh, tl y vi son borradores sin revisar). ADR-027 y ADR-028.
+
+**Comprobaciones ejecutadas** (16 dic 2026, en este contenedor): `npm run check` OK; `npm run build` OK (JS inicial 168,6 KB gzip, límite 170); Playwright 92/92 en la pasada final. E2E nuevos: V06 (compra), V07 (avatar sin conexión) y axe en /store, /inventory, /avatar.
+
+**Pendiente (no hecho)**: archivo Rive y diseño final del águila; dibujos de los otros 8 personajes; sincronía con voz y movimiento reducido sin prueba E2E; mecánica de Potenciadores; desbloqueo por desafíos; revisión de representación y de las traducciones; nombres (ADR-015); capturas en dispositivos reales.
+
 ## Sesión 6 · Respuestas que cambian: cargos y datos por estado, con cambio de mandato automático (16 dic 2026)
 
 **Pedido del propietario**: que el usuario solo elija su estado y salgan solas las respuestas; investigar las pendientes por estado y los ganadores de las últimas elecciones para que el cambio de mandato ocurra solo. **Excluidos por decisión suya**: representantes de la Cámara (quedan para una actualización).
@@ -184,7 +194,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del propietario de la Fase 3 (PR a `main`) y prueba de voz y micrófono en su móvil para empezar la matriz de compatibilidad. Después, Fase 4 según [PLAN.md](PLAN.md), previa autorización.
+Revisión del PR de la Fase 4 y de los bancos oficiales; prueba en el móvil del propietario. Después, Fase 5 (aprendizaje avanzado) según [PLAN.md](PLAN.md), previa autorización.
 
 ## Cómo mantener este archivo
 

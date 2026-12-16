@@ -18,6 +18,8 @@ import { isLocale } from '../i18n/index.ts';
 import { streakInputs, totalXp, coinBalance } from '../services/wallet.ts';
 import { levelFromXp, type LevelInfo } from '../engines/gamification/levels.ts';
 import { gamificationConfig } from '../config/gamification.ts';
+import type { PlayerState } from '../engines/store/catalog.ts';
+import type { AvatarLook } from '../components/AvatarLayers.tsx';
 
 /** undefined = cargando; null = no existe todavía. */
 export function useProfile(): Profile | null | undefined {
@@ -95,4 +97,21 @@ export function useWallet(): Wallet | undefined {
     async () => ({ level: levelFromXp(await totalXp(), gamificationConfig.levels), coins: await coinBalance() }),
     [],
   );
+}
+
+/** Avatar guardado, o el prediseñado del perfil. Se repinta al comprar, equipar o guardar. */
+export function useAvatarLook(): AvatarLook | undefined {
+  return useLiveQuery(async () => {
+    await Promise.all([db.settings.toArray(), db.inventoryLedger.toArray()]);
+    // La tienda se carga bajo demanda: no pesa en el arranque (presupuesto de JS inicial, S50).
+    return (await import('../services/store.ts')).loadAvatar();
+  }, []);
+}
+
+/** Estado de la persona para la tienda: saldo, nivel, medallas, racha, propiedad y protectores. */
+export function usePlayerState(): PlayerState | undefined {
+  return useLiveQuery(async () => {
+    await Promise.all([db.coinLedger.count(), db.inventoryLedger.count(), db.xpLedger.count()]);
+    return (await import('../services/store.ts')).loadPlayerState();
+  }, []);
 }

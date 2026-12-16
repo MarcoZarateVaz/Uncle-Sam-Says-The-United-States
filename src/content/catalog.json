@@ -1,0 +1,1009 @@
+{
+  "_comment": "Catálogo provisional (S37, S38, ADR-025): precios y desbloqueos configurables; sin pagos reales.",
+  "layers": {
+    "background": 0,
+    "clothing": 10,
+    "skin": 20,
+    "face": 21,
+    "hair": 30,
+    "eyes": 40,
+    "brows": 41,
+    "nose": 42,
+    "mouth": 43,
+    "expression": 44,
+    "beard": 50,
+    "glasses": 60,
+    "hat": 70,
+    "accessory": 80,
+    "hairColor": 31,
+    "celebration": 90
+  },
+  "categories": [
+    "clothing",
+    "accessories",
+    "avatars",
+    "backgrounds",
+    "animations",
+    "protectors",
+    "boosters",
+    "special"
+  ],
+  "items": [
+    {
+      "id": "face.round",
+      "category": "avatars",
+      "layer": "face",
+      "value": "round",
+      "order": 21,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "face.oval",
+      "category": "avatars",
+      "layer": "face",
+      "value": "oval",
+      "order": 21,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "face.square",
+      "category": "avatars",
+      "layer": "face",
+      "value": "square",
+      "order": 21,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "face.heart",
+      "category": "avatars",
+      "layer": "face",
+      "value": "heart",
+      "order": 21,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "skin.tone1",
+      "category": "avatars",
+      "layer": "skin",
+      "value": "tone1",
+      "order": 20,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "skin.tone2",
+      "category": "avatars",
+      "layer": "skin",
+      "value": "tone2",
+      "order": 20,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "skin.tone3",
+      "category": "avatars",
+      "layer": "skin",
+      "value": "tone3",
+      "order": 20,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "skin.tone4",
+      "category": "avatars",
+      "layer": "skin",
+      "value": "tone4",
+      "order": 20,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "skin.tone5",
+      "category": "avatars",
+      "layer": "skin",
+      "value": "tone5",
+      "order": 20,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "skin.tone6",
+      "category": "avatars",
+      "layer": "skin",
+      "value": "tone6",
+      "order": 20,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.short",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "short",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.long",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "long",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.bun",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "bun",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.curly",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "curly",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.afro",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "afro",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.waves",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "waves",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.bald",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "bald",
+      "order": 30,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hair.braids",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "braids",
+      "order": 30,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 35
+    },
+    {
+      "id": "hair.mohawk",
+      "category": "avatars",
+      "layer": "hair",
+      "value": "mohawk",
+      "order": 30,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 35,
+      "conflicts": ["hat.cap", "hat.civic", "hat.graduation", "hat.tophat", "hat.headscarf", "hat.turban", "hat.kippah"]
+    },
+    {
+      "id": "hairColor.black",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "black",
+      "order": 31,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hairColor.brown",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "brown",
+      "order": 31,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hairColor.auburn",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "auburn",
+      "order": 31,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hairColor.blonde",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "blonde",
+      "order": 31,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hairColor.gray",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "gray",
+      "order": 31,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hairColor.white",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "white",
+      "order": 31,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hairColor.blue",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "blue",
+      "order": 31,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "hairColor.pink",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "pink",
+      "order": 31,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "hairColor.green",
+      "category": "avatars",
+      "layer": "hairColor",
+      "value": "green",
+      "order": 31,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "eyes.round",
+      "category": "avatars",
+      "layer": "eyes",
+      "value": "round",
+      "order": 40,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "eyes.almond",
+      "category": "avatars",
+      "layer": "eyes",
+      "value": "almond",
+      "order": 40,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "eyes.happy",
+      "category": "avatars",
+      "layer": "eyes",
+      "value": "happy",
+      "order": 40,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "eyes.star",
+      "category": "avatars",
+      "layer": "eyes",
+      "value": "star",
+      "order": 40,
+      "rarity": "rare",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 30
+    },
+    {
+      "id": "brows.straight",
+      "category": "avatars",
+      "layer": "brows",
+      "value": "straight",
+      "order": 41,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "brows.arched",
+      "category": "avatars",
+      "layer": "brows",
+      "value": "arched",
+      "order": 41,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "brows.thick",
+      "category": "avatars",
+      "layer": "brows",
+      "value": "thick",
+      "order": 41,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "nose.small",
+      "category": "avatars",
+      "layer": "nose",
+      "value": "small",
+      "order": 42,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "nose.wide",
+      "category": "avatars",
+      "layer": "nose",
+      "value": "wide",
+      "order": 42,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "nose.pointed",
+      "category": "avatars",
+      "layer": "nose",
+      "value": "pointed",
+      "order": 42,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "mouth.smile",
+      "category": "avatars",
+      "layer": "mouth",
+      "value": "smile",
+      "order": 43,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "mouth.neutral",
+      "category": "avatars",
+      "layer": "mouth",
+      "value": "neutral",
+      "order": 43,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "mouth.open",
+      "category": "avatars",
+      "layer": "mouth",
+      "value": "open",
+      "order": 43,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "beard.none",
+      "category": "accessories",
+      "layer": "beard",
+      "value": "none",
+      "order": 50,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "beard.stubble",
+      "category": "accessories",
+      "layer": "beard",
+      "value": "stubble",
+      "order": 50,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "beard.full",
+      "category": "accessories",
+      "layer": "beard",
+      "value": "full",
+      "order": 50,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "beard.mustache",
+      "category": "accessories",
+      "layer": "beard",
+      "value": "mustache",
+      "order": 50,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "glasses.none",
+      "category": "accessories",
+      "layer": "glasses",
+      "value": "none",
+      "order": 60,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "glasses.round",
+      "category": "accessories",
+      "layer": "glasses",
+      "value": "round",
+      "order": 60,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "glasses.square",
+      "category": "accessories",
+      "layer": "glasses",
+      "value": "square",
+      "order": 60,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "glasses.sun",
+      "category": "accessories",
+      "layer": "glasses",
+      "value": "sun",
+      "order": 60,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 35
+    },
+    {
+      "id": "glasses.star",
+      "category": "accessories",
+      "layer": "glasses",
+      "value": "star",
+      "order": 60,
+      "rarity": "rare",
+      "unlock": {
+        "type": "level",
+        "level": 10
+      }
+    },
+    {
+      "id": "hat.none",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "none",
+      "order": 70,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hat.headscarf",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "headscarf",
+      "order": 70,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hat.turban",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "turban",
+      "order": 70,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hat.kippah",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "kippah",
+      "order": 70,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "hat.cap",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "cap",
+      "order": 70,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 40
+    },
+    {
+      "id": "hat.civic",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "civic",
+      "order": 70,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 60
+    },
+    {
+      "id": "hat.graduation",
+      "category": "accessories",
+      "layer": "hat",
+      "value": "graduation",
+      "order": 70,
+      "rarity": "rare",
+      "unlock": {
+        "type": "achievement",
+        "achievementId": "first-steps"
+      }
+    },
+    {
+      "id": "hat.tophat",
+      "category": "special",
+      "layer": "hat",
+      "value": "tophat",
+      "order": 70,
+      "rarity": "epic",
+      "unlock": {
+        "type": "level",
+        "level": 20
+      }
+    },
+    {
+      "id": "clothing.tee",
+      "category": "clothing",
+      "layer": "clothing",
+      "value": "tee",
+      "order": 10,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "clothing.hoodie",
+      "category": "clothing",
+      "layer": "clothing",
+      "value": "hoodie",
+      "order": 10,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "clothing.sweater",
+      "category": "clothing",
+      "layer": "clothing",
+      "value": "sweater",
+      "order": 10,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "clothing.dress",
+      "category": "clothing",
+      "layer": "clothing",
+      "value": "dress",
+      "order": 10,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "clothing.suit",
+      "category": "clothing",
+      "layer": "clothing",
+      "value": "suit",
+      "order": 10,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 50
+    },
+    {
+      "id": "clothing.flagtee",
+      "category": "clothing",
+      "layer": "clothing",
+      "value": "flagtee",
+      "order": 10,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 40
+    },
+    {
+      "id": "clothing.robe",
+      "category": "special",
+      "layer": "clothing",
+      "value": "robe",
+      "order": 10,
+      "rarity": "rare",
+      "unlock": {
+        "type": "level",
+        "level": 8
+      }
+    },
+    {
+      "id": "accessory.none",
+      "category": "accessories",
+      "layer": "accessory",
+      "value": "none",
+      "order": 80,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "accessory.hearing",
+      "category": "accessories",
+      "layer": "accessory",
+      "value": "hearing",
+      "order": 80,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "accessory.pin",
+      "category": "accessories",
+      "layer": "accessory",
+      "value": "pin",
+      "order": 80,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 20
+    },
+    {
+      "id": "accessory.scarf",
+      "category": "accessories",
+      "layer": "accessory",
+      "value": "scarf",
+      "order": 80,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 30
+    },
+    {
+      "id": "accessory.medal",
+      "category": "special",
+      "layer": "accessory",
+      "value": "medal",
+      "order": 80,
+      "rarity": "rare",
+      "unlock": {
+        "type": "achievement",
+        "achievementId": "steady-flame"
+      }
+    },
+    {
+      "id": "accessory.torch",
+      "category": "special",
+      "layer": "accessory",
+      "value": "torch",
+      "order": 80,
+      "rarity": "epic",
+      "unlock": {
+        "type": "level",
+        "level": 25
+      }
+    },
+    {
+      "id": "background.paper",
+      "category": "backgrounds",
+      "layer": "background",
+      "value": "paper",
+      "order": 0,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "background.sky",
+      "category": "backgrounds",
+      "layer": "background",
+      "value": "sky",
+      "order": 0,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "background.sunset",
+      "category": "backgrounds",
+      "layer": "background",
+      "value": "sunset",
+      "order": 0,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "background.field",
+      "category": "backgrounds",
+      "layer": "background",
+      "value": "field",
+      "order": 0,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "background.night",
+      "category": "backgrounds",
+      "layer": "background",
+      "value": "night",
+      "order": 0,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 25
+    },
+    {
+      "id": "background.flag",
+      "category": "special",
+      "layer": "background",
+      "value": "flag",
+      "order": 0,
+      "rarity": "rare",
+      "unlock": {
+        "type": "streak",
+        "days": 7
+      }
+    },
+    {
+      "id": "expression.neutral",
+      "category": "avatars",
+      "layer": "expression",
+      "value": "neutral",
+      "order": 44,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "expression.happy",
+      "category": "avatars",
+      "layer": "expression",
+      "value": "happy",
+      "order": 44,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "expression.wink",
+      "category": "avatars",
+      "layer": "expression",
+      "value": "wink",
+      "order": 44,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "expression.surprised",
+      "category": "avatars",
+      "layer": "expression",
+      "value": "surprised",
+      "order": 44,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "celebration.none",
+      "category": "animations",
+      "layer": "celebration",
+      "value": "none",
+      "order": 90,
+      "rarity": "common",
+      "unlock": {
+        "type": "free"
+      }
+    },
+    {
+      "id": "celebration.confetti",
+      "category": "animations",
+      "layer": "celebration",
+      "value": "confetti",
+      "order": 90,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 30
+    },
+    {
+      "id": "celebration.stars",
+      "category": "animations",
+      "layer": "celebration",
+      "value": "stars",
+      "order": 90,
+      "rarity": "common",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 30
+    },
+    {
+      "id": "celebration.fireworks",
+      "category": "special",
+      "layer": "celebration",
+      "value": "fireworks",
+      "order": 90,
+      "rarity": "rare",
+      "unlock": {
+        "type": "level",
+        "level": 12
+      }
+    }
+  ],
+  "consumables": [
+    {
+      "id": "protector",
+      "category": "protectors",
+      "consumable": true,
+      "rarity": "uncommon",
+      "unlock": {
+        "type": "coins"
+      },
+      "price": 40,
+      "max": 2
+    }
+  ]
+}
