@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 4): simulador de entrevista
+
+- Diez modos (guiada, principiantes, con pistas, escrita, solo audio, avanzada, aleatoria, adaptativa, realista y con tiempo configurable) con un entrevistador virtual original y un perfil ficticio.
+- Solo el modo realista sigue el formato oficial de la versión elegida (número de preguntas y parada anticipada); el resto se etiqueta como entrenamiento y no cuenta para la preparación.
+- Resultados con correctas, incorrectas, incompletas, omitidas, no evaluables, escucha, categoría, tiempo, áreas débiles y recomendaciones. Nunca afirman que se aprobará una entrevista real.
+
 ### Añadido · Fase 5 (parte 3): conversaciones
 
 - Motor de árboles de diálogo (ramas, condiciones, respuestas aceptadas, recuperación tras dos fallos, historial y habilidades) y 8 escenarios originales con perfil ficticio.

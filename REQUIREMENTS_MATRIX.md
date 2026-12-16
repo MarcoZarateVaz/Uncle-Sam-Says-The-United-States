@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 61 · Implementada y probada 77 · Pendiente 105
+**Estados** · Demostración 2 · Implementada parcialmente 64 · Implementada y probada 79 · Pendiente 100
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -459,10 +459,10 @@ Depende de S11, S20, S41 · Incidencias C11, G02, G06 · Límite: Reglas del exa
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S40-R01 | Diez modalidades de entrevista con entrevistador virtual original y perfiles ficticios. | Simulador de entrevista | F5 | Unitaria | Pendiente | — | — |
-| S40-R02 | Modo realista (sin pistas/traducción/respuestas, feedback al final, reglas por versión, audio) y adaptativo (debilidades, explicaciones, repetir, pistas, recomendaciones). | Simulador de entrevista | F5 | Unitaria | Pendiente | — | — |
-| S40-R03 | Reglas oficiales (número de preguntas, aprobado, finalización) verificadas y versionadas; v16 solo referencia histórica. | Simulador de entrevista | F5 | Validación de contenido | Pendiente | — | — |
-| S40-R04 | Resultados con 11 dimensiones; nunca afirmar aprobación real; no pedir documentos reales. | Simulador de entrevista | F5 | E2E | Pendiente | — | — |
+| S40-R01 | Diez modalidades de entrevista con entrevistador virtual original y perfiles ficticios. | Simulador de entrevista | F5 | Unitaria | Implementada parcialmente | `src/engines/interview/interview.ts` | 10 modos con entrevistador virtual original y perfil ficticio; partes: saludo, civismo, lectura (2) y escritura (1); sin respuesta por voz; interview.test.ts, interview.spec.ts |
+| S40-R02 | Modo realista (sin pistas/traducción/respuestas, feedback al final, reglas por versión, audio) y adaptativo (debilidades, explicaciones, repetir, pistas, recomendaciones). | Simulador de entrevista | F5 | Unitaria | Implementada y probada | `src/engines/interview/interview.ts` | Realista: sin pistas, traducción ni respuestas, resultados al final; adaptativo: prioriza debilidades con pistas y respuestas (interview.spec.ts) |
+| S40-R03 | Reglas oficiales (número de preguntas, aprobado, finalización) verificadas y versionadas; v16 solo referencia histórica. | Simulador de entrevista | F5 | Validación de contenido | Implementada parcialmente | `src/services/interview.ts` | Número de preguntas y parada anticipada de la versión elegida (exam-versions.json verificado); sin versión no hay simulación; falta verificar casos especiales |
+| S40-R04 | Resultados con 11 dimensiones; nunca afirmar aprobación real; no pedir documentos reales. | Simulador de entrevista | F5 | E2E | Implementada parcialmente | `src/features/interview/InterviewScreen.tsx` | Resultados con correctas, incorrectas, incompletas, omitidas, no evaluables, escucha, voz (sin datos), categoría, tiempo, débiles y recomendaciones; nunca afirma aprobar; interview.spec.ts |
 
 ### [S41 · Rotación de preguntas](docs/09-ADAPTIVE.md#s41)
 
@@ -471,7 +471,7 @@ Depende de S27 · Incidencias C05 · Límite: La simulación realista conserva s
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S41-R01 | Registro de 9 señales por pregunta y prioridad: nunca vistas, más antiguas, bajo dominio, incorrectas, categorías poco practicadas. | Rotación de preguntas | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/rotation.ts` | Prioridad: nunca vistas, antiguas, bajo dominio, errores, categorías poco practicadas; adaptive.test.ts |
-| S41-R02 | Simulación realista respeta el formato oficial; si la rotación lo altera, se etiqueta como entrenamiento adaptativo. | Rotación de preguntas | F5 | Unitaria | Pendiente | — | — |
+| S41-R02 | Simulación realista respeta el formato oficial; si la rotación lo altera, se etiqueta como entrenamiento adaptativo. | Rotación de preguntas | F5 | Unitaria | Implementada y probada | `src/engines/interview/interview.ts` | Solo el modo realista sigue el formato oficial; el adaptativo y el resto se etiquetan «Entrenamiento» y no cuentan para la preparación |
 | S41-R03 | Selección reproducible con semilla; sin repeticiones en sesión salvo actividad específica. | Rotación de preguntas | F5 | Unitaria | Implementada y probada | `src/services/adaptive.ts` | Selección con semilla y sin repeticiones en la sesión; adaptive.test.ts |
 
 ### [S42 · Centro de práctica](docs/03-LEARNING.md#s42)

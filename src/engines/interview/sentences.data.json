@@ -1,0 +1,70 @@
+{
+  "reading": [
+    {
+      "id": "r1",
+      "sentence": "Citizens can vote.",
+      "question": "Who can vote?",
+      "answers": ["citizens", "citizen"]
+    },
+    {
+      "id": "r2",
+      "sentence": "The flag has stars.",
+      "question": "What does the flag have?",
+      "answers": ["stars", "star"]
+    },
+    {
+      "id": "r3",
+      "sentence": "Washington is a city.",
+      "question": "What is Washington?",
+      "answers": ["a city", "city"]
+    },
+    {
+      "id": "r4",
+      "sentence": "People want to be free.",
+      "question": "What do people want to be?",
+      "answers": ["free"]
+    },
+    {
+      "id": "r5",
+      "sentence": "Presidents work in Washington.",
+      "question": "Who works in Washington?",
+      "answers": ["presidents", "president", "the president"]
+    },
+    {
+      "id": "r6",
+      "sentence": "We pay taxes.",
+      "question": "What do we pay?",
+      "answers": ["taxes", "tax"]
+    }
+  ],
+  "writing": [
+    {
+      "id": "w1",
+      "sentence": "Citizens can vote."
+    },
+    {
+      "id": "w2",
+      "sentence": "The flag is red white and blue."
+    },
+    {
+      "id": "w3",
+      "sentence": "People want to be free."
+    },
+    {
+      "id": "w4",
+      "sentence": "We pay taxes."
+    },
+    {
+      "id": "w5",
+      "sentence": "Presidents work in Washington."
+    },
+    {
+      "id": "w6",
+      "sentence": "Americans vote in November."
+    }
+  ],
+  "greeting": {
+    "prompt": "Good morning. How are you today?",
+    "answers": ["fine", "well", "good", "great", "okay", "ok", "thank"]
+  }
+}

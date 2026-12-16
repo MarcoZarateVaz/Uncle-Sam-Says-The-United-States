@@ -377,6 +377,9 @@
     },
     "conversation": {
       "desc": "Short guided talks with an officer character."
+    },
+    "interview": {
+      "desc": "A virtual officer interview in 10 modes."
     }
   },
   "conversation": {
@@ -406,6 +409,114 @@
       "writing": "Writing",
       "vocabulary": "Vocabulary",
       "civics": "Civics"
+    }
+  },
+  "interview": {
+    "intro": "Practice a naturalization interview with a virtual officer. Only the realistic mode follows the official format of your test version; the others are training.",
+    "fictional": "Use made-up details only. This practice never asks for real documents or personal data.",
+    "chooseMode": "Choose a mode",
+    "official": "Official format",
+    "training": "Training",
+    "minutes": "Time limit (minutes)",
+    "study6520": "I qualify for the 65/20 exception",
+    "start": "Start interview",
+    "problem": {
+      "version": "Choose your exam version in your profile first. The rules depend on it.",
+      "few": "There are not enough verified questions today to follow the official format. Use a training mode."
+    },
+    "officer": "Officer",
+    "part": {
+      "greeting": "Greeting",
+      "civics": "Civics question",
+      "reading": "Reading",
+      "writing": "Writing"
+    },
+    "progress": "Item {{n}} of {{total}}",
+    "left": "{{count}} s left",
+    "dictation": "Listen and write the sentence.",
+    "showText": "Show the text",
+    "hint": "Hint",
+    "seconds": "{{count}} s",
+    "noData": "No data",
+    "resultsTitle": "Interview results",
+    "officialLabel": "Official format · {{name}}",
+    "trainingLabel": "Training, not the official format · {{name}}",
+    "practiceResult": {
+      "met": "In this practice you reached the number of correct answers the rules ask for.",
+      "not_met": "In this practice you did not reach the correct answers the rules ask for. Review and try again.",
+      "incomplete": "The interview did not finish, so there is no result."
+    },
+    "notAPrediction": "This is practice only. It does not predict the result of a real interview.",
+    "dim": {
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "incomplete": "Incomplete",
+      "omitted": "Skipped",
+      "notEvaluable": "Not evaluable",
+      "listening": "Listening comprehension",
+      "speech": "Speech recognition",
+      "time": "Time"
+    },
+    "byCategory": "By category",
+    "cat": {
+      "greeting": "Greeting",
+      "reading": "Reading",
+      "writing": "Writing"
+    },
+    "weak": "Weak areas",
+    "noWeak": "No weak area detected in this practice.",
+    "recommendations": "What to do next",
+    "noRecs": "Nothing urgent. Keep practicing.",
+    "rec": {
+      "review": "Review the weak categories",
+      "errors": "Practice your mistakes",
+      "listening": "Practice listening",
+      "reading": "Practice reading",
+      "writing": "Practice writing",
+      "conversation": "Practice conversations"
+    },
+    "again": "Practice another interview",
+    "mode": {
+      "guided": {
+        "title": "Guided interview",
+        "desc": "Five questions with hints and translation."
+      },
+      "beginner": {
+        "title": "Beginner interview",
+        "desc": "A greeting and three questions with help."
+      },
+      "hints": {
+        "title": "Interview with hints",
+        "desc": "All parts; ask for a hint when you need one."
+      },
+      "written": {
+        "title": "Written interview",
+        "desc": "Civics, reading and writing, answered by typing."
+      },
+      "verbal": {
+        "title": "Audio-only interview",
+        "desc": "You hear the questions without reading them. You still type the answer."
+      },
+      "advanced": {
+        "title": "Advanced interview",
+        "desc": "No hints or answers; feedback at the end."
+      },
+      "random": {
+        "title": "Random interview",
+        "desc": "Random questions with the full set of parts."
+      },
+      "adaptive": {
+        "title": "Adaptive interview",
+        "desc": "Prioritizes what you have not seen, forgot or miss. Training."
+      },
+      "realistic": {
+        "title": "Realistic interview",
+        "desc": "Official number of questions and stopping rule. No hints, translation or answers; feedback at the end."
+      },
+      "timed": {
+        "title": "Timed interview",
+        "desc": "Set a time limit. What is left unanswered counts as skipped."
+      }
     }
   }
 }

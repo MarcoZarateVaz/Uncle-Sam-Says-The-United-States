@@ -377,6 +377,9 @@
     },
     "conversation": {
       "desc": "Trò chuyện ngắn có hướng dẫn với nhân vật viên chức."
+    },
+    "interview": {
+      "desc": "Phỏng vấn với viên chức ảo, 10 chế độ."
     }
   },
   "conversation": {
@@ -406,6 +409,114 @@
       "writing": "Viết",
       "vocabulary": "Từ vựng",
       "civics": "Công dân"
+    }
+  },
+  "interview": {
+    "intro": "Luyện phỏng vấn nhập tịch với viên chức ảo. Chỉ chế độ thực tế theo đúng định dạng chính thức của phiên bản bài thi; các chế độ khác là luyện tập.",
+    "fictional": "Chỉ dùng thông tin giả định. Bài luyện này không bao giờ hỏi giấy tờ thật hay dữ liệu cá nhân.",
+    "chooseMode": "Chọn chế độ",
+    "official": "Định dạng chính thức",
+    "training": "Luyện tập",
+    "minutes": "Giới hạn thời gian (phút)",
+    "study6520": "Tôi thuộc diện 65/20",
+    "start": "Bắt đầu phỏng vấn",
+    "problem": {
+      "version": "Hãy chọn phiên bản bài thi trong hồ sơ trước. Quy tắc phụ thuộc vào đó.",
+      "few": "Hôm nay không đủ câu hỏi đã xác minh để theo định dạng chính thức. Hãy dùng chế độ luyện tập."
+    },
+    "officer": "Viên chức",
+    "part": {
+      "greeting": "Chào hỏi",
+      "civics": "Câu hỏi công dân",
+      "reading": "Đọc",
+      "writing": "Viết"
+    },
+    "progress": "Mục {{n}}/{{total}}",
+    "left": "còn {{count}} giây",
+    "dictation": "Nghe và viết câu.",
+    "showText": "Hiện văn bản",
+    "hint": "Gợi ý",
+    "seconds": "{{count}} giây",
+    "noData": "Không có dữ liệu",
+    "resultsTitle": "Kết quả phỏng vấn",
+    "officialLabel": "Định dạng chính thức · {{name}}",
+    "trainingLabel": "Luyện tập, không phải định dạng chính thức · {{name}}",
+    "practiceResult": {
+      "met": "Trong buổi luyện này bạn đạt số câu đúng mà quy tắc yêu cầu.",
+      "not_met": "Trong buổi luyện này bạn chưa đạt số câu đúng yêu cầu. Hãy ôn lại và thử lại.",
+      "incomplete": "Buổi phỏng vấn chưa kết thúc nên chưa có kết quả."
+    },
+    "notAPrediction": "Đây chỉ là luyện tập. Nó không dự đoán kết quả phỏng vấn thật.",
+    "dim": {
+      "correct": "Đúng",
+      "incorrect": "Sai",
+      "incomplete": "Chưa đầy đủ",
+      "omitted": "Bỏ qua",
+      "notEvaluable": "Không đánh giá được",
+      "listening": "Nghe hiểu",
+      "speech": "Nhận dạng giọng nói",
+      "time": "Thời gian"
+    },
+    "byCategory": "Theo mục",
+    "cat": {
+      "greeting": "Chào hỏi",
+      "reading": "Đọc",
+      "writing": "Viết"
+    },
+    "weak": "Điểm yếu",
+    "noWeak": "Không phát hiện điểm yếu trong buổi luyện này.",
+    "recommendations": "Việc cần làm tiếp",
+    "noRecs": "Không có gì gấp. Cứ tiếp tục luyện tập.",
+    "rec": {
+      "review": "Ôn các mục yếu",
+      "errors": "Luyện các lỗi của bạn",
+      "listening": "Luyện nghe",
+      "reading": "Luyện đọc",
+      "writing": "Luyện viết",
+      "conversation": "Luyện hội thoại"
+    },
+    "again": "Luyện thêm một buổi phỏng vấn",
+    "mode": {
+      "guided": {
+        "title": "Phỏng vấn có hướng dẫn",
+        "desc": "Năm câu có gợi ý và bản dịch."
+      },
+      "beginner": {
+        "title": "Phỏng vấn cho người mới",
+        "desc": "Một lời chào và ba câu có trợ giúp."
+      },
+      "hints": {
+        "title": "Phỏng vấn có gợi ý",
+        "desc": "Mọi phần; xin gợi ý khi cần."
+      },
+      "written": {
+        "title": "Phỏng vấn viết",
+        "desc": "Công dân, đọc và viết, trả lời bằng cách gõ."
+      },
+      "verbal": {
+        "title": "Phỏng vấn chỉ nghe",
+        "desc": "Bạn nghe câu hỏi mà không đọc. Vẫn gõ câu trả lời."
+      },
+      "advanced": {
+        "title": "Phỏng vấn nâng cao",
+        "desc": "Không gợi ý hay đáp án; phản hồi ở cuối."
+      },
+      "random": {
+        "title": "Phỏng vấn ngẫu nhiên",
+        "desc": "Câu hỏi ngẫu nhiên với đầy đủ các phần."
+      },
+      "adaptive": {
+        "title": "Phỏng vấn thích ứng",
+        "desc": "Ưu tiên câu chưa gặp, đã quên hoặc hay sai. Luyện tập."
+      },
+      "realistic": {
+        "title": "Phỏng vấn thực tế",
+        "desc": "Số câu và quy tắc dừng chính thức. Không gợi ý, dịch hay đáp án; phản hồi ở cuối."
+      },
+      "timed": {
+        "title": "Phỏng vấn có thời gian",
+        "desc": "Đặt giới hạn thời gian. Phần chưa trả lời tính là bỏ qua."
+      }
     }
   }
 }
