@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 717,
-   "links": 2522,
+   "nodes": 722,
+   "links": 2538,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 24,
-    "archivo": 125
+    "prueba": 26,
+    "archivo": 128
    },
    "by_origin": {
-    "explícito": 1242,
-    "inferido": 790,
+    "explícito": 1253,
+    "inferido": 795,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 149,
-   "tests": 24,
-   "imports": 508,
-   "loc": 36792,
-   "implements": 149,
+   "files": 154,
+   "tests": 26,
+   "imports": 517,
+   "loc": 38026,
+   "implements": 151,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5511,6 +5511,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/conversation.spec.ts",
+   "type": "prueba",
+   "label": "conversation.spec.ts",
+   "file": "e2e/conversation.spec.ts",
+   "layer": "e2e",
+   "loc": 54,
+   "exports": []
+  },
+  {
    "id": "F:e2e/gamification.spec.ts",
    "type": "prueba",
    "label": "gamification.spec.ts",
@@ -5657,7 +5666,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 253,
+   "loc": 255,
    "exports": [
     "AppRoutes",
     "App"
@@ -5739,7 +5748,7 @@
    "label": "routes.ts",
    "file": "src/app/routes.ts",
    "layer": "app",
-   "loc": 12,
+   "loc": 11,
    "exports": [
     "COMING_SOON"
    ]
@@ -6420,6 +6429,48 @@
    ]
   },
   {
+   "id": "F:src/engines/conversation/dialog.test.ts",
+   "type": "prueba",
+   "label": "dialog.test.ts",
+   "file": "src/engines/conversation/dialog.test.ts",
+   "layer": "engines",
+   "loc": 118,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/conversation/dialog.ts",
+   "type": "archivo",
+   "label": "dialog.ts",
+   "file": "src/engines/conversation/dialog.ts",
+   "layer": "engines",
+   "loc": 205,
+   "exports": [
+    "ConversationSkill",
+    "Accept",
+    "DialogNode",
+    "Scenario",
+    "Turn",
+    "DialogState",
+    "MAX_ATTEMPTS",
+    "newDialog",
+    "matchAccept",
+    "StepResult",
+    "answer",
+    "DialogSummary",
+    "summarize",
+    "validateScenario"
+   ]
+  },
+  {
+   "id": "F:src/engines/conversation/scenarios.data.json",
+   "type": "archivo",
+   "label": "scenarios.data.json",
+   "file": "src/engines/conversation/scenarios.data.json",
+   "layer": "engines",
+   "loc": 482,
+   "exports": []
+  },
+  {
    "id": "F:src/engines/exam/mock.ts",
    "type": "archivo",
    "label": "mock.ts",
@@ -6812,6 +6863,17 @@
    ]
   },
   {
+   "id": "F:src/features/conversation/ConversationScreen.tsx",
+   "type": "archivo",
+   "label": "ConversationScreen.tsx",
+   "file": "src/features/conversation/ConversationScreen.tsx",
+   "layer": "features",
+   "loc": 214,
+   "exports": [
+    "ConversationScreen"
+   ]
+  },
+  {
    "id": "F:src/features/lesson/Exercises.tsx",
    "type": "archivo",
    "label": "Exercises.tsx",
@@ -7094,7 +7156,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 380,
+   "loc": 412,
    "exports": []
   },
   {
@@ -7112,7 +7174,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 380,
+   "loc": 412,
    "exports": []
   },
   {
@@ -7130,7 +7192,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 380,
+   "loc": 412,
    "exports": []
   },
   {
@@ -7148,7 +7210,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 380,
+   "loc": 412,
    "exports": []
   },
   {
@@ -7166,7 +7228,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 380,
+   "loc": 412,
    "exports": []
   },
   {
@@ -19178,6 +19240,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/conversation.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/gamification.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19640,6 +19709,27 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/conversation/dialog.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/conversation/dialog.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/conversation/scenarios.data.json",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/exam/mock.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
@@ -19816,6 +19906,13 @@
   },
   {
    "source": "F:src/features/coming/ComingSoon.tsx",
+   "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
    "target": "M-navigation",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20214,6 +20311,13 @@
    "evidence": "e2e/adaptive.spec.ts"
   },
   {
+   "source": "F:e2e/conversation.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/conversation.spec.ts"
+  },
+  {
    "source": "F:e2e/gamification.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -20349,6 +20453,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/features/coming/ComingSoon.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/conversation/ConversationScreen.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -21411,6 +21522,20 @@
    "evidence": "src/engines/characters/emotions.ts"
   },
   {
+   "source": "F:src/engines/conversation/dialog.test.ts",
+   "target": "F:src/engines/conversation/dialog.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/conversation/dialog.test.ts"
+  },
+  {
+   "source": "F:src/engines/conversation/dialog.test.ts",
+   "target": "F:src/engines/conversation/scenarios.data.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/conversation/dialog.test.ts"
+  },
+  {
    "source": "F:src/engines/exam/mock.ts",
    "target": "F:src/engines/random.ts",
    "rel": "importa",
@@ -21745,6 +21870,41 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/coming/ComingSoon.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/app/data.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/components/Eagle.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/engines/conversation/dialog.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/engines/conversation/scenarios.data.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
   },
   {
    "source": "F:src/features/lesson/Exercises.tsx",
@@ -25140,6 +25300,20 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/conversation/dialog.ts",
+   "target": "S39-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "S39-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   }
  ]
 }

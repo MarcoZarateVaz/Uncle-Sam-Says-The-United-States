@@ -374,6 +374,38 @@
     },
     "myState": {
       "desc": "你所在州的答案，已核实并保持最新。"
+    },
+    "conversation": {
+      "desc": "与官员角色的简短引导对话。"
+    }
+  },
+  "conversation": {
+    "body": "与“官员”角色进行简短对话。听一听，点选答案或自己输入。这里不会扣生命或进度。",
+    "level": "第 {{level}} 级",
+    "officer": "官员",
+    "you": "你",
+    "translate": "翻译",
+    "explain": "解释",
+    "noTranslation": "你的语言暂无翻译。可以看解释，或放慢速度再听一遍。",
+    "yourAnswer": "你的回答（英语）",
+    "send": "发送",
+    "orTap": "或点选一个回答",
+    "retry": "不太对。再试一次（还剩 {{count}} 次，之后会显示示例）。",
+    "recovered": "示例回答：",
+    "good": "回答得好。继续吧。",
+    "summary": "{{total}} 个回答中有 {{ok}} 个一次答对。",
+    "history": "记录",
+    "accepted": "已接受",
+    "recoveredTurn": "已显示示例",
+    "again": "再练一次",
+    "others": "其他对话",
+    "skill": {
+      "listening": "听力",
+      "speaking": "口语",
+      "reading": "阅读",
+      "writing": "书写",
+      "vocabulary": "词汇",
+      "civics": "公民知识"
     }
   }
 }

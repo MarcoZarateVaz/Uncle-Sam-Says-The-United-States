@@ -374,6 +374,38 @@
     },
     "myState": {
       "desc": "Your state's answers, verified and up to date."
+    },
+    "conversation": {
+      "desc": "Short guided talks with an officer character."
+    }
+  },
+  "conversation": {
+    "body": "Short talks with an officer character. Listen, tap an answer or type your own. Nothing here costs lives or progress.",
+    "level": "Level {{level}}",
+    "officer": "Officer",
+    "you": "You",
+    "translate": "Translate",
+    "explain": "Explain",
+    "noTranslation": "There is no translation in your language yet. Use the explanation or listen again slowly.",
+    "yourAnswer": "Your answer (in English)",
+    "send": "Send",
+    "orTap": "Or tap an answer",
+    "retry": "Not quite. Try again ({{count}} left before we show an example).",
+    "recovered": "Here is an example answer:",
+    "good": "Good answer. Let's continue.",
+    "summary": "{{ok}} of {{total}} answers were right on the first try.",
+    "history": "History",
+    "accepted": "Accepted",
+    "recoveredTurn": "Example shown",
+    "again": "Practice again",
+    "others": "Other conversations",
+    "skill": {
+      "listening": "Listening",
+      "speaking": "Speaking",
+      "reading": "Reading",
+      "writing": "Writing",
+      "vocabulary": "Vocabulary",
+      "civics": "Civics"
     }
   }
 }

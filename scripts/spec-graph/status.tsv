@@ -135,6 +135,8 @@ S28-R02	Implementada y probada	src/services/adaptive.test.ts	Un simulacro oficia
 S28-R03	Implementada parcialmente	src/engines/adaptive/readiness.ts	Desglose en 7 componentes; sin componente de evaluaciones; e2e V09
 S28-R04	Implementada y probada	src/features/adaptive/StatsScreen.tsx	null sin evidencia y aviso «no es probabilidad»; e2e V09
 S41-R03	Implementada y probada	src/services/adaptive.ts	Selección con semilla y sin repeticiones en la sesión; adaptive.test.ts
-S42-R01	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones y escritura pendientes; adaptive.spec.ts
+S42-R01	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones disponibles, escritura pendiente; adaptive.spec.ts
 S42-R02	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Recomendación diaria con la primera regla del historial y práctica por tema; sin unidad menos dominada
 S42-R03	Implementada y probada	src/services/adaptive.ts	2/5/10/15 min fijan 3/8/15/23 preguntas (40 s cada una); sin personalizada ni Time Attack; adaptive.spec.ts
+S39-R01	Implementada parcialmente	src/engines/conversation/dialog.ts	Árboles con ramas, condiciones por banderas, respuestas aceptadas, recuperación, niveles, historial y habilidades (dialog.test.ts); sin retroalimentación elaborada ni IA
+S39-R02	Implementada parcialmente	src/features/conversation/ConversationScreen.tsx	Escuchar, lento, tocar, escribir, traducir (solo español), explicar, continuar y 8 escenarios (conversation.spec.ts); sin responder por voz ni repetir con voz

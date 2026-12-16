@@ -122,7 +122,7 @@ export function PracticeHub() {
         {
           to: '/practice/conversation',
           title: t('screens.conversation'),
-          desc: t('practiceCenter.soon'),
+          desc: t('practiceCenter.conversation.desc'),
           Icon: IconSpeaker,
         },
       ],

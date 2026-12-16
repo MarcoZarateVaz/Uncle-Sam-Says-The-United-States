@@ -374,6 +374,38 @@
     },
     "myState": {
       "desc": "Las respuestas de tu estado, verificadas y al día."
+    },
+    "conversation": {
+      "desc": "Charlas guiadas cortas con un personaje oficial."
+    }
+  },
+  "conversation": {
+    "body": "Charlas cortas con un personaje que hace de oficial. Escucha, toca una respuesta o escribe la tuya. Nada de esto cuesta vidas ni progreso.",
+    "level": "Nivel {{level}}",
+    "officer": "Oficial",
+    "you": "Tú",
+    "translate": "Traducir",
+    "explain": "Explicar",
+    "noTranslation": "Aún no hay traducción en tu idioma. Usa la explicación o escucha de nuevo despacio.",
+    "yourAnswer": "Tu respuesta (en inglés)",
+    "send": "Enviar",
+    "orTap": "O toca una respuesta",
+    "retry": "No del todo. Inténtalo de nuevo (te queda {{count}} antes de mostrarte un ejemplo).",
+    "recovered": "Un ejemplo de respuesta:",
+    "good": "Buena respuesta. Sigamos.",
+    "summary": "{{ok}} de {{total}} respuestas fueron correctas al primer intento.",
+    "history": "Historial",
+    "accepted": "Aceptada",
+    "recoveredTurn": "Se mostró un ejemplo",
+    "again": "Practicar otra vez",
+    "others": "Otras conversaciones",
+    "skill": {
+      "listening": "Comprensión auditiva",
+      "speaking": "Expresión oral",
+      "reading": "Lectura",
+      "writing": "Escritura",
+      "vocabulary": "Vocabulario",
+      "civics": "Civismo"
     }
   }
 }
