@@ -93,6 +93,8 @@ test.describe('Personajes y tienda (F4)', () => {
     page,
     context,
   }) => {
+    // El service worker precarga toda la app: en CI puede tardar más de 30 s.
+    test.setTimeout(90_000);
     await onboard(page);
     await grant(page, 100, 'e2e:3');
     await page.goto('./store');

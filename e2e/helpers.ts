@@ -71,3 +71,89 @@ export async function attemptQuestionIds(page: Page): Promise<string[]> {
       }),
   );
 }
+
+/**
+ * Sustituto de Web Speech para el navegador sin cabeza: una voz en inglés que termina enseguida y un
+ * reconocimiento que deniega el micrófono o «escucha» la frase que el test deje en window.__say.
+ */
+export async function stubSpeech(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    const voice = { voiceURI: 'test-en', name: 'Test English', lang: 'en-US', localService: true, default: true };
+    class Utterance {
+      text: string;
+      lang = '';
+      rate = 1;
+      volume = 1;
+      voice: unknown = null;
+      onend: (() => void) | null = null;
+      onerror: (() => void) | null = null;
+      constructor(text: string) {
+        this.text = text;
+      }
+    }
+    let current: Utterance | null = null;
+    const synth = {
+      speaking: false,
+      getVoices: () => [voice],
+      speak(u: Utterance) {
+        current = u;
+        w.__spoken = [...((w.__spoken as string[]) ?? []), u.text];
+        setTimeout(() => {
+          if (current === u) {
+            current = null;
+            u.onend?.();
+          }
+        }, 30);
+      },
+      cancel() {
+        const u = current;
+        current = null;
+        u?.onerror?.();
+      },
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+    w.SpeechSynthesisUtterance = Utterance;
+    class Recognition {
+      lang = '';
+      interimResults = false;
+      continuous = false;
+      maxAlternatives = 1;
+      onstart: (() => void) | null = null;
+      onresult: ((e: unknown) => void) | null = null;
+      onspeechend: (() => void) | null = null;
+      onerror: ((e: { error: string }) => void) | null = null;
+      onend: (() => void) | null = null;
+      private done = false;
+      start() {
+        setTimeout(() => {
+          if (this.done) return;
+          const say = w.__say as string | undefined;
+          if (!say) {
+            this.onerror?.({ error: 'not-allowed' });
+          } else {
+            this.onstart?.();
+            const alt = { transcript: say, confidence: 0.92 };
+            const result = Object.assign([alt], { isFinal: true });
+            this.onresult?.({ resultIndex: 0, results: Object.assign([result], {}) });
+            this.onspeechend?.();
+          }
+          this.done = true;
+          this.onend?.();
+        }, 50);
+      }
+      stop() {}
+      abort() {
+        if (this.done) return;
+        this.done = true;
+        this.onerror?.({ error: 'aborted' });
+        this.onend?.();
+      }
+    }
+    // Chromium trae su propio reconocimiento (con y sin prefijo): se sustituyen los dos.
+    w.SpeechRecognition = Recognition;
+    w.webkitSpeechRecognition = Recognition;
+  });
+}

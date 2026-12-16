@@ -153,6 +153,17 @@ export interface SimulationRecord {
   official: boolean;
 }
 
+/** Una práctica terminada de conversación o entrevista, para el historial (S39, S40). Sin audio ni transcripciones. */
+export interface PracticeRun {
+  id: string;
+  at: number;
+  kind: 'conversation' | 'interview';
+  /** Escenario o modo. */
+  ref: string;
+  /** Resumen numérico: aciertos, respuestas por voz, resultado de práctica… */
+  data: Record<string, number | string | boolean | null>;
+}
+
 export interface InventoryTransaction {
   id: string;
   idempotencyKey: string;
@@ -229,7 +240,7 @@ export interface VocabularyEntry {
   savedAt: number;
 }
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export class UssDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
@@ -251,6 +262,7 @@ export class UssDatabase extends Dexie {
   vocabulary!: EntityTable<VocabularyEntry, 'id'>;
   questionStats!: EntityTable<QuestionStats, 'questionId'>;
   simulations!: EntityTable<SimulationRecord, 'id'>;
+  practiceRuns!: EntityTable<PracticeRun, 'id'>;
 
   constructor(name = 'uss-user') {
     super(name);
@@ -296,6 +308,13 @@ export class UssDatabase extends Dexie {
           .table('migrations')
           .put({ id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' });
       });
+    this.version(5)
+      .stores({ practiceRuns: 'id, kind, at' })
+      .upgrade(async (tx) => {
+        await tx
+          .table('migrations')
+          .put({ id: 5, appliedAt: 0, description: 'Historial de conversaciones y entrevistas (F5)' });
+      });
     this.on('populate', (tx) => {
       void tx.table('migrations').bulkAdd([
         { id: 1, appliedAt: 0, description: 'Esquema inicial F1' },
@@ -328,6 +347,7 @@ export const USER_TABLES = [
   'vocabulary',
   'questionStats',
   'simulations',
+  'practiceRuns',
 ] as const;
 export type UserTable = (typeof USER_TABLES)[number];
 

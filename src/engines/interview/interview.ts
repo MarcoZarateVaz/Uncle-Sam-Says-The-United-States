@@ -182,6 +182,8 @@ export interface ItemResult {
   repeats: number;
   /** La pregunta se presentó solo con audio (comprensión auditiva). */
   audioOnly: boolean;
+  /** La respuesta se dio hablando (reconocimiento de voz del navegador): confianza que informó, si la hay. */
+  voice?: { confidence: number | null };
 }
 
 const isCorrect = (o: Outcome) => o === 'correct';
@@ -194,8 +196,8 @@ export interface InterviewSummary {
   omitted: number;
   notEvaluable: number;
   listening: { items: number; correct: number } | null;
-  /** Reconocimiento de voz: se registra solo si hubo micrófono. */
-  speech: null;
+  /** Reconocimiento de voz: `null` si ninguna respuesta se dio hablando. Un fallo del reconocimiento nunca cuenta como error académico. */
+  speech: { items: number; correct: number; avgConfidence: number | null } | null;
   byCategory: Record<string, { asked: number; correct: number }>;
   durationMs: number;
   weak: string[];
@@ -222,6 +224,9 @@ export function summarize(
     (r) => r.part === 'civics' && (isCorrect(r.outcome) || isMiss(r.outcome) || r.outcome === 'incomplete'),
   );
   const civicsCorrect = civics.filter((r) => isCorrect(r.outcome)).length;
+  const voiced = results.filter((r) => r.voice && r.outcome !== 'technical_error');
+  const confs = voiced.map((r) => r.voice?.confidence).filter((c): c is number => typeof c === 'number');
+  const avgConfidence = confs.length ? Math.round((confs.reduce((a, b) => a + b, 0) / confs.length) * 100) / 100 : null;
   const weak = Object.entries(byCategory)
     .filter(([, c]) => c.asked > 0 && c.correct / c.asked < 0.5)
     .map(([k]) => k);
@@ -240,7 +245,9 @@ export function summarize(
     omitted: plan.filter((p) => !answered.has(p.id)).length,
     notEvaluable: results.filter((r) => r.outcome === 'not_evaluable' || r.outcome === 'technical_error').length,
     listening: audio.length ? { items: audio.length, correct: audio.filter((r) => isCorrect(r.outcome)).length } : null,
-    speech: null,
+    speech: voiced.length
+      ? { items: voiced.length, correct: voiced.filter((r) => isCorrect(r.outcome)).length, avgConfidence }
+      : null,
     byCategory,
     durationMs: results.reduce((s, r) => s + r.ms, 0),
     weak,

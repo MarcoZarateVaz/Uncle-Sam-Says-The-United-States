@@ -65,6 +65,7 @@ const TablesSchema = z.object({
     .array(z.looseObject({ questionId: z.string().min(1), appearances: z.number().int().min(0) }))
     .default([]),
   simulations: z.array(z.looseObject({ id: z.string().min(1), at: z.number() })).default([]),
+  practiceRuns: z.array(z.looseObject({ id: z.string().min(1), at: z.number() })).default([]),
 });
 
 const BackupSchema = z.object({

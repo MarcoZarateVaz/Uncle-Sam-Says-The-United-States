@@ -409,7 +409,12 @@
       "writing": "Viết",
       "vocabulary": "Từ vựng",
       "civics": "Công dân"
-    }
+    },
+    "useVoice": "Trả lời bằng giọng nói",
+    "typeInstead": "Gõ thay thế",
+    "voiceReview": "Nội dung nghe được sẽ vào ô trả lời. Hãy kiểm tra, sửa nếu cần rồi gửi.",
+    "spoken": "nói",
+    "byVoice": "{{count}} bằng giọng nói"
   },
   "interview": {
     "intro": "Luyện phỏng vấn nhập tịch với viên chức ảo. Chỉ chế độ thực tế theo đúng định dạng chính thức của phiên bản bài thi; các chế độ khác là luyện tập.",
@@ -517,6 +522,10 @@
         "title": "Phỏng vấn có thời gian",
         "desc": "Đặt giới hạn thời gian. Phần chưa trả lời tính là bỏ qua."
       }
-    }
+    },
+    "speechSummary": "{{count}} câu nói, {{ok}} đúng, độ tin cậy trung bình {{conf}}%"
+  },
+  "history": {
+    "recent": "Luyện tập gần đây"
   }
 }

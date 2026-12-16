@@ -409,7 +409,12 @@
       "writing": "书写",
       "vocabulary": "词汇",
       "civics": "公民知识"
-    }
+    },
+    "useVoice": "用语音回答",
+    "typeInstead": "改为键入",
+    "voiceReview": "听到的内容会进入回答框。请检查，必要时修改后发送。",
+    "spoken": "口述",
+    "byVoice": "{{count}} 次语音"
   },
   "interview": {
     "intro": "与虚拟官员练习入籍面试。只有“真实”模式遵循你所选考试版本的官方格式，其余为训练。",
@@ -517,6 +522,10 @@
         "title": "限时面试",
         "desc": "设定时间限制。未回答的算作跳过。"
       }
-    }
+    },
+    "speechSummary": "{{count}} 个口述回答，{{ok}} 个正确，平均置信度 {{conf}}%"
+  },
+  "history": {
+    "recent": "最近的练习"
   }
 }

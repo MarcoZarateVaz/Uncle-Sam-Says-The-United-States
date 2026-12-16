@@ -60,6 +60,8 @@ test.describe('bancos oficiales de USCIS', () => {
     page,
     context,
   }) => {
+    // El service worker precarga toda la app: en CI puede tardar más de 30 s.
+    test.setTimeout(90_000);
     await onboard(page, { exam: byChoice('civics-2008') });
     await page.waitForFunction(async () => !!(await navigator.serviceWorker?.getRegistration())?.active);
     await page.reload();

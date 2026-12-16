@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 728,
-   "links": 2575,
+   "nodes": 731,
+   "links": 2592,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 28,
-    "archivo": 132
+    "prueba": 29,
+    "archivo": 134
    },
    "by_origin": {
-    "explícito": 1284,
-    "inferido": 801,
+    "explícito": 1298,
+    "inferido": 804,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 160,
-   "tests": 28,
-   "imports": 543,
-   "loc": 39689,
+   "files": 163,
+   "tests": 29,
+   "imports": 557,
+   "loc": 40058,
    "implements": 156,
    "layer_violations": [],
    "cycles": [],
@@ -5516,7 +5516,7 @@
    "label": "conversation.spec.ts",
    "file": "e2e/conversation.spec.ts",
    "layer": "e2e",
-   "loc": 54,
+   "loc": 91,
    "exports": []
   },
   {
@@ -5534,11 +5534,12 @@
    "label": "helpers.ts",
    "file": "e2e/helpers.ts",
    "layer": "e2e",
-   "loc": 74,
+   "loc": 160,
    "exports": [
     "onboard",
     "playLesson",
-    "attemptQuestionIds"
+    "attemptQuestionIds",
+    "stubSpeech"
    ]
   },
   {
@@ -5547,7 +5548,7 @@
    "label": "interview.spec.ts",
    "file": "e2e/interview.spec.ts",
    "layer": "e2e",
-   "loc": 81,
+   "loc": 107,
    "exports": []
   },
   {
@@ -5592,7 +5593,7 @@
    "label": "voice.spec.ts",
    "file": "e2e/voice.spec.ts",
    "layer": "e2e",
-   "loc": 229,
+   "loc": 143,
    "exports": []
   },
   {
@@ -6141,7 +6142,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 335,
+   "loc": 355,
    "exports": [
     "Profile",
     "Preferences",
@@ -6156,13 +6157,13 @@
     "XpTransaction",
     "CoinTransaction",
     "SimulationRecord",
+    "PracticeRun",
     "InventoryTransaction",
     "StreakProtection",
     "Chest",
     "UserQuest",
     "UserAchievement",
-    "VocabularyEntry",
-    "SCHEMA_VERSION"
+    "VocabularyEntry"
    ]
   },
   {
@@ -6443,7 +6444,7 @@
    "label": "dialog.test.ts",
    "file": "src/engines/conversation/dialog.test.ts",
    "layer": "engines",
-   "loc": 118,
+   "loc": 126,
    "exports": []
   },
   {
@@ -6452,7 +6453,7 @@
    "label": "dialog.ts",
    "file": "src/engines/conversation/dialog.ts",
    "layer": "engines",
-   "loc": 205,
+   "loc": 212,
    "exports": [
     "ConversationSkill",
     "Accept",
@@ -6620,7 +6621,7 @@
    "label": "interview.test.ts",
    "file": "src/engines/interview/interview.test.ts",
    "layer": "engines",
-   "loc": 151,
+   "loc": 157,
    "exports": []
   },
   {
@@ -6629,7 +6630,7 @@
    "label": "interview.ts",
    "file": "src/engines/interview/interview.ts",
    "layer": "engines",
-   "loc": 266,
+   "loc": 273,
    "exports": [
     "MODE_IDS",
     "ModeId",
@@ -6920,7 +6921,7 @@
    "label": "ConversationScreen.tsx",
    "file": "src/features/conversation/ConversationScreen.tsx",
    "layer": "features",
-   "loc": 214,
+   "loc": 258,
    "exports": [
     "ConversationScreen"
    ]
@@ -6931,7 +6932,7 @@
    "label": "InterviewScreen.tsx",
    "file": "src/features/interview/InterviewScreen.tsx",
    "layer": "features",
-   "loc": 458,
+   "loc": 520,
    "exports": [
     "InterviewScreen"
    ]
@@ -7160,6 +7161,18 @@
    ]
   },
   {
+   "id": "F:src/features/voice/VoiceAnswer.tsx",
+   "type": "archivo",
+   "label": "VoiceAnswer.tsx",
+   "file": "src/features/voice/VoiceAnswer.tsx",
+   "layer": "features",
+   "loc": 56,
+   "exports": [
+    "Spoken",
+    "VoiceAnswer"
+   ]
+  },
+  {
    "id": "F:src/features/voice/VoiceControls.tsx",
    "type": "archivo",
    "label": "VoiceControls.tsx",
@@ -7219,7 +7232,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 523,
+   "loc": 532,
    "exports": []
   },
   {
@@ -7237,7 +7250,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 523,
+   "loc": 532,
    "exports": []
   },
   {
@@ -7255,7 +7268,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 523,
+   "loc": 532,
    "exports": []
   },
   {
@@ -7273,7 +7286,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 523,
+   "loc": 532,
    "exports": []
   },
   {
@@ -7291,7 +7304,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 523,
+   "loc": 532,
    "exports": []
   },
   {
@@ -7339,7 +7352,7 @@
    "label": "backup.ts",
    "file": "src/services/backup.ts",
    "layer": "services",
-   "loc": 154,
+   "loc": 155,
    "exports": [
     "BACKUP_FORMAT",
     "APP_VERSION",
@@ -7400,6 +7413,27 @@
     "grantLessonRewards",
     "reconcile",
     "openChest"
+   ]
+  },
+  {
+   "id": "F:src/services/history.test.ts",
+   "type": "prueba",
+   "label": "history.test.ts",
+   "file": "src/services/history.test.ts",
+   "layer": "services",
+   "loc": 34,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/history.ts",
+   "type": "archivo",
+   "label": "history.ts",
+   "file": "src/services/history.ts",
+   "layer": "services",
+   "loc": 16,
+   "exports": [
+    "saveRun",
+    "lastRuns"
    ]
   },
   {
@@ -20155,6 +20189,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/features/voice/VoiceAnswer.tsx",
+   "target": "M-speech",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/features/voice/VoiceControls.tsx",
    "target": "M-speech",
    "rel": "pertenece a",
@@ -20297,6 +20338,20 @@
   {
    "source": "F:src/services/gamification.ts",
    "target": "M-xp",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/history.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/history.ts",
+   "target": "M-architecture",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -22067,7 +22122,21 @@
   },
   {
    "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/features/voice/VoiceAnswer.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
    "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/conversation/ConversationScreen.tsx"
+  },
+  {
+   "source": "F:src/features/conversation/ConversationScreen.tsx",
+   "target": "F:src/services/history.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/conversation/ConversationScreen.tsx"
@@ -22116,6 +22185,13 @@
   },
   {
    "source": "F:src/features/interview/InterviewScreen.tsx",
+   "target": "F:src/features/voice/VoiceAnswer.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/interview/InterviewScreen.tsx"
+  },
+  {
+   "source": "F:src/features/interview/InterviewScreen.tsx",
    "target": "F:src/features/voice/VoiceControls.tsx",
    "rel": "importa",
    "origin": "explícito",
@@ -22131,6 +22207,13 @@
   {
    "source": "F:src/features/interview/InterviewScreen.tsx",
    "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/interview/InterviewScreen.tsx"
+  },
+  {
+   "source": "F:src/features/interview/InterviewScreen.tsx",
+   "target": "F:src/services/history.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/interview/InterviewScreen.tsx"
@@ -23137,6 +23220,27 @@
    "evidence": "src/features/store/shared.tsx"
   },
   {
+   "source": "F:src/features/voice/VoiceAnswer.tsx",
+   "target": "F:src/components/Icons.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceAnswer.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceAnswer.tsx",
+   "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceAnswer.tsx"
+  },
+  {
+   "source": "F:src/features/voice/VoiceAnswer.tsx",
+   "target": "F:src/features/voice/useMic.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/voice/VoiceAnswer.tsx"
+  },
+  {
    "source": "F:src/features/voice/VoiceControls.tsx",
    "target": "F:src/app/character.ts",
    "rel": "importa",
@@ -23632,6 +23736,55 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/gamification.ts"
+  },
+  {
+   "source": "F:src/services/history.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/history.test.ts"
+  },
+  {
+   "source": "F:src/services/history.test.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/history.test.ts"
+  },
+  {
+   "source": "F:src/services/history.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/history.test.ts"
+  },
+  {
+   "source": "F:src/services/history.test.ts",
+   "target": "F:src/services/history.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/history.test.ts"
+  },
+  {
+   "source": "F:src/services/history.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/history.ts"
+  },
+  {
+   "source": "F:src/services/history.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/history.ts"
+  },
+  {
+   "source": "F:src/services/history.ts",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/history.ts"
   },
   {
    "source": "F:src/services/interview.ts",

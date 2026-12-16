@@ -5,6 +5,8 @@ test('V01 sin conexión: tras la primera visita, la app abre y completa una lecc
   page,
   context,
 }) => {
+  // El service worker precarga toda la app (crece con cada fase): en CI, con dos procesos a la vez, puede pasar de 30 s.
+  test.setTimeout(90_000);
   await onboard(page);
   await page.waitForFunction(async () => {
     const reg = await navigator.serviceWorker?.getRegistration();

@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import scenariosJson from '../../engines/conversation/scenarios.data.json';
@@ -11,6 +11,9 @@ import {
 } from '../../engines/conversation/dialog.ts';
 import { Eagle } from '../../components/Eagle.tsx';
 import { useLocale } from '../../app/data.ts';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { saveRun, lastRuns } from '../../services/history.ts';
+import { VoiceAnswer } from '../voice/VoiceAnswer.tsx';
 import { ListenButtons } from '../voice/VoiceControls.tsx';
 
 const scenarios = scenariosJson as unknown as Scenario[];
@@ -32,8 +35,13 @@ export function ConversationScreen() {
   const [showTr, setShowTr] = useState(false);
   const [showTip, setShowTip] = useState(false);
   const lang = locale === 'es' ? 'es' : 'en';
+  // Texto que vino del micrófono: si se envía sin cambios, la respuesta cuenta como dada hablando.
+  const spoken = useRef('');
+  const runs = useLiveQuery(() => lastRuns('conversation', 5), []);
 
   const start = (s: Scenario) => {
+    saved.current = false;
+    spoken.current = '';
     setScenario(s);
     setState(newDialog(s));
     setDraft('');
@@ -44,9 +52,24 @@ export function ConversationScreen() {
   const node = scenario && state?.node ? scenario.nodes[state.node] : undefined;
   const summary = useMemo(() => (state ? summarize(state) : null), [state]);
 
+  // Al terminar queda constancia en el historial (solo cifras, sin audio ni texto).
+  const saved = useRef(false);
+  useEffect(() => {
+    if (!scenario || !state || state.node !== null || saved.current) return;
+    saved.current = true;
+    const s = summarize(state);
+    void saveRun({
+      kind: 'conversation',
+      ref: scenario.id,
+      data: { turns: s.turns, firstTry: s.firstTry, recovered: s.recovered, voice: s.voice },
+    });
+  }, [scenario, state]);
+
   const send = (text: string) => {
     if (!scenario || !state || !text.trim()) return;
-    const r = step(scenario, state, text);
+    const voice = spoken.current !== '' && spoken.current === text.trim();
+    spoken.current = '';
+    const r = step(scenario, state, text, { voice });
     setState(r.state);
     setDraft('');
     setShowTr(false);
@@ -86,6 +109,20 @@ export function ConversationScreen() {
             </li>
           ))}
         </ul>
+        {runs && runs.length > 0 && (
+          <section className="stack" aria-labelledby="conv-hist">
+            <h2 id="conv-hist">{t('history.recent')}</h2>
+            <ul className="list" data-testid="conv-history">
+              {runs.map((r) => (
+                <li key={r.id} className="card">
+                  {scenarios.find((x) => x.id === r.ref)?.title[lang] ?? r.ref} ·{' '}
+                  {t('conversation.summary', { ok: Number(r.data.firstTry), total: Number(r.data.turns) })}
+                  {Number(r.data.voice) > 0 && ` · ${t('conversation.byVoice', { count: Number(r.data.voice) })}`}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <Link className="btn btn--ghost" to="/practice">
           {t('practiceMode.back')}
         </Link>
@@ -117,6 +154,7 @@ export function ConversationScreen() {
               <span className="note">
                 {t(h.result === 'accepted' ? 'conversation.accepted' : 'conversation.recoveredTurn')} ·{' '}
                 {t(`conversation.skill.${h.skill}`)}
+                {h.voice && ` · ${t('conversation.spoken')}`}
               </span>
             </li>
           ))}
@@ -195,6 +233,12 @@ export function ConversationScreen() {
           {t('conversation.send')}
         </button>
       </form>
+      <VoiceAnswer
+        onHeard={(h) => {
+          spoken.current = h.transcript.trim();
+          setDraft(h.transcript.trim());
+        }}
+      />
       <section className="stack stack--tight" aria-label={t('conversation.orTap')}>
         <p className="note">{t('conversation.orTap')}</p>
         <div className="row">
