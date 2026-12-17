@@ -8,15 +8,25 @@ export async function onboard(
   await page.goto('./');
   await expect(page).toHaveURL(/welcome$/);
   if (opts.language) await page.getByRole('button', { name: opts.language, exact: true }).click();
-  await page.locator('.onboarding .btn--primary').click(); // Empezar
-  await page.locator('.onboarding .btn--primary').click(); // meta
+  // Cada paso espera a que la barra de progreso avance: un clic durante la transición (carga diferida en CI) se perdería.
+  const primary = page.locator('.onboarding .btn--primary');
+  const reached = (n: number) =>
+    expect(page.locator('.onboarding [role="progressbar"]')).toHaveAttribute('aria-valuenow', String(n));
+  await primary.click(); // Empezar
+  await reached(1);
+  await primary.click(); // meta
+  await reached(2);
   await opts.exam?.(page);
-  await page.locator('.onboarding .btn--primary').click(); // examen
+  await primary.click(); // examen
+  await reached(3);
   if (opts.state) await page.locator('#state').selectOption(opts.state);
-  await page.locator('.onboarding .btn--primary').click(); // estado
-  await page.locator('.onboarding .btn--primary').click(); // sobre ti
-  await page.locator('.onboarding .btn--primary').click(); // avatar
-  await page.locator('.onboarding .btn--primary').click(); // desde el principio
+  await primary.click(); // estado
+  await reached(4);
+  await primary.click(); // sobre ti
+  await reached(5);
+  await primary.click(); // avatar
+  await reached(6);
+  await primary.click(); // desde el principio
   // Guardar el perfil y entrar en la ruta puede tardar más de 5 s en CI con la suite completa en paralelo.
   await expect(page).toHaveURL(/learn$/, { timeout: 20_000 });
 }
