@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 756,
-   "links": 2718,
+   "nodes": 758,
+   "links": 2722,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 41,
+    "prueba": 43,
     "archivo": 147
    },
    "by_origin": {
-    "explícito": 1399,
-    "inferido": 829,
+    "explícito": 1401,
+    "inferido": 831,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 188,
-   "tests": 41,
-   "imports": 646,
-   "loc": 43809,
+   "files": 190,
+   "tests": 43,
+   "imports": 648,
+   "loc": 43965,
    "implements": 168,
    "layer_violations": [],
    "cycles": [],
@@ -5529,6 +5529,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/feedback.spec.ts",
+   "type": "prueba",
+   "label": "feedback.spec.ts",
+   "file": "e2e/feedback.spec.ts",
+   "layer": "e2e",
+   "loc": 37,
+   "exports": []
+  },
+  {
    "id": "F:e2e/gamification.spec.ts",
    "type": "prueba",
    "label": "gamification.spec.ts",
@@ -5552,7 +5561,7 @@
    "label": "helpers.ts",
    "file": "e2e/helpers.ts",
    "layer": "e2e",
-   "loc": 161,
+   "loc": 171,
    "exports": [
     "onboard",
     "playLesson",
@@ -5585,6 +5594,15 @@
    "file": "e2e/offline.spec.ts",
    "layer": "e2e",
    "loc": 39,
+   "exports": []
+  },
+  {
+   "id": "F:e2e/path-layout.spec.ts",
+   "type": "prueba",
+   "label": "path-layout.spec.ts",
+   "file": "e2e/path-layout.spec.ts",
+   "layer": "e2e",
+   "loc": 24,
    "exports": []
   },
   {
@@ -7137,7 +7155,7 @@
    "label": "LessonScreen.tsx",
    "file": "src/features/lesson/LessonScreen.tsx",
    "layer": "features",
-   "loc": 576,
+   "loc": 632,
    "exports": [
     "LessonScreen"
    ]
@@ -7182,7 +7200,7 @@
    "label": "PathScreen.tsx",
    "file": "src/features/path/PathScreen.tsx",
    "layer": "features",
-   "loc": 162,
+   "loc": 163,
    "exports": [
     "PathScreen"
    ]
@@ -7454,7 +7472,7 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7472,7 +7490,7 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7490,7 +7508,7 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7508,7 +7526,7 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7526,7 +7544,7 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7945,7 +7963,7 @@
    "label": "components.css",
    "file": "src/styles/components.css",
    "layer": "styles",
-   "loc": 1379,
+   "loc": 1392,
    "exports": []
   },
   {
@@ -19682,6 +19700,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/feedback.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/gamification.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19718,6 +19743,13 @@
   },
   {
    "source": "F:e2e/offline.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:e2e/path-layout.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20991,6 +21023,13 @@
    "evidence": "e2e/conversation.spec.ts"
   },
   {
+   "source": "F:e2e/feedback.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/feedback.spec.ts"
+  },
+  {
    "source": "F:e2e/gamification.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -21024,6 +21063,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "e2e/offline.spec.ts"
+  },
+  {
+   "source": "F:e2e/path-layout.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/path-layout.spec.ts"
   },
   {
    "source": "F:e2e/reminders.spec.ts",

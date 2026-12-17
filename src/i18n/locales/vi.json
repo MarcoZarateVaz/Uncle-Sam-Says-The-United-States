@@ -171,7 +171,10 @@
     "goToMyState": "Mở Tiểu bang của tôi",
     "skip": "Bỏ qua lúc này",
     "resumed": "Đã khôi phục bài học tại chỗ bạn dừng.",
-    "openTestUpdates": "Mở trang cập nhật của USCIS"
+    "openTestUpdates": "Mở trang cập nhật của USCIS",
+    "acceptedAnswers": "Các câu trả lời được chấp nhận ({{count}}):",
+    "acceptedNeed": "Bạn cần nêu {{n}} câu.",
+    "reportShort": "Báo cáo"
   },
   "results": {
     "title": "Hoàn thành bài học",

@@ -18,7 +18,8 @@ const SECTION_COLOR: Record<string, string> = {
 };
 
 /** Desplazamiento en zigzag de la ruta (DESIGN_SYSTEM § 5). */
-const OFFSETS = ['0px', '40px', '64px', '40px', '0px', '-40px', '-64px', '-40px'];
+// Zigzag solo hacia la derecha: un desplazamiento negativo sacaba el nodo de la pantalla en el móvil.
+const OFFSETS = ['0px', '32px', '64px', '96px', '64px', '32px'];
 
 function NodeIcon({ node, current }: { node: PathNode; current: boolean }) {
   if (node.state === 'locked') return <IconLock />;

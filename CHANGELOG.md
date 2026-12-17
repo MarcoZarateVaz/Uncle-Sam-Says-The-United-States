@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Cambiado · ajustes de uso pedidos por Joker
+
+- Al responder, el mensaje de correcto/incorrecto muestra **todas** las respuestas aceptadas (con sus variantes y cuántas se piden), también cuando acertaste.
+- Botón «Reportar» en la barra de la lección: se puede reportar un problema **antes** de contestar, con la pregunta y lo escrito hasta ese momento.
+- Ruta de aprendizaje en el móvil: el zigzag ya no saca los nodos de la pantalla (probado a 320, 360 y 412 px).
+
 ### Añadido · Fase 6 (parte 5): guías y entregables
 
 - Carpeta `guides/` con las guías del apartado 57: instalación, ejecución y compilación; despliegue en GitHub Pages y actualización; contenido, importación de preguntas y traducciones; personajes, avatares y proveedores de voz; privacidad, almacenamiento y respaldos; licencias y atribuciones; registro de limitaciones; plan de expansión; lista de comprobación de compatibilidad e instalación en dispositivos reales.

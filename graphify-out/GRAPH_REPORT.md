@@ -26,7 +26,7 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | apartado | 57 |
 | módulo | 53 |
 | pantalla | 50 |
-| prueba | 41 |
+| prueba | 43 |
 | incidencia | 24 |
 | documento | 15 |
 | fusión v16 | 14 |
@@ -35,7 +35,7 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | fase | 8 |
 | navegación | 7 |
 
-Relaciones: **2718** · explícitas 1399 · derivadas 490 · inferidas 829.
+Relaciones: **2722** · explícitas 1401 · derivadas 490 · inferidas 831.
 
 Explícita = está escrita en el paquete (marcadores, cruces del índice, «Consultar también», recorridos, pantallas y entidades). Derivada = desglose S##-R## de este análisis. Inferida = criterio del análisis (dependencias, módulo responsable, flujo de eventos, incidencias); revísala antes de tratarla como requisito.
 
@@ -111,16 +111,16 @@ Todos los enlaces relativos y sus anclas resuelven.
 
 ## Código
 
-Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 188 archivos (41 de pruebas), 43809 líneas, 646 importaciones internas, 168 enlaces archivo → requisito tomados de `status.tsv`.
+Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 190 archivos (43 de pruebas), 43965 líneas, 648 importaciones internas, 168 enlaces archivo → requisito tomados de `status.tsv`.
 
 | Comprobación | Resultado |
 | --- | --- |
 | Ciclos de importación | ninguno |
 | Saltos de capa (motores → otras capas; servicios o base de datos → interfaz) | ninguno |
 | Archivos sin importar | `src/config/flags.ts` |
-| Por carpeta | adapters 3, app 6, components 11, config 4, content 17, database 1, e2e 14, engines 54, features 30, i18n 11, raíz 3, scripts 2, services 28, styles 3, tests 1 |
+| Por carpeta | adapters 3, app 6, components 11, config 4, content 17, database 1, e2e 16, engines 54, features 30, i18n 11, raíz 3, scripts 2, services 28, styles 3, tests 1 |
 
-**Más importados**: `src/database/db.ts` (31), `src/content/index.ts` (30), `src/app/data.ts` (26), `src/services/clock.ts` (22), `src/engines/clock.ts` (21), `src/components/Eagle.tsx` (16), `src/components/Icons.tsx` (16), `src/engines/random.ts` (16), `src/engines/assessment/types.ts` (16), `src/engines/assessment/evaluate.ts` (14).
+**Más importados**: `src/database/db.ts` (31), `src/content/index.ts` (30), `src/app/data.ts` (26), `src/services/clock.ts` (22), `src/engines/clock.ts` (21), `src/components/Eagle.tsx` (16), `src/components/Icons.tsx` (16), `src/engines/random.ts` (16), `src/engines/assessment/types.ts` (16), `e2e/helpers.ts` (15).
 
 Tipos de nodo nuevos: *archivo* y *prueba*. Relaciones: *importa*, *prueba*, *pertenece a* (módulo), *implementa* (requisito), *implementa pantalla* (S49) y *verifica* (recorrido V01–V09).
 

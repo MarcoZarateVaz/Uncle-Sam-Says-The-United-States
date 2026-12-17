@@ -273,6 +273,10 @@ PR 15 fusionado (2c7e5de). Hecho: `src/content/freshness.ts`, `scripts/content/c
 Hecho: `guides/` (11 documentos; ver `guides/README.md`), inventario de dependencias generado, `npm run budget` en CI (S50-R04), S57-R02 parcial. Las guías describen lo que existe hoy y verifican cada afirmación con el código (p. ej. actualización de la PWA con aviso, esquema v6, textos de ajustes). NO se hizo: completar la matriz de dispositivos reales (`guides/COMPATIBILIDAD-E-INSTALACION.md` queda para Joker), auditoría con lector de pantalla real, licencia propia del código (decisión de Joker), guía de actualización gubernamental y de Google Sheets viven en `scripts/content/` e `integrations/` (PR de vigencia y PR 14). Informe de pruebas: ver el PR.
 
 
+## Sesión 20 · Ajustes de uso (peticiones de Joker, 17 dic)
+
+Joker pidió: todas las respuestas aceptadas en el mensaje correcto/incorrecto, reportar mientras se contesta, y arreglar la ruta en el móvil. Hecho: `acceptedAnswers()` en `LessonScreen.tsx` (filas por concepto con variantes; formatos de frase exacta conservan «Una respuesta válida»), botón `lesson-report-top`, zigzag de la ruta solo hacia la derecha con `margin-inline-start` acotado, `e2e/feedback.spec.ts` y `e2e/path-layout.spec.ts`, `scripts/i18n/add-f7a.py`. Nombres genéricos (águila, moneda, rangos) se mantienen hasta que Joker traiga los definitivos. Siguiente: reporte al agitar, contraste 50/20, 55/15 y N-648 con USCIS, auditoría de accesibilidad.
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.

@@ -171,7 +171,10 @@
     "goToMyState": "Buksan ang Aking estado",
     "skip": "Laktawan muna",
     "resumed": "Ibinalik namin ang aralin kung saan ka huminto.",
-    "openTestUpdates": "Buksan ang pahina ng mga update ng USCIS"
+    "openTestUpdates": "Buksan ang pahina ng mga update ng USCIS",
+    "acceptedAnswers": "Mga tinatanggap na sagot ({{count}}):",
+    "acceptedNeed": "Kailangan mo ng {{n}} sa mga ito.",
+    "reportShort": "I-report"
   },
   "results": {
     "title": "Tapos ang aralin",
