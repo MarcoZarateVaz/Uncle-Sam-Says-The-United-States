@@ -627,5 +627,84 @@
     "syncResult": "Đã xác nhận: {{ok}}. Thử lại sau: {{retry}}.",
     "notConfigured": "Phiên bản ứng dụng này chưa cấu hình việc gửi, nên báo cáo ở lại trên thiết bị. Bạn có thể xuất ra CSV.",
     "lastError": "Sự cố gần nhất: {{error}}"
+  },
+  "screens": {
+    "notifications": "Nhắc nhở"
+  },
+  "reminders": {
+    "label": "Nhắc nhở",
+    "open": "Mở",
+    "dismiss": "Bỏ qua",
+    "intro": "Chọn nhắc nhở nào bạn muốn, vào giờ nào và bao lâu một lần. Chúng tắt cho đến khi bạn bật.",
+    "enable": "Bật nhắc nhở",
+    "honest": "Nhắc nhở hiện khi ứng dụng đang mở hoặc khi bạn quay lại. Trình duyệt có thể không gửi chúng khi ứng dụng đóng, nên đừng dùng như báo thức.",
+    "time": "Hiển thị nhắc nhở từ",
+    "frequency": "Tần suất",
+    "freq": {
+      "daily": "Mỗi ngày",
+      "weekdays": "Thứ Hai đến thứ Sáu",
+      "weekly": "Mỗi tuần một lần (thứ Hai)"
+    },
+    "categories": "Loại nhắc nhở",
+    "interviewDate": "Ngày phỏng vấn (không bắt buộc)",
+    "interviewHelp": "Bạn sẽ được nhắc trước 7, 3 và 1 ngày và vào đúng ngày. Dữ liệu chỉ nằm trên thiết bị này.",
+    "sound": "Cho phép âm thanh với thông báo hệ thống",
+    "pauseTitle": "Tạm dừng",
+    "pause1": "Tạm dừng hôm nay",
+    "pause7": "Tạm dừng 7 ngày",
+    "pausedUntil": "Đã tạm dừng đến {{date}}.",
+    "resume": "Tiếp tục ngay",
+    "systemTitle": "Thông báo hệ thống",
+    "systemBody": "Tùy chọn. Nếu bạn cho phép, nhắc nhở cũng có thể hiện thành thông báo của thiết bị khi ứng dụng vẫn chạy nền.",
+    "unsupported": "Trình duyệt này không hỗ trợ thông báo. Nhắc nhở trong ứng dụng vẫn hoạt động.",
+    "denied": "Thông báo đang bị chặn trong trình duyệt. Bạn có thể cho phép trong cài đặt trang; nhắc nhở trong ứng dụng vẫn hoạt động.",
+    "systemUse": "Dùng cả thông báo hệ thống",
+    "systemAsk": "Thiết lập thông báo hệ thống",
+    "explain": "Chúng tôi sẽ xin trình duyệt quyền hiển thị thông báo. Đó chỉ là nhắc học, không bao giờ là quảng cáo, và bạn có thể tắt bất cứ lúc nào.",
+    "allow": "Tiếp tục và xin quyền",
+    "notNow": "Để sau",
+    "separate": "Nhắc nhở học tập tách biệt với báo cáo sự cố: báo cáo không bao giờ gửi thông báo cho bạn.",
+    "type": {
+      "daily_study": {
+        "title": "Học hôm nay",
+        "body": "Hôm nay bạn chưa học."
+      },
+      "streak": {
+        "title": "Chuỗi ngày đang chờ",
+        "body": "Chuỗi {{days}} ngày của bạn đang chờ. Một bài ngắn sẽ giữ nó."
+      },
+      "reviews": {
+        "title": "Ôn tập đến hạn",
+        "body": "Bạn có {{count}} câu hỏi sẵn sàng để ôn."
+      },
+      "missions": {
+        "title": "Có nhiệm vụ",
+        "body": "Hôm nay bạn chưa hoàn thành nhiệm vụ nào."
+      },
+      "new_units": {
+        "title": "Bài mới",
+        "body": "Có một bài mới."
+      },
+      "weekly_goal": {
+        "title": "Mục tiêu tuần",
+        "body": "Tuần này bạn đã học {{done}}/{{goal}} ngày."
+      },
+      "interview": {
+        "title": "Sắp phỏng vấn",
+        "body": "Còn {{days}} ngày nữa là phỏng vấn. Một buổi phỏng vấn thử sẽ giúp ích."
+      },
+      "recommendation": {
+        "title": "Gợi ý luyện tập",
+        "body": "Có {{count}} câu cần củng cố. Hãy ôn lại các câu sai."
+      },
+      "achievements": {
+        "title": "Huy chương mới",
+        "body": "Bạn vừa nhận huy chương mới."
+      },
+      "rewards": {
+        "title": "Phần thưởng đang chờ",
+        "body": "Bạn có {{count}} rương chưa mở."
+      }
+    }
   }
 }

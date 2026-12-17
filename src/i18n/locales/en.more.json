@@ -627,5 +627,84 @@
     "syncResult": "Confirmed: {{ok}}. To retry later: {{retry}}.",
     "notConfigured": "Sending is not set up in this version of the app, so reports stay on this device. You can export them as CSV.",
     "lastError": "Last problem: {{error}}"
+  },
+  "screens": {
+    "notifications": "Reminders"
+  },
+  "reminders": {
+    "label": "Reminder",
+    "open": "Open",
+    "dismiss": "Dismiss",
+    "intro": "Choose which reminders you want, when, and how often. They are off until you turn them on.",
+    "enable": "Turn on reminders",
+    "honest": "Reminders appear when the app is open or when you come back to it. Your browser may not deliver them while the app is closed, so do not rely on them as an alarm.",
+    "time": "Show reminders from",
+    "frequency": "How often",
+    "freq": {
+      "daily": "Every day",
+      "weekdays": "Monday to Friday",
+      "weekly": "Once a week (Monday)"
+    },
+    "categories": "Which reminders",
+    "interviewDate": "Interview date (optional)",
+    "interviewHelp": "You will be reminded 7, 3 and 1 days before and on the day. It stays on this device.",
+    "sound": "Allow a sound with system notifications",
+    "pauseTitle": "Pause",
+    "pause1": "Pause for today",
+    "pause7": "Pause for 7 days",
+    "pausedUntil": "Paused until {{date}}.",
+    "resume": "Resume now",
+    "systemTitle": "System notifications",
+    "systemBody": "Optional. If you allow them, a reminder can also appear as a notification of your device while the app is still running in the background.",
+    "unsupported": "This browser does not support notifications. In-app reminders still work.",
+    "denied": "Notifications are blocked in your browser. You can allow them in the site settings; in-app reminders still work.",
+    "systemUse": "Also use system notifications",
+    "systemAsk": "Set up system notifications",
+    "explain": "We will ask your browser for permission to show notifications. They are only study reminders, never ads, and you can turn them off at any time.",
+    "allow": "Continue and ask permission",
+    "notNow": "Not now",
+    "separate": "Study reminders are separate from problem reports: reports never send you notifications.",
+    "type": {
+      "daily_study": {
+        "title": "Study today",
+        "body": "You have not studied yet today."
+      },
+      "streak": {
+        "title": "Streak at risk",
+        "body": "Your streak of {{days}} days is waiting. A short lesson keeps it."
+      },
+      "reviews": {
+        "title": "Reviews due",
+        "body": "You have {{count}} questions ready to review."
+      },
+      "missions": {
+        "title": "Missions available",
+        "body": "You have not completed any mission today."
+      },
+      "new_units": {
+        "title": "New unit",
+        "body": "A new unit is available."
+      },
+      "weekly_goal": {
+        "title": "Weekly goal",
+        "body": "You have studied {{done}} of {{goal}} days this week."
+      },
+      "interview": {
+        "title": "Interview coming up",
+        "body": "Your interview is in {{days}} days. A practice interview can help."
+      },
+      "recommendation": {
+        "title": "Practice suggestion",
+        "body": "You have {{count}} questions to reinforce. Review your mistakes."
+      },
+      "achievements": {
+        "title": "New medal",
+        "body": "You earned a new medal."
+      },
+      "rewards": {
+        "title": "Rewards waiting",
+        "body": "You have {{count}} chests to open."
+      }
+    }
   }
 }

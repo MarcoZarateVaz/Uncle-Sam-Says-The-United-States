@@ -82,6 +82,13 @@ export function SettingsScreen() {
           <Link to="/reports" className="btn btn--ghost btn--inline">
             {t('screens.reports')}
           </Link>
+          <Link
+            to="/settings/notifications"
+            className="btn btn--ghost btn--inline"
+            data-testid="settings-notifications"
+          >
+            {t('screens.notifications')}
+          </Link>
           <Link to="/help" className="btn btn--ghost btn--inline">
             {t('screens.help')}
           </Link>

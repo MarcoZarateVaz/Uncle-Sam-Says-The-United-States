@@ -1,6 +1,6 @@
 import { NavLink, Outlet, Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Suspense, useEffect, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, type ComponentType } from 'react';
 import {
   IconCoin,
   IconCrown,
@@ -16,6 +16,10 @@ import { Eagle } from './Eagle.tsx';
 import { StatusBanners } from './Notices.tsx';
 import { useProfile, useStreak, useStudyDayCount, useWallet } from '../app/data.ts';
 import { MyAvatar } from './Avatar.tsx';
+
+const ReminderBanner = lazy(() =>
+  import('../features/notifications/ReminderBanner.tsx').then((m) => ({ default: m.ReminderBanner })),
+);
 
 const NAV: { to: string; key: string; Icon: ComponentType<{ size?: number }> }[] = [
   { to: '/learn', key: 'nav.learn', Icon: IconLearn },
@@ -114,6 +118,9 @@ export function AppShell() {
       <main id="main" className="scroller" tabIndex={-1}>
         <div className="main">
           <StatusBanners />
+          <Suspense fallback={null}>
+            <ReminderBanner />
+          </Suspense>
           <Suspense fallback={<p className="muted">{t('app.loading')}</p>}>
             <Outlet />
           </Suspense>
