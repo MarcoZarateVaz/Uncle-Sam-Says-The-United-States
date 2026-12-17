@@ -32,6 +32,8 @@ type Feedback = {
   next: LessonAttempt;
 };
 
+const GRADED = new Set(['correct', 'partial', 'incorrect', 'incomplete']);
+
 function validAnswer(ex: ExerciseInstance, ctx: ProfileContext): string {
   switch (ex.kind) {
     case 'multiple_choice':
@@ -64,6 +66,28 @@ function validAnswer(ex: ExerciseInstance, ctx: ProfileContext): string {
         .join(', ');
     case 'profile_needed':
       return '';
+  }
+}
+
+/** Formatos que se califican contra las respuestas aceptadas de la pregunta (no contra una frase exacta). */
+const QUESTION_KINDS = new Set<ExerciseInstance['kind']>([
+  'multiple_choice',
+  'fill_blank',
+  'true_false',
+  'multi_select',
+  'written_answer',
+  'speak_answer',
+]);
+
+/** Todas las respuestas aceptadas, una fila por idea; la primera forma es la oficial y las demás, variantes (S17). */
+function acceptedAnswers(ex: ExerciseInstance, ctx: ProfileContext): string[][] {
+  if (!QUESTION_KINDS.has(ex.kind)) return [];
+  try {
+    return resolveById(ex.questionId, ctx)
+      .concepts.map((c) => [...new Set(c.answers)])
+      .filter((a) => a.length > 0);
+  } catch {
+    return [];
   }
 }
 
@@ -387,6 +411,7 @@ export function LessonScreen() {
   };
 
   const outcome = feedback?.result.outcome;
+  const accepted = feedback ? acceptedAnswers(ex, ctx) : [];
   const tone = !outcome ? '' : GOOD.has(outcome) ? 'ok' : UNSURE.has(outcome) ? 'unsure' : 'bad';
   const instruction =
     ex.kind === 'written_answer' && ex.requiredCount > 1
@@ -414,6 +439,21 @@ export function LessonScreen() {
         >
           <div className="progress__bar" style={{ transform: `scaleX(${progress})` }} />
         </div>
+        {!feedback && (
+          <Link
+            to="/report/exercise"
+            className="btn btn--ghost btn--inline lesson__report"
+            data-testid="lesson-report-top"
+            state={{
+              exerciseId: ex.id,
+              questionId: ex.questionId,
+              question: ex.prompt,
+              userAnswer: answer?.kind === 'text' ? answer.text : undefined,
+            }}
+          >
+            {t('lesson.reportShort')}
+          </Link>
+        )}
         <Eagle size={40} emotion={eagle.emotion} enter={eagle.enter} />
       </div>
 
@@ -502,11 +542,27 @@ export function LessonScreen() {
         {feedback ? (
           <div ref={feedbackRef} tabIndex={-1} className="stack" role="status">
             <h2 className="feedback__title">{t(`lesson.outcomes.${feedback.result.outcome}`)}</h2>
-            {(outcome === 'incorrect' || outcome === 'partial' || outcome === 'incomplete') && (
-              <p className="feedback__text">
-                {t('lesson.validAnswer')} <strong lang="en">{validAnswer(ex, ctx)}</strong>
-              </p>
-            )}
+            {GRADED.has(outcome ?? '') &&
+              (accepted.length > 0 ? (
+                <div className="feedback__text" data-testid="accepted-answers">
+                  <strong>{t('lesson.acceptedAnswers', { count: accepted.length })}</strong>
+                  {'requiredCount' in ex && ex.requiredCount > 1 && (
+                    <span> {t('lesson.acceptedNeed', { n: ex.requiredCount })}</span>
+                  )}
+                  <ul className="accepted" lang="en">
+                    {accepted.map((forms) => (
+                      <li key={forms[0]}>
+                        {forms[0]}
+                        {forms.length > 1 && <span className="muted"> ({forms.slice(1).join(' · ')})</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <p className="feedback__text" data-testid="accepted-answers">
+                  {t('lesson.validAnswer')} <strong lang="en">{validAnswer(ex, ctx)}</strong>
+                </p>
+              ))}
             {question?.explanation && outcome !== 'ambiguous' && ex.kind !== 'profile_needed' && (
               <p className="feedback__text">
                 <strong>{t('lesson.explanation')}:</strong> {loc(question.explanation.quick, locale)}

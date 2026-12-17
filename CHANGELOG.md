@@ -4,6 +4,18 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · reporte al agitar y auditoría de accesibilidad
+
+- Agitar el móvil pregunta si quieres reportar un problema (Ajustes → casilla, desactivada por defecto; pide el permiso de movimiento cuando el navegador lo exige; nunca envía nada sin tu confirmación). Detector puro con pruebas.
+- Auditoría de accesibilidad automática en CI (31 pantallas, texto muy grande y movimiento reducido a 320 px, foco por teclado) y `guides/AUDITORIA-ACCESIBILIDAD.md` con lo que no cubre.
+- Contraste con USCIS: 50/20 y 55/15 confirmados con su hoja informativa oficial; N-648 sigue pendiente (uscis.gov no se pudo abrir).
+
+### Cambiado · ajustes de uso pedidos por Joker
+
+- Al responder, el mensaje de correcto/incorrecto muestra **todas** las respuestas aceptadas (con sus variantes y cuántas se piden), también cuando acertaste.
+- Botón «Reportar» en la barra de la lección: se puede reportar un problema **antes** de contestar, con la pregunta y lo escrito hasta ese momento.
+- Ruta de aprendizaje en el móvil: el zigzag ya no saca los nodos de la pantalla (probado a 320, 360 y 412 px).
+
 ### Añadido · Fase 6 (parte 5): guías y entregables
 
 - Carpeta `guides/` con las guías del apartado 57: instalación, ejecución y compilación; despliegue en GitHub Pages y actualización; contenido, importación de preguntas y traducciones; personajes, avatares y proveedores de voz; privacidad, almacenamiento y respaldos; licencias y atribuciones; registro de limitaciones; plan de expansión; lista de comprobación de compatibilidad e instalación en dispositivos reales.

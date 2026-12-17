@@ -171,7 +171,10 @@
     "goToMyState": "打开“我的州”",
     "skip": "暂时跳过",
     "resumed": "已从你离开的地方恢复课程。",
-    "openTestUpdates": "打开 USCIS 更新页面"
+    "openTestUpdates": "打开 USCIS 更新页面",
+    "acceptedAnswers": "可接受的答案（{{count}}）：",
+    "acceptedNeed": "需要回答其中 {{n}} 个。",
+    "reportShort": "报告"
   },
   "results": {
     "title": "课程完成",

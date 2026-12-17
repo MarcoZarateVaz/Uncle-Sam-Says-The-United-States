@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 756,
-   "links": 2718,
+   "nodes": 764,
+   "links": 2738,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 41,
-    "archivo": 147
+    "prueba": 46,
+    "archivo": 150
    },
    "by_origin": {
-    "explícito": 1399,
-    "inferido": 829,
+    "explícito": 1411,
+    "inferido": 837,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 188,
-   "tests": 41,
-   "imports": 646,
-   "loc": 43809,
+   "files": 196,
+   "tests": 46,
+   "imports": 658,
+   "loc": 44421,
    "implements": 168,
    "layer_violations": [],
    "cycles": [],
@@ -5502,6 +5502,15 @@
    "proposal": "Modelar respuestas especiales por jurisdicción tras verificación oficial."
   },
   {
+   "id": "F:e2e/a11y-audit.spec.ts",
+   "type": "prueba",
+   "label": "a11y-audit.spec.ts",
+   "file": "e2e/a11y-audit.spec.ts",
+   "layer": "e2e",
+   "loc": 114,
+   "exports": []
+  },
+  {
    "id": "F:e2e/adaptive.spec.ts",
    "type": "prueba",
    "label": "adaptive.spec.ts",
@@ -5529,6 +5538,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/feedback.spec.ts",
+   "type": "prueba",
+   "label": "feedback.spec.ts",
+   "file": "e2e/feedback.spec.ts",
+   "layer": "e2e",
+   "loc": 37,
+   "exports": []
+  },
+  {
    "id": "F:e2e/gamification.spec.ts",
    "type": "prueba",
    "label": "gamification.spec.ts",
@@ -5552,7 +5570,7 @@
    "label": "helpers.ts",
    "file": "e2e/helpers.ts",
    "layer": "e2e",
-   "loc": 161,
+   "loc": 171,
    "exports": [
     "onboard",
     "playLesson",
@@ -5588,6 +5606,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/path-layout.spec.ts",
+   "type": "prueba",
+   "label": "path-layout.spec.ts",
+   "file": "e2e/path-layout.spec.ts",
+   "layer": "e2e",
+   "loc": 24,
+   "exports": []
+  },
+  {
    "id": "F:e2e/reminders.spec.ts",
    "type": "prueba",
    "label": "reminders.spec.ts",
@@ -5603,6 +5630,15 @@
    "file": "e2e/reports.spec.ts",
    "layer": "e2e",
    "loc": 91,
+   "exports": []
+  },
+  {
+   "id": "F:e2e/shake.spec.ts",
+   "type": "prueba",
+   "label": "shake.spec.ts",
+   "file": "e2e/shake.spec.ts",
+   "layer": "e2e",
+   "loc": 84,
    "exports": []
   },
   {
@@ -5805,7 +5841,7 @@
    "label": "AppShell.tsx",
    "file": "src/components/AppShell.tsx",
    "layer": "components",
-   "loc": 152,
+   "loc": 157,
    "exports": [
     "AppShell"
    ]
@@ -6925,6 +6961,29 @@
    ]
   },
   {
+   "id": "F:src/engines/reports/shake.test.ts",
+   "type": "prueba",
+   "label": "shake.test.ts",
+   "file": "src/engines/reports/shake.test.ts",
+   "layer": "engines",
+   "loc": 44,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/reports/shake.ts",
+   "type": "archivo",
+   "label": "shake.ts",
+   "file": "src/engines/reports/shake.ts",
+   "layer": "engines",
+   "loc": 57,
+   "exports": [
+    "ShakeOptions",
+    "DEFAULT_SHAKE",
+    "Sample",
+    "createShakeDetector"
+   ]
+  },
+  {
    "id": "F:src/engines/reports/transport.test.ts",
    "type": "prueba",
    "label": "transport.test.ts",
@@ -7137,7 +7196,7 @@
    "label": "LessonScreen.tsx",
    "file": "src/features/lesson/LessonScreen.tsx",
    "layer": "features",
-   "loc": 576,
+   "loc": 632,
    "exports": [
     "LessonScreen"
    ]
@@ -7182,7 +7241,7 @@
    "label": "PathScreen.tsx",
    "file": "src/features/path/PathScreen.tsx",
    "layer": "features",
-   "loc": 162,
+   "loc": 163,
    "exports": [
     "PathScreen"
    ]
@@ -7279,7 +7338,7 @@
    "label": "SettingsScreen.tsx",
    "file": "src/features/profile/SettingsScreen.tsx",
    "layer": "features",
-   "loc": 174,
+   "loc": 203,
    "exports": [
     "SettingsScreen",
     "DataScreen"
@@ -7298,6 +7357,17 @@
     "ExerciseReportScreen",
     "ReportsScreen",
     "HelpScreen"
+   ]
+  },
+  {
+   "id": "F:src/features/reports/ShakeWatcher.tsx",
+   "type": "archivo",
+   "label": "ShakeWatcher.tsx",
+   "file": "src/features/reports/ShakeWatcher.tsx",
+   "layer": "features",
+   "loc": 47,
+   "exports": [
+    "ShakeWatcher"
    ]
   },
   {
@@ -7454,7 +7524,7 @@
    "label": "en.json",
    "file": "src/i18n/locales/en.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7463,7 +7533,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 715,
+   "loc": 721,
    "exports": []
   },
   {
@@ -7472,7 +7542,7 @@
    "label": "es.json",
    "file": "src/i18n/locales/es.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7481,7 +7551,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 715,
+   "loc": 721,
    "exports": []
   },
   {
@@ -7490,7 +7560,7 @@
    "label": "tl.json",
    "file": "src/i18n/locales/tl.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7499,7 +7569,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 715,
+   "loc": 721,
    "exports": []
   },
   {
@@ -7508,7 +7578,7 @@
    "label": "vi.json",
    "file": "src/i18n/locales/vi.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7517,7 +7587,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 715,
+   "loc": 721,
    "exports": []
   },
   {
@@ -7526,7 +7596,7 @@
    "label": "zh.json",
    "file": "src/i18n/locales/zh.json",
    "layer": "i18n",
-   "loc": 713,
+   "loc": 716,
    "exports": []
   },
   {
@@ -7535,7 +7605,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 715,
+   "loc": 721,
    "exports": []
   },
   {
@@ -7820,6 +7890,21 @@
    ]
   },
   {
+   "id": "F:src/services/shake.ts",
+   "type": "archivo",
+   "label": "shake.ts",
+   "file": "src/services/shake.ts",
+   "layer": "services",
+   "loc": 46,
+   "exports": [
+    "shakeAvailable",
+    "loadShakeEnabled",
+    "saveShakeEnabled",
+    "requestMotionPermission",
+    "listenForShake"
+   ]
+  },
+  {
    "id": "F:src/services/store.test.ts",
    "type": "prueba",
    "label": "store.test.ts",
@@ -7945,7 +8030,7 @@
    "label": "components.css",
    "file": "src/styles/components.css",
    "layer": "styles",
-   "loc": 1379,
+   "loc": 1392,
    "exports": []
   },
   {
@@ -19661,6 +19746,13 @@
    "evidence": "curated.ISSUES"
   },
   {
+   "source": "F:e2e/a11y-audit.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/adaptive.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19676,6 +19768,13 @@
   },
   {
    "source": "F:e2e/conversation.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:e2e/feedback.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -19724,6 +19823,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/path-layout.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/reminders.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19732,6 +19838,13 @@
   },
   {
    "source": "F:e2e/reports.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:e2e/shake.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20382,6 +20495,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/reports/shake.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/reports/shake.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/reports/transport.test.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
@@ -20579,6 +20706,13 @@
   },
   {
    "source": "F:src/features/reports/ReportScreens.tsx",
+   "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/reports/ShakeWatcher.tsx",
    "target": "M-navigation",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20879,6 +21013,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/shake.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/store.test.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
@@ -20970,6 +21111,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/a11y-audit.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/a11y-audit.spec.ts"
+  },
+  {
    "source": "F:e2e/adaptive.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -20989,6 +21137,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "e2e/conversation.spec.ts"
+  },
+  {
+   "source": "F:e2e/feedback.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/feedback.spec.ts"
   },
   {
    "source": "F:e2e/gamification.spec.ts",
@@ -21026,6 +21181,13 @@
    "evidence": "e2e/offline.spec.ts"
   },
   {
+   "source": "F:e2e/path-layout.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/path-layout.spec.ts"
+  },
+  {
    "source": "F:e2e/reminders.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -21038,6 +21200,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "e2e/reports.spec.ts"
+  },
+  {
+   "source": "F:e2e/shake.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/shake.spec.ts"
   },
   {
    "source": "F:e2e/store.spec.ts",
@@ -21539,6 +21708,13 @@
   {
    "source": "F:src/components/AppShell.tsx",
    "target": "F:src/features/notifications/ReminderBanner.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/components/AppShell.tsx"
+  },
+  {
+   "source": "F:src/components/AppShell.tsx",
+   "target": "F:src/features/reports/ShakeWatcher.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/components/AppShell.tsx"
@@ -22592,6 +22768,13 @@
    "rel": "prueba",
    "origin": "explícito",
    "evidence": "src/engines/reports/reports.test.ts"
+  },
+  {
+   "source": "F:src/engines/reports/shake.test.ts",
+   "target": "F:src/engines/reports/shake.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/reports/shake.test.ts"
   },
   {
    "source": "F:src/engines/reports/transport.test.ts",
@@ -23658,6 +23841,13 @@
    "evidence": "src/features/profile/SettingsScreen.tsx"
   },
   {
+   "source": "F:src/features/profile/SettingsScreen.tsx",
+   "target": "F:src/services/shake.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/SettingsScreen.tsx"
+  },
+  {
    "source": "F:src/features/reports/ReportScreens.tsx",
    "target": "F:src/app/data.ts",
    "rel": "importa",
@@ -23705,6 +23895,27 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/reports/ReportScreens.tsx"
+  },
+  {
+   "source": "F:src/features/reports/ShakeWatcher.tsx",
+   "target": "F:src/components/Sheet.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/reports/ShakeWatcher.tsx"
+  },
+  {
+   "source": "F:src/features/reports/ShakeWatcher.tsx",
+   "target": "F:src/i18n/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/reports/ShakeWatcher.tsx"
+  },
+  {
+   "source": "F:src/features/reports/ShakeWatcher.tsx",
+   "target": "F:src/services/shake.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/reports/ShakeWatcher.tsx"
   },
   {
    "source": "F:src/features/results/ResultsScreen.tsx",
@@ -25147,6 +25358,20 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/reports.ts"
+  },
+  {
+   "source": "F:src/services/shake.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/shake.ts"
+  },
+  {
+   "source": "F:src/services/shake.ts",
+   "target": "F:src/engines/reports/shake.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/shake.ts"
   },
   {
    "source": "F:src/services/store.test.ts",
@@ -26703,7 +26928,7 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
-   "source": "F:e2e/v01.spec.ts",
+   "source": "F:e2e/a11y-audit.spec.ts",
    "target": "S50-R02",
    "rel": "implementa",
    "origin": "explícito",
@@ -26948,11 +27173,11 @@
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
-   "source": "F:src/features/reports/ReportScreens.tsx",
+   "source": "F:src/engines/reports/shake.ts",
    "target": "S45-R03",
    "rel": "implementa",
    "origin": "explícito",
-   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
   },
   {
    "source": "F:src/services/reports.ts",

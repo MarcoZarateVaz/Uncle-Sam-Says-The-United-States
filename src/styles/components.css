@@ -398,7 +398,10 @@ fieldset {
   display: flex;
   align-items: center;
   gap: var(--s3);
-  transform: translateX(var(--offset, 0));
+  margin-inline-start: min(var(--offset, 0px), 22vw);
+}
+.path__item > :not(.node) {
+  min-width: 0;
 }
 .node {
   --e: 6px;
@@ -579,6 +582,16 @@ fieldset {
 }
 .feedback__text {
   color: var(--ink);
+}
+.feedback .accepted {
+  margin: var(--s1) 0 0;
+  padding-inline-start: var(--s5);
+  max-height: 30vh;
+  overflow-y: auto;
+}
+.lesson__report {
+  flex: none;
+  white-space: nowrap;
 }
 .tiles {
   display: flex;

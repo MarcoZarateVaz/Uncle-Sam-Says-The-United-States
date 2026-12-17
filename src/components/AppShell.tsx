@@ -21,6 +21,10 @@ const ReminderBanner = lazy(() =>
   import('../features/notifications/ReminderBanner.tsx').then((m) => ({ default: m.ReminderBanner })),
 );
 
+const ShakeWatcher = lazy(() =>
+  import('../features/reports/ShakeWatcher.tsx').then((m) => ({ default: m.ShakeWatcher })),
+);
+
 const NAV: { to: string; key: string; Icon: ComponentType<{ size?: number }> }[] = [
   { to: '/learn', key: 'nav.learn', Icon: IconLearn },
   { to: '/practice', key: 'nav.practice', Icon: IconPractice },
@@ -120,6 +124,7 @@ export function AppShell() {
           <StatusBanners />
           <Suspense fallback={null}>
             <ReminderBanner />
+            <ShakeWatcher />
           </Suspense>
           <Suspense fallback={<p className="muted">{t('app.loading')}</p>}>
             <Outlet />

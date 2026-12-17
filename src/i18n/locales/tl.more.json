@@ -626,7 +626,13 @@
     "syncNow": "Ipadala na ngayon ang mga nakabinbing ulat",
     "syncResult": "Kumpirmado: {{ok}}. Susubukan muli mamaya: {{retry}}.",
     "notConfigured": "Hindi naka-set up ang pagpapadala sa bersyong ito ng app, kaya mananatili ang mga ulat sa device na ito. Maaari mo silang i-export bilang CSV.",
-    "lastError": "Huling problema: {{error}}"
+    "lastError": "Huling problema: {{error}}",
+    "shakeSetting": "Iuga ang telepono para mag-ulat ng problema",
+    "shakeNote": "Naka-off bilang default. Tinatanong lang ng pag-iuga kung gusto mong mag-ulat; walang ipapadala nang walang kumpirmasyon mo.",
+    "shakeUnavailable": "Walang motion sensor ang device na ito o hindi ito pinapayagan ng browser. Maaari ka pa ring mag-ulat mula sa aralin o sa Mga Setting.",
+    "shakeDenied": "Hindi pinayagan ang access sa galaw, kaya nananatiling naka-off. Maaari mo itong payagan sa mga setting ng browser.",
+    "shakeTitle": "Mag-uulat ng problema?",
+    "shakeBody": "Napansin naming inuga mo ang telepono. Walang ipapadala hangga't hindi mo kinukumpirma ang ulat."
   },
   "screens": {
     "notifications": "Mga paalala"

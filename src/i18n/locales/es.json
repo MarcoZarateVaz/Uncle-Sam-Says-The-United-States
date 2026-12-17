@@ -171,7 +171,10 @@
     "goToMyState": "Abrir Mi estado",
     "skip": "Omitir por ahora",
     "resumed": "Recuperamos la lección donde la dejaste.",
-    "openTestUpdates": "Abrir la página de actualizaciones de USCIS"
+    "openTestUpdates": "Abrir la página de actualizaciones de USCIS",
+    "acceptedAnswers": "Respuestas aceptadas ({{count}}):",
+    "acceptedNeed": "Debes dar {{n}}.",
+    "reportShort": "Reportar"
   },
   "results": {
     "title": "Lección completada",
