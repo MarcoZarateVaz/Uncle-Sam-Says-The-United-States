@@ -626,7 +626,13 @@
     "syncNow": "Gửi ngay các báo cáo đang chờ",
     "syncResult": "Đã xác nhận: {{ok}}. Thử lại sau: {{retry}}.",
     "notConfigured": "Phiên bản ứng dụng này chưa cấu hình việc gửi, nên báo cáo ở lại trên thiết bị. Bạn có thể xuất ra CSV.",
-    "lastError": "Sự cố gần nhất: {{error}}"
+    "lastError": "Sự cố gần nhất: {{error}}",
+    "shakeSetting": "Lắc điện thoại để báo cáo sự cố",
+    "shakeNote": "Mặc định tắt. Lắc chỉ hỏi bạn có muốn báo cáo không; không gửi gì nếu bạn chưa xác nhận.",
+    "shakeUnavailable": "Thiết bị này không có cảm biến chuyển động hoặc trình duyệt không cho phép. Bạn vẫn có thể báo cáo từ bài học hoặc Cài đặt.",
+    "shakeDenied": "Chưa được phép truy cập chuyển động nên tính năng vẫn tắt. Bạn có thể cho phép trong cài đặt trình duyệt.",
+    "shakeTitle": "Báo cáo sự cố?",
+    "shakeBody": "Chúng tôi thấy bạn lắc điện thoại. Không có gì được gửi cho đến khi bạn xác nhận báo cáo."
   },
   "screens": {
     "notifications": "Nhắc nhở"

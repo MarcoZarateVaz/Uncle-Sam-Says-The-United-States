@@ -15,6 +15,7 @@ Cada guía describe lo que existe **hoy** en el repositorio. Cuando algo está p
 | Licencias y atribuciones | [ATRIBUCIONES.md](ATRIBUCIONES.md) |
 | Registro de limitaciones | [LIMITACIONES.md](LIMITACIONES.md) |
 | Plan de expansión | [PLAN-EXPANSION.md](PLAN-EXPANSION.md) |
+| Auditoría de accesibilidad (qué se comprueba y qué no) | [AUDITORIA-ACCESIBILIDAD.md](AUDITORIA-ACCESIBILIDAD.md) |
 | Compatibilidad e instalación: lista de comprobación en dispositivos reales | [COMPATIBILIDAD-E-INSTALACION.md](COMPATIBILIDAD-E-INSTALACION.md) |
 | README, CHANGELOG, ROADMAP, arquitectura, modelo de datos, matriz de requisitos, registro de decisiones | `README.md`, `CHANGELOG.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `DATA_MODEL.md`, `REQUIREMENTS_MATRIX.md`, `DECISIONS.md` en la raíz |
 | Pruebas automatizadas e informe de resultados | `src/**/*.test.ts`, `scripts/**/*.test.ts`, `e2e/`; resultados reales por entrega en `PROGRESS.md` y en las ejecuciones de CI |

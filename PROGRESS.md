@@ -277,6 +277,10 @@ Hecho: `guides/` (11 documentos; ver `guides/README.md`), inventario de dependen
 
 Joker pidió: todas las respuestas aceptadas en el mensaje correcto/incorrecto, reportar mientras se contesta, y arreglar la ruta en el móvil. Hecho: `acceptedAnswers()` en `LessonScreen.tsx` (filas por concepto con variantes; formatos de frase exacta conservan «Una respuesta válida»), botón `lesson-report-top`, zigzag de la ruta solo hacia la derecha con `margin-inline-start` acotado, `e2e/feedback.spec.ts` y `e2e/path-layout.spec.ts`, `scripts/i18n/add-f7a.py`. Nombres genéricos (águila, moneda, rangos) se mantienen hasta que Joker traiga los definitivos. Siguiente: reporte al agitar, contraste 50/20, 55/15 y N-648 con USCIS, auditoría de accesibilidad.
 
+## Sesión 21 · Agitar para reportar, USCIS y accesibilidad
+
+Hecho: `shake.ts` (detector puro), `services/shake.ts`, `ShakeWatcher` (perezoso en `AppShell`), casilla en Ajustes con permiso de movimiento (Chromium reciente también expone `DeviceMotionEvent.requestPermission`), `add-f7b.py`; `a11y-audit.spec.ts` y guía de auditoría; contraste de 50/20 y 55/15 con la hoja oficial de USCIS (CONTENT_SOURCES). NO se hizo: contrastar N-648 (uscis.gov devuelve error desde el contenedor; Joker puede abrir las instrucciones del formulario y anotar la edición), probar el agitado en un móvil real, auditoría con lector de pantalla.
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.

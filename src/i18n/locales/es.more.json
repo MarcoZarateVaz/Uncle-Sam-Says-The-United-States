@@ -626,7 +626,13 @@
     "syncNow": "Enviar ahora los reportes pendientes",
     "syncResult": "Confirmados: {{ok}}. Para reintentar más tarde: {{retry}}.",
     "notConfigured": "El envío no está configurado en esta versión de la app, así que los reportes se quedan en este dispositivo. Puedes exportarlos en CSV.",
-    "lastError": "Último problema: {{error}}"
+    "lastError": "Último problema: {{error}}",
+    "shakeSetting": "Agitar el móvil para reportar un problema",
+    "shakeNote": "Desactivado por defecto. Agitar solo pregunta si quieres reportar; no se envía nada sin tu confirmación.",
+    "shakeUnavailable": "Este dispositivo no tiene sensor de movimiento o el navegador no lo permite. Puedes reportar desde la lección o desde Ajustes.",
+    "shakeDenied": "No se permitió el acceso al movimiento, así que sigue desactivado. Puedes permitirlo en los ajustes del navegador.",
+    "shakeTitle": "¿Reportar un problema?",
+    "shakeBody": "Notamos que agitaste el móvil. No se envía nada hasta que confirmes el reporte."
   },
   "screens": {
     "notifications": "Recordatorios"

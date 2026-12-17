@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { savePreferences, requestPersistence } from '../../services/profile.ts';
@@ -7,6 +8,7 @@ import { useLocale, usePreferences } from '../../app/data.ts';
 import { LanguageList } from '../../components/LanguageSwitcher.tsx';
 import { Sheet } from '../../components/Sheet.tsx';
 import { Radio } from '../../components/Radio.tsx';
+import { loadShakeEnabled, requestMotionPermission, saveShakeEnabled, shakeAvailable } from '../../services/shake.ts';
 import type { Preferences } from '../../database/db.ts';
 
 export function SettingsScreen() {
@@ -14,6 +16,19 @@ export function SettingsScreen() {
   const locale = useLocale();
   const prefs = usePreferences();
   const set = (patch: Partial<Omit<Preferences, 'profileId'>>) => void savePreferences(patch, locale);
+  const shake = useLiveQuery(() => loadShakeEnabled(), []);
+  const [shakeLocal, setShakeLocal] = useState<boolean | null>(null);
+  const [shakeDenied, setShakeDenied] = useState(false);
+  const toggleShake = async (on: boolean) => {
+    setShakeDenied(false);
+    setShakeLocal(on); // la casilla cambia al instante; el permiso y el guardado son asíncronos
+    // En iOS el permiso del movimiento se pide aquí, desde el gesto de la persona.
+    if (on && !(await requestMotionPermission())) {
+      setShakeLocal(false);
+      return setShakeDenied(true);
+    }
+    await saveShakeEnabled(on);
+  };
   return (
     <div className="stack">
       <h1>{t('settings.title')}</h1>
@@ -93,6 +108,20 @@ export function SettingsScreen() {
             {t('screens.help')}
           </Link>
         </p>
+        <div className="stack">
+          <label className="choice" data-testid="shake-toggle-label">
+            <input
+              type="checkbox"
+              data-testid="settings-shake"
+              checked={shakeLocal ?? shake === true}
+              disabled={!shakeAvailable()}
+              onChange={(e) => void toggleShake(e.target.checked)}
+            />
+            <span>{t('reports.shakeSetting')}</span>
+          </label>
+          <p className="note">{shakeAvailable() ? t('reports.shakeNote') : t('reports.shakeUnavailable')}</p>
+          {shakeDenied && <p role="alert">{t('reports.shakeDenied')}</p>}
+        </div>
       </section>
     </div>
   );

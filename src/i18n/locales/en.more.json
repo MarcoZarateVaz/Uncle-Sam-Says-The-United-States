@@ -626,7 +626,13 @@
     "syncNow": "Send pending reports now",
     "syncResult": "Confirmed: {{ok}}. To retry later: {{retry}}.",
     "notConfigured": "Sending is not set up in this version of the app, so reports stay on this device. You can export them as CSV.",
-    "lastError": "Last problem: {{error}}"
+    "lastError": "Last problem: {{error}}",
+    "shakeSetting": "Shake my phone to report a problem",
+    "shakeNote": "Off by default. Shaking only asks if you want to report; nothing is sent without your confirmation.",
+    "shakeUnavailable": "This device has no motion sensor or the browser does not allow it. You can still report from the lesson or from Settings.",
+    "shakeDenied": "Motion access was not allowed, so shake-to-report stays off. You can allow it in your browser settings.",
+    "shakeTitle": "Report a problem?",
+    "shakeBody": "We noticed you shook your phone. Nothing is sent until you confirm the report."
   },
   "screens": {
     "notifications": "Reminders"
