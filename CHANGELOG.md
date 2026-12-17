@@ -4,6 +4,13 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 6 (parte 2): envío opcional con acuse verificable
+
+- Receptor de Google Apps Script (`integrations/google-apps-script/Code.gs`) y guía de configuración sin credenciales.
+- Envío en segundo plano con acuse verificable (mismo id y SHA-256 del cuerpo), reintentos progresivos y «Enviar pendientes». Solo si se configura `REPORTS_ENDPOINT`; la CSP se abre solo a Apps Script en ese caso.
+- ADR-030.
+- Corregido: el botón se desplazaba 1 px al pasar el puntero y, con el cursor en su borde, parpadeaba sin parar (causaba una prueba E2E intermitente). Ahora el hover solo aclara el color.
+
 ### Añadido · Fase 6 (parte 1): reportes y CSV
 
 - Pantallas `/report`, `/report/exercise`, `/reports` y `/help`: 11 categorías generales y 10 de ejercicio; se revisa exactamente lo que se guarda antes de confirmar; sin audio.

@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 66 · Implementada y probada 84 · Pendiente 93
+**Estados** · Demostración 2 · Implementada parcialmente 67 · Implementada y probada 86 · Pendiente 90
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -515,9 +515,9 @@ Depende de S51, S53 · Incidencias C12 · Límite: Google Sheets es opcional. Un
 | S45-R03 | Acceso desde resultados, configuración, ayuda y gesto de agitar opcional y configurable. | Reportes | F6 | E2E | Implementada parcialmente | `src/features/reports/ReportScreens.tsx` | Acceso desde resultados, lección, ajustes y ayuda; falta el gesto de agitar opcional |
 | S45-R04 | IndexedDB con estados borrador, pendiente, enviando, confirmado, fallido, reintento programado. | Reportes | F6 | Unitaria | Implementada y probada | `src/services/reports.ts` | Dexie v6 con los 6 estados y transiciones permitidas; backup y borrado de datos (reports.test.ts) |
 | S45-R05 | CSV UTF-8 compatible con Excel y Sheets, escapado, anti-inyección de fórmulas, filtros por fecha/categoría/estado. | Reportes | F6 | Unitaria | Implementada y probada | `src/engines/reports/reports.ts` | CSV UTF-8 con BOM, escapado, anti-inyección de fórmulas y filtros por fecha, categoría y estado (reports.test.ts, reports.spec.ts) |
-| S45-R06 | Adaptador opcional Apps Script con ids únicos, idempotencia, validación, tamaño, errores, reintentos progresivos, anti-abuso, registro, endpoint configurable y correo al administrador. | Reportes | F6 | Integración | Pendiente | — | — |
-| S45-R07 | Confirmado solo con acuse verificable del servidor; respuesta opaca deja pendiente. | Reportes | F6 | Integración | Pendiente | — | — |
-| S45-R08 | Guía de configuración Sheets/Apps Script sin credenciales; la app funciona sin la integración. | Reportes | F6 | Revisión documental | Pendiente | — | — |
+| S45-R06 | Adaptador opcional Apps Script con ids únicos, idempotencia, validación, tamaño, errores, reintentos progresivos, anti-abuso, registro, endpoint configurable y correo al administrador. | Reportes | F6 | Integración | Implementada parcialmente | `integrations/google-apps-script/Code.gs` | Ids únicos, idempotencia, validación, tamaño, anti-abuso, correo y reintentos progresivos (appsScript.test.ts con dobles de Google, reportSync.test.ts); sin probar contra un Apps Script real |
+| S45-R07 | Confirmado solo con acuse verificable del servidor; respuesta opaca deja pendiente. | Reportes | F6 | Integración | Implementada y probada | `src/services/reportSync.ts` | Solo con el mismo id y el SHA-256 del cuerpo; opaca, no JSON, rechazada o distinta dejan pendiente (transport.test.ts, reportSync.test.ts) |
+| S45-R08 | Guía de configuración Sheets/Apps Script sin credenciales; la app funciona sin la integración. | Reportes | F6 | Revisión documental | Implementada y probada | `integrations/google-apps-script/README.md` | Guía paso a paso sin credenciales; la app funciona sin la integración (reports.spec.ts) |
 
 ### [S46 · Notificaciones](docs/11-REPORTS.md#s46)
 

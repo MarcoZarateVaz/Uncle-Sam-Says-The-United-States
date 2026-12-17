@@ -19,6 +19,8 @@ async function answerWrong(page: Page) {
 
 test.describe('Simulador de entrevista (F5, S40)', () => {
   test('el modo realista sigue las reglas de la versión y no ofrece ayudas ni respuestas', async ({ page }) => {
+    // Recorre toda la entrevista respondiendo mal: con la carga de la suite completa supera los 30 s por defecto.
+    test.setTimeout(90_000);
     await onboard(page, { exam });
     await page.goto('./interview');
     await page.getByTestId('mode-realistic').check();

@@ -45,6 +45,9 @@ test.describe('Reportes, historial y CSV (F6, S45)', () => {
     await page.getByTestId('report-confirm').click();
     await expect(page.getByTestId('report-saved')).toBeVisible();
     await page.goto('./reports');
+    // Sin endpoint configurado al compilar no se ofrece enviar: se explica y queda el CSV.
+    await expect(page.getByTestId('reports-no-endpoint')).toBeVisible();
+    await expect(page.getByTestId('reports-sync')).toHaveCount(0);
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByTestId('reports-csv').click()]);
     expect(dl.suggestedFilename()).toMatch(/^uncle-sam-says-reportes-\d{4}-\d{2}-\d{2}\.csv$/);
     const path = await dl.path();

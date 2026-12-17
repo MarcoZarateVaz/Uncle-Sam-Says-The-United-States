@@ -17,7 +17,8 @@ export async function onboard(
   await page.locator('.onboarding .btn--primary').click(); // sobre ti
   await page.locator('.onboarding .btn--primary').click(); // avatar
   await page.locator('.onboarding .btn--primary').click(); // desde el principio
-  await expect(page).toHaveURL(/learn$/);
+  // Guardar el perfil y entrar en la ruta puede tardar más de 5 s en CI con la suite completa en paralelo.
+  await expect(page).toHaveURL(/learn$/, { timeout: 20_000 });
 }
 
 /** Responde lo que haya en pantalla hasta terminar; los errores vuelven una vez y la lección acaba. */

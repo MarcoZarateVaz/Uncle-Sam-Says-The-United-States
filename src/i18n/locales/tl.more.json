@@ -621,6 +621,11 @@
     "exportCsv": "I-export ang CSV",
     "csvNote": "UTF-8 na file para sa Excel at Google Sheets. Ang mga cell na nagsisimula na parang formula ay ginagawang ligtas.",
     "localOnly": "Walang lalabas sa device na ito maliban kung i-export mo.",
-    "helpBody": "Mag-ulat ng problema, tingnan ang iyong mga ulat o buksan ang mga setting na may kinalaman sa tulong."
+    "helpBody": "Mag-ulat ng problema, tingnan ang iyong mga ulat o buksan ang mga setting na may kinalaman sa tulong.",
+    "savedBodySync": "Naka-save ito sa device na ito at ipapadala sa background. Kumpirmado lang ito kapag nagbalik ang server ng na-verify na resibo; hanggang doon ay nakabinbin ito at susubukan muli. Maaari mo rin itong i-export bilang CSV.",
+    "syncNow": "Ipadala na ngayon ang mga nakabinbing ulat",
+    "syncResult": "Kumpirmado: {{ok}}. Susubukan muli mamaya: {{retry}}.",
+    "notConfigured": "Hindi naka-set up ang pagpapadala sa bersyong ito ng app, kaya mananatili ang mga ulat sa device na ito. Maaari mo silang i-export bilang CSV.",
+    "lastError": "Huling problema: {{error}}"
   }
 }
