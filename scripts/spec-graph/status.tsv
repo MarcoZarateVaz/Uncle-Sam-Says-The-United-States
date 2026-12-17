@@ -155,3 +155,6 @@ S45-R05	Implementada y probada	src/engines/reports/reports.ts	CSV UTF-8 con BOM,
 S45-R06	Implementada parcialmente	integrations/google-apps-script/Code.gs	Ids únicos, idempotencia, validación, tamaño, anti-abuso, correo y reintentos progresivos (appsScript.test.ts con dobles de Google, reportSync.test.ts); sin probar contra un Apps Script real
 S45-R07	Implementada y probada	src/services/reportSync.ts	Solo con el mismo id y el SHA-256 del cuerpo; opaca, no JSON, rechazada o distinta dejan pendiente (transport.test.ts, reportSync.test.ts)
 S45-R08	Implementada y probada	integrations/google-apps-script/README.md	Guía paso a paso sin credenciales; la app funciona sin la integración (reports.spec.ts)
+S46-R01	Implementada y probada	src/engines/notifications/reminders.ts	10 tipos con hora, frecuencia (diaria, entre semana, semanal), categorías, sonido, pausa y desactivación (reminders.test.ts, reminders.spec.ts); «unidades nuevas» sin dato fiable aún: no se dispara
+S46-R02	Implementada y probada	src/features/notifications/NotificationsScreen.tsx	Permiso del sistema solo tras explicar la finalidad; texto sin promesas con la app cerrada (reminders.spec.ts)
+S46-R03	Implementada parcialmente	src/services/reminders.ts	Mecanismo local (aviso en la app y notificación vía service worker mientras la app siga activa), separado del correo de reportes; sin Web Push (F7)
