@@ -61,6 +61,30 @@
     {
       "id": "w6",
       "sentence": "Americans vote in November."
+    },
+    {
+      "id": "w7",
+      "sentence": "Children go to school."
+    },
+    {
+      "id": "w8",
+      "sentence": "The president lives in Washington."
+    },
+    {
+      "id": "w9",
+      "sentence": "We have freedom of speech."
+    },
+    {
+      "id": "w10",
+      "sentence": "Citizens must obey the law."
+    },
+    {
+      "id": "w11",
+      "sentence": "The flag has fifty stars."
+    },
+    {
+      "id": "w12",
+      "sentence": "Americans celebrate on the Fourth of July."
     }
   ],
   "greeting": {

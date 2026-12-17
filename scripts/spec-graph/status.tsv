@@ -125,7 +125,7 @@ S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, númer
 S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
 S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
 S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta
-S26-R01	Implementada parcialmente	src/engines/adaptive/stats.ts	Aciertos, errores, recencia, frecuencia, tipo, habilidades y errores técnicos excluidos; sin tiempo ni pistas; adaptive.test.ts
+S26-R01	Implementada parcialmente	src/engines/adaptive/stats.ts	Aciertos, errores, recencia, frecuencia, tipo, habilidades, pistas (lecciones, simulador) y errores técnicos excluidos; sin tiempo por respuesta; adaptive.test.ts, adaptive.test.ts (servicio)
 S27-R01	Implementada y probada	src/engines/adaptive/queues.ts	Colas nuevas/vencidas/próximas/errores/mantenimiento; adaptive.test.ts, adaptive.spec.ts
 S27-R04	Implementada y probada	src/features/adaptive/QuestionPractice.tsx	Repaso sin conexión; e2e/adaptive.spec.ts
 S28-R01	Implementada parcialmente	src/engines/adaptive/mastery.ts	Dominio 0-100 en seis bandas, independiente de XP; sin seguimiento de pistas en lecciones
@@ -135,7 +135,7 @@ S28-R02	Implementada y probada	src/services/adaptive.test.ts	Un simulacro oficia
 S28-R03	Implementada parcialmente	src/engines/adaptive/readiness.ts	Desglose en 7 componentes; sin componente de evaluaciones; e2e V09
 S28-R04	Implementada y probada	src/features/adaptive/StatsScreen.tsx	null sin evidencia y aviso «no es probabilidad»; e2e V09
 S41-R03	Implementada y probada	src/services/adaptive.ts	Selección con semilla y sin repeticiones en la sesión; adaptive.test.ts
-S42-R01	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones disponibles, escritura pendiente; adaptive.spec.ts
+S42-R01	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Los 17 modos mínimos tienen entrada; «palabras difíciles» y «tarjetas de memoria» comparten el diccionario personal; adaptive.spec.ts, closing.spec.ts
 S42-R02	Implementada parcialmente	src/features/practice/PracticeScreens.tsx	Recomendación diaria con la primera regla del historial y práctica por tema; sin unidad menos dominada
 S42-R03	Implementada y probada	src/services/adaptive.ts	2/5/10/15 min fijan 3/8/15/23 preguntas (40 s cada una); sin personalizada ni Time Attack; adaptive.spec.ts
 S39-R01	Implementada parcialmente	src/engines/conversation/dialog.ts	Árboles con ramas, condiciones por banderas, respuestas aceptadas, recuperación, niveles, historial y habilidades (dialog.test.ts); sin retroalimentación elaborada ni IA
@@ -145,3 +145,5 @@ S40-R02	Implementada y probada	src/engines/interview/interview.ts	Realista: sin 
 S40-R03	Implementada parcialmente	src/services/interview.ts	Número de preguntas y parada anticipada de la versión elegida (exam-versions.json verificado); sin versión no hay simulación; falta verificar casos especiales
 S40-R04	Implementada parcialmente	src/features/interview/InterviewScreen.tsx	Resultados con correctas, incorrectas, incompletas, omitidas, no evaluables, escucha, voz (respuestas habladas y confianza media), categoría, tiempo, débiles y recomendaciones; nunca afirma aprobar; interview.spec.ts
 S41-R02	Implementada y probada	src/engines/interview/interview.ts	Solo el modo realista sigue el formato oficial; el adaptativo y el resto se etiquetan «Entrenamiento» y no cuentan para la preparación
+S27-R02	Implementada y probada	src/engines/adaptive/fsrs.ts	Un fallo reprograma a 10 min; intervalos de 10 min a 365 días configurables (adaptive.test.ts)
+S27-R03	Implementada parcialmente	src/engines/adaptive/queues.ts	Separa nuevas, vencidas, programadas, refuerzo (errores) y mantenimiento; el repaso solo trae lo estudiado; sin cola de evaluaciones (adaptive.test.ts)

@@ -5,6 +5,7 @@ import { lessonById, questionById } from '../../content/index.ts';
 import type { LessonAttempt } from '../../database/db.ts';
 import type { EvaluationResult } from '../../engines/assessment/types.ts';
 import type { ExerciseInstance } from '../../engines/learning/exercises.ts';
+import { hintFor } from '../../engines/learning/hint.ts';
 import { completeLesson, currentExercise, startOrResume, submitAnswer } from '../../services/lessonSession.ts';
 import { resolveById, type ProfileContext } from '../../services/questions.ts';
 import { newId } from '../../services/clock.ts';
@@ -65,6 +66,18 @@ function validAnswer(ex: ExerciseInstance, ctx: ProfileContext): string {
       return '';
   }
 }
+
+/** Formatos en los que una pista («2 · G_____») ayuda sin regalar la respuesta. */
+const HINTABLE = new Set<ExerciseInstance['kind']>([
+  'multiple_choice',
+  'multi_select',
+  'fill_blank',
+  'written_answer',
+  'speak_answer',
+  'listen_select',
+  'listen_write',
+  'listen_missing',
+]);
 
 /** Formatos donde la traducción revelaría la respuesta o la sustituye. */
 const HIDES_TRANSLATION = new Set<ExerciseInstance['kind']>([
@@ -205,6 +218,7 @@ export function LessonScreen() {
   const [error, setError] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
   const [showTr, setShowTr] = useState<boolean | null>(null);
+  const [hints, setHints] = useState(0);
   const nonce = useRef(newId());
   const eagle = useEmotion('lesson');
   const correctRun = useRef(0);
@@ -323,7 +337,15 @@ export function LessonScreen() {
     if (!a || busy) return;
     setBusy(true);
     try {
-      const out = await submitAnswer(attempt.id, ex.id, a, `${attempt.id}:${attempt.position}:${nonce.current}`, ctx);
+      const out = await submitAnswer(
+        attempt.id,
+        ex.id,
+        a,
+        `${attempt.id}:${attempt.position}:${nonce.current}`,
+        ctx,
+        undefined,
+        hints,
+      );
       if (out.result.outcome === 'correct') {
         cue('correct', prefs);
         correctRun.current += 1;
@@ -356,6 +378,7 @@ export function LessonScreen() {
   const proceed = async () => {
     const fb = feedback;
     nonce.current = newId();
+    setHints(0);
     if (fb?.finished) return finish();
     if (fb) setAttempt(fb.next);
     setFeedback(null);
@@ -445,13 +468,33 @@ export function LessonScreen() {
             )}
           </div>
         ) : (
-          <ExerciseView
-            ex={ex}
-            draft={draft}
-            setDraft={setDraft}
-            locked={!!feedback || busy}
-            onSubmit={() => void check()}
-          />
+          <>
+            {!feedback && HINTABLE.has(ex.kind) && (
+              <div className="row">
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--inline"
+                  onClick={() => setHints((h) => h + 1)}
+                  disabled={busy}
+                  data-testid="lesson-hint"
+                >
+                  {t('interview.hint')}
+                </button>
+                {hints > 0 && (
+                  <span className="note" data-testid="lesson-hint-text" lang="en">
+                    {hintFor(validAnswer(ex, ctx))}
+                  </span>
+                )}
+              </div>
+            )}
+            <ExerciseView
+              ex={ex}
+              draft={draft}
+              setDraft={setDraft}
+              locked={!!feedback || busy}
+              onSubmit={() => void check()}
+            />
+          </>
         )}
       </main>
 

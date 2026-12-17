@@ -102,6 +102,8 @@ export interface ExerciseAttempt {
   answeredAt: number;
   localDate: string;
   mode: 'learn';
+  /** Pistas pedidas antes de responder (no restan XP; bajan el dominio, S26, S28). */
+  hints?: number;
 }
 
 export interface StudyDay {
@@ -157,7 +159,7 @@ export interface SimulationRecord {
 export interface PracticeRun {
   id: string;
   at: number;
-  kind: 'conversation' | 'interview';
+  kind: 'conversation' | 'interview' | 'writing';
   /** Escenario o modo. */
   ref: string;
   /** Resumen numérico: aciertos, respuestas por voz, resultado de práctica… */

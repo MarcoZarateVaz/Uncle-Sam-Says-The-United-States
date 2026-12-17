@@ -380,6 +380,10 @@
     },
     "interview": {
       "desc": "A virtual officer interview in 10 modes."
+    },
+    "writing": {
+      "title": "Writing",
+      "desc": "Listen and write simple sentences."
     }
   },
   "conversation": {
@@ -414,7 +418,8 @@
     "typeInstead": "Type instead",
     "voiceReview": "What we hear goes into the answer box. Check it, fix it if needed and send it.",
     "spoken": "spoken",
-    "byVoice": "{{count}} by voice"
+    "byVoice": "{{count}} by voice",
+    "repeat": "Repeat it out loud"
   },
   "interview": {
     "intro": "Practice a naturalization interview with a virtual officer. Only the realistic mode follows the official format of your test version; the others are training.",
@@ -527,5 +532,9 @@
   },
   "history": {
     "recent": "Recent practice"
+  },
+  "writingPractice": {
+    "title": "Writing practice",
+    "body": "Listen to a simple sentence and write it exactly. A mistake shows the correct sentence and never costs lives or progress."
   }
 }

@@ -8,6 +8,19 @@ Léelo primero al retomar (CLAUDE.md, START_PROMPT.md § Reanudar). Distingue si
 - **Implementación**: 65 requisitos «Implementada y probada», 42 «Implementada parcialmente», 2 «Demostración», 136 «Pendiente» (ver [REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) y `scripts/spec-graph/status.tsv`).
 - **Contenido**: bancos oficiales 2008 (100) y 2025 (128) integrados en la rama `claude/bancos-uscis` (Sesión 5; 18 respuestas variables pendientes); el DEMO de 10 preguntas queda solo para quien aún no ha elegido versión.
 
+## Sesión 13 · Fase 5, parte 6: cierre de la fase (17 dic 2026)
+
+**Alcance**: lo pendiente de la Fase 5 que no depende de fuentes externas. Rama `claude/fase5-parte6`.
+
+**Qué hay**: pistas en lecciones (`engines/learning/hint.ts`, botón en `LessonScreen`, `submitAnswer(..., hints)` guarda `hints` en el intento y en `questionStats.hintsUsed`); `WritingPractice.tsx` (dictado, 12 frases originales, historial `kind: 'writing'`); `RepeatAfter` en conversaciones; el centro de práctica tiene entrada para los 17 modos mínimos; textos en `scripts/i18n/add-f5f.py`.
+
+**Comprobaciones ejecutadas**: `npm run check` OK (229 pruebas, 988 claves); `npm run build` OK, JS inicial 167,4 KB; Playwright 150/150.
+
+**Fase 5: lo que NO se hizo y por qué**
+- **Casos especiales de la entrevista (S40-R03)**: 50/20, 55/15, exención por discapacidad y otras circunstancias cambian el idioma o el formato del examen. Requieren verificar las reglas en fuentes oficiales y, para el civismo en otro idioma, respuestas oficiales traducidas que no tenemos. Solo está 65/20. Decisión del propietario.
+- **Repaso por palabra con el planificador FSRS**: el vocabulario conserva su propio calendario por días (Fase 3, filtro «pendientes»); unificarlo es un cambio de modelo de datos que no hice sin tu visto bueno.
+- Sin tiempo por respuesta, cola de evaluaciones, formatos 17–23 y 25 de S19 (10 de 25 pendientes), diálogos y frases originales sin revisión humana, zh/tl/vi sin revisar, voz solo probada con reconocimiento simulado (S24-R02 pendiente en dispositivos reales).
+
 ## Sesión 12 · Fase 5, parte 5: voz e historial (17 dic 2026)
 
 **Alcance**: S39 y S40 (voz) y su historial, sobre `main` (partes 1 a 4 fusionadas). Rama `claude/fase5-parte5`.
@@ -244,7 +257,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la parte 5; prueba de la voz en el móvil del propietario. Después, resto de la Fase 5 según [PLAN.md](PLAN.md) y estabilizar la prueba offline V01.
+Revisión del PR de la parte 6. Decisiones del propietario para cerrar la Fase 5: casos especiales de la entrevista (50/20, 55/15, discapacidad) y unificar el repaso de vocabulario con FSRS. Después, Fase 6.
 
 ## Cómo mantener este archivo
 

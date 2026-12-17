@@ -380,6 +380,10 @@
     },
     "interview": {
       "desc": "与虚拟官员的面试，共 10 种模式。"
+    },
+    "writing": {
+      "title": "书写",
+      "desc": "听并写简单的句子。"
     }
   },
   "conversation": {
@@ -414,7 +418,8 @@
     "typeInstead": "改为键入",
     "voiceReview": "听到的内容会进入回答框。请检查，必要时修改后发送。",
     "spoken": "口述",
-    "byVoice": "{{count}} 次语音"
+    "byVoice": "{{count}} 次语音",
+    "repeat": "大声重复"
   },
   "interview": {
     "intro": "与虚拟官员练习入籍面试。只有“真实”模式遵循你所选考试版本的官方格式，其余为训练。",
@@ -527,5 +532,9 @@
   },
   "history": {
     "recent": "最近的练习"
+  },
+  "writingPractice": {
+    "title": "书写练习",
+    "body": "听一句简单的话并原样写出。错误会显示正确的句子，不会扣生命或进度。"
   }
 }

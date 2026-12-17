@@ -165,12 +165,7 @@ export function buildPlan(i: PlanInput): PlanItem[] {
   return items;
 }
 
-/** Pista que no revela la respuesta: cuántas palabras tiene y cómo empieza (S40: modos con pistas). */
-export function hintFor(answer: string): string {
-  const words = answer.trim().split(/\s+/).filter(Boolean);
-  const first = words[0] ?? '';
-  return `${words.length} · ${first.slice(0, 1).toUpperCase()}${'_'.repeat(Math.max(0, first.length - 1))}`;
-}
+export { hintFor } from '../learning/hint.ts';
 
 export interface ItemResult {
   itemId: string;

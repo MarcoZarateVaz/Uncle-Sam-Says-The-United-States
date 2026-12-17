@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 731,
-   "links": 2592,
+   "nodes": 734,
+   "links": 2611,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 29,
-    "archivo": 134
+    "prueba": 30,
+    "archivo": 136
    },
    "by_origin": {
-    "explícito": 1298,
-    "inferido": 804,
+    "explícito": 1314,
+    "inferido": 807,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 163,
-   "tests": 29,
-   "imports": 557,
-   "loc": 40058,
-   "implements": 156,
+   "files": 166,
+   "tests": 30,
+   "imports": 571,
+   "loc": 40459,
+   "implements": 158,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5507,7 +5507,16 @@
    "label": "adaptive.spec.ts",
    "file": "e2e/adaptive.spec.ts",
    "layer": "e2e",
-   "loc": 122,
+   "loc": 124,
+   "exports": []
+  },
+  {
+   "id": "F:e2e/closing.spec.ts",
+   "type": "prueba",
+   "label": "closing.spec.ts",
+   "file": "e2e/closing.spec.ts",
+   "layer": "e2e",
+   "loc": 69,
    "exports": []
   },
   {
@@ -5548,7 +5557,7 @@
    "label": "interview.spec.ts",
    "file": "e2e/interview.spec.ts",
    "layer": "e2e",
-   "loc": 107,
+   "loc": 113,
    "exports": []
   },
   {
@@ -5557,7 +5566,7 @@
    "label": "official-banks.spec.ts",
    "file": "e2e/official-banks.spec.ts",
    "layer": "e2e",
-   "loc": 123,
+   "loc": 125,
    "exports": []
   },
   {
@@ -5566,7 +5575,7 @@
    "label": "offline.spec.ts",
    "file": "e2e/offline.spec.ts",
    "layer": "e2e",
-   "loc": 28,
+   "loc": 30,
    "exports": []
   },
   {
@@ -5575,7 +5584,7 @@
    "label": "store.spec.ts",
    "file": "e2e/store.spec.ts",
    "layer": "e2e",
-   "loc": 173,
+   "loc": 175,
    "exports": []
   },
   {
@@ -5676,7 +5685,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 257,
+   "loc": 259,
    "exports": [
     "AppRoutes",
     "App"
@@ -6142,7 +6151,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 355,
+   "loc": 357,
    "exports": [
     "Profile",
     "Preferences",
@@ -6630,7 +6639,7 @@
    "label": "interview.ts",
    "file": "src/engines/interview/interview.ts",
    "layer": "engines",
-   "loc": 273,
+   "loc": 268,
    "exports": [
     "MODE_IDS",
     "ModeId",
@@ -6642,7 +6651,6 @@
     "Sentences",
     "PlanInput",
     "buildPlan",
-    "hintFor",
     "ItemResult",
     "InterviewSummary",
     "summarize",
@@ -6655,7 +6663,7 @@
    "label": "sentences.data.json",
    "file": "src/engines/interview/sentences.data.json",
    "layer": "engines",
-   "loc": 71,
+   "loc": 95,
    "exports": []
   },
   {
@@ -6679,6 +6687,17 @@
     "LessonPlan",
     "blankCandidates",
     "generateExercises"
+   ]
+  },
+  {
+   "id": "F:src/engines/learning/hint.ts",
+   "type": "archivo",
+   "label": "hint.ts",
+   "file": "src/engines/learning/hint.ts",
+   "layer": "engines",
+   "loc": 10,
+   "exports": [
+    "hintFor"
    ]
   },
   {
@@ -6921,7 +6940,7 @@
    "label": "ConversationScreen.tsx",
    "file": "src/features/conversation/ConversationScreen.tsx",
    "layer": "features",
-   "loc": 258,
+   "loc": 259,
    "exports": [
     "ConversationScreen"
    ]
@@ -6956,7 +6975,7 @@
    "label": "LessonScreen.tsx",
    "file": "src/features/lesson/LessonScreen.tsx",
    "layer": "features",
-   "loc": 517,
+   "loc": 560,
    "exports": [
     "LessonScreen"
    ]
@@ -7011,7 +7030,7 @@
    "label": "PracticeScreens.tsx",
    "file": "src/features/practice/PracticeScreens.tsx",
    "layer": "features",
-   "loc": 652,
+   "loc": 659,
    "exports": [
     "PracticeHub",
     "PronunciationScreen",
@@ -7021,6 +7040,17 @@
     "AudioSettingsScreen",
     "RepeatScreen",
     "ReadAloudScreen"
+   ]
+  },
+  {
+   "id": "F:src/features/practice/WritingPractice.tsx",
+   "type": "archivo",
+   "label": "WritingPractice.tsx",
+   "file": "src/features/practice/WritingPractice.tsx",
+   "layer": "features",
+   "loc": 131,
+   "exports": [
+    "WritingPractice"
    ]
   },
   {
@@ -7166,10 +7196,11 @@
    "label": "VoiceAnswer.tsx",
    "file": "src/features/voice/VoiceAnswer.tsx",
    "layer": "features",
-   "loc": 56,
+   "loc": 98,
    "exports": [
     "Spoken",
-    "VoiceAnswer"
+    "VoiceAnswer",
+    "RepeatAfter"
    ]
   },
   {
@@ -7232,7 +7263,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 532,
+   "loc": 541,
    "exports": []
   },
   {
@@ -7250,7 +7281,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 532,
+   "loc": 541,
    "exports": []
   },
   {
@@ -7268,7 +7299,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 532,
+   "loc": 541,
    "exports": []
   },
   {
@@ -7286,7 +7317,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 532,
+   "loc": 541,
    "exports": []
   },
   {
@@ -7304,7 +7335,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 532,
+   "loc": 541,
    "exports": []
   },
   {
@@ -7322,7 +7353,7 @@
    "label": "adaptive.test.ts",
    "file": "src/services/adaptive.test.ts",
    "layer": "services",
-   "loc": 128,
+   "loc": 142,
    "exports": []
   },
   {
@@ -7463,7 +7494,7 @@
    "label": "lessonSession.ts",
    "file": "src/services/lessonSession.ts",
    "layer": "services",
-   "loc": 301,
+   "loc": 303,
    "exports": [
     "startOrResume",
     "currentExercise",
@@ -19349,6 +19380,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/closing.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/conversation.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19937,6 +19975,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/learning/hint.ts",
+   "target": "M-learning",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/learning/learning.test.ts",
    "target": "M-learning",
    "rel": "pertenece a",
@@ -20106,6 +20151,13 @@
   },
   {
    "source": "F:src/features/practice/PracticeScreens.tsx",
+   "target": "M-vocabulary",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
    "target": "M-vocabulary",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20483,6 +20535,13 @@
    "evidence": "e2e/adaptive.spec.ts"
   },
   {
+   "source": "F:e2e/closing.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/closing.spec.ts"
+  },
+  {
    "source": "F:e2e/conversation.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -20681,6 +20740,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/features/practice/PracticeScreens.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/practice/WritingPractice.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -21898,6 +21964,13 @@
   },
   {
    "source": "F:src/engines/interview/interview.ts",
+   "target": "F:src/engines/learning/hint.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/interview/interview.ts"
+  },
+  {
+   "source": "F:src/engines/interview/interview.ts",
    "target": "F:src/engines/random.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -22346,6 +22419,13 @@
   },
   {
    "source": "F:src/features/lesson/LessonScreen.tsx",
+   "target": "F:src/engines/learning/hint.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/lesson/LessonScreen.tsx"
+  },
+  {
+   "source": "F:src/features/lesson/LessonScreen.tsx",
    "target": "F:src/features/lesson/Exercises.tsx",
    "rel": "importa",
    "origin": "explícito",
@@ -22721,6 +22801,76 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/practice/PracticeScreens.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/components/Eagle.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/engines/assessment/evaluate.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/engines/assessment/types.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/engines/interview/interview.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/engines/interview/sentences.data.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/engines/random.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/features/voice/VoiceControls.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/services/history.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
+  },
+  {
+   "source": "F:src/features/practice/WritingPractice.tsx",
+   "target": "F:src/services/voice.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/practice/WritingPractice.tsx"
   },
   {
    "source": "F:src/features/profile/InfoScreens.tsx",
@@ -25801,6 +25951,20 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/adaptive/fsrs.ts",
+   "target": "S27-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/engines/adaptive/queues.ts",
+   "target": "S27-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   }
  ]
 }
