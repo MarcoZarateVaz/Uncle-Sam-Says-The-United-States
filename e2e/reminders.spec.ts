@@ -1,6 +1,27 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { onboard } from './helpers.ts';
+
+/** Los ajustes se guardan de forma asíncrona: espera a que estén en IndexedDB antes de navegar. */
+async function saved(page: Page, predicate: (v: Record<string, unknown>) => boolean) {
+  await expect
+    .poll(async () => {
+      const v = await page.evaluate(
+        () =>
+          new Promise<Record<string, unknown> | null>((resolve) => {
+            const open = indexedDB.open('uss-user');
+            open.onsuccess = () => {
+              const get = open.result.transaction('settings').objectStore('settings').get('reminders');
+              get.onsuccess = () => resolve((get.result?.value as Record<string, unknown>) ?? null);
+              get.onerror = () => resolve(null);
+            };
+            open.onerror = () => resolve(null);
+          }),
+      );
+      return v !== null && predicate(v);
+    })
+    .toBe(true);
+}
 
 test.describe('Recordatorios y notificaciones (F6, S46)', () => {
   test('están apagados por defecto y no aparece ningún aviso', async ({ page }) => {
@@ -18,6 +39,7 @@ test.describe('Recordatorios y notificaciones (F6, S46)', () => {
     await page.getByTestId('settings-notifications').click();
     await page.getByTestId('reminders-enabled').check();
     await page.getByTestId('reminders-time').fill('00:00');
+    await saved(page, (v) => v.enabled === true && v.time === '00:00');
     await page.goto('./learn');
     const banner = page.getByTestId('reminder-banner');
     await expect(banner).toBeVisible();
@@ -35,12 +57,14 @@ test.describe('Recordatorios y notificaciones (F6, S46)', () => {
     await page.getByTestId('reminders-time').fill('00:00');
     for (const k of ['daily_study', 'streak', 'reviews', 'missions', 'weekly_goal', 'recommendation', 'rewards'])
       await page.getByTestId(`reminder-type-${k}`).uncheck();
+    await saved(page, (v) => (v.types as Record<string, boolean>).rewards === false && v.time === '00:00');
     await page.goto('./learn');
     await expect(page.getByTestId('reminder-banner')).toHaveCount(0);
     await page.goto('./settings/notifications');
     await page.getByTestId('reminder-type-daily_study').check();
     await page.getByTestId('reminders-pause-1').click();
     await expect(page.getByTestId('reminders-paused')).toBeVisible();
+    await saved(page, (v) => typeof v.pausedUntil === 'string');
     await page.goto('./learn');
     await expect(page.getByTestId('reminder-banner')).toHaveCount(0);
   });
