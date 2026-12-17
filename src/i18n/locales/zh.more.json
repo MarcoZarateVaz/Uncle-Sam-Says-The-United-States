@@ -628,6 +628,85 @@
     "notConfigured": "此版本的应用未配置发送功能，报告将保留在此设备上。您可以导出为 CSV。",
     "lastError": "最近的问题：{{error}}"
   },
+  "screens": {
+    "notifications": "提醒"
+  },
+  "reminders": {
+    "label": "提醒",
+    "open": "打开",
+    "dismiss": "忽略",
+    "intro": "选择您想要的提醒、时间和频率。在您开启之前，它们都是关闭的。",
+    "enable": "开启提醒",
+    "honest": "提醒会在应用打开或您返回应用时出现。应用关闭时，浏览器可能无法送达，因此请不要把它当作闹钟。",
+    "time": "从以下时间开始显示提醒",
+    "frequency": "频率",
+    "freq": {
+      "daily": "每天",
+      "weekdays": "周一至周五",
+      "weekly": "每周一次（周一）"
+    },
+    "categories": "提醒类型",
+    "interviewDate": "面谈日期（可选）",
+    "interviewHelp": "将在前 7 天、3 天、1 天和当天提醒您。仅保存在此设备上。",
+    "sound": "系统通知允许发出声音",
+    "pauseTitle": "暂时停用",
+    "pause1": "今天暂停",
+    "pause7": "暂停 7 天",
+    "pausedUntil": "已暂停至 {{date}}。",
+    "resume": "立即恢复",
+    "systemTitle": "系统通知",
+    "systemBody": "可选。允许后，当应用仍在后台运行时，提醒也可作为设备通知出现。",
+    "unsupported": "此浏览器不支持通知。应用内提醒仍然有效。",
+    "denied": "浏览器已阻止通知。您可以在网站设置中允许；应用内提醒仍然有效。",
+    "systemUse": "同时使用系统通知",
+    "systemAsk": "设置系统通知",
+    "explain": "我们将请求浏览器允许显示通知。它们只是学习提醒，绝不是广告，您可以随时关闭。",
+    "allow": "继续并请求权限",
+    "notNow": "暂不",
+    "separate": "学习提醒与问题报告相互独立：报告不会给您发送通知。",
+    "type": {
+      "daily_study": {
+        "title": "今天学习",
+        "body": "今天还没有学习。"
+      },
+      "streak": {
+        "title": "连续学习待保持",
+        "body": "您 {{days}} 天的连续记录在等您。一节短课即可保持。"
+      },
+      "reviews": {
+        "title": "待复习",
+        "body": "您有 {{count}} 道题可以复习。"
+      },
+      "missions": {
+        "title": "可做的任务",
+        "body": "今天还没有完成任何任务。"
+      },
+      "new_units": {
+        "title": "新单元",
+        "body": "有新的单元可学。"
+      },
+      "weekly_goal": {
+        "title": "每周目标",
+        "body": "本周已学习 {{done}}/{{goal}} 天。"
+      },
+      "interview": {
+        "title": "面谈临近",
+        "body": "您的面谈还有 {{days}} 天。练习一次模拟面谈会有帮助。"
+      },
+      "recommendation": {
+        "title": "练习建议",
+        "body": "有 {{count}} 道题需要巩固。复习一下错题吧。"
+      },
+      "achievements": {
+        "title": "新勋章",
+        "body": "您获得了新勋章。"
+      },
+      "rewards": {
+        "title": "待领取奖励",
+        "body": "您有 {{count}} 个宝箱可以打开。"
+      }
+    }
+  },
   "myState": {
     "verifiedOn": "官员数据最近一次核实于 {{date}}。离线时，应用使用这份最近核实的数据。",
     "reverify": "自上次核实以来，部分姓名可能已变更。请先查看官方来源；答案未核实的题目不会评分。"

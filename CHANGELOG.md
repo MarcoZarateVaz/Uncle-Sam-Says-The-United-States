@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 6 (parte 3): recordatorios
+
+- `/settings/notifications`: 10 tipos de recordatorio (estudio, racha, repasos, misiones, unidades, objetivo semanal, entrevista, recomendaciones, logros, recompensas) con hora, frecuencia, categorías, sonido, pausa de 1 o 7 días y desactivación. Apagados por defecto.
+- Aviso dentro de la app (al abrir, al volver y cada minuto) y, si la persona lo permite, notificación del sistema mientras la app siga activa. El permiso se pide solo tras explicar la finalidad; no se promete nada con la app cerrada.
+- El service worker abre la app al tocar una notificación.
+
 ### Añadido · Fase 6 (parte 2): envío opcional con acuse verificable
 
 - Receptor de Google Apps Script (`integrations/google-apps-script/Code.gs`) y guía de configuración sin credenciales.

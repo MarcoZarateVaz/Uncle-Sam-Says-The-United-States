@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 69 · Implementada y probada 86 · Pendiente 88
+**Estados** · Demostración 2 · Implementada parcialmente 70 · Implementada y probada 88 · Pendiente 85
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -525,9 +525,9 @@ Depende de S10 · Límite: El dispositivo limita los avisos con la PWA cerrada.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S46-R01 | Recordatorios de 10 tipos configurables por horario, frecuencia, categorías, sonido, pausa y desactivación. | Notificaciones | F6 | E2E | Pendiente | — | — |
-| S46-R02 | Permiso solo tras explicar la finalidad; sin promesas de avisos fiables con la PWA cerrada. | Notificaciones | F6 | E2E | Pendiente | — | — |
-| S46-R03 | Mecanismos locales en v0.1; arquitectura para Web Push (F7); separados del correo administrativo. | Notificaciones | F6 | Revisión documental | Pendiente | — | — |
+| S46-R01 | Recordatorios de 10 tipos configurables por horario, frecuencia, categorías, sonido, pausa y desactivación. | Notificaciones | F6 | E2E | Implementada y probada | `src/engines/notifications/reminders.ts` | 10 tipos con hora, frecuencia (diaria, entre semana, semanal), categorías, sonido, pausa y desactivación (reminders.test.ts, reminders.spec.ts); «unidades nuevas» sin dato fiable aún: no se dispara |
+| S46-R02 | Permiso solo tras explicar la finalidad; sin promesas de avisos fiables con la PWA cerrada. | Notificaciones | F6 | E2E | Implementada y probada | `src/features/notifications/NotificationsScreen.tsx` | Permiso del sistema solo tras explicar la finalidad; texto sin promesas con la app cerrada (reminders.spec.ts) |
+| S46-R03 | Mecanismos locales en v0.1; arquitectura para Web Push (F7); separados del correo administrativo. | Notificaciones | F6 | Revisión documental | Implementada parcialmente | `src/services/reminders.ts` | Mecanismo local (aviso en la app y notificación vía service worker mientras la app siga activa), separado del correo de reportes; sin Web Push (F7) |
 
 ### [S47 · Ligas y comunidad](docs/06-GAMIFICATION.md#s47)
 

@@ -57,6 +57,10 @@ const ReportScreen = named(reportsMod, 'ReportScreen');
 const ExerciseReportScreen = named(reportsMod, 'ExerciseReportScreen');
 const ReportsScreen = named(reportsMod, 'ReportsScreen');
 const HelpScreen = named(reportsMod, 'HelpScreen');
+const NotificationsScreen = named(
+  () => import('../features/notifications/NotificationsScreen.tsx'),
+  'NotificationsScreen',
+);
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
@@ -186,6 +190,7 @@ export function AppRoutes() {
         <Route path="/settings/accessibility" element={<SettingsScreen />} />
         <Route path="/settings/data" element={<DataScreen />} />
         <Route path="/settings/voice" element={<VoiceSettingsScreen />} />
+        <Route path="/settings/notifications" element={<NotificationsScreen />} />
         <Route path="/settings/audio" element={<AudioSettingsScreen />} />
         <Route path="/practice" element={<PracticeHub />} />
         <Route path="/practice/pronunciation" element={<RepeatScreen />} />
