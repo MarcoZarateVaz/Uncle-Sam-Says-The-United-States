@@ -268,6 +268,11 @@ PR 14 fusionado (4d9a92c). Hecho: motor puro `src/engines/notifications/reminder
 
 PR 15 fusionado (2c7e5de). Hecho: `src/content/freshness.ts`, `scripts/content/check-officials-freshness.ts` + `npm run content:fresh`, flujo semanal, procedimiento manual y aviso en «Mi estado». NO se hizo: ejecutar el flujo programado en GitHub (se probará al fusionar y con «Run workflow»), avisos de reverificación dentro de las lecciones, integración con APIs oficiales (futuro), datos de representantes de la Cámara (aplazados por Joker).
 
+## Sesión 19 · Fase 6, parte 5: guías y entregables
+
+Hecho: `guides/` (11 documentos; ver `guides/README.md`), inventario de dependencias generado, `npm run budget` en CI (S50-R04), S57-R02 parcial. Las guías describen lo que existe hoy y verifican cada afirmación con el código (p. ej. actualización de la PWA con aviso, esquema v6, textos de ajustes). NO se hizo: completar la matriz de dispositivos reales (`guides/COMPATIBILIDAD-E-INSTALACION.md` queda para Joker), auditoría con lector de pantalla real, licencia propia del código (decisión de Joker), guía de actualización gubernamental y de Google Sheets viven en `scripts/content/` e `integrations/` (PR de vigencia y PR 14). Informe de pruebas: ver el PR.
+
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.

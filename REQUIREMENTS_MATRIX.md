@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 70 · Implementada y probada 88 · Pendiente 85
+**Estados** · Demostración 2 · Implementada parcialmente 71 · Implementada y probada 88 · Pendiente 84
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -572,7 +572,7 @@ Incidencias C11, C13, G04 · Límite: Objetivo de accesibilidad WCAG 2.2 AA.
 | S50-R01 | Sonidos originales o licenciados para 9 eventos; vibración opcional; volúmenes de voz/efectos, música, vibración y animaciones configurables. | Sonido y háptica | F2 | E2E | Implementada parcialmente | `src/services/feedback.ts` | Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen |
 | S50-R02 | WCAG 2.2 AA: lector, teclado, contraste, texto configurable, objetivos táctiles, subtítulos, alternativas, no solo color, movimiento reducido, alternativas para quien no oye o no habla, sin temporizadores innecesarios, instrucciones, foco, zoom. | Accesibilidad | F1 | Accesibilidad | Implementada parcialmente | `e2e/v01.spec.ts` | axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real |
 | S50-R03 | Lazy loading, code splitting, imágenes, compresión, SVG, animaciones diferidas, caché, renders, memoria, liberación de audio, cancelación de ASR, gama baja. | Rendimiento | F1 | Integración | Implementada parcialmente | `src/app/App.tsx` | Carga diferida por pantalla e idioma |
-| S50-R04 | Presupuesto de rendimiento medible en CI (ver PLAN) sin sacrificar estabilidad por animaciones. | Rendimiento | F1 | Integración | Implementada parcialmente | `PLAN.md` | JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI |
+| S50-R04 | Presupuesto de rendimiento medible en CI (ver PLAN) sin sacrificar estabilidad por animaciones. | Rendimiento | F1 | Integración | Implementada parcialmente | `scripts/check-budget.mjs` | JS inicial ≤170 KB gzip comprobado en CI (npm run budget; hoy 168,05 KB); sin presupuesto por pantalla ni medición en dispositivos |
 
 ### [S51 · Instalación, uso offline y persistencia](docs/10-PWA.md#s51)
 
@@ -650,7 +650,7 @@ Incidencias C01 · Límite: La sesión de preparación se limita al alcance soli
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S57-R01 | Documentos iniciales: PLAN, ARCHITECTURE, REQUIREMENTS_MATRIX, DATA_MODEL, DESIGN_SYSTEM, ROADMAP, CONTENT_SOURCES. | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
-| S57-R02 | 33 entregables finales (código, PWA, README, CHANGELOG, guías, privacidad, pruebas, licencias, limitaciones, decisiones, expansión). | Gobierno del proyecto | F6 | Revisión documental | Pendiente | — | — |
+| S57-R02 | 33 entregables finales (código, PWA, README, CHANGELOG, guías, privacidad, pruebas, licencias, limitaciones, decisiones, expansión). | Gobierno del proyecto | F6 | Revisión documental | Implementada parcialmente | `guides/README.md` | 16 de 33 entregables cubiertos con guías reales (instalación, ejecución, build, Pages, actualización, contenido, traducciones, personajes, avatares, voz, privacidad, almacenamiento, respaldos, dependencias, licencias, limitaciones, expansión); faltan informe de pruebas en dispositivos reales y matriz S24-R02 |
 | S57-R03 | Quince pasos previos a programar completados y documentados. | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |
 | S57-R04 | Sin datos ficticios aparentando operación; demos identificadas; sin eliminar requisitos; Git con historial claro; sin servicios de pago ni herramientas sin revisar. | Gobierno del proyecto | F1 | Revisión documental | Implementada y probada | `src/components/Notices.tsx` | Aviso de demostración visible en la ruta |
 | S57-R05 | Decisión indefinida → opción razonable, reversible y documentada. | Gobierno del proyecto | F0 | Revisión documental | Pendiente | — | — |

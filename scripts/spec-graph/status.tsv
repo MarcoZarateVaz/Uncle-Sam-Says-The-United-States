@@ -112,7 +112,7 @@ S49-R04	Implementada parcialmente	src/features/results/ResultsScreen.tsx	Precisi
 S50-R01	Implementada parcialmente	src/services/feedback.ts	Tonos propios generados con Web Audio y vibración opcional, desactivados por defecto; sin control de volumen
 S50-R02	Implementada parcialmente	e2e/v01.spec.ts	axe sin infracciones WCAG 2.2 AA en 7 pantallas × 2 tamaños; falta auditoría con lector real
 S50-R03	Implementada parcialmente	src/app/App.tsx	Carga diferida por pantalla e idioma
-S50-R04	Implementada parcialmente	PLAN.md	JS inicial 149 KB gzip (≤ 170) medido a mano; falta en CI
+S50-R04	Implementada parcialmente	scripts/check-budget.mjs	JS inicial ≤170 KB gzip comprobado en CI (npm run budget; hoy 168,05 KB); sin presupuesto por pantalla ni medición en dispositivos
 S51-R01	Implementada parcialmente	vite.config.ts	Manifest, SW, iconos, splash, conectividad, instalación; E2E offline
 S51-R02	Implementada parcialmente	e2e/offline.spec.ts	Ruta y lección completas sin conexión
 S51-R04	Implementada parcialmente	src/app/pwa.ts	La actualización espera y no se ofrece durante la lección; sin prueba automática
@@ -124,6 +124,7 @@ S53-R03	Implementada y probada	src/features/voice/VoiceControls.tsx	micrófono s
 S53-R05	Implementada y probada	src/database/db.ts	No se piden documentos, números ni dirección
 S54-R03	Implementada parcialmente	src/config/flags.ts	Flags definidos; aún sin módulos que desactivar
 S55-R05	Implementada y probada	.github/workflows/ci.yml	Lint, tipos, unitarias, i18n, contenido, build y E2E
+S57-R02	Implementada parcialmente	guides/README.md	16 de 33 entregables cubiertos con guías reales (instalación, ejecución, build, Pages, actualización, contenido, traducciones, personajes, avatares, voz, privacidad, almacenamiento, respaldos, dependencias, licencias, limitaciones, expansión); faltan informe de pruebas en dispositivos reales y matriz S24-R02
 S57-R04	Implementada y probada	src/components/Notices.tsx	Aviso de demostración visible en la ruta
 S26-R01	Implementada parcialmente	src/engines/adaptive/stats.ts	Aciertos, errores, recencia, frecuencia, tipo, habilidades, pistas (lecciones, simulador) y errores técnicos excluidos; sin tiempo por respuesta; adaptive.test.ts, adaptive.test.ts (servicio)
 S27-R01	Implementada y probada	src/engines/adaptive/queues.ts	Colas nuevas/vencidas/próximas/errores/mantenimiento; palabras con la misma tarjeta FSRS (vocabularySrs.test.ts, adaptive.test.ts, adaptive.spec.ts)
