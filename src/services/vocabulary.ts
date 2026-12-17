@@ -3,7 +3,7 @@ import { db, type VocabularyEntry } from '../database/db.ts';
 import { countsAsAcademicError } from '../engines/assessment/evaluate.ts';
 import type { EvaluationResult } from '../engines/assessment/types.ts';
 import { blankCandidates, type ExerciseInstance } from '../engines/learning/exercises.ts';
-import { emptySkills, nextReview, recordSkill, vocabState, type VocabSkill } from '../engines/learning/vocabulary.ts';
+import { emptySkills, recordSkill, scheduleWord, vocabState, type VocabSkill } from '../engines/learning/vocabulary.ts';
 import { alignWords, normalizeWord, type Alignment } from '../engines/speech/align.ts';
 import type { Answer } from './questions.ts';
 
@@ -94,6 +94,7 @@ export async function recordWords(
     const skills = { ...prev.skills, [r.skill]: recordSkill(prev.skills[r.skill], r.correct) };
     const state = vocabState(skills);
     const seen = prev.seen + 1;
+    const sched = scheduleWord(prev.card, r.correct, ctx.now, ctx.today);
     const avg =
       ctx.responseMs == null
         ? prev.avgResponseMs
@@ -109,7 +110,8 @@ export async function recordWords(
       avgResponseMs: avg,
       skills,
       state,
-      nextReviewOn: nextReview(state, ctx.today),
+      card: sched.card,
+      nextReviewOn: sched.nextReviewOn,
     });
   }
 }

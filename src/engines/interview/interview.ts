@@ -6,6 +6,10 @@ import type { Random } from '../random.ts';
  * Distingue la simulación con formato oficial (modo realista) del entrenamiento (el resto), que se etiqueta como tal (S41-R02).
  * Nunca afirma que la persona aprobará una entrevista real.
  */
+/** Circunstancias especiales de edad y residencia que cambian el formato (S40-R03). 65/20 va aparte (lista reducida). */
+export const EXEMPTIONS = ['none', 'age5020', 'age5515'] as const;
+export type Exemption = (typeof EXEMPTIONS)[number];
+
 export const MODE_IDS = [
   'guided',
   'beginner',
@@ -107,12 +111,15 @@ export interface PlanInput {
   officialAsked: number;
   sentences: Sentences;
   rnd: Random;
+  /** 50/20 y 55/15: sin examen de inglés (lectura y escritura); el civismo se mantiene (S40-R03). */
+  englishWaived?: boolean;
 }
 
 export function buildPlan(i: PlanInput): PlanItem[] {
   const cfg = MODES[i.mode];
   const items: PlanItem[] = [];
   for (const part of cfg.parts) {
+    if (i.englishWaived && (part === 'reading' || part === 'writing')) continue;
     if (part === 'greeting') {
       items.push({
         id: 'greeting',

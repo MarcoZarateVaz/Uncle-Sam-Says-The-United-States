@@ -84,6 +84,24 @@ describe('modos', () => {
   });
 });
 
+describe('circunstancias especiales (S40-R03)', () => {
+  it('50/20 y 55/15 omiten lectura y escritura pero conservan saludo y civismo', () => {
+    const base = buildPlan({ mode: 'realistic', civics, officialAsked: 20, sentences, rnd: createRandom('s') });
+    const waived = buildPlan({
+      mode: 'realistic',
+      civics,
+      officialAsked: 20,
+      sentences,
+      rnd: createRandom('s'),
+      englishWaived: true,
+    });
+    expect(base.some((i) => i.part === 'reading')).toBe(true);
+    expect(waived.some((i) => i.part === 'reading' || i.part === 'writing')).toBe(false);
+    expect(waived.filter((i) => i.part === 'civics')).toHaveLength(20);
+    expect(waived[0]?.part).toBe('greeting');
+  });
+});
+
 describe('pistas y parada', () => {
   it('la pista no revela la respuesta', () => {
     expect(hintFor('George Washington')).toBe('2 · G_____');

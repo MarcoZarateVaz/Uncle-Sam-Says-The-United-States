@@ -528,7 +528,18 @@
         "desc": "Đặt giới hạn thời gian. Phần chưa trả lời tính là bỏ qua."
       }
     },
-    "speechSummary": "{{count}} câu nói, {{ok}} đúng, độ tin cậy trung bình {{conf}}%"
+    "speechSummary": "{{count}} câu nói, {{ok}} đúng, độ tin cậy trung bình {{conf}}%",
+    "exemption": {
+      "label": "Trường hợp đặc biệt về tuổi và thời gian cư trú",
+      "none": "Không có",
+      "age5020": "Từ 50 tuổi trở lên và có thường trú từ 20 năm (50/20)",
+      "age5515": "Từ 55 tuổi trở lên và có thường trú từ 15 năm (55/15)",
+      "note": "Với 50/20 hoặc 55/15 được miễn thi tiếng Anh nên bài luyện này bỏ phần đọc và viết. Trong buổi phỏng vấn thật, phần công dân được thi bằng ngôn ngữ của bạn với thông dịch viên, ứng dụng không thay thế được. Hãy xác nhận trường hợp của bạn với USCIS."
+    },
+    "disability": {
+      "title": "Miễn trừ do khuyết tật y tế (N-648)",
+      "body": "Một số người khuyết tật thể chất, phát triển hoặc suy giảm tâm thần có thể xin USCIS miễn yêu cầu tiếng Anh và/hoặc công dân bằng Mẫu N-648 do chuyên gia y tế có giấy phép điền. USCIS quyết định từng trường hợp; ứng dụng không thể cho biết bạn có đủ điều kiện hay không và không thay đổi bài luyện. Hãy xem hướng dẫn chính thức của USCIS."
+    }
   },
   "history": {
     "recent": "Luyện tập gần đây"

@@ -528,7 +528,18 @@
         "desc": "Magtakda ng limitasyon sa oras. Ang hindi nasagot ay ituturing na nilaktawan."
       }
     },
-    "speechSummary": "{{count}} sagot na binigkas, {{ok}} ang tama, average na kumpiyansa {{conf}}%"
+    "speechSummary": "{{count}} sagot na binigkas, {{ok}} ang tama, average na kumpiyansa {{conf}}%",
+    "exemption": {
+      "label": "Mga espesyal na kalagayan sa edad at paninirahan",
+      "none": "Wala",
+      "age5020": "50 taong gulang pataas at 20+ taon bilang permanenteng residente (50/20)",
+      "age5515": "55 taong gulang pataas at 15+ taon bilang permanenteng residente (55/15)",
+      "note": "Sa 50/20 o 55/15, hindi kailangan ang pagsusulit sa Ingles, kaya walang pagbasa at pagsulat sa pagsasanay na ito. Sa totoong panayam, ang civics ay sa iyong wika na may interpreter, na hindi mapapalitan ng app. Kumpirmahin ang iyong kaso sa USCIS."
+    },
+    "disability": {
+      "title": "Medikal na eksepsyon dahil sa kapansanan (N-648)",
+      "body": "Ang ilang taong may pisikal o developmental na kapansanan o kapansanan sa pag-iisip ay maaaring humiling sa USCIS ng waiver sa Ingles at/o civics gamit ang Form N-648, na pupunan ng lisensyadong medikal na propesyonal. Ang USCIS ang nagpapasya sa bawat kaso; hindi masasabi ng app kung kwalipikado ka at hindi nito binabago ang pagsasanay. Basahin ang opisyal na tagubilin ng USCIS."
+    }
   },
   "history": {
     "recent": "Kamakailang pagsasanay"

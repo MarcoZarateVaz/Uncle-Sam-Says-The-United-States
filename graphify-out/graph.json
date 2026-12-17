@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 734,
-   "links": 2611,
+   "nodes": 735,
+   "links": 2618,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 30,
+    "prueba": 31,
     "archivo": 136
    },
    "by_origin": {
-    "explícito": 1314,
-    "inferido": 807,
+    "explícito": 1320,
+    "inferido": 808,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 166,
-   "tests": 30,
-   "imports": 571,
-   "loc": 40459,
+   "files": 167,
+   "tests": 31,
+   "imports": 577,
+   "loc": 40669,
    "implements": 158,
    "layer_violations": [],
    "cycles": [],
@@ -5557,7 +5557,7 @@
    "label": "interview.spec.ts",
    "file": "e2e/interview.spec.ts",
    "layer": "e2e",
-   "loc": 113,
+   "loc": 133,
    "exports": []
   },
   {
@@ -6151,7 +6151,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 357,
+   "loc": 361,
    "exports": [
     "Profile",
     "Preferences",
@@ -6630,7 +6630,7 @@
    "label": "interview.test.ts",
    "file": "src/engines/interview/interview.test.ts",
    "layer": "engines",
-   "loc": 157,
+   "loc": 175,
    "exports": []
   },
   {
@@ -6639,8 +6639,10 @@
    "label": "interview.ts",
    "file": "src/engines/interview/interview.ts",
    "layer": "engines",
-   "loc": 268,
+   "loc": 275,
    "exports": [
+    "EXEMPTIONS",
+    "Exemption",
     "MODE_IDS",
     "ModeId",
     "Part",
@@ -6731,7 +6733,7 @@
    "label": "vocabulary.ts",
    "file": "src/engines/learning/vocabulary.ts",
    "layer": "engines",
-   "loc": 75,
+   "loc": 79,
    "exports": [
     "VocabSkill",
     "VocabState",
@@ -6742,7 +6744,7 @@
     "recordSkill",
     "skillMastered",
     "vocabState",
-    "nextReview"
+    "scheduleWord"
    ]
   },
   {
@@ -6951,7 +6953,7 @@
    "label": "InterviewScreen.tsx",
    "file": "src/features/interview/InterviewScreen.tsx",
    "layer": "features",
-   "loc": 520,
+   "loc": 548,
    "exports": [
     "InterviewScreen"
    ]
@@ -7263,7 +7265,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 541,
+   "loc": 552,
    "exports": []
   },
   {
@@ -7281,7 +7283,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 541,
+   "loc": 552,
    "exports": []
   },
   {
@@ -7299,7 +7301,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 541,
+   "loc": 552,
    "exports": []
   },
   {
@@ -7317,7 +7319,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 541,
+   "loc": 552,
    "exports": []
   },
   {
@@ -7335,7 +7337,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 541,
+   "loc": 552,
    "exports": []
   },
   {
@@ -7473,7 +7475,7 @@
    "label": "interview.ts",
    "file": "src/services/interview.ts",
    "layer": "services",
-   "loc": 80,
+   "loc": 84,
    "exports": [
     "Prepared",
     "prepareInterview"
@@ -7586,7 +7588,7 @@
    "label": "vocabulary.ts",
    "file": "src/services/vocabulary.ts",
    "layer": "services",
-   "loc": 140,
+   "loc": 142,
    "exports": [
     "WordResult",
     "wordResults",
@@ -7595,6 +7597,15 @@
     "saveWord",
     "toggleFlag"
    ]
+  },
+  {
+   "id": "F:src/services/vocabularySrs.test.ts",
+   "type": "prueba",
+   "label": "vocabularySrs.test.ts",
+   "file": "src/services/vocabularySrs.test.ts",
+   "layer": "services",
+   "loc": 68,
+   "exports": []
   },
   {
    "id": "F:src/services/voice.test.ts",
@@ -20472,6 +20483,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/vocabularySrs.test.ts",
+   "target": "M-vocabulary",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/voice.test.ts",
    "target": "M-speech",
    "rel": "pertenece a",
@@ -21488,6 +21506,13 @@
   },
   {
    "source": "F:src/database/db.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/database/db.ts"
+  },
+  {
+   "source": "F:src/database/db.ts",
    "target": "F:src/engines/adaptive/stats.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -22010,6 +22035,13 @@
    "rel": "prueba",
    "origin": "explícito",
    "evidence": "src/engines/learning/learning.test.ts"
+  },
+  {
+   "source": "F:src/engines/learning/vocabulary.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/learning/vocabulary.ts"
   },
   {
    "source": "F:src/engines/learning/vocabulary.ts",
@@ -24397,6 +24429,34 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/vocabulary.ts"
+  },
+  {
+   "source": "F:src/services/vocabularySrs.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/vocabularySrs.test.ts"
+  },
+  {
+   "source": "F:src/services/vocabularySrs.test.ts",
+   "target": "F:src/engines/learning/vocabulary.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/vocabularySrs.test.ts"
+  },
+  {
+   "source": "F:src/services/vocabularySrs.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/vocabularySrs.test.ts"
+  },
+  {
+   "source": "F:src/services/vocabularySrs.test.ts",
+   "target": "F:src/services/vocabulary.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/vocabularySrs.test.ts"
   },
   {
    "source": "F:src/services/voice.test.ts",

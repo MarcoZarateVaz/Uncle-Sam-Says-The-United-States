@@ -248,6 +248,10 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 **Hallazgos principales**: 24 incidencias (14 contradicciones, tensiones o ambigüedades y 10 vacíos), listadas con propuesta en GRAPH_REPORT.md. Las que necesitan al propietario: C01 (autorización para programar), G01/ADR-016 (archivos v16), G03/ADR-015 (nombres).
 
+## Sesión 14 · Cierre de la Fase 5 (parte 7)
+
+PR 11 fusionado (cb77ddd). Joker aprobó los tres puntos. Hecho: 50/20 y 55/15 (`englishWaived` en `buildPlan`, selector en `/interview`), texto informativo de N-648, tarjeta FSRS por palabra (`scheduleWord`, `VocabularyEntry.card` opcional, sin migración). Pruebas: ver el PR. NO se hizo: contrastar con la página oficial de USCIS (no se pudo abrir; fuente secundaria), civismo traducido con intérprete, N-648 más allá de informar.
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.
@@ -257,7 +261,7 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 ## Siguiente acción
 
-Revisión del PR de la parte 6. Decisiones del propietario para cerrar la Fase 5: casos especiales de la entrevista (50/20, 55/15, discapacidad) y unificar el repaso de vocabulario con FSRS. Después, Fase 6.
+Revisión del PR de la parte 7 (casos especiales y vocabulario con FSRS). Quedan de la Fase 5: contrastar 50/20, 55/15 y N-648 con USCIS, revisión humana de textos y voz en dispositivos reales. Después, Fase 6.
 
 ## Cómo mantener este archivo
 

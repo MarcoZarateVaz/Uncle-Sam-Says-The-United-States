@@ -528,7 +528,18 @@
         "desc": "Set a time limit. What is left unanswered counts as skipped."
       }
     },
-    "speechSummary": "{{count}} spoken answers, {{ok}} correct, average confidence {{conf}}%"
+    "speechSummary": "{{count}} spoken answers, {{ok}} correct, average confidence {{conf}}%",
+    "exemption": {
+      "label": "Special age and residence circumstances",
+      "none": "None",
+      "age5020": "50 or older with 20+ years as a permanent resident (50/20)",
+      "age5515": "55 or older with 15+ years as a permanent resident (55/15)",
+      "note": "With 50/20 or 55/15 the English test is waived, so this practice leaves out reading and writing. In the real interview the civics test is taken in your language with an interpreter, which this app cannot replace. Confirm your case with USCIS."
+    },
+    "disability": {
+      "title": "Medical disability exception (N-648)",
+      "body": "Some people with a physical or developmental disability or mental impairment can ask USCIS to waive the English and/or civics requirement with Form N-648, completed by a licensed medical professional. USCIS decides each case; this app cannot say whether you qualify and does not change the practice. Check the official USCIS instructions."
+    }
   },
   "history": {
     "recent": "Recent practice"

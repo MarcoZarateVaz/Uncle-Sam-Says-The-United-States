@@ -110,3 +110,23 @@ test('entrevista: una respuesta hablada se registra en el reconocimiento de voz 
   await page.getByRole('button', { name: /otra entrevista/i }).click();
   await expect(page.getByTestId('int-history').locator('li')).toHaveCount(1);
 });
+
+test.describe('Circunstancias especiales (F5, S40-R03)', () => {
+  test('con 50/20 no hay lectura ni escritura y se explica la excepción por discapacidad', async ({ page }) => {
+    await onboard(page, { exam });
+    await page.goto('./interview');
+    await page.getByTestId('mode-realistic').check();
+    await expect(page.getByTestId('interview-exemption-note')).toHaveCount(0);
+    await page.getByTestId('interview-exemption').selectOption('age5020');
+    await expect(page.getByTestId('interview-exemption-note')).toContainText(/intérprete/i);
+    await page.getByText(/N-648/).first().click();
+    await expect(page.getByTestId('interview-disability')).toContainText(/USCIS decide/i);
+    await page.getByTestId('interview-start').click();
+    // Ninguna frase de lectura o escritura: se llega a los resultados solo con saludo y civismo.
+    for (let i = 0; i < 40 && (await settled(page)) === 0; i++) {
+      await expect(page.getByText(/Escucha y escribe la oración/)).toHaveCount(0);
+      await answerWrong(page);
+    }
+    await expect(page.getByTestId('interview-results')).toBeVisible();
+  });
+});
