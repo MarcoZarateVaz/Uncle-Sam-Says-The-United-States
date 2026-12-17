@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 747,
-   "links": 2678,
+   "nodes": 746,
+   "links": 2675,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 37,
+    "prueba": 36,
     "archivo": 142
    },
    "by_origin": {
-    "explícito": 1368,
-    "inferido": 820,
+    "explícito": 1366,
+    "inferido": 819,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 179,
-   "tests": 37,
-   "imports": 619,
-   "loc": 42551,
+   "files": 178,
+   "tests": 36,
+   "imports": 617,
+   "loc": 42420,
    "implements": 164,
    "layer_violations": [],
    "cycles": [],
@@ -5543,7 +5543,7 @@
    "label": "helpers.ts",
    "file": "e2e/helpers.ts",
    "layer": "e2e",
-   "loc": 160,
+   "loc": 161,
    "exports": [
     "onboard",
     "playLesson",
@@ -5557,7 +5557,7 @@
    "label": "interview.spec.ts",
    "file": "e2e/interview.spec.ts",
    "layer": "e2e",
-   "loc": 133,
+   "loc": 135,
    "exports": []
   },
   {
@@ -5584,7 +5584,7 @@
    "label": "reports.spec.ts",
    "file": "e2e/reports.spec.ts",
    "layer": "e2e",
-   "loc": 88,
+   "loc": 91,
    "exports": []
   },
   {
@@ -7479,15 +7479,6 @@
    ]
   },
   {
-   "id": "F:src/services/appsScript.test.ts",
-   "type": "prueba",
-   "label": "appsScript.test.ts",
-   "file": "src/services/appsScript.test.ts",
-   "layer": "services",
-   "loc": 138,
-   "exports": []
-  },
-  {
    "id": "F:src/services/backup.ts",
    "type": "archivo",
    "label": "backup.ts",
@@ -7827,7 +7818,7 @@
    "label": "components.css",
    "file": "src/styles/components.css",
    "layer": "styles",
-   "loc": 1378,
+   "loc": 1379,
    "exports": []
   },
   {
@@ -20579,13 +20570,6 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
-   "source": "F:src/services/appsScript.test.ts",
-   "target": "M-architecture",
-   "rel": "pertenece a",
-   "origin": "inferido",
-   "evidence": "code_layer.MODULE_MAP"
-  },
-  {
    "source": "F:src/services/backup.ts",
    "target": "M-persistence",
    "rel": "pertenece a",
@@ -24105,20 +24089,6 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/adaptive.ts"
-  },
-  {
-   "source": "F:src/services/appsScript.test.ts",
-   "target": "F:src/engines/reports/reports.ts",
-   "rel": "prueba",
-   "origin": "explícito",
-   "evidence": "src/services/appsScript.test.ts"
-  },
-  {
-   "source": "F:src/services/appsScript.test.ts",
-   "target": "F:src/engines/reports/transport.ts",
-   "rel": "prueba",
-   "origin": "explícito",
-   "evidence": "src/services/appsScript.test.ts"
   },
   {
    "source": "F:src/services/backup.ts",

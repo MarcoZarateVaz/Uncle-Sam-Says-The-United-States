@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 6 (parte 5): guías y entregables
+
+- Carpeta `guides/` con las guías del apartado 57: instalación, ejecución y compilación; despliegue en GitHub Pages y actualización; contenido, importación de preguntas y traducciones; personajes, avatares y proveedores de voz; privacidad, almacenamiento y respaldos; licencias y atribuciones; registro de limitaciones; plan de expansión; lista de comprobación de compatibilidad e instalación en dispositivos reales.
+- Inventario de dependencias generado (`node scripts/guides/inventory.mjs`) con versiones y licencias.
+- Presupuesto de JS inicial (170 KB gzip) comprobado en CI con `npm run budget`.
+
 ### Añadido · Fase 6 (parte 2): envío opcional con acuse verificable
 
 - Receptor de Google Apps Script (`integrations/google-apps-script/Code.gs`) y guía de configuración sin credenciales.
