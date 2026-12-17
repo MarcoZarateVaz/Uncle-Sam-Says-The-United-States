@@ -74,4 +74,9 @@ describe('servicio de recordatorios (S46)', () => {
     const types = (await pendingReminders(clock)).map((r) => r.type);
     expect(types).toEqual(expect.arrayContaining(['interview', 'rewards']));
   });
+
+  it('dos cambios simultáneos no se pisan', async () => {
+    await Promise.all([saveReminderSettings({ enabled: true }), saveReminderSettings({ time: '08:15' })]);
+    expect(await loadReminderSettings()).toMatchObject({ enabled: true, time: '08:15' });
+  });
 });

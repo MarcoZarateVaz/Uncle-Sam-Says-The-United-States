@@ -41,10 +41,13 @@ export async function loadReminderSettings(): Promise<ReminderSettings> {
   };
 }
 
+/** Leer, combinar y guardar en una sola transacción: dos cambios seguidos (p. ej. activar y fijar la hora) no se pisan. */
 export async function saveReminderSettings(patch: Partial<ReminderSettings>): Promise<ReminderSettings> {
-  const next = { ...(await loadReminderSettings()), ...patch };
-  await db.settings.put({ key: SETTINGS_KEY, value: next });
-  return next;
+  return db.transaction('rw', db.settings, async () => {
+    const next = { ...(await loadReminderSettings()), ...patch };
+    await db.settings.put({ key: SETTINGS_KEY, value: next });
+    return next;
+  });
 }
 
 async function shownKeys(): Promise<Set<string>> {
