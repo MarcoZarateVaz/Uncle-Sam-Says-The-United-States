@@ -22,8 +22,8 @@ describe('historial de práctica', () => {
     expect(await lastRuns('conversation', 1)).toHaveLength(1);
   });
 
-  it('forma parte de los datos de usuario y del esquema 5', async () => {
-    expect(SCHEMA_VERSION).toBe(5);
+  it('forma parte de los datos de usuario y del esquema 6', async () => {
+    expect(SCHEMA_VERSION).toBe(6);
     expect(USER_TABLES).toContain('practiceRuns');
     await saveRun({ kind: 'interview', ref: 'timed', data: { voice: 0 } }, clock);
     expect(await db.practiceRuns.count()).toBe(1);

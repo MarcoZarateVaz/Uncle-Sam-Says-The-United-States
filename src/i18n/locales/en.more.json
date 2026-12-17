@@ -547,5 +547,80 @@
   "writingPractice": {
     "title": "Writing practice",
     "body": "Listen to a simple sentence and write it exactly. A mistake shows the correct sentence and never costs lives or progress."
+  },
+  "reports": {
+    "introGeneral": "Tell us what went wrong. You will review everything before it is saved.",
+    "introExercise": "Tell us what looks wrong in this exercise. You will review everything before it is saved.",
+    "f": {
+      "category": "Category",
+      "question": "Question",
+      "answer": "Your answer",
+      "accepted": "Accepted answer",
+      "outcome": "Result",
+      "language": "App language",
+      "technical": "Technical details",
+      "comment": "Comment (optional)",
+      "kind": "Type",
+      "status": "Status",
+      "from": "From",
+      "to": "To"
+    },
+    "cat": {
+      "general": {
+        "no_load": "The app does not load",
+        "no_save": "Progress is not saved",
+        "visual": "Visual error",
+        "install": "Installation problem",
+        "freeze": "The app freezes",
+        "audio": "Audio problem",
+        "mic": "Microphone problem",
+        "translation": "Translation problem",
+        "animation": "Animation problem",
+        "rewards": "Rewards problem",
+        "other": "Other"
+      },
+      "exercise": {
+        "my_answer_correct": "My answer was correct",
+        "question_wrong": "The question is wrong",
+        "official_wrong": "The official answer is wrong",
+        "translation_wrong": "The translation is wrong",
+        "explanation_wrong": "The explanation is wrong",
+        "outdated": "The information is out of date",
+        "speech_failed": "Speech recognition failed",
+        "pronunciation_wrong": "Pronunciation was scored wrongly",
+        "audio_mismatch": "The audio does not match",
+        "other": "Other"
+      }
+    },
+    "commentHelp": "Do not include personal data such as your name, address or A-number.",
+    "review": "Review report",
+    "reviewTitle": "Review before saving",
+    "reviewBody": "This is exactly what will be saved on this device.",
+    "noAudio": "No audio recordings are ever attached.",
+    "confirm": "Save report",
+    "edit": "Back to edit",
+    "saveFailed": "The report could not be saved. Try again.",
+    "savedTitle": "Report saved",
+    "savedBody": "It is saved on this device as pending. It has not been sent anywhere: this app only marks a report as confirmed with a verified receipt. You can export it as CSV.",
+    "historyBody": "Reports saved on this device and their status.",
+    "empty": "You have no reports yet.",
+    "all": "All",
+    "kind": {
+      "general": "Problem",
+      "exercise": "Exercise"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Pending",
+      "sending": "Sending",
+      "confirmed": "Confirmed",
+      "failed": "Failed",
+      "retry_scheduled": "Retry scheduled"
+    },
+    "delete": "Delete",
+    "exportCsv": "Export CSV",
+    "csvNote": "UTF-8 file for Excel and Google Sheets. Cells that start like a formula are neutralized.",
+    "localOnly": "Nothing leaves this device unless you export it.",
+    "helpBody": "Report a problem, see your reports or open the settings related to help."
   }
 }

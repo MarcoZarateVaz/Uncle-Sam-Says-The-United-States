@@ -6,6 +6,7 @@ import type { RewardEntry } from '../engines/gamification/rewards.ts';
 import type { ChestRarity } from '../config/gamification.ts';
 import type { SkillMap, VocabState } from '../engines/learning/vocabulary.ts';
 import type { QuestionStats } from '../engines/adaptive/stats.ts';
+import type { ReportRecord } from '../engines/reports/reports.ts';
 import type { Card } from '../engines/adaptive/fsrs.ts';
 
 /** Perfil local único en F1 (S07). Nunca guarda dirección ni datos sensibles. */
@@ -246,7 +247,7 @@ export interface VocabularyEntry {
   savedAt: number;
 }
 
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export class UssDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
@@ -269,6 +270,7 @@ export class UssDatabase extends Dexie {
   questionStats!: EntityTable<QuestionStats, 'questionId'>;
   simulations!: EntityTable<SimulationRecord, 'id'>;
   practiceRuns!: EntityTable<PracticeRun, 'id'>;
+  reports!: EntityTable<ReportRecord, 'id'>;
 
   constructor(name = 'uss-user') {
     super(name);
@@ -321,12 +323,22 @@ export class UssDatabase extends Dexie {
           .table('migrations')
           .put({ id: 5, appliedAt: 0, description: 'Historial de conversaciones y entrevistas (F5)' });
       });
+    // Versión 6 (F6): reportes de problemas y de ejercicios, con su estado de envío (S45).
+    this.version(6)
+      .stores({ reports: 'id, kind, status, category, createdAt' })
+      .upgrade(async (tx) => {
+        await tx
+          .table('migrations')
+          .put({ id: 6, appliedAt: 0, description: 'Reportes de problemas y ejercicios (F6)' });
+      });
     this.on('populate', (tx) => {
       void tx.table('migrations').bulkAdd([
         { id: 1, appliedAt: 0, description: 'Esquema inicial F1' },
         { id: 2, appliedAt: 0, description: 'Gamificación F2: ledgers, misiones y medallas' },
         { id: 3, appliedAt: 0, description: 'Voz F3: vocabulario personal' },
         { id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' },
+        { id: 5, appliedAt: 0, description: 'Historial de conversaciones y entrevistas (F5)' },
+        { id: 6, appliedAt: 0, description: 'Reportes de problemas y ejercicios (F6)' },
       ]);
     });
   }
@@ -354,6 +366,7 @@ export const USER_TABLES = [
   'questionStats',
   'simulations',
   'practiceRuns',
+  'reports',
 ] as const;
 export type UserTable = (typeof USER_TABLES)[number];
 

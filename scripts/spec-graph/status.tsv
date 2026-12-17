@@ -147,3 +147,8 @@ S40-R04	Implementada parcialmente	src/features/interview/InterviewScreen.tsx	Res
 S41-R02	Implementada y probada	src/engines/interview/interview.ts	Solo el modo realista sigue el formato oficial; el adaptativo y el resto se etiquetan «Entrenamiento» y no cuentan para la preparación
 S27-R02	Implementada y probada	src/engines/adaptive/fsrs.ts	Un fallo reprograma a 10 min; intervalos de 10 min a 365 días configurables (adaptive.test.ts)
 S27-R03	Implementada parcialmente	src/engines/adaptive/queues.ts	Separa nuevas, vencidas, programadas, refuerzo (errores) y mantenimiento; el repaso solo trae lo estudiado; sin cola de evaluaciones (adaptive.test.ts)
+S45-R01	Implementada y probada	src/engines/reports/reports.ts	11 categorías generales, 10 de ejercicio y 19 campos (reports.test.ts, reports.spec.ts)
+S45-R02	Implementada y probada	src/features/reports/ReportScreens.tsx	Revisión de lo que se guardará y confirmación; sin audio; datos técnicos mínimos (reports.spec.ts)
+S45-R03	Implementada parcialmente	src/features/reports/ReportScreens.tsx	Acceso desde resultados, lección, ajustes y ayuda; falta el gesto de agitar opcional
+S45-R04	Implementada y probada	src/services/reports.ts	Dexie v6 con los 6 estados y transiciones permitidas; backup y borrado de datos (reports.test.ts)
+S45-R05	Implementada y probada	src/engines/reports/reports.ts	CSV UTF-8 con BOM, escapado, anti-inyección de fórmulas y filtros por fecha, categoría y estado (reports.test.ts, reports.spec.ts)

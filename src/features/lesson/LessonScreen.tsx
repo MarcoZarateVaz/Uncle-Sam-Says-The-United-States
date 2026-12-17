@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { lessonById, questionById } from '../../content/index.ts';
 import type { LessonAttempt } from '../../database/db.ts';
@@ -513,6 +513,22 @@ export function LessonScreen() {
               </p>
             )}
             {feedback.requeued && <p className="feedback__text">{t('lesson.retryLater')}</p>}
+            <Link
+              to="/report/exercise"
+              className="btn btn--ghost btn--inline"
+              data-testid="lesson-report"
+              state={{
+                exerciseId: ex.id,
+                questionId: ex.questionId,
+                question: ex.prompt,
+                userAnswer: answer?.kind === 'text' ? answer.text : undefined,
+                transcript: answer?.kind === 'speech' ? answer.transcript : undefined,
+                accepted: validAnswer(ex, ctx),
+                outcome: feedback.result.outcome,
+              }}
+            >
+              {t('lesson.report')}
+            </Link>
             <button
               type="button"
               className={`btn btn--block ${tone === 'ok' ? 'btn--ok' : tone === 'bad' ? 'btn--bad' : 'btn--primary'}`}

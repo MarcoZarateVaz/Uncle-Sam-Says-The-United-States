@@ -547,5 +547,80 @@
   "writingPractice": {
     "title": "Práctica de escritura",
     "body": "Escucha una frase sencilla y escríbela tal cual. Un error muestra la frase correcta y nunca cuesta vidas ni progreso."
+  },
+  "reports": {
+    "introGeneral": "Cuéntanos qué falló. Revisarás todo antes de guardarlo.",
+    "introExercise": "Cuéntanos qué te parece mal en este ejercicio. Revisarás todo antes de guardarlo.",
+    "f": {
+      "category": "Categoría",
+      "question": "Pregunta",
+      "answer": "Tu respuesta",
+      "accepted": "Respuesta aceptada",
+      "outcome": "Resultado",
+      "language": "Idioma de la app",
+      "technical": "Datos técnicos",
+      "comment": "Comentario (opcional)",
+      "kind": "Tipo",
+      "status": "Estado",
+      "from": "Desde",
+      "to": "Hasta"
+    },
+    "cat": {
+      "general": {
+        "no_load": "La aplicación no carga",
+        "no_save": "No guarda el progreso",
+        "visual": "Error visual",
+        "install": "Problema de instalación",
+        "freeze": "La aplicación se congela",
+        "audio": "Problema de audio",
+        "mic": "Problema de micrófono",
+        "translation": "Problema de traducción",
+        "animation": "Problema de animación",
+        "rewards": "Problema de recompensas",
+        "other": "Otro"
+      },
+      "exercise": {
+        "my_answer_correct": "Mi respuesta era correcta",
+        "question_wrong": "La pregunta es incorrecta",
+        "official_wrong": "La respuesta oficial es incorrecta",
+        "translation_wrong": "La traducción es incorrecta",
+        "explanation_wrong": "La explicación es incorrecta",
+        "outdated": "La información está desactualizada",
+        "speech_failed": "El reconocimiento de voz falló",
+        "pronunciation_wrong": "La pronunciación fue evaluada incorrectamente",
+        "audio_mismatch": "El audio no corresponde",
+        "other": "Otro"
+      }
+    },
+    "commentHelp": "No incluyas datos personales como tu nombre, dirección o número A.",
+    "review": "Revisar el reporte",
+    "reviewTitle": "Revisa antes de guardar",
+    "reviewBody": "Esto es exactamente lo que se guardará en este dispositivo.",
+    "noAudio": "Nunca se adjuntan grabaciones de audio.",
+    "confirm": "Guardar el reporte",
+    "edit": "Volver a editar",
+    "saveFailed": "No se pudo guardar el reporte. Inténtalo de nuevo.",
+    "savedTitle": "Reporte guardado",
+    "savedBody": "Quedó guardado en este dispositivo como pendiente. No se ha enviado a ningún sitio: la app solo marca un reporte como confirmado con un acuse verificable. Puedes exportarlo en CSV.",
+    "historyBody": "Reportes guardados en este dispositivo y su estado.",
+    "empty": "Aún no tienes reportes.",
+    "all": "Todos",
+    "kind": {
+      "general": "Problema",
+      "exercise": "Ejercicio"
+    },
+    "status": {
+      "draft": "Borrador",
+      "pending": "Pendiente",
+      "sending": "Enviando",
+      "confirmed": "Confirmado",
+      "failed": "Fallido",
+      "retry_scheduled": "Reintento programado"
+    },
+    "delete": "Eliminar",
+    "exportCsv": "Exportar CSV",
+    "csvNote": "Archivo UTF-8 para Excel y Google Sheets. Las celdas que empiezan como una fórmula se neutralizan.",
+    "localOnly": "Nada sale de este dispositivo si no lo exportas.",
+    "helpBody": "Reporta un problema, consulta tus reportes o abre los ajustes relacionados con la ayuda."
   }
 }

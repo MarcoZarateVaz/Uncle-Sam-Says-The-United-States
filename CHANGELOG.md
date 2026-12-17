@@ -4,6 +4,13 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 6 (parte 1): reportes y CSV
+
+- Pantallas `/report`, `/report/exercise`, `/reports` y `/help`: 11 categorías generales y 10 de ejercicio; se revisa exactamente lo que se guarda antes de confirmar; sin audio.
+- Reportes en IndexedDB (Dexie v6) con los seis estados. Sin una integración verificable, un reporte queda «pendiente» y nunca «confirmado».
+- Exportación CSV UTF-8 con BOM, escapado, protección contra fórmulas y filtros por fecha, tipo y estado.
+- Accesos desde la lección (retroalimentación), resultados y ajustes.
+
 ### Añadido · Fase 5 (parte 7): casos especiales y vocabulario
 
 - Entrevista: selector 50/20 y 55/15 (sin lectura ni escritura, solo saludo y civismo) y explicación informativa de la excepción médica N-648. Aviso de que el civismo real se hace en tu idioma con intérprete.

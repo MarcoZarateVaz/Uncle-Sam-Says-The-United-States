@@ -51,6 +51,11 @@ const ConversationScreen = named(() => import('../features/conversation/Conversa
 const InterviewScreen = named(() => import('../features/interview/InterviewScreen.tsx'), 'InterviewScreen');
 const WritingPractice = named(() => import('../features/practice/WritingPractice.tsx'), 'WritingPractice');
 const ModeRoute = named(() => import('../features/adaptive/QuestionPractice.tsx'), 'ModeRoute');
+const reportsMod = () => import('../features/reports/ReportScreens.tsx');
+const ReportScreen = named(reportsMod, 'ReportScreen');
+const ExerciseReportScreen = named(reportsMod, 'ExerciseReportScreen');
+const ReportsScreen = named(reportsMod, 'ReportsScreen');
+const HelpScreen = named(reportsMod, 'HelpScreen');
 const NotFound = named(() => import('../features/profile/InfoScreens.tsx'), 'NotFound');
 import { COMING_SOON } from './routes.ts';
 import { usePreferences, useProfile } from './data.ts';
@@ -194,6 +199,10 @@ export function AppRoutes() {
         <Route path="/store" element={<StoreScreen />} />
         <Route path="/inventory" element={<InventoryScreen />} />
         <Route path="/avatar" element={<AvatarScreen />} />
+        <Route path="/report" element={<ReportScreen />} />
+        <Route path="/report/exercise" element={<ExerciseReportScreen />} />
+        <Route path="/reports" element={<ReportsScreen />} />
+        <Route path="/help" element={<HelpScreen />} />
         {COMING_SOON.map((c) => (
           <Route
             key={c.path}

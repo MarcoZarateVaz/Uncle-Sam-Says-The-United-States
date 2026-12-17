@@ -1,8 +1,4 @@
 /** Pantallas de fases posteriores (S49): ruta, clave de título, descripción y fase prevista. */
 export const COMING_SOON: { path: string; title: string; feature: string; phase: number; screen: number }[] = [
-  { path: 'report', title: 'screens.report', feature: 'report', phase: 6, screen: 42 },
-  { path: 'report/exercise', title: 'lesson.report', feature: 'reportExercise', phase: 6, screen: 43 },
-  { path: 'reports', title: 'screens.reports', feature: 'reports', phase: 6, screen: 44 },
-  { path: 'help', title: 'screens.help', feature: 'help', phase: 6, screen: 45 },
   { path: 'updates', title: 'screens.updates', feature: 'updates', phase: 6, screen: 47 },
 ];
