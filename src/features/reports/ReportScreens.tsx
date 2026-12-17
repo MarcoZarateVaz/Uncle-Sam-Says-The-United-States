@@ -24,6 +24,8 @@ import {
   technicalInfo,
 } from '../../services/reports.ts';
 import { systemClock } from '../../services/clock.ts';
+import { REPORTS_ENDPOINT } from '../../config/reports.ts';
+import { syncPending } from '../../services/reportSync.ts';
 
 /** Datos del ejercicio que llegan desde la retroalimentación de la lección (nunca audio). */
 export interface ExerciseReportState {
@@ -84,8 +86,11 @@ function ReportForm({ kind }: { kind: ReportKind }) {
       acceptedAnswers: ctx.accepted ? [ctx.accepted] : [],
       outcome: ctx.outcome,
     });
-    if (r && (await submitReport(r.id))) setStep('saved');
-    else setFailed(true);
+    if (r && (await submitReport(r.id))) {
+      setStep('saved');
+      // El envío es opcional y en segundo plano: si falla, el reporte sigue pendiente y se reintenta.
+      if (REPORTS_ENDPOINT) void syncPending();
+    } else setFailed(true);
   };
 
   if (step === 'saved')
@@ -93,7 +98,7 @@ function ReportForm({ kind }: { kind: ReportKind }) {
       <div className="stack">
         <h1>{t('reports.savedTitle')}</h1>
         <p role="status" data-testid="report-saved">
-          {t('reports.savedBody')}
+          {t(REPORTS_ENDPOINT ? 'reports.savedBodySync' : 'reports.savedBody')}
         </p>
         <Link className="btn btn--primary btn--block" to="/reports">
           {t('screens.reports')}
@@ -201,6 +206,11 @@ export function ReportsScreen() {
   const rows = useLiveQuery(() => listReports(filter), [kind, status, from, to]);
   const all = useLiveQuery(() => listReports(), []);
 
+  const [synced, setSynced] = useState<string | null>(null);
+  const sync = async () => {
+    const r = await syncPending();
+    setSynced(t('reports.syncResult', { ok: r.confirmed, retry: r.retry }));
+  };
   const download = async () => {
     const blob = await exportReportsCsv(filter);
     const url = URL.createObjectURL(blob);
@@ -286,6 +296,27 @@ export function ReportsScreen() {
             {t('reports.exportCsv')}
           </button>
           <p className="note">{t('reports.csvNote')}</p>
+          {REPORTS_ENDPOINT ? (
+            <>
+              <button
+                type="button"
+                className="btn btn--ghost btn--block"
+                onClick={() => void sync()}
+                data-testid="reports-sync"
+              >
+                {t('reports.syncNow')}
+              </button>
+              {synced && (
+                <p role="status" className="note">
+                  {synced}
+                </p>
+              )}
+            </>
+          ) : (
+            <p className="note" data-testid="reports-no-endpoint">
+              {t('reports.notConfigured')}
+            </p>
+          )}
         </>
       )}
       <p className="note">{t('reports.localOnly')}</p>
@@ -305,6 +336,9 @@ function ReportRow({ r }: { r: ReportRecord }) {
       </p>
       <p className="note">{new Date(r.createdAt).toLocaleString()}</p>
       {r.comment && <p>{r.comment}</p>}
+      {r.lastError && r.status !== 'confirmed' && (
+        <p className="note">{t('reports.lastError', { error: r.lastError })}</p>
+      )}
       <button type="button" className="btn btn--ghost btn--inline" onClick={() => void deleteReport(r.id)}>
         {t('reports.delete')}
       </button>

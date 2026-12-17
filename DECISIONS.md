@@ -162,3 +162,11 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 - **Seguridad**: sin evidencia suficiente la preparación es `null` («evidencia insuficiente»); nunca se presenta como probabilidad de aprobar; solo cuentan simulacros `official`. Errores técnicos y respuestas no evaluables no dejan rastro.
 - **Capas**: los motores están en `src/engines/adaptive/` sin importar contenido, configuración, React ni Dexie; el servicio `src/services/adaptive.ts` los une a IndexedDB (tablas `questionStats`, `simulations`, esquema v4).
 - **Pendiente**: optimizar pesos con datos reales, seguimiento de pistas, SRS por palabra, acciones de recomendación que generen lecciones.
+
+## ADR-030 · Reportes: endpoint fijado al compilar y acuse verificable por SHA-256
+
+- **Decisión**: el receptor opcional es una aplicación web de Google Apps Script. La URL se fija al compilar (`VITE_REPORTS_ENDPOINT`, variable `REPORTS_ENDPOINT` de Actions) y solo entonces la CSP añade `script.google.com` y `script.googleusercontent.com` a `connect-src`; el usuario no puede escribir otro destino.
+- **Confirmación**: la app envía `text/plain` (sin preflight) y exige un JSON con el mismo `id` y el SHA-256 exacto del cuerpo enviado. Una respuesta opaca, no JSON, rechazada o con otro resumen deja el reporte pendiente con reintentos progresivos (1 min, 5 min, 30 min, 2 h, 12 h). Nunca se marca confirmado por haber iniciado la petición.
+- **Idempotencia**: el servidor busca el `id` en la hoja y devuelve `duplicate: true` sin duplicar fila ni correo; la app lo trata como recibido.
+- **Pendiente**: probar con un despliegue real de Apps Script (hasta ahora el contrato se prueba con dobles de los servicios de Google) y el gesto de agitar.
+

@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 741,
-   "links": 2648,
+   "nodes": 747,
+   "links": 2678,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 34,
-    "archivo": 139
+    "prueba": 37,
+    "archivo": 142
    },
    "by_origin": {
-    "explícito": 1344,
-    "inferido": 814,
+    "explícito": 1368,
+    "inferido": 820,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 173,
-   "tests": 34,
-   "imports": 596,
-   "loc": 41979,
-   "implements": 163,
+   "files": 179,
+   "tests": 37,
+   "imports": 619,
+   "loc": 42551,
+   "implements": 164,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5694,7 +5694,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 268,
+   "loc": 277,
    "exports": [
     "AppRoutes",
     "App"
@@ -5960,6 +5960,19 @@
    "exports": [
     "LearningConfig",
     "learningConfig"
+   ]
+  },
+  {
+   "id": "F:src/config/reports.ts",
+   "type": "archivo",
+   "label": "reports.ts",
+   "file": "src/config/reports.ts",
+   "layer": "config",
+   "loc": 12,
+   "exports": [
+    "ENDPOINT_PATTERN",
+    "isEndpoint",
+    "REPORTS_ENDPOINT"
    ]
   },
   {
@@ -6836,6 +6849,31 @@
    ]
   },
   {
+   "id": "F:src/engines/reports/transport.test.ts",
+   "type": "prueba",
+   "label": "transport.test.ts",
+   "file": "src/engines/reports/transport.test.ts",
+   "layer": "engines",
+   "loc": 80,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/reports/transport.ts",
+   "type": "archivo",
+   "label": "transport.ts",
+   "file": "src/engines/reports/transport.ts",
+   "layer": "engines",
+   "loc": 63,
+   "exports": [
+    "MAX_PAYLOAD_BYTES",
+    "payloadText",
+    "payloadBytes",
+    "AckFailure",
+    "AckResult",
+    "verifyAck"
+   ]
+  },
+  {
    "id": "F:src/engines/speech/align.ts",
    "type": "archivo",
    "label": "align.ts",
@@ -7154,7 +7192,7 @@
    "label": "ReportScreens.tsx",
    "file": "src/features/reports/ReportScreens.tsx",
    "layer": "features",
-   "loc": 341,
+   "loc": 375,
    "exports": [
     "ExerciseReportState",
     "ReportScreen",
@@ -7326,7 +7364,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 627,
+   "loc": 632,
    "exports": []
   },
   {
@@ -7344,7 +7382,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 627,
+   "loc": 632,
    "exports": []
   },
   {
@@ -7362,7 +7400,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 627,
+   "loc": 632,
    "exports": []
   },
   {
@@ -7380,7 +7418,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 627,
+   "loc": 632,
    "exports": []
   },
   {
@@ -7398,7 +7436,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 627,
+   "loc": 632,
    "exports": []
   },
   {
@@ -7439,6 +7477,15 @@
     "DURATIONS",
     "questionsFor"
    ]
+  },
+  {
+   "id": "F:src/services/appsScript.test.ts",
+   "type": "prueba",
+   "label": "appsScript.test.ts",
+   "file": "src/services/appsScript.test.ts",
+   "layer": "services",
+   "loc": 138,
+   "exports": []
   },
   {
    "id": "F:src/services/backup.ts",
@@ -7601,6 +7648,29 @@
     "resolveById",
     "Answer",
     "evaluateExercise"
+   ]
+  },
+  {
+   "id": "F:src/services/reportSync.test.ts",
+   "type": "prueba",
+   "label": "reportSync.test.ts",
+   "file": "src/services/reportSync.test.ts",
+   "layer": "services",
+   "loc": 112,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/reportSync.ts",
+   "type": "archivo",
+   "label": "reportSync.ts",
+   "file": "src/services/reportSync.ts",
+   "layer": "services",
+   "loc": 99,
+   "exports": [
+    "SyncDeps",
+    "sha256Hex",
+    "sendReport",
+    "syncPending"
    ]
   },
   {
@@ -19732,6 +19802,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/config/reports.ts",
+   "target": "M-config",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/content/banks/uscis-2008.json",
    "target": "M-content",
    "rel": "pertenece a",
@@ -20145,6 +20222,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/reports/transport.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/reports/transport.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/speech/align.ts",
    "target": "M-alignment",
    "rel": "pertenece a",
@@ -20488,6 +20579,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/appsScript.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/backup.ts",
    "target": "M-persistence",
    "rel": "pertenece a",
@@ -20567,6 +20665,20 @@
   {
    "source": "F:src/services/questions.ts",
    "target": "M-assessment",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "M-architecture",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -20825,6 +20937,13 @@
   },
   {
    "source": "F:src/app/App.tsx",
+   "target": "F:src/config/reports.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
    "target": "F:src/content/index.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -20980,6 +21099,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/i18n/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/services/reportSync.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -22217,6 +22343,34 @@
    "evidence": "src/engines/reports/reports.test.ts"
   },
   {
+   "source": "F:src/engines/reports/transport.test.ts",
+   "target": "F:src/config/reports.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/reports/transport.test.ts"
+  },
+  {
+   "source": "F:src/engines/reports/transport.test.ts",
+   "target": "F:src/engines/reports/reports.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/reports/transport.test.ts"
+  },
+  {
+   "source": "F:src/engines/reports/transport.test.ts",
+   "target": "F:src/engines/reports/transport.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/reports/transport.test.ts"
+  },
+  {
+   "source": "F:src/engines/reports/transport.ts",
+   "target": "F:src/engines/reports/reports.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/engines/reports/transport.ts"
+  },
+  {
    "source": "F:src/engines/speech/align.ts",
    "target": "F:src/engines/assessment/normalize.ts",
    "rel": "importa",
@@ -23212,6 +23366,13 @@
   },
   {
    "source": "F:src/features/reports/ReportScreens.tsx",
+   "target": "F:src/config/reports.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/reports/ReportScreens.tsx"
+  },
+  {
+   "source": "F:src/features/reports/ReportScreens.tsx",
    "target": "F:src/engines/reports/reports.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -23220,6 +23381,13 @@
   {
    "source": "F:src/features/reports/ReportScreens.tsx",
    "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/reports/ReportScreens.tsx"
+  },
+  {
+   "source": "F:src/features/reports/ReportScreens.tsx",
+   "target": "F:src/services/reportSync.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/reports/ReportScreens.tsx"
@@ -23939,6 +24107,20 @@
    "evidence": "src/services/adaptive.ts"
   },
   {
+   "source": "F:src/services/appsScript.test.ts",
+   "target": "F:src/engines/reports/reports.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/appsScript.test.ts"
+  },
+  {
+   "source": "F:src/services/appsScript.test.ts",
+   "target": "F:src/engines/reports/transport.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/appsScript.test.ts"
+  },
+  {
    "source": "F:src/services/backup.ts",
    "target": "F:src/content/index.ts",
    "rel": "importa",
@@ -24434,6 +24616,97 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/questions.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.test.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.test.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "F:src/engines/reports/transport.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.test.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.test.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "F:src/services/reportSync.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.test.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.test.ts",
+   "target": "F:src/services/reports.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.test.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/config/reports.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/engines/reports/reports.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/engines/reports/transport.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "F:src/services/reports.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reportSync.ts"
   },
   {
    "source": "F:src/services/reports.test.ts",
@@ -26321,6 +26594,13 @@
   {
    "source": "F:src/engines/reports/reports.ts",
    "target": "S45-R05",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/services/reportSync.ts",
+   "target": "S45-R07",
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"

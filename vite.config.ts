@@ -4,13 +4,19 @@ import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
 
 /** CSP estricta solo en producción: el servidor de desarrollo necesita scripts en línea (S51, ADR-014). */
+/** Si el propietario configura un receptor de reportes (S45-R06), la CSP permite solo Apps Script; si no, nada externo. */
+const REPORTS = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{10,200}\/exec$/.test(
+  process.env.VITE_REPORTS_ENDPOINT ?? '',
+)
+  ? " https://script.google.com https://script.googleusercontent.com"
+  : '';
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self'${REPORTS}`,
   "manifest-src 'self'",
   "worker-src 'self'",
   "base-uri 'self'",

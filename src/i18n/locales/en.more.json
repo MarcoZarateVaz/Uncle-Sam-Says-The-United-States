@@ -621,6 +621,11 @@
     "exportCsv": "Export CSV",
     "csvNote": "UTF-8 file for Excel and Google Sheets. Cells that start like a formula are neutralized.",
     "localOnly": "Nothing leaves this device unless you export it.",
-    "helpBody": "Report a problem, see your reports or open the settings related to help."
+    "helpBody": "Report a problem, see your reports or open the settings related to help.",
+    "savedBodySync": "It is saved on this device and will be sent in the background. It only counts as confirmed when the server returns a verified receipt; until then it stays pending and is retried. You can also export it as CSV.",
+    "syncNow": "Send pending reports now",
+    "syncResult": "Confirmed: {{ok}}. To retry later: {{retry}}.",
+    "notConfigured": "Sending is not set up in this version of the app, so reports stay on this device. You can export them as CSV.",
+    "lastError": "Last problem: {{error}}"
   }
 }

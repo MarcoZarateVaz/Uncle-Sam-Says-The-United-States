@@ -621,6 +621,11 @@
     "exportCsv": "Xuất CSV",
     "csvNote": "Tệp UTF-8 cho Excel và Google Sheets. Ô bắt đầu giống công thức sẽ được vô hiệu hóa.",
     "localOnly": "Không có gì rời khỏi thiết bị này nếu bạn không xuất ra.",
-    "helpBody": "Báo cáo sự cố, xem các báo cáo của bạn hoặc mở các cài đặt liên quan đến trợ giúp."
+    "helpBody": "Báo cáo sự cố, xem các báo cáo của bạn hoặc mở các cài đặt liên quan đến trợ giúp.",
+    "savedBodySync": "Báo cáo được lưu trên thiết bị này và sẽ gửi ngầm. Chỉ được tính là đã xác nhận khi máy chủ trả về biên nhận xác minh được; trước đó vẫn ở trạng thái chờ và sẽ thử lại. Bạn cũng có thể xuất ra CSV.",
+    "syncNow": "Gửi ngay các báo cáo đang chờ",
+    "syncResult": "Đã xác nhận: {{ok}}. Thử lại sau: {{retry}}.",
+    "notConfigured": "Phiên bản ứng dụng này chưa cấu hình việc gửi, nên báo cáo ở lại trên thiết bị. Bạn có thể xuất ra CSV.",
+    "lastError": "Sự cố gần nhất: {{error}}"
   }
 }

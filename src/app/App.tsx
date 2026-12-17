@@ -13,6 +13,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { useTranslation } from 'react-i18next';
 import { AppShell } from '../components/AppShell.tsx';
 import { PathScreen } from '../features/path/PathScreen.tsx';
+import { REPORTS_ENDPOINT } from '../config/reports.ts';
 import { ComingSoon } from '../features/coming/ComingSoon.tsx';
 
 // Carga diferida por pantalla: el arranque solo trae la estructura y la ruta (PLAN § 5).
@@ -142,6 +143,14 @@ function ComingRoute({ title, feature, phase }: { title: string; feature: string
 }
 
 export function AppRoutes() {
+  // Envío opcional de reportes: solo si el propietario configuró el receptor. Al abrir y al volver la conexión.
+  useEffect(() => {
+    if (!REPORTS_ENDPOINT) return;
+    const run = () => void import('../services/reportSync.ts').then((m) => m.syncPending());
+    run();
+    window.addEventListener('online', run);
+    return () => window.removeEventListener('online', run);
+  }, []);
   return (
     <Routes>
       <Route path="/welcome" element={<Onboarding />} />

@@ -256,6 +256,10 @@ PR 11 fusionado (cb77ddd). Joker aprobó los tres puntos. Hecho: 50/20 y 55/15 (
 
 PR 12 fusionado (7c87171). Joker pidió continuar con la Fase 6. Hecho: motor puro `src/engines/reports`, servicio `src/services/reports.ts`, Dexie v6 (`reports`), pantallas `/report`, `/report/exercise`, `/reports`, `/help`, enlaces desde lección, resultados y ajustes, CSV seguro. Pruebas: ver el PR. NO se hizo (siguientes partes): adaptador de Google Apps Script con acuse verificable (S45-R06/R07/R08), gesto de agitar (S45-R03), notificaciones locales, actualización gubernamental en Actions, compatibilidad, auditoría de accesibilidad, optimización y guías de S57. Sin integración configurada ningún reporte puede pasar a «confirmado».
 
+## Sesión 16 · Fase 6, parte 2: envío opcional de reportes
+
+PR 13 fusionado (51fb7df). Hecho: `transport.ts` (cuerpo, tamaño, verificación del acuse), `reportSync.ts` (envío, reintentos, sincronización al abrir y al volver la conexión), `Code.gs` + guía, CSP condicionada a `VITE_REPORTS_ENDPOINT`, variable `REPORTS_ENDPOINT` en el flujo de CI, ADR-030. NO se hizo: probar contra un Apps Script real (requiere que Joker lo despliegue; el contrato se probó con dobles de los servicios de Google), el gesto de agitar. El propietario debe crear la variable de Actions `REPORTS_ENDPOINT` si quiere activar el envío.
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.

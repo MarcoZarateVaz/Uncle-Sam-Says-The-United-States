@@ -152,3 +152,6 @@ S45-R02	Implementada y probada	src/features/reports/ReportScreens.tsx	Revisión 
 S45-R03	Implementada parcialmente	src/features/reports/ReportScreens.tsx	Acceso desde resultados, lección, ajustes y ayuda; falta el gesto de agitar opcional
 S45-R04	Implementada y probada	src/services/reports.ts	Dexie v6 con los 6 estados y transiciones permitidas; backup y borrado de datos (reports.test.ts)
 S45-R05	Implementada y probada	src/engines/reports/reports.ts	CSV UTF-8 con BOM, escapado, anti-inyección de fórmulas y filtros por fecha, categoría y estado (reports.test.ts, reports.spec.ts)
+S45-R06	Implementada parcialmente	integrations/google-apps-script/Code.gs	Ids únicos, idempotencia, validación, tamaño, anti-abuso, correo y reintentos progresivos (appsScript.test.ts con dobles de Google, reportSync.test.ts); sin probar contra un Apps Script real
+S45-R07	Implementada y probada	src/services/reportSync.ts	Solo con el mismo id y el SHA-256 del cuerpo; opaca, no JSON, rechazada o distinta dejan pendiente (transport.test.ts, reportSync.test.ts)
+S45-R08	Implementada y probada	integrations/google-apps-script/README.md	Guía paso a paso sin credenciales; la app funciona sin la integración (reports.spec.ts)

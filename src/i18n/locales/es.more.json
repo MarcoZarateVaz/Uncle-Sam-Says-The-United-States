@@ -621,6 +621,11 @@
     "exportCsv": "Exportar CSV",
     "csvNote": "Archivo UTF-8 para Excel y Google Sheets. Las celdas que empiezan como una fórmula se neutralizan.",
     "localOnly": "Nada sale de este dispositivo si no lo exportas.",
-    "helpBody": "Reporta un problema, consulta tus reportes o abre los ajustes relacionados con la ayuda."
+    "helpBody": "Reporta un problema, consulta tus reportes o abre los ajustes relacionados con la ayuda.",
+    "savedBodySync": "Quedó guardado en este dispositivo y se enviará en segundo plano. Solo cuenta como confirmado cuando el servidor devuelve un acuse verificado; hasta entonces sigue pendiente y se reintenta. También puedes exportarlo en CSV.",
+    "syncNow": "Enviar ahora los reportes pendientes",
+    "syncResult": "Confirmados: {{ok}}. Para reintentar más tarde: {{retry}}.",
+    "notConfigured": "El envío no está configurado en esta versión de la app, así que los reportes se quedan en este dispositivo. Puedes exportarlos en CSV.",
+    "lastError": "Último problema: {{error}}"
   }
 }
