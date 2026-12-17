@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { lessonById, questionById } from '../../content/index.ts';
 import { summarize } from '../../services/lessonSession.ts';
@@ -95,6 +95,9 @@ export function ResultsScreen() {
       >
         {t('results.next')}
       </button>
+      <Link to="/report" className="btn btn--ghost btn--block" data-testid="results-report">
+        {t('screens.report')}
+      </Link>
     </main>
   );
 }

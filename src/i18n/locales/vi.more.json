@@ -547,5 +547,80 @@
   "writingPractice": {
     "title": "Luyện viết",
     "body": "Nghe một câu đơn giản và viết đúng như vậy. Nếu sai sẽ hiện câu đúng và không mất mạng hay tiến độ."
+  },
+  "reports": {
+    "introGeneral": "Hãy cho chúng tôi biết điều gì đã sai. Bạn sẽ xem lại mọi thứ trước khi lưu.",
+    "introExercise": "Hãy cho biết bài tập này có gì sai. Bạn sẽ xem lại mọi thứ trước khi lưu.",
+    "f": {
+      "category": "Loại",
+      "question": "Câu hỏi",
+      "answer": "Câu trả lời của bạn",
+      "accepted": "Câu trả lời được chấp nhận",
+      "outcome": "Kết quả",
+      "language": "Ngôn ngữ ứng dụng",
+      "technical": "Thông tin kỹ thuật",
+      "comment": "Ghi chú (không bắt buộc)",
+      "kind": "Loại báo cáo",
+      "status": "Trạng thái",
+      "from": "Từ ngày",
+      "to": "Đến ngày"
+    },
+    "cat": {
+      "general": {
+        "no_load": "Ứng dụng không tải được",
+        "no_save": "Tiến độ không được lưu",
+        "visual": "Lỗi hiển thị",
+        "install": "Sự cố cài đặt",
+        "freeze": "Ứng dụng bị treo",
+        "audio": "Sự cố âm thanh",
+        "mic": "Sự cố micro",
+        "translation": "Sự cố bản dịch",
+        "animation": "Sự cố hoạt ảnh",
+        "rewards": "Sự cố phần thưởng",
+        "other": "Khác"
+      },
+      "exercise": {
+        "my_answer_correct": "Câu trả lời của tôi đúng",
+        "question_wrong": "Câu hỏi sai",
+        "official_wrong": "Đáp án chính thức sai",
+        "translation_wrong": "Bản dịch sai",
+        "explanation_wrong": "Phần giải thích sai",
+        "outdated": "Thông tin đã lỗi thời",
+        "speech_failed": "Nhận dạng giọng nói thất bại",
+        "pronunciation_wrong": "Chấm phát âm không đúng",
+        "audio_mismatch": "Âm thanh không khớp",
+        "other": "Khác"
+      }
+    },
+    "commentHelp": "Đừng ghi dữ liệu cá nhân như tên, địa chỉ hay số A.",
+    "review": "Xem lại báo cáo",
+    "reviewTitle": "Xem lại trước khi lưu",
+    "reviewBody": "Đây chính xác là nội dung sẽ được lưu trên thiết bị này.",
+    "noAudio": "Không bao giờ đính kèm bản ghi âm.",
+    "confirm": "Lưu báo cáo",
+    "edit": "Quay lại chỉnh sửa",
+    "saveFailed": "Không lưu được báo cáo. Hãy thử lại.",
+    "savedTitle": "Đã lưu báo cáo",
+    "savedBody": "Báo cáo được lưu trên thiết bị này ở trạng thái chờ. Chưa gửi đi đâu: ứng dụng chỉ đánh dấu đã xác nhận khi có biên nhận xác minh được. Bạn có thể xuất ra CSV.",
+    "historyBody": "Các báo cáo lưu trên thiết bị này và trạng thái của chúng.",
+    "empty": "Bạn chưa có báo cáo nào.",
+    "all": "Tất cả",
+    "kind": {
+      "general": "Sự cố",
+      "exercise": "Bài tập"
+    },
+    "status": {
+      "draft": "Bản nháp",
+      "pending": "Đang chờ",
+      "sending": "Đang gửi",
+      "confirmed": "Đã xác nhận",
+      "failed": "Thất bại",
+      "retry_scheduled": "Đã lên lịch thử lại"
+    },
+    "delete": "Xóa",
+    "exportCsv": "Xuất CSV",
+    "csvNote": "Tệp UTF-8 cho Excel và Google Sheets. Ô bắt đầu giống công thức sẽ được vô hiệu hóa.",
+    "localOnly": "Không có gì rời khỏi thiết bị này nếu bạn không xuất ra.",
+    "helpBody": "Báo cáo sự cố, xem các báo cáo của bạn hoặc mở các cài đặt liên quan đến trợ giúp."
   }
 }

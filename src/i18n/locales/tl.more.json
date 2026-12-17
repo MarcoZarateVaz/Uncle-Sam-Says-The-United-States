@@ -547,5 +547,80 @@
   "writingPractice": {
     "title": "Pagsasanay sa pagsulat",
     "body": "Makinig sa simpleng pangungusap at isulat ito nang eksakto. Ipapakita ng pagkakamali ang tamang pangungusap at hindi ito magbabawas ng buhay o pag-unlad."
+  },
+  "reports": {
+    "introGeneral": "Sabihin sa amin kung ano ang nagkamali. Susuriin mo ang lahat bago ito i-save.",
+    "introExercise": "Sabihin sa amin kung ano ang mali sa pagsasanay na ito. Susuriin mo ang lahat bago ito i-save.",
+    "f": {
+      "category": "Kategorya",
+      "question": "Tanong",
+      "answer": "Ang sagot mo",
+      "accepted": "Tinatanggap na sagot",
+      "outcome": "Resulta",
+      "language": "Wika ng app",
+      "technical": "Teknikal na detalye",
+      "comment": "Komento (opsyonal)",
+      "kind": "Uri",
+      "status": "Katayuan",
+      "from": "Mula",
+      "to": "Hanggang"
+    },
+    "cat": {
+      "general": {
+        "no_load": "Hindi nagloload ang app",
+        "no_save": "Hindi nase-save ang progreso",
+        "visual": "Visual na error",
+        "install": "Problema sa pag-install",
+        "freeze": "Nagfi-freeze ang app",
+        "audio": "Problema sa audio",
+        "mic": "Problema sa mikropono",
+        "translation": "Problema sa pagsasalin",
+        "animation": "Problema sa animation",
+        "rewards": "Problema sa mga gantimpala",
+        "other": "Iba pa"
+      },
+      "exercise": {
+        "my_answer_correct": "Tama ang sagot ko",
+        "question_wrong": "Mali ang tanong",
+        "official_wrong": "Mali ang opisyal na sagot",
+        "translation_wrong": "Mali ang salin",
+        "explanation_wrong": "Mali ang paliwanag",
+        "outdated": "Luma na ang impormasyon",
+        "speech_failed": "Pumalya ang speech recognition",
+        "pronunciation_wrong": "Mali ang pagmarka sa bigkas",
+        "audio_mismatch": "Hindi tugma ang audio",
+        "other": "Iba pa"
+      }
+    },
+    "commentHelp": "Huwag maglagay ng personal na datos tulad ng pangalan, tirahan o A-number.",
+    "review": "Suriin ang ulat",
+    "reviewTitle": "Suriin bago i-save",
+    "reviewBody": "Ito mismo ang ise-save sa device na ito.",
+    "noAudio": "Hindi kailanman isinasama ang mga audio recording.",
+    "confirm": "I-save ang ulat",
+    "edit": "Bumalik sa pag-edit",
+    "saveFailed": "Hindi ma-save ang ulat. Subukan muli.",
+    "savedTitle": "Na-save ang ulat",
+    "savedBody": "Naka-save ito sa device na ito bilang nakabinbin. Wala pa itong napapadalang saan man: minamarkahan lang ng app na kumpirmado ang ulat kapag may na-verify na resibo. Maaari mo itong i-export bilang CSV.",
+    "historyBody": "Mga ulat na naka-save sa device na ito at ang katayuan nila.",
+    "empty": "Wala ka pang ulat.",
+    "all": "Lahat",
+    "kind": {
+      "general": "Problema",
+      "exercise": "Pagsasanay"
+    },
+    "status": {
+      "draft": "Draft",
+      "pending": "Nakabinbin",
+      "sending": "Ipinapadala",
+      "confirmed": "Kumpirmado",
+      "failed": "Nabigo",
+      "retry_scheduled": "May nakatakdang muling subok"
+    },
+    "delete": "Burahin",
+    "exportCsv": "I-export ang CSV",
+    "csvNote": "UTF-8 na file para sa Excel at Google Sheets. Ang mga cell na nagsisimula na parang formula ay ginagawang ligtas.",
+    "localOnly": "Walang lalabas sa device na ito maliban kung i-export mo.",
+    "helpBody": "Mag-ulat ng problema, tingnan ang iyong mga ulat o buksan ang mga setting na may kinalaman sa tulong."
   }
 }

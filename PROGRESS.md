@@ -252,6 +252,10 @@ En el navegador de pruebas la voz y el micrófono se sustituyen por dobles (`e2e
 
 PR 11 fusionado (cb77ddd). Joker aprobó los tres puntos. Hecho: 50/20 y 55/15 (`englishWaived` en `buildPlan`, selector en `/interview`), texto informativo de N-648, tarjeta FSRS por palabra (`scheduleWord`, `VocabularyEntry.card` opcional, sin migración). Pruebas: ver el PR. NO se hizo: contrastar con la página oficial de USCIS (no se pudo abrir; fuente secundaria), civismo traducido con intérprete, N-648 más allá de informar.
 
+## Sesión 15 · Fase 6, parte 1: reportes y CSV
+
+PR 12 fusionado (7c87171). Joker pidió continuar con la Fase 6. Hecho: motor puro `src/engines/reports`, servicio `src/services/reports.ts`, Dexie v6 (`reports`), pantallas `/report`, `/report/exercise`, `/reports`, `/help`, enlaces desde lección, resultados y ajustes, CSV seguro. Pruebas: ver el PR. NO se hizo (siguientes partes): adaptador de Google Apps Script con acuse verificable (S45-R06/R07/R08), gesto de agitar (S45-R03), notificaciones locales, actualización gubernamental en Actions, compatibilidad, auditoría de accesibilidad, optimización y guías de S57. Sin integración configurada ningún reporte puede pasar a «confirmado».
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.
@@ -261,7 +265,7 @@ PR 11 fusionado (cb77ddd). Joker aprobó los tres puntos. Hecho: 50/20 y 55/15 (
 
 ## Siguiente acción
 
-Revisión del PR de la parte 7 (casos especiales y vocabulario con FSRS). Quedan de la Fase 5: contrastar 50/20, 55/15 y N-648 con USCIS, revisión humana de textos y voz en dispositivos reales. Después, Fase 6.
+Revisión del PR de la Fase 6 parte 1. Después: Apps Script con acuse verificable, notificaciones, actualización gubernamental. Quedan de la Fase 5: contrastar 50/20, 55/15 y N-648 con USCIS, revisión humana de textos y voz en dispositivos reales. Después, Fase 6.
 
 ## Cómo mantener este archivo
 

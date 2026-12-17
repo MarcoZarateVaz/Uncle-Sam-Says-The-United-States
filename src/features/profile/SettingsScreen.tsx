@@ -73,6 +73,20 @@ export function SettingsScreen() {
           </Link>
         </p>
       </section>
+      <section className="stack" aria-labelledby="help-h">
+        <h2 id="help-h">{t('screens.help')}</h2>
+        <p className="row">
+          <Link to="/report" className="btn btn--ghost btn--inline" data-testid="settings-report">
+            {t('screens.report')}
+          </Link>
+          <Link to="/reports" className="btn btn--ghost btn--inline">
+            {t('screens.reports')}
+          </Link>
+          <Link to="/help" className="btn btn--ghost btn--inline">
+            {t('screens.help')}
+          </Link>
+        </p>
+      </section>
     </div>
   );
 }
