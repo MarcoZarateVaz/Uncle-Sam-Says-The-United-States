@@ -12,6 +12,7 @@ import {
   type FederalAnswer,
   type OfficialsData,
 } from './officials.ts';
+import { needsReverification, reviewFindings } from './freshness.ts';
 
 /**
  * Contenido empaquetado. Se valida con Zod en CI (`npm run content:check`) y en las pruebas
@@ -40,6 +41,10 @@ export function stateOfficialsOn(stateId: string, date: string = localToday()) {
 }
 export function federalAnswer(key: string, date: string = localToday()): FederalAnswer | null {
   return officials ? federalAnswerOn(officials, key, date) : null;
+}
+/** ¿Hay datos temporales que conviene verificar de nuevo? Sin los datos cargados no se afirma nada (S14-R04). */
+export function governmentNeedsReview(today: string = localToday()): boolean {
+  return officials ? needsReverification(reviewFindings(officials, today)) : false;
 }
 /** Nombres y versión de datos; para los valores vigentes usa `governmentOn()`. */
 export const government = governmentBase;

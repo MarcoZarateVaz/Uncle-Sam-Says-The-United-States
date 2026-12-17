@@ -627,5 +627,9 @@
     "syncResult": "Kumpirmado: {{ok}}. Susubukan muli mamaya: {{retry}}.",
     "notConfigured": "Hindi naka-set up ang pagpapadala sa bersyong ito ng app, kaya mananatili ang mga ulat sa device na ito. Maaari mo silang i-export bilang CSV.",
     "lastError": "Huling problema: {{error}}"
+  },
+  "myState": {
+    "verifiedOn": "Huling na-verify ang datos ng mga opisyal noong {{date}}. Kapag offline, ginagamit ng app ang huling na-verify na set na ito.",
+    "reverify": "Maaaring nagbago ang ilang pangalan mula sa huling pag-verify. Tingnan ang opisyal na source bago umasa; hindi minamarkahan ang mga tanong na may hindi pa na-verify na sagot."
   }
 }

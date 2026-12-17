@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 747,
-   "links": 2678,
+   "nodes": 749,
+   "links": 2685,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 37,
-    "archivo": 142
+    "prueba": 38,
+    "archivo": 143
    },
    "by_origin": {
-    "explícito": 1368,
-    "inferido": 820,
+    "explícito": 1373,
+    "inferido": 822,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 179,
-   "tests": 37,
-   "imports": 619,
-   "loc": 42551,
-   "implements": 164,
+   "files": 181,
+   "tests": 38,
+   "imports": 623,
+   "loc": 42569,
+   "implements": 165,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5538,12 +5538,21 @@
    "exports": []
   },
   {
+   "id": "F:e2e/government.spec.ts",
+   "type": "prueba",
+   "label": "government.spec.ts",
+   "file": "e2e/government.spec.ts",
+   "layer": "e2e",
+   "loc": 22,
+   "exports": []
+  },
+  {
    "id": "F:e2e/helpers.ts",
    "type": "prueba",
    "label": "helpers.ts",
    "file": "e2e/helpers.ts",
    "layer": "e2e",
-   "loc": 160,
+   "loc": 161,
    "exports": [
     "onboard",
     "playLesson",
@@ -5557,7 +5566,7 @@
    "label": "interview.spec.ts",
    "file": "e2e/interview.spec.ts",
    "layer": "e2e",
-   "loc": 133,
+   "loc": 135,
    "exports": []
   },
   {
@@ -5584,7 +5593,7 @@
    "label": "reports.spec.ts",
    "file": "e2e/reports.spec.ts",
    "layer": "e2e",
-   "loc": 88,
+   "loc": 91,
    "exports": []
   },
   {
@@ -6021,6 +6030,31 @@
    "exports": []
   },
   {
+   "id": "F:src/content/freshness.test.ts",
+   "type": "prueba",
+   "label": "freshness.test.ts",
+   "file": "src/content/freshness.test.ts",
+   "layer": "content",
+   "loc": 43,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/freshness.ts",
+   "type": "archivo",
+   "label": "freshness.ts",
+   "file": "src/content/freshness.ts",
+   "layer": "content",
+   "loc": 49,
+   "exports": [
+    "STALE_DAYS",
+    "SOON_DAYS",
+    "Finding",
+    "daysBetweenDates",
+    "reviewFindings",
+    "needsReverification"
+   ]
+  },
+  {
    "id": "F:src/content/government.json",
    "type": "archivo",
    "label": "government.json",
@@ -6035,12 +6069,13 @@
    "label": "index.ts",
    "file": "src/content/index.ts",
    "layer": "content",
-   "loc": 151,
+   "loc": 156,
    "exports": [
     "ensureOfficials",
     "governmentOn",
     "stateOfficialsOn",
     "federalAnswer",
+    "governmentNeedsReview",
     "government",
     "examVersions",
     "FlatLesson",
@@ -7158,7 +7193,7 @@
    "label": "MyStateScreen.tsx",
    "file": "src/features/profile/MyStateScreen.tsx",
    "layer": "features",
-   "loc": 96,
+   "loc": 106,
    "exports": [
     "MyStateScreen"
    ]
@@ -7364,7 +7399,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 636,
    "exports": []
   },
   {
@@ -7382,7 +7417,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 636,
    "exports": []
   },
   {
@@ -7400,7 +7435,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 636,
    "exports": []
   },
   {
@@ -7418,7 +7453,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 636,
    "exports": []
   },
   {
@@ -7436,7 +7471,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 636,
    "exports": []
   },
   {
@@ -7477,15 +7512,6 @@
     "DURATIONS",
     "questionsFor"
    ]
-  },
-  {
-   "id": "F:src/services/appsScript.test.ts",
-   "type": "prueba",
-   "label": "appsScript.test.ts",
-   "file": "src/services/appsScript.test.ts",
-   "layer": "services",
-   "loc": 138,
-   "exports": []
   },
   {
    "id": "F:src/services/backup.ts",
@@ -7827,7 +7853,7 @@
    "label": "components.css",
    "file": "src/styles/components.css",
    "layer": "styles",
-   "loc": 1378,
+   "loc": 1379,
    "exports": []
   },
   {
@@ -19571,6 +19597,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/government.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/helpers.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19838,6 +19871,20 @@
   },
   {
    "source": "F:src/content/exam-versions.json",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
    "target": "M-content",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20579,13 +20626,6 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
-   "source": "F:src/services/appsScript.test.ts",
-   "target": "M-architecture",
-   "rel": "pertenece a",
-   "origin": "inferido",
-   "evidence": "code_layer.MODULE_MAP"
-  },
-  {
    "source": "F:src/services/backup.ts",
    "target": "M-persistence",
    "rel": "pertenece a",
@@ -20815,6 +20855,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "e2e/gamification.spec.ts"
+  },
+  {
+   "source": "F:e2e/government.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/government.spec.ts"
   },
   {
    "source": "F:e2e/interview.spec.ts",
@@ -21531,6 +21578,34 @@
    "evidence": "src/content/content.test.ts"
   },
   {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/freshness.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/officials.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.ts"
+  },
+  {
    "source": "F:src/content/index.ts",
    "target": "F:src/content/banks/uscis-2008.json",
    "rel": "importa",
@@ -21554,6 +21629,13 @@
   {
    "source": "F:src/content/index.ts",
    "target": "F:src/content/exam-versions.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
+   "target": "F:src/content/freshness.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/content/index.ts"
@@ -24107,20 +24189,6 @@
    "evidence": "src/services/adaptive.ts"
   },
   {
-   "source": "F:src/services/appsScript.test.ts",
-   "target": "F:src/engines/reports/reports.ts",
-   "rel": "prueba",
-   "origin": "explícito",
-   "evidence": "src/services/appsScript.test.ts"
-  },
-  {
-   "source": "F:src/services/appsScript.test.ts",
-   "target": "F:src/engines/reports/transport.ts",
-   "rel": "prueba",
-   "origin": "explícito",
-   "evidence": "src/services/appsScript.test.ts"
-  },
-  {
    "source": "F:src/services/backup.ts",
    "target": "F:src/content/index.ts",
    "rel": "importa",
@@ -26604,6 +26672,13 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
+   "target": "S14-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   }
  ]
 }

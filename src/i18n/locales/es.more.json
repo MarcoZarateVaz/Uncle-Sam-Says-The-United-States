@@ -627,5 +627,9 @@
     "syncResult": "Confirmados: {{ok}}. Para reintentar más tarde: {{retry}}.",
     "notConfigured": "El envío no está configurado en esta versión de la app, así que los reportes se quedan en este dispositivo. Puedes exportarlos en CSV.",
     "lastError": "Último problema: {{error}}"
+  },
+  "myState": {
+    "verifiedOn": "Datos de cargos verificados por última vez el {{date}}. Sin conexión, la app usa este último conjunto verificado.",
+    "reverify": "Algunos nombres pueden haber cambiado desde la última verificación. Comprueba una fuente oficial antes de fiarte; las preguntas con respuesta sin verificar no se califican."
   }
 }

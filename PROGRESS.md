@@ -260,6 +260,10 @@ PR 12 fusionado (7c87171). Joker pidió continuar con la Fase 6. Hecho: motor pu
 
 PR 13 fusionado (51fb7df). Hecho: `transport.ts` (cuerpo, tamaño, verificación del acuse), `reportSync.ts` (envío, reintentos, sincronización al abrir y al volver la conexión), `Code.gs` + guía, CSP condicionada a `VITE_REPORTS_ENDPOINT`, variable `REPORTS_ENDPOINT` en el flujo de CI, ADR-030. NO se hizo: probar contra un Apps Script real (requiere que Joker lo despliegue; el contrato se probó con dobles de los servicios de Google), el gesto de agitar. El propietario debe crear la variable de Actions `REPORTS_ENDPOINT` si quiere activar el envío.
 
+## Sesión 18 · Fase 6, parte 4: vigencia de datos gubernamentales
+
+PR 15 abierto (recordatorios, pendiente de fusión). Hecho: `src/content/freshness.ts`, `scripts/content/check-officials-freshness.ts` + `npm run content:fresh`, flujo semanal, procedimiento manual y aviso en «Mi estado». NO se hizo: ejecutar el flujo programado en GitHub (se probará al fusionar y con «Run workflow»), avisos de reverificación dentro de las lecciones, integración con APIs oficiales (futuro), datos de representantes de la Cámara (aplazados por Joker).
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.

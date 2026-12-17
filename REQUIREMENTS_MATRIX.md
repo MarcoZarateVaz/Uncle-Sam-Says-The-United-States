@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 67 · Implementada y probada 86 · Pendiente 90
+**Estados** · Demostración 2 · Implementada parcialmente 69 · Implementada y probada 86 · Pendiente 88
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -176,8 +176,8 @@ Depende de S52 · Incidencias G02 · Límite: La vigencia puede cambiar.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S14-R01 | Módulo independiente para presidente, vicepresidente, gobernadores, senadores, representantes, jueces, autoridades legislativas, partidos y otros datos temporales. | Información gubernamental | F1 | Unitaria | Pendiente | — | — |
 | S14-R02 | Separar pregunta, tipo de respuesta dinámica, fuente, valor vigente, fecha de verificación, historial y método de actualización. | Información gubernamental | F1 | Unitaria | Pendiente | — | — |
-| S14-R03 | JSON versionado publicado con la app y validado en GitHub Actions; procedimiento manual documentado; sin scraping frágil. | Información gubernamental | F6 | Integración | Pendiente | — | — |
-| S14-R04 | Offline usa el último conjunto verificado y muestra su fecha; avisa cuando un dato temporal requiere reverificación. | Información gubernamental | F1 | E2E | Pendiente | — | — |
+| S14-R03 | JSON versionado publicado con la app y validado en GitHub Actions; procedimiento manual documentado; sin scraping frágil. | Información gubernamental | F6 | Integración | Implementada parcialmente | `.github/workflows/officials-freshness.yml` | JSON versionado publicado con la app, validado en CI (content:check) y comprobación semanal de vigencia (freshness.test.ts, npm run content:fresh); procedimiento manual en scripts/content/ACTUALIZAR-GOBIERNO.md; el flujo programado aún no se ha ejecutado en GitHub |
+| S14-R04 | Offline usa el último conjunto verificado y muestra su fecha; avisa cuando un dato temporal requiere reverificación. | Información gubernamental | F1 | E2E | Implementada parcialmente | `src/content/freshness.ts` | Offline usa el último conjunto verificado y Mi estado muestra su fecha y avisa de reverificar (freshness.test.ts, government.spec.ts); el aviso no cubre aún las respuestas dentro de las lecciones |
 | S14-R05 | Cambiar una pregunta preserva el historial no afectado. | Información gubernamental | F1 | Unitaria | Pendiente | — | — |
 
 ### [S15 · Explicaciones educativas](docs/03-LEARNING.md#s15)
