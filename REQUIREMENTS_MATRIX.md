@@ -4,7 +4,7 @@ Generada desde `scripts/spec-graph/requirements.tsv` por `build_graph.py`. No la
 
 **Estado** según [S55](docs/13-TESTING.md#s55), tomado de `scripts/spec-graph/status.tsv` (solo con evidencia ejecutada); el resto sigue en **Pendiente**. La cobertura documental es completa (57/57).
 
-**Estados** · Demostración 2 · Implementada parcialmente 64 · Implementada y probada 79 · Pendiente 100
+**Estados** · Demostración 2 · Implementada parcialmente 65 · Implementada y probada 80 · Pendiente 98
 
 **Totales** · 245 requisitos · F0 20 · F1 105 · F2 30 · F3 23 · F4 16 · F5 32 · F6 14 · F7 5
 
@@ -313,7 +313,7 @@ Depende de S20, S25, S28 · Límite: Distinguir incidencias técnicas de debilid
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S26-R01 | Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad). | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/stats.ts` | Aciertos, errores, recencia, frecuencia, tipo, habilidades y errores técnicos excluidos; sin tiempo ni pistas; adaptive.test.ts |
+| S26-R01 | Señales: aciertos, errores, tiempo, pistas, intentos, preguntas/palabras/categorías difíciles, habilidades, simulaciones, recencia, frecuencia, dominio, tipo, errores técnicos (excluidos como debilidad). | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/stats.ts` | Aciertos, errores, recencia, frecuencia, tipo, habilidades, pistas (lecciones, simulador) y errores técnicos excluidos; sin tiempo por respuesta; adaptive.test.ts, adaptive.test.ts (servicio) |
 | S26-R02 | Ocho reglas de ejemplo implementadas como reglas configurables documentadas. | Aprendizaje adaptativo | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/fsrs.ts` | Planificador inspirado en FSRS (pesos propios sin optimizar); adaptive.test.ts |
 | S26-R03 | Motor local sin IA externa obligatoria. | Aprendizaje adaptativo | F5 | Unitaria | Pendiente | — | — |
 
@@ -324,8 +324,8 @@ Depende de S26 · Límite: Intervalos ilustrativos sujetos al desempeño.
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S27-R01 | Programación individual por pregunta, palabra o concepto (FSRS/SM-2 justificado) con 9 campos registrados. | Repetición espaciada | F5 | Unitaria | Implementada y probada | `src/engines/adaptive/queues.ts` | Colas nuevas/vencidas/próximas/errores/mantenimiento; adaptive.test.ts, adaptive.spec.ts |
-| S27-R02 | Fallo reprograma; intervalos adaptativos (ejemplo 10 min–30 días configurables). | Repetición espaciada | F5 | Unitaria | Pendiente | — | — |
-| S27-R03 | Repaso solo con contenido estudiado; separar nuevas, pendientes, programados, refuerzo, mantenimiento, evaluaciones. | Repetición espaciada | F5 | Unitaria | Pendiente | — | — |
+| S27-R02 | Fallo reprograma; intervalos adaptativos (ejemplo 10 min–30 días configurables). | Repetición espaciada | F5 | Unitaria | Implementada y probada | `src/engines/adaptive/fsrs.ts` | Un fallo reprograma a 10 min; intervalos de 10 min a 365 días configurables (adaptive.test.ts) |
+| S27-R03 | Repaso solo con contenido estudiado; separar nuevas, pendientes, programados, refuerzo, mantenimiento, evaluaciones. | Repetición espaciada | F5 | Unitaria | Implementada parcialmente | `src/engines/adaptive/queues.ts` | Separa nuevas, vencidas, programadas, refuerzo (errores) y mantenimiento; el repaso solo trae lo estudiado; sin cola de evaluaciones (adaptive.test.ts) |
 | S27-R04 | Funciona offline. | Repetición espaciada | F5 | E2E | Implementada y probada | `src/features/adaptive/QuestionPractice.tsx` | Repaso sin conexión; e2e/adaptive.spec.ts |
 
 ### [S28 · Dominio y preparación](docs/09-ADAPTIVE.md#s28)
@@ -480,7 +480,7 @@ Depende de S26, S27 · Límite: El modo contrarreloj queda como opción futura.
 
 | ID | Requisito | Módulo | Fase | Prueba | Estado | Archivo | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S42-R01 | Centro de práctica independiente con 17 modos mínimos. | Centro de práctica | F5 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Centro con 16 entradas (9 de preguntas, 5 de habilidades, 2 de progreso); conversaciones disponibles, escritura pendiente; adaptive.spec.ts |
+| S42-R01 | Centro de práctica independiente con 17 modos mínimos. | Centro de práctica | F5 | E2E | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Los 17 modos mínimos tienen entrada; «palabras difíciles» y «tarjetas de memoria» comparten el diccionario personal; adaptive.spec.ts, closing.spec.ts |
 | S42-R02 | Recomendación diaria según historial y consulta de categoría/unidad/preguntas/palabras/habilidades débiles. | Centro de práctica | F5 | Unitaria | Implementada parcialmente | `src/features/practice/PracticeScreens.tsx` | Recomendación diaria con la primera regla del historial y práctica por tema; sin unidad menos dominada |
 | S42-R03 | Duración 2/5/10/15/personalizada; Time Attack solo como opción futura. | Centro de práctica | F5 | E2E | Implementada y probada | `src/services/adaptive.ts` | 2/5/10/15 min fijan 3/8/15/23 preguntas (40 s cada una); sin personalizada ni Time Attack; adaptive.spec.ts |
 

@@ -120,6 +120,13 @@ export function PracticeHub() {
           Icon: IconBook,
         },
         {
+          to: '/practice/writing',
+          title: t('practiceCenter.writing.title'),
+          desc: t('practiceCenter.writing.desc'),
+          Icon: IconBook,
+          sized: true,
+        },
+        {
           to: '/practice/conversation',
           title: t('screens.conversation'),
           desc: t('practiceCenter.conversation.desc'),

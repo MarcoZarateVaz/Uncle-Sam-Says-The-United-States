@@ -142,6 +142,7 @@ export async function submitAnswer(
   idempotencyKey: string,
   ctx: ProfileContext,
   clock: Clock = systemClock,
+  hints = 0,
 ): Promise<AnswerOutcome> {
   return db.transaction('rw', db.lessonAttempts, db.exerciseAttempts, db.vocabulary, db.questionStats, async () => {
     const attempt = await db.lessonAttempts.get(attemptId);
@@ -181,9 +182,10 @@ export async function submitAnswer(
       answeredAt: now,
       localDate: localDate(now, clock.timeZone()),
       mode: 'learn',
+      ...(hints > 0 ? { hints } : {}),
     };
     await db.exerciseAttempts.add(record);
-    await noteAnswer({ questionId: exercise.questionId, kind: exercise.kind, outcome: result.outcome }, clock);
+    await noteAnswer({ questionId: exercise.questionId, kind: exercise.kind, outcome: result.outcome, hints }, clock);
     await recordWords(wordResults(exercise, answer, result), {
       questionId: exercise.questionId,
       now,

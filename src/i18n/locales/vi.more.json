@@ -380,6 +380,10 @@
     },
     "interview": {
       "desc": "Phỏng vấn với viên chức ảo, 10 chế độ."
+    },
+    "writing": {
+      "title": "Viết",
+      "desc": "Nghe và viết các câu đơn giản."
     }
   },
   "conversation": {
@@ -414,7 +418,8 @@
     "typeInstead": "Gõ thay thế",
     "voiceReview": "Nội dung nghe được sẽ vào ô trả lời. Hãy kiểm tra, sửa nếu cần rồi gửi.",
     "spoken": "nói",
-    "byVoice": "{{count}} bằng giọng nói"
+    "byVoice": "{{count}} bằng giọng nói",
+    "repeat": "Nhắc lại thành tiếng"
   },
   "interview": {
     "intro": "Luyện phỏng vấn nhập tịch với viên chức ảo. Chỉ chế độ thực tế theo đúng định dạng chính thức của phiên bản bài thi; các chế độ khác là luyện tập.",
@@ -527,5 +532,9 @@
   },
   "history": {
     "recent": "Luyện tập gần đây"
+  },
+  "writingPractice": {
+    "title": "Luyện viết",
+    "body": "Nghe một câu đơn giản và viết đúng như vậy. Nếu sai sẽ hiện câu đúng và không mất mạng hay tiến độ."
   }
 }

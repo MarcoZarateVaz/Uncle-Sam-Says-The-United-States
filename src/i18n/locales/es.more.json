@@ -380,6 +380,10 @@
     },
     "interview": {
       "desc": "Una entrevista con oficial virtual en 10 modos."
+    },
+    "writing": {
+      "title": "Escritura",
+      "desc": "Escucha y escribe frases sencillas."
     }
   },
   "conversation": {
@@ -414,7 +418,8 @@
     "typeInstead": "Escribir en su lugar",
     "voiceReview": "Lo que oímos pasa al cuadro de respuesta. Revísalo, corrígelo si hace falta y envíalo.",
     "spoken": "hablada",
-    "byVoice": "{{count}} por voz"
+    "byVoice": "{{count}} por voz",
+    "repeat": "Repetirlo en voz alta"
   },
   "interview": {
     "intro": "Practica una entrevista de naturalización con un oficial virtual. Solo el modo realista sigue el formato oficial de tu versión del examen; los demás son entrenamiento.",
@@ -527,5 +532,9 @@
   },
   "history": {
     "recent": "Práctica reciente"
+  },
+  "writingPractice": {
+    "title": "Práctica de escritura",
+    "body": "Escucha una frase sencilla y escríbela tal cual. Un error muestra la frase correcta y nunca cuesta vidas ni progreso."
   }
 }

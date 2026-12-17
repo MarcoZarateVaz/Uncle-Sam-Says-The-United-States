@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 6): cierre
+
+- Pistas en las lecciones («2 · G_____»: palabras e inicial) en ocho formatos. No restan XP, pero bajan el dominio y alimentan la recomendación de «demasiadas pistas».
+- Práctica de escritura (`/practice/writing`): dictado de frases sencillas, sin vidas ni XP.
+- Repetir en voz alta la frase del personaje en las conversaciones, con comparación palabra por palabra.
+
 ### Añadido · Fase 5 (parte 5): voz e historial
 
 - Responder hablando en conversaciones y en la entrevista: lo oído pasa al cuadro de respuesta para revisarlo y enviarlo. Escribir sigue siempre disponible; sin permiso o sin micrófono se explica y no penaliza. No se guarda audio.

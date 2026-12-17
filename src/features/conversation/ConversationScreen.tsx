@@ -13,7 +13,7 @@ import { Eagle } from '../../components/Eagle.tsx';
 import { useLocale } from '../../app/data.ts';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { saveRun, lastRuns } from '../../services/history.ts';
-import { VoiceAnswer } from '../voice/VoiceAnswer.tsx';
+import { RepeatAfter, VoiceAnswer } from '../voice/VoiceAnswer.tsx';
 import { ListenButtons } from '../voice/VoiceControls.tsx';
 
 const scenarios = scenariosJson as unknown as Scenario[];
@@ -191,6 +191,7 @@ export function ConversationScreen() {
           </p>
         </div>
         <ListenButtons text={node.say} />
+        <RepeatAfter key={node.id} target={node.say} />
         <div className="row">
           <button
             type="button"

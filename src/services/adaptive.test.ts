@@ -124,4 +124,18 @@ describe('registro de aprendizaje adaptativo (F5)', () => {
     expect(selectForPractice('due', pool, snap, { count: 10, seed: 's' })).toEqual([]);
     expect(DURATIONS.map(questionsFor)).toEqual([3, 8, 15, 23]);
   });
+
+  it('una pista pedida en la lección se guarda y baja la valoración sin quitar XP', async () => {
+    const { attempt } = await startOrResume(lesson, ctx, clock, { tts: false, asr: false });
+    const cur = currentExercise(attempt)!;
+    const out = await submitAnswer(attempt.id, cur.exercise.id, correctAnswer(cur.exercise), 'k:hint', ctx, clock, 2);
+    expect(out.result.outcome).toBe('correct');
+    expect((await db.exerciseAttempts.get('k:hint'))?.hints).toBe(2);
+    const row = (await db.questionStats.toArray()).find((r) => r.questionId === cur.exercise.questionId)!;
+    expect(row.hintsUsed).toBe(2);
+    // Sin pistas no se escribe el campo.
+    const next = currentExercise(out.attempt)!;
+    await submitAnswer(out.attempt.id, next.exercise.id, correctAnswer(next.exercise), 'k:nohint', ctx, clock);
+    expect((await db.exerciseAttempts.get('k:nohint'))?.hints).toBeUndefined();
+  });
 });

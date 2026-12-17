@@ -380,6 +380,10 @@
     },
     "interview": {
       "desc": "Panayam sa virtual na opisyal sa 10 mode."
+    },
+    "writing": {
+      "title": "Pagsulat",
+      "desc": "Makinig at magsulat ng simpleng pangungusap."
     }
   },
   "conversation": {
@@ -414,7 +418,8 @@
     "typeInstead": "Mag-type na lang",
     "voiceReview": "Ang maririnig namin ay ilalagay sa kahon ng sagot. Suriin, ayusin kung kailangan at ipadala.",
     "spoken": "binigkas",
-    "byVoice": "{{count}} sa boses"
+    "byVoice": "{{count}} sa boses",
+    "repeat": "Ulitin nang malakas"
   },
   "interview": {
     "intro": "Magsanay ng panayam sa naturalisasyon sa isang virtual na opisyal. Ang realistic mode lang ang sumusunod sa opisyal na format ng bersyon ng iyong pagsusulit; pagsasanay ang iba.",
@@ -527,5 +532,9 @@
   },
   "history": {
     "recent": "Kamakailang pagsasanay"
+  },
+  "writingPractice": {
+    "title": "Pagsasanay sa pagsulat",
+    "body": "Makinig sa simpleng pangungusap at isulat ito nang eksakto. Ipapakita ng pagkakamali ang tamang pangungusap at hindi ito magbabawas ng buhay o pag-unlad."
   }
 }
