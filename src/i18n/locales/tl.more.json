@@ -627,5 +627,88 @@
     "syncResult": "Kumpirmado: {{ok}}. Susubukan muli mamaya: {{retry}}.",
     "notConfigured": "Hindi naka-set up ang pagpapadala sa bersyong ito ng app, kaya mananatili ang mga ulat sa device na ito. Maaari mo silang i-export bilang CSV.",
     "lastError": "Huling problema: {{error}}"
+  },
+  "screens": {
+    "notifications": "Mga paalala"
+  },
+  "reminders": {
+    "label": "Paalala",
+    "open": "Buksan",
+    "dismiss": "Alisin",
+    "intro": "Piliin kung anong mga paalala ang gusto mo, kailan at gaano kadalas. Naka-off ang mga ito hanggang i-on mo.",
+    "enable": "I-on ang mga paalala",
+    "honest": "Lumalabas ang mga paalala kapag bukas ang app o kapag bumalik ka rito. Maaaring hindi ito maihatid ng browser kapag sarado ang app, kaya huwag umasa rito bilang alarm.",
+    "time": "Ipakita ang mga paalala mula",
+    "frequency": "Gaano kadalas",
+    "freq": {
+      "daily": "Araw-araw",
+      "weekdays": "Lunes hanggang Biyernes",
+      "weekly": "Isang beses sa isang linggo (Lunes)"
+    },
+    "categories": "Aling mga paalala",
+    "interviewDate": "Petsa ng panayam (opsyonal)",
+    "interviewHelp": "Aabisuhan ka 7, 3 at 1 araw bago at sa mismong araw. Nananatili ito sa device na ito.",
+    "sound": "Payagan ang tunog sa mga notification ng system",
+    "pauseTitle": "Pansamantalang paghinto",
+    "pause1": "I-pause ngayong araw",
+    "pause7": "I-pause nang 7 araw",
+    "pausedUntil": "Naka-pause hanggang {{date}}.",
+    "resume": "Ipagpatuloy ngayon",
+    "systemTitle": "Mga notification ng system",
+    "systemBody": "Opsyonal. Kung papayagan mo, maaari ring lumabas ang paalala bilang notification ng device habang tumatakbo pa ang app sa background.",
+    "unsupported": "Hindi sinusuportahan ng browser na ito ang mga notification. Gumagana pa rin ang mga paalala sa loob ng app.",
+    "denied": "Naka-block ang mga notification sa browser mo. Maaari mo itong payagan sa mga setting ng site; gumagana pa rin ang mga paalala sa loob ng app.",
+    "systemUse": "Gamitin din ang mga notification ng system",
+    "systemAsk": "I-set up ang mga notification ng system",
+    "explain": "Hihingi kami ng pahintulot sa browser mo para magpakita ng mga notification. Mga paalala lang ito sa pag-aaral, hindi kailanman ad, at maaari mo itong i-off anumang oras.",
+    "allow": "Magpatuloy at humingi ng pahintulot",
+    "notNow": "Hindi muna",
+    "separate": "Hiwalay ang mga paalala sa pag-aaral sa mga ulat ng problema: hindi ka kailanman pinapadalhan ng notification ng mga ulat.",
+    "type": {
+      "daily_study": {
+        "title": "Mag-aral ngayon",
+        "body": "Hindi ka pa nag-aaral ngayon."
+      },
+      "streak": {
+        "title": "Nakabinbing streak",
+        "body": "Naghihintay ang {{days}} araw mong streak. Ang maikling aralin ay magpapanatili rito."
+      },
+      "reviews": {
+        "title": "Mga repasong dapat gawin",
+        "body": "May {{count}} tanong na handa nang i-review."
+      },
+      "missions": {
+        "title": "May mga misyon",
+        "body": "Wala ka pang nakukumpletong misyon ngayon."
+      },
+      "new_units": {
+        "title": "Bagong yunit",
+        "body": "May bagong yunit na magagamit."
+      },
+      "weekly_goal": {
+        "title": "Lingguhang layunin",
+        "body": "Nakapag-aral ka ng {{done}} sa {{goal}} araw ngayong linggo."
+      },
+      "interview": {
+        "title": "Malapit na ang panayam",
+        "body": "{{days}} araw na lang ang panayam mo. Makakatulong ang practice interview."
+      },
+      "recommendation": {
+        "title": "Mungkahi",
+        "body": "May {{count}} tanong na dapat pang palakasin. I-review ang mga pagkakamali mo."
+      },
+      "achievements": {
+        "title": "Bagong medalya",
+        "body": "Nakakuha ka ng bagong medalya."
+      },
+      "rewards": {
+        "title": "May naghihintay na gantimpala",
+        "body": "May {{count}} kaban kang bubuksan."
+      }
+    }
+  },
+  "myState": {
+    "verifiedOn": "Huling na-verify ang datos ng mga opisyal noong {{date}}. Kapag offline, ginagamit ng app ang huling na-verify na set na ito.",
+    "reverify": "Maaaring nagbago ang ilang pangalan mula sa huling pag-verify. Tingnan ang opisyal na source bago umasa; hindi minamarkahan ang mga tanong na may hindi pa na-verify na sagot."
   }
 }

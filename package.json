@@ -19,7 +19,8 @@
     "i18n:check": "node --experimental-strip-types scripts/content-validation/i18n-keys.ts",
     "budget": "node scripts/check-budget.mjs",
     "graph": "python3 -I scripts/spec-graph/build_graph.py",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run i18n:check && npm run content:check"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run i18n:check && npm run content:check",
+    "content:fresh": "node --experimental-strip-types scripts/content/check-officials-freshness.ts"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",

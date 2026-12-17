@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 746,
-   "links": 2675,
+   "nodes": 756,
+   "links": 2718,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 36,
-    "archivo": 142
+    "prueba": 41,
+    "archivo": 147
    },
    "by_origin": {
-    "explícito": 1366,
-    "inferido": 819,
+    "explícito": 1399,
+    "inferido": 829,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 178,
-   "tests": 36,
-   "imports": 617,
-   "loc": 42420,
-   "implements": 164,
+   "files": 188,
+   "tests": 41,
+   "imports": 646,
+   "loc": 43809,
+   "implements": 168,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5538,6 +5538,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/government.spec.ts",
+   "type": "prueba",
+   "label": "government.spec.ts",
+   "file": "e2e/government.spec.ts",
+   "layer": "e2e",
+   "loc": 22,
+   "exports": []
+  },
+  {
    "id": "F:e2e/helpers.ts",
    "type": "prueba",
    "label": "helpers.ts",
@@ -5576,6 +5585,15 @@
    "file": "e2e/offline.spec.ts",
    "layer": "e2e",
    "loc": 39,
+   "exports": []
+  },
+  {
+   "id": "F:e2e/reminders.spec.ts",
+   "type": "prueba",
+   "label": "reminders.spec.ts",
+   "file": "e2e/reminders.spec.ts",
+   "layer": "e2e",
+   "loc": 91,
    "exports": []
   },
   {
@@ -5694,7 +5712,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 277,
+   "loc": 282,
    "exports": [
     "AppRoutes",
     "App"
@@ -5787,7 +5805,7 @@
    "label": "AppShell.tsx",
    "file": "src/components/AppShell.tsx",
    "layer": "components",
-   "loc": 145,
+   "loc": 152,
    "exports": [
     "AppShell"
    ]
@@ -6021,6 +6039,31 @@
    "exports": []
   },
   {
+   "id": "F:src/content/freshness.test.ts",
+   "type": "prueba",
+   "label": "freshness.test.ts",
+   "file": "src/content/freshness.test.ts",
+   "layer": "content",
+   "loc": 43,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/freshness.ts",
+   "type": "archivo",
+   "label": "freshness.ts",
+   "file": "src/content/freshness.ts",
+   "layer": "content",
+   "loc": 49,
+   "exports": [
+    "STALE_DAYS",
+    "SOON_DAYS",
+    "Finding",
+    "daysBetweenDates",
+    "reviewFindings",
+    "needsReverification"
+   ]
+  },
+  {
    "id": "F:src/content/government.json",
    "type": "archivo",
    "label": "government.json",
@@ -6035,12 +6078,13 @@
    "label": "index.ts",
    "file": "src/content/index.ts",
    "layer": "content",
-   "loc": 151,
+   "loc": 156,
    "exports": [
     "ensureOfficials",
     "governmentOn",
     "stateOfficialsOn",
     "federalAnswer",
+    "governmentNeedsReview",
     "government",
     "examVersions",
     "FlatLesson",
@@ -6770,6 +6814,38 @@
    ]
   },
   {
+   "id": "F:src/engines/notifications/reminders.test.ts",
+   "type": "prueba",
+   "label": "reminders.test.ts",
+   "file": "src/engines/notifications/reminders.test.ts",
+   "layer": "engines",
+   "loc": 97,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/notifications/reminders.ts",
+   "type": "archivo",
+   "label": "reminders.ts",
+   "file": "src/engines/notifications/reminders.ts",
+   "layer": "engines",
+   "loc": 116,
+   "exports": [
+    "REMINDER_TYPES",
+    "ReminderType",
+    "FREQUENCIES",
+    "Frequency",
+    "WEEKLY_GOAL_DAYS",
+    "INTERVIEW_LEAD_DAYS",
+    "ReminderSettings",
+    "defaultReminderSettings",
+    "ReminderContext",
+    "Reminder",
+    "isValidTime",
+    "silenced",
+    "dueReminders"
+   ]
+  },
+  {
    "id": "F:src/engines/progress/streak.test.ts",
    "type": "prueba",
    "label": "streak.test.ts",
@@ -7067,6 +7143,29 @@
    ]
   },
   {
+   "id": "F:src/features/notifications/NotificationsScreen.tsx",
+   "type": "archivo",
+   "label": "NotificationsScreen.tsx",
+   "file": "src/features/notifications/NotificationsScreen.tsx",
+   "layer": "features",
+   "loc": 185,
+   "exports": [
+    "NotificationsScreen"
+   ]
+  },
+  {
+   "id": "F:src/features/notifications/ReminderBanner.tsx",
+   "type": "archivo",
+   "label": "ReminderBanner.tsx",
+   "file": "src/features/notifications/ReminderBanner.tsx",
+   "layer": "features",
+   "loc": 91,
+   "exports": [
+    "REMINDER_ROUTE",
+    "ReminderBanner"
+   ]
+  },
+  {
    "id": "F:src/features/onboarding/Onboarding.tsx",
    "type": "archivo",
    "label": "Onboarding.tsx",
@@ -7158,7 +7257,7 @@
    "label": "MyStateScreen.tsx",
    "file": "src/features/profile/MyStateScreen.tsx",
    "layer": "features",
-   "loc": 96,
+   "loc": 106,
    "exports": [
     "MyStateScreen"
    ]
@@ -7180,7 +7279,7 @@
    "label": "SettingsScreen.tsx",
    "file": "src/features/profile/SettingsScreen.tsx",
    "layer": "features",
-   "loc": 167,
+   "loc": 174,
    "exports": [
     "SettingsScreen",
     "DataScreen"
@@ -7364,7 +7463,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7382,7 +7481,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7400,7 +7499,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7418,7 +7517,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7436,7 +7535,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 632,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7642,6 +7741,34 @@
    ]
   },
   {
+   "id": "F:src/services/reminders.test.ts",
+   "type": "prueba",
+   "label": "reminders.test.ts",
+   "file": "src/services/reminders.test.ts",
+   "layer": "services",
+   "loc": 83,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/reminders.ts",
+   "type": "archivo",
+   "label": "reminders.ts",
+   "file": "src/services/reminders.ts",
+   "layer": "services",
+   "loc": 150,
+   "exports": [
+    "loadReminderSettings",
+    "saveReminderSettings",
+    "markShown",
+    "buildContext",
+    "pendingReminders",
+    "PermissionState",
+    "notificationPermission",
+    "requestNotificationPermission",
+    "showSystemNotification"
+   ]
+  },
+  {
    "id": "F:src/services/reportSync.test.ts",
    "type": "prueba",
    "label": "reportSync.test.ts",
@@ -7836,7 +7963,7 @@
    "label": "sw.ts",
    "file": "src/sw.ts",
    "layer": "raíz",
-   "loc": 20,
+   "loc": 33,
    "exports": []
   },
   {
@@ -19562,6 +19689,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/government.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/helpers.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19584,6 +19718,13 @@
   },
   {
    "source": "F:e2e/offline.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:e2e/reminders.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -19829,6 +19970,20 @@
   },
   {
    "source": "F:src/content/exam-versions.json",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
    "target": "M-content",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20178,6 +20333,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/notifications/reminders.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/notifications/reminders.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/engines/progress/streak.test.ts",
    "target": "M-streaks",
    "rel": "pertenece a",
@@ -20320,6 +20489,20 @@
   {
    "source": "F:src/features/lesson/LessonScreen.tsx",
    "target": "M-exercises",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/notifications/ReminderBanner.tsx",
+   "target": "M-navigation",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -20654,6 +20837,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/reminders.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/reportSync.test.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
@@ -20801,6 +20998,13 @@
    "evidence": "e2e/gamification.spec.ts"
   },
   {
+   "source": "F:e2e/government.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/government.spec.ts"
+  },
+  {
    "source": "F:e2e/interview.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -20820,6 +21024,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "e2e/offline.spec.ts"
+  },
+  {
+   "source": "F:e2e/reminders.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/reminders.spec.ts"
   },
   {
    "source": "F:e2e/reports.spec.ts",
@@ -20971,6 +21182,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/features/lesson/LessonScreen.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/notifications/NotificationsScreen.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -21320,6 +21538,13 @@
   },
   {
    "source": "F:src/components/AppShell.tsx",
+   "target": "F:src/features/notifications/ReminderBanner.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/components/AppShell.tsx"
+  },
+  {
+   "source": "F:src/components/AppShell.tsx",
    "target": "F:src/services/gamification.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -21515,6 +21740,34 @@
    "evidence": "src/content/content.test.ts"
   },
   {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/freshness.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/officials.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.ts"
+  },
+  {
    "source": "F:src/content/index.ts",
    "target": "F:src/content/banks/uscis-2008.json",
    "rel": "importa",
@@ -21538,6 +21791,13 @@
   {
    "source": "F:src/content/index.ts",
    "target": "F:src/content/exam-versions.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
+   "target": "F:src/content/freshness.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/content/index.ts"
@@ -22313,6 +22573,13 @@
    "evidence": "src/engines/learning/vocabulary.ts"
   },
   {
+   "source": "F:src/engines/notifications/reminders.test.ts",
+   "target": "F:src/engines/notifications/reminders.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/notifications/reminders.test.ts"
+  },
+  {
    "source": "F:src/engines/progress/streak.test.ts",
    "target": "F:src/engines/progress/streak.ts",
    "rel": "prueba",
@@ -22801,6 +23068,62 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/lesson/LessonScreen.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "F:src/components/Radio.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/NotificationsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "F:src/engines/notifications/reminders.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/NotificationsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/NotificationsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/NotificationsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "F:src/services/reminders.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/NotificationsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/ReminderBanner.tsx",
+   "target": "F:src/engines/notifications/reminders.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/ReminderBanner.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/ReminderBanner.tsx",
+   "target": "F:src/i18n/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/ReminderBanner.tsx"
+  },
+  {
+   "source": "F:src/features/notifications/ReminderBanner.tsx",
+   "target": "F:src/services/reminders.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/notifications/ReminderBanner.tsx"
   },
   {
    "source": "F:src/features/onboarding/Onboarding.tsx",
@@ -24586,6 +24909,83 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/questions.ts"
+  },
+  {
+   "source": "F:src/services/reminders.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.test.ts"
+  },
+  {
+   "source": "F:src/services/reminders.test.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.test.ts"
+  },
+  {
+   "source": "F:src/services/reminders.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.test.ts"
+  },
+  {
+   "source": "F:src/services/reminders.test.ts",
+   "target": "F:src/services/reminders.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.test.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/engines/adaptive/fsrs.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/engines/adaptive/queues.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/engines/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/engines/notifications/reminders.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/engines/progress/streak.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "F:src/services/clock.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/reminders.ts"
   },
   {
    "source": "F:src/services/reportSync.test.ts",
@@ -26574,6 +26974,34 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
+   "target": "S14-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
+  },
+  {
+   "source": "F:src/engines/notifications/reminders.ts",
+   "target": "S46-R01",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/features/notifications/NotificationsScreen.tsx",
+   "target": "S46-R02",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/services/reminders.ts",
+   "target": "S46-R03",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   }
  ]
 }

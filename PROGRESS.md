@@ -260,9 +260,18 @@ PR 12 fusionado (7c87171). Joker pidió continuar con la Fase 6. Hecho: motor pu
 
 PR 13 fusionado (51fb7df). Hecho: `transport.ts` (cuerpo, tamaño, verificación del acuse), `reportSync.ts` (envío, reintentos, sincronización al abrir y al volver la conexión), `Code.gs` + guía, CSP condicionada a `VITE_REPORTS_ENDPOINT`, variable `REPORTS_ENDPOINT` en el flujo de CI, ADR-030. NO se hizo: probar contra un Apps Script real (requiere que Joker lo despliegue; el contrato se probó con dobles de los servicios de Google), el gesto de agitar. El propietario debe crear la variable de Actions `REPORTS_ENDPOINT` si quiere activar el envío.
 
+## Sesión 17 · Fase 6, parte 3: recordatorios y notificaciones
+
+PR 14 fusionado (4d9a92c). Hecho: motor puro `src/engines/notifications/reminders.ts`, servicio `src/services/reminders.ts` (ajustes en `settings`, claves ya mostradas, contexto desde Dexie), `ReminderBanner` en el shell, pantalla `/settings/notifications`, `notificationclick` en `sw.ts`. Sin cambios de esquema. NO se hizo: Web Push y avisos con la app cerrada (la plataforma no lo garantiza; F7), aviso de «unidades nuevas» (no hay dato fiable: el tipo existe pero no se dispara), probar notificaciones del sistema en dispositivos reales (S24-R02 / matriz de compatibilidad pendiente).
+
+## Sesión 18 · Fase 6, parte 4: vigencia de datos gubernamentales
+
+PR 15 fusionado (2c7e5de). Hecho: `src/content/freshness.ts`, `scripts/content/check-officials-freshness.ts` + `npm run content:fresh`, flujo semanal, procedimiento manual y aviso en «Mi estado». NO se hizo: ejecutar el flujo programado en GitHub (se probará al fusionar y con «Run workflow»), avisos de reverificación dentro de las lecciones, integración con APIs oficiales (futuro), datos de representantes de la Cámara (aplazados por Joker).
+
 ## Sesión 19 · Fase 6, parte 5: guías y entregables
 
 Hecho: `guides/` (11 documentos; ver `guides/README.md`), inventario de dependencias generado, `npm run budget` en CI (S50-R04), S57-R02 parcial. Las guías describen lo que existe hoy y verifican cada afirmación con el código (p. ej. actualización de la PWA con aviso, esquema v6, textos de ajustes). NO se hizo: completar la matriz de dispositivos reales (`guides/COMPATIBILIDAD-E-INSTALACION.md` queda para Joker), auditoría con lector de pantalla real, licencia propia del código (decisión de Joker), guía de actualización gubernamental y de Google Sheets viven en `scripts/content/` e `integrations/` (PR de vigencia y PR 14). Informe de pruebas: ver el PR.
+
 
 ## Bloqueos
 

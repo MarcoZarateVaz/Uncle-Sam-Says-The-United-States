@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { governmentOn } from '../../content/index.ts';
+import { governmentNeedsReview, governmentOn } from '../../content/index.ts';
 import { saveLocation } from '../../services/profile.ts';
 import { useLocationProfile } from '../../app/data.ts';
 
@@ -87,6 +87,16 @@ export function MyStateScreen() {
         </a>
       </p>
       <p className="note">{t('myState.lastCheck', { version: government.versionId })}</p>
+      {government.verifiedAt && (
+        <p className="note" data-testid="gov-verified-on">
+          {t('myState.verifiedOn', { date: government.verifiedAt })}
+        </p>
+      )}
+      {governmentNeedsReview() && (
+        <p className="notice" role="note" data-testid="gov-reverify">
+          {t('myState.reverify')}
+        </p>
+      )}
       <p role="status" className="note">
         {saved ? t('myState.saved') : ''}
       </p>

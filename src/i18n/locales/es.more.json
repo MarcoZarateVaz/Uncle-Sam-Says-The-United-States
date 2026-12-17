@@ -627,5 +627,88 @@
     "syncResult": "Confirmados: {{ok}}. Para reintentar más tarde: {{retry}}.",
     "notConfigured": "El envío no está configurado en esta versión de la app, así que los reportes se quedan en este dispositivo. Puedes exportarlos en CSV.",
     "lastError": "Último problema: {{error}}"
+  },
+  "screens": {
+    "notifications": "Recordatorios"
+  },
+  "reminders": {
+    "label": "Recordatorio",
+    "open": "Abrir",
+    "dismiss": "Descartar",
+    "intro": "Elige qué recordatorios quieres, a qué hora y con qué frecuencia. Están apagados hasta que los actives.",
+    "enable": "Activar los recordatorios",
+    "honest": "Los recordatorios aparecen cuando la app está abierta o cuando vuelves a ella. Tu navegador puede no entregarlos con la app cerrada, así que no los uses como alarma.",
+    "time": "Mostrar los recordatorios desde las",
+    "frequency": "Con qué frecuencia",
+    "freq": {
+      "daily": "Todos los días",
+      "weekdays": "De lunes a viernes",
+      "weekly": "Una vez por semana (lunes)"
+    },
+    "categories": "Qué recordatorios",
+    "interviewDate": "Fecha de la entrevista (opcional)",
+    "interviewHelp": "Te avisaremos 7, 3 y 1 día antes y el mismo día. Se queda en este dispositivo.",
+    "sound": "Permitir sonido en las notificaciones del sistema",
+    "pauseTitle": "Pausa temporal",
+    "pause1": "Pausar por hoy",
+    "pause7": "Pausar 7 días",
+    "pausedUntil": "En pausa hasta el {{date}}.",
+    "resume": "Reanudar ahora",
+    "systemTitle": "Notificaciones del sistema",
+    "systemBody": "Opcional. Si las permites, un recordatorio también puede salir como notificación de tu dispositivo mientras la app siga activa en segundo plano.",
+    "unsupported": "Este navegador no admite notificaciones. Los avisos dentro de la app siguen funcionando.",
+    "denied": "Las notificaciones están bloqueadas en tu navegador. Puedes permitirlas en los ajustes del sitio; los avisos dentro de la app siguen funcionando.",
+    "systemUse": "Usar también las notificaciones del sistema",
+    "systemAsk": "Configurar las notificaciones del sistema",
+    "explain": "Vamos a pedir permiso a tu navegador para mostrar notificaciones. Son solo recordatorios de estudio, nunca anuncios, y puedes apagarlas cuando quieras.",
+    "allow": "Continuar y pedir permiso",
+    "notNow": "Ahora no",
+    "separate": "Los recordatorios de estudio son independientes de los reportes de problemas: los reportes nunca te envían notificaciones.",
+    "type": {
+      "daily_study": {
+        "title": "Estudia hoy",
+        "body": "Todavía no has estudiado hoy."
+      },
+      "streak": {
+        "title": "Racha pendiente",
+        "body": "Tu racha de {{days}} días te espera. Una lección corta la mantiene."
+      },
+      "reviews": {
+        "title": "Repasos pendientes",
+        "body": "Tienes {{count}} preguntas listas para repasar."
+      },
+      "missions": {
+        "title": "Misiones disponibles",
+        "body": "Hoy no has completado ninguna misión."
+      },
+      "new_units": {
+        "title": "Unidad nueva",
+        "body": "Hay una unidad nueva disponible."
+      },
+      "weekly_goal": {
+        "title": "Objetivo semanal",
+        "body": "Esta semana llevas {{done}} de {{goal}} días de estudio."
+      },
+      "interview": {
+        "title": "Entrevista próxima",
+        "body": "Tu entrevista es en {{days}} días. Una entrevista de práctica puede ayudarte."
+      },
+      "recommendation": {
+        "title": "Recomendación",
+        "body": "Tienes {{count}} preguntas por reforzar. Repasa tus errores."
+      },
+      "achievements": {
+        "title": "Medalla nueva",
+        "body": "Has ganado una medalla nueva."
+      },
+      "rewards": {
+        "title": "Recompensas pendientes",
+        "body": "Tienes {{count}} cofres por abrir."
+      }
+    }
+  },
+  "myState": {
+    "verifiedOn": "Datos de cargos verificados por última vez el {{date}}. Sin conexión, la app usa este último conjunto verificado.",
+    "reverify": "Algunos nombres pueden haber cambiado desde la última verificación. Comprueba una fuente oficial antes de fiarte; las preguntas con respuesta sin verificar no se califican."
   }
 }
