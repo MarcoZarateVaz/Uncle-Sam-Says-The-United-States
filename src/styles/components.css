@@ -25,8 +25,9 @@
     transform var(--dur-micro) var(--ease-snap),
     box-shadow var(--dur-micro) var(--ease-snap);
 }
+/* Sin desplazar el botón al pasar el puntero: si el cursor está en el borde, el botón se movía fuera y de vuelta sin parar (parpadeo). */
 .btn:hover {
-  transform: translateY(-1px);
+  filter: brightness(1.05);
 }
 .btn:active {
   transform: translateY(4px);

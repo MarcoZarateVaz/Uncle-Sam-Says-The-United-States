@@ -9,6 +9,7 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 - Receptor de Google Apps Script (`integrations/google-apps-script/Code.gs`) y guía de configuración sin credenciales.
 - Envío en segundo plano con acuse verificable (mismo id y SHA-256 del cuerpo), reintentos progresivos y «Enviar pendientes». Solo si se configura `REPORTS_ENDPOINT`; la CSP se abre solo a Apps Script en ese caso.
 - ADR-030.
+- Corregido: el botón se desplazaba 1 px al pasar el puntero y, con el cursor en su borde, parpadeaba sin parar (causaba una prueba E2E intermitente). Ahora el hover solo aclara el color.
 
 ### Añadido · Fase 6 (parte 1): reportes y CSV
 
