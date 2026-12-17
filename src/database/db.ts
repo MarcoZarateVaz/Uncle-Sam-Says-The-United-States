@@ -6,6 +6,7 @@ import type { RewardEntry } from '../engines/gamification/rewards.ts';
 import type { ChestRarity } from '../config/gamification.ts';
 import type { SkillMap, VocabState } from '../engines/learning/vocabulary.ts';
 import type { QuestionStats } from '../engines/adaptive/stats.ts';
+import type { Card } from '../engines/adaptive/fsrs.ts';
 
 /** Perfil local único en F1 (S07). Nunca guarda dirección ni datos sensibles. */
 export interface Profile {
@@ -236,6 +237,9 @@ export interface VocabularyEntry {
   avgResponseMs: number | null;
   skills: SkillMap;
   state: VocabState;
+  /** Tarjeta FSRS de la palabra (S27-R01). Las palabras anteriores a la unificación la crean al practicarse. */
+  card?: Card;
+  /** Día local del próximo repaso, derivado de `card.due`. */
   nextReviewOn: string;
   favorite: boolean;
   difficult: boolean;

@@ -1,4 +1,5 @@
 /** Dominio de vocabulario por habilidad (S25). Puro: recibe estadísticas y fechas locales. */
+import { newCard, review, type Card } from '../adaptive/fsrs.ts';
 import { addDays } from '../progress/streak.ts';
 
 export type VocabSkill = 'meaning' | 'listening' | 'writing' | 'speaking';
@@ -59,16 +60,19 @@ export function vocabState(skills: SkillMap): VocabState {
   return 'learning';
 }
 
-const INTERVAL: Record<VocabState, number> = {
-  new: 0,
-  learning: 1,
-  needs_practice: 1,
-  familiar: 3,
-  competent: 7,
-  mastered: 21,
-};
+const DAY_MS = 86_400_000;
 
-/** Próximo repaso sugerido por estado (intervalos provisionales; el SRS completo llega en F5). */
-export function nextReview(state: VocabState, today: string): string {
-  return addDays(today, INTERVAL[state]);
+/**
+ * Repaso espaciado por palabra con el mismo programador que las preguntas (S27-R01, ADR-029): un acierto es «bien» y un
+ * error «fallo». Devuelve la tarjeta y el día local del próximo repaso (los pasos de minutos caen en el mismo día).
+ */
+export function scheduleWord(
+  card: Card | undefined,
+  correct: boolean,
+  now: number,
+  today: string,
+): { card: Card; nextReviewOn: string } {
+  const next = review(card ?? newCard(), correct ? 3 : 1, now);
+  const days = next.due === null ? 0 : Math.max(0, Math.floor((next.due - now) / DAY_MS));
+  return { card: next, nextReviewOn: addDays(today, days) };
 }

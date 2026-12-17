@@ -4,6 +4,7 @@ import {
   buildPlan,
   MODES,
   type CivicsPick,
+  type Exemption,
   type ModeId,
   type PlanItem,
   type Sentences,
@@ -24,6 +25,7 @@ export interface Prepared {
   /** Preguntas de civismo con respuesta verificada hoy; si son menos que las del examen, no se puede simular. */
   available: number;
   study6520: boolean;
+  exemption: Exemption;
 }
 
 /**
@@ -35,6 +37,7 @@ export async function prepareInterview(
   ctx: { stateId: string | null; today?: string },
   seed: string,
   study6520 = false,
+  exemption: Exemption = 'none',
 ): Promise<Prepared | null> {
   const exam = examVersions.find((v) => v.id === activeBank?.examVersionId);
   if (!exam?.rules) return null;
@@ -69,11 +72,12 @@ export async function prepareInterview(
     distractors: r.distractors,
   }));
   return {
-    plan: buildPlan({ mode, civics, officialAsked: limits.asked, sentences, rnd }),
+    plan: buildPlan({ mode, civics, officialAsked: limits.asked, sentences, rnd, englishWaived: exemption !== 'none' }),
     limits,
     versionId: exam.id,
     versionName: exam.name,
     available: pool.length,
     study6520,
+    exemption,
   };
 }

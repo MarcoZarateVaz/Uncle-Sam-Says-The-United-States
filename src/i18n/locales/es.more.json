@@ -528,7 +528,18 @@
         "desc": "Fija un tiempo límite. Lo que quede sin contestar cuenta como omitido."
       }
     },
-    "speechSummary": "{{count}} respuestas habladas, {{ok}} correctas, confianza media {{conf}} %"
+    "speechSummary": "{{count}} respuestas habladas, {{ok}} correctas, confianza media {{conf}} %",
+    "exemption": {
+      "label": "Circunstancias especiales de edad y residencia",
+      "none": "Ninguna",
+      "age5020": "50 años o más y 20 o más como residente permanente (50/20)",
+      "age5515": "55 años o más y 15 o más como residente permanente (55/15)",
+      "note": "Con 50/20 o 55/15 se omite el examen de inglés, así que esta práctica no incluye lectura ni escritura. En la entrevista real el civismo se hace en tu idioma con intérprete, algo que la app no puede sustituir. Confirma tu caso con USCIS."
+    },
+    "disability": {
+      "title": "Excepción médica por discapacidad (N-648)",
+      "body": "Algunas personas con una discapacidad física o del desarrollo o un impedimento mental pueden pedir a USCIS que se les exima del inglés y/o del civismo con el formulario N-648, completado por un profesional médico con licencia. USCIS decide cada caso; esta app no puede decir si cumples los requisitos y no cambia la práctica. Consulta las instrucciones oficiales de USCIS."
+    }
   },
   "history": {
     "recent": "Práctica reciente"

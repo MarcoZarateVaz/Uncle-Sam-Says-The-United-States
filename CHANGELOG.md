@@ -4,6 +4,11 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 5 (parte 7): casos especiales y vocabulario
+
+- Entrevista: selector 50/20 y 55/15 (sin lectura ni escritura, solo saludo y civismo) y explicación informativa de la excepción médica N-648. Aviso de que el civismo real se hace en tu idioma con intérprete.
+- Vocabulario: cada palabra tiene su tarjeta FSRS (la misma que las preguntas); `nextReviewOn` se deriva de ella y el filtro «pendientes» sigue igual. Las palabras antiguas crean la tarjeta al practicarse, sin migración.
+
 ### Añadido · Fase 5 (parte 6): cierre
 
 - Pistas en las lecciones («2 · G_____»: palabras e inicial) en ocho formatos. No restan XP, pero bajan el dominio y alimentan la recomendación de «demasiadas pistas».

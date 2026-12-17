@@ -6,10 +6,12 @@ import { countsAsAcademicError, evaluate, isPassing } from '../../engines/assess
 import type { EvaluationResult } from '../../engines/assessment/types.ts';
 import {
   civicsDecided,
+  EXEMPTIONS,
   hintFor,
   MODE_IDS,
   MODES,
   summarize,
+  type Exemption,
   type ItemResult,
   type ModeId,
 } from '../../engines/interview/interview.ts';
@@ -40,6 +42,7 @@ export function InterviewScreen() {
   const [mode, setMode] = useState<ModeId>('realistic');
   const [minutes, setMinutes] = useState(10);
   const [study6520, setStudy6520] = useState(false);
+  const [exemption, setExemption] = useState<Exemption>('none');
   const [prep, setPrep] = useState<Prepared | null>(null);
   const [problem, setProblem] = useState<'version' | 'few' | null>(null);
   const [idx, setIdx] = useState(0);
@@ -60,7 +63,7 @@ export function InterviewScreen() {
 
   const begin = async () => {
     if (location === undefined) return;
-    const p = await prepareInterview(mode, { stateId: location?.stateId ?? null }, newId(), study6520);
+    const p = await prepareInterview(mode, { stateId: location?.stateId ?? null }, newId(), study6520, exemption);
     if (!p) return setProblem('version');
     // Con menos preguntas calificables que las del examen no se puede simular el formato oficial.
     if (cfg.official && p.available < p.limits.asked) return setProblem('few');
@@ -261,6 +264,31 @@ export function InterviewScreen() {
           <input type="checkbox" checked={study6520} onChange={(e) => setStudy6520(e.target.checked)} />
           <span>{t('interview.study6520')}</span>
         </label>
+        <div className="field">
+          <label htmlFor="int-exemption">{t('interview.exemption.label')}</label>
+          <select
+            id="int-exemption"
+            className="input"
+            value={exemption}
+            onChange={(e) => setExemption(e.target.value as Exemption)}
+            data-testid="interview-exemption"
+          >
+            {EXEMPTIONS.map((x) => (
+              <option key={x} value={x}>
+                {t(`interview.exemption.${x}`)}
+              </option>
+            ))}
+          </select>
+          {exemption !== 'none' && (
+            <p className="muted" data-testid="interview-exemption-note">
+              {t('interview.exemption.note')}
+            </p>
+          )}
+        </div>
+        <details className="card">
+          <summary>{t('interview.disability.title')}</summary>
+          <p data-testid="interview-disability">{t('interview.disability.body')}</p>
+        </details>
         {problem && (
           <p className="notice" role="alert" data-testid="interview-problem">
             {t(`interview.problem.${problem}`)}

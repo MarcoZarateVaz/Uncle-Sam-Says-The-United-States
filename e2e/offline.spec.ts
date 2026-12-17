@@ -12,8 +12,17 @@ test('V01 sin conexión: tras la primera visita, la app abre y completa una lecc
     const reg = await navigator.serviceWorker?.getRegistration();
     return !!reg?.active;
   });
-  await page.reload();
-  await page.waitForFunction(() => !!navigator.serviceWorker?.controller);
+  // Una página cargada antes de que el service worker se activara no queda controlada hasta la siguiente navegación:
+  // se recarga hasta que lo esté (la causa del fallo intermitente en CI).
+  await expect
+    .poll(
+      async () => {
+        await page.reload();
+        return page.evaluate(() => !!navigator.serviceWorker?.controller);
+      },
+      { timeout: 60_000, intervals: [500, 1000, 2000] },
+    )
+    .toBe(true);
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('.node').first()).toBeVisible();
