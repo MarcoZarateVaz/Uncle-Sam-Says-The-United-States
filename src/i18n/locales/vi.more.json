@@ -706,5 +706,9 @@
         "body": "Bạn có {{count}} rương chưa mở."
       }
     }
+  },
+  "myState": {
+    "verifiedOn": "Dữ liệu về các chức vụ được xác minh lần cuối vào {{date}}. Khi ngoại tuyến, ứng dụng dùng bộ dữ liệu đã xác minh gần nhất này.",
+    "reverify": "Một số tên có thể đã thay đổi kể từ lần xác minh cuối. Hãy kiểm tra nguồn chính thức trước khi dựa vào; các câu hỏi có đáp án chưa xác minh sẽ không được chấm."
   }
 }

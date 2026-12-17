@@ -706,5 +706,9 @@
         "body": "You have {{count}} chests to open."
       }
     }
+  },
+  "myState": {
+    "verifiedOn": "Officials data last verified on {{date}}. Offline, the app uses this latest verified set.",
+    "reverify": "Some names may have changed since the last verification. Check an official source before relying on them; questions with unverified answers are not graded."
   }
 }

@@ -21,12 +21,12 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | Tipo de nodo | Cantidad |
 | --- | ---: |
 | requisito | 245 |
-| archivo | 146 |
+| archivo | 147 |
 | entidad | 74 |
 | apartado | 57 |
 | módulo | 53 |
 | pantalla | 50 |
-| prueba | 39 |
+| prueba | 41 |
 | incidencia | 24 |
 | documento | 15 |
 | fusión v16 | 14 |
@@ -35,7 +35,7 @@ Generado por `scripts/spec-graph/build_graph.py` a partir de `docs/`, `TRACEABIL
 | fase | 8 |
 | navegación | 7 |
 
-Relaciones: **2708** · explícitas 1392 · derivadas 490 · inferidas 826.
+Relaciones: **2718** · explícitas 1399 · derivadas 490 · inferidas 829.
 
 Explícita = está escrita en el paquete (marcadores, cruces del índice, «Consultar también», recorridos, pantallas y entidades). Derivada = desglose S##-R## de este análisis. Inferida = criterio del análisis (dependencias, módulo responsable, flujo de eventos, incidencias); revísala antes de tratarla como requisito.
 
@@ -47,9 +47,9 @@ Grado sin contar pertenencias (contiene, desglosa, planificado en, define).
 | --- | ---: |
 | Arquitectura y estructura | 56 |
 | db.ts | 47 |
-| Gestión de contenido | 44 |
+| Gestión de contenido | 46 |
 | data.ts | 42 |
-| index.ts | 41 |
+| index.ts | 42 |
 | App.tsx | 33 |
 | S51 · Instalación, uso offline y persistencia | 30 |
 | PracticeScreens.tsx | 30 |
@@ -111,14 +111,14 @@ Todos los enlaces relativos y sus anclas resuelven.
 
 ## Código
 
-Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 185 archivos (39 de pruebas), 43628 líneas, 640 importaciones internas, 167 enlaces archivo → requisito tomados de `status.tsv`.
+Generado desde `src/`, `e2e/` y `scripts/content-validation/` por `scripts/spec-graph/code_layer.py`. 188 archivos (41 de pruebas), 43809 líneas, 646 importaciones internas, 168 enlaces archivo → requisito tomados de `status.tsv`.
 
 | Comprobación | Resultado |
 | --- | --- |
 | Ciclos de importación | ninguno |
 | Saltos de capa (motores → otras capas; servicios o base de datos → interfaz) | ninguno |
 | Archivos sin importar | `src/config/flags.ts` |
-| Por carpeta | adapters 3, app 6, components 11, config 4, content 15, database 1, e2e 13, engines 54, features 30, i18n 11, raíz 3, scripts 2, services 28, styles 3, tests 1 |
+| Por carpeta | adapters 3, app 6, components 11, config 4, content 17, database 1, e2e 14, engines 54, features 30, i18n 11, raíz 3, scripts 2, services 28, styles 3, tests 1 |
 
 **Más importados**: `src/database/db.ts` (31), `src/content/index.ts` (30), `src/app/data.ts` (26), `src/services/clock.ts` (22), `src/engines/clock.ts` (21), `src/components/Eagle.tsx` (16), `src/components/Icons.tsx` (16), `src/engines/random.ts` (16), `src/engines/assessment/types.ts` (16), `src/engines/assessment/evaluate.ts` (14).
 

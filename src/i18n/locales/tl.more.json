@@ -706,5 +706,9 @@
         "body": "May {{count}} kaban kang bubuksan."
       }
     }
+  },
+  "myState": {
+    "verifiedOn": "Huling na-verify ang datos ng mga opisyal noong {{date}}. Kapag offline, ginagamit ng app ang huling na-verify na set na ito.",
+    "reverify": "Maaaring nagbago ang ilang pangalan mula sa huling pag-verify. Tingnan ang opisyal na source bago umasa; hindi minamarkahan ang mga tanong na may hindi pa na-verify na sagot."
   }
 }

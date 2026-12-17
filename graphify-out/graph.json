@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 753,
-   "links": 2708,
+   "nodes": 756,
+   "links": 2718,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,22 +148,22 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 39,
-    "archivo": 146
+    "prueba": 41,
+    "archivo": 147
    },
    "by_origin": {
-    "explícito": 1392,
-    "inferido": 826,
+    "explícito": 1399,
+    "inferido": 829,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 185,
-   "tests": 39,
-   "imports": 640,
-   "loc": 43628,
-   "implements": 167,
+   "files": 188,
+   "tests": 41,
+   "imports": 646,
+   "loc": 43809,
+   "implements": 168,
    "layer_violations": [],
    "cycles": [],
    "orphans": [
@@ -5538,6 +5538,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/government.spec.ts",
+   "type": "prueba",
+   "label": "government.spec.ts",
+   "file": "e2e/government.spec.ts",
+   "layer": "e2e",
+   "loc": 22,
+   "exports": []
+  },
+  {
    "id": "F:e2e/helpers.ts",
    "type": "prueba",
    "label": "helpers.ts",
@@ -5584,7 +5593,7 @@
    "label": "reminders.spec.ts",
    "file": "e2e/reminders.spec.ts",
    "layer": "e2e",
-   "loc": 67,
+   "loc": 91,
    "exports": []
   },
   {
@@ -6030,6 +6039,31 @@
    "exports": []
   },
   {
+   "id": "F:src/content/freshness.test.ts",
+   "type": "prueba",
+   "label": "freshness.test.ts",
+   "file": "src/content/freshness.test.ts",
+   "layer": "content",
+   "loc": 43,
+   "exports": []
+  },
+  {
+   "id": "F:src/content/freshness.ts",
+   "type": "archivo",
+   "label": "freshness.ts",
+   "file": "src/content/freshness.ts",
+   "layer": "content",
+   "loc": 49,
+   "exports": [
+    "STALE_DAYS",
+    "SOON_DAYS",
+    "Finding",
+    "daysBetweenDates",
+    "reviewFindings",
+    "needsReverification"
+   ]
+  },
+  {
    "id": "F:src/content/government.json",
    "type": "archivo",
    "label": "government.json",
@@ -6044,12 +6078,13 @@
    "label": "index.ts",
    "file": "src/content/index.ts",
    "layer": "content",
-   "loc": 151,
+   "loc": 156,
    "exports": [
     "ensureOfficials",
     "governmentOn",
     "stateOfficialsOn",
     "federalAnswer",
+    "governmentNeedsReview",
     "government",
     "examVersions",
     "FlatLesson",
@@ -7222,7 +7257,7 @@
    "label": "MyStateScreen.tsx",
    "file": "src/features/profile/MyStateScreen.tsx",
    "layer": "features",
-   "loc": 96,
+   "loc": 106,
    "exports": [
     "MyStateScreen"
    ]
@@ -7428,7 +7463,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 711,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7446,7 +7481,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 711,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7464,7 +7499,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 711,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7482,7 +7517,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 711,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7500,7 +7535,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 711,
+   "loc": 715,
    "exports": []
   },
   {
@@ -7711,7 +7746,7 @@
    "label": "reminders.test.ts",
    "file": "src/services/reminders.test.ts",
    "layer": "services",
-   "loc": 78,
+   "loc": 83,
    "exports": []
   },
   {
@@ -7720,7 +7755,7 @@
    "label": "reminders.ts",
    "file": "src/services/reminders.ts",
    "layer": "services",
-   "loc": 147,
+   "loc": 150,
    "exports": [
     "loadReminderSettings",
     "saveReminderSettings",
@@ -19654,6 +19689,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/government.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/helpers.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -19928,6 +19970,20 @@
   },
   {
    "source": "F:src/content/exam-versions.json",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "M-content",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
    "target": "M-content",
    "rel": "pertenece a",
    "origin": "inferido",
@@ -20942,6 +20998,13 @@
    "evidence": "e2e/gamification.spec.ts"
   },
   {
+   "source": "F:e2e/government.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/government.spec.ts"
+  },
+  {
    "source": "F:e2e/interview.spec.ts",
    "target": "F:e2e/helpers.ts",
    "rel": "importa",
@@ -21677,6 +21740,34 @@
    "evidence": "src/content/content.test.ts"
   },
   {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/freshness.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/officials.json",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.test.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.test.ts"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
+   "target": "F:src/content/officials.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/freshness.ts"
+  },
+  {
    "source": "F:src/content/index.ts",
    "target": "F:src/content/banks/uscis-2008.json",
    "rel": "importa",
@@ -21700,6 +21791,13 @@
   {
    "source": "F:src/content/index.ts",
    "target": "F:src/content/exam-versions.json",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/content/index.ts"
+  },
+  {
+   "source": "F:src/content/index.ts",
+   "target": "F:src/content/freshness.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/content/index.ts"
@@ -26876,6 +26974,13 @@
    "rel": "implementa",
    "origin": "explícito",
    "evidence": "scripts/spec-graph/status.tsv · Implementada y probada"
+  },
+  {
+   "source": "F:src/content/freshness.ts",
+   "target": "S14-R04",
+   "rel": "implementa",
+   "origin": "explícito",
+   "evidence": "scripts/spec-graph/status.tsv · Implementada parcialmente"
   },
   {
    "source": "F:src/engines/notifications/reminders.ts",

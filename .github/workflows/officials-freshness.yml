@@ -1,0 +1,25 @@
+name: Vigencia de datos gubernamentales
+
+# Cada lunes comprueba si los cargos y respuestas que cambian con el tiempo siguen vigentes (S14-R03).
+# Falla (y GitHub avisa al propietario) si los datos son antiguos o si un mandato cambió después de la última
+# verificación. No modifica nada: la actualización es un procedimiento manual documentado.
+on:
+  schedule:
+    - cron: '0 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run content:check
+      - run: npm run content:fresh
