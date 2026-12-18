@@ -281,6 +281,10 @@ Joker pidió: todas las respuestas aceptadas en el mensaje correcto/incorrecto, 
 
 Hecho: `shake.ts` (detector puro), `services/shake.ts`, `ShakeWatcher` (perezoso en `AppShell`), casilla en Ajustes con permiso de movimiento (Chromium reciente también expone `DeviceMotionEvent.requestPermission`), `add-f7b.py`; `a11y-audit.spec.ts` y guía de auditoría; contraste de 50/20 y 55/15 con la hoja oficial de USCIS (CONTENT_SOURCES). NO se hizo: contrastar N-648 (uscis.gov devuelve error desde el contenedor; Joker puede abrir las instrucciones del formulario y anotar la edición), probar el agitado en un móvil real, auditoría con lector de pantalla.
 
+## Sesión 22 · Fase 7, parte 1: plan de cuentas y sincronización (solo documental)
+
+Joker decidió (18 dic): se queda como PWA; orden cuentas/sincronización, push, y al final voz avanzada, tutor y ligas; acceso con Google y enlace por correo; Supabase gratis al inicio; unión automática entre dispositivos; correo de Supabase para pruebas. Hecho: `PLAN-FASE7.md` (decisiones, qué se sincroniza, costes, pasos de Joker en Supabase y Google, riesgos). NO se hizo: código, proyecto Supabase, ADR (se escribirá al aprobar el plan). Graphify tenía la sesión caducada; se buscó en el repo directamente. Siguiente: Joker aprueba el plan y crea Supabase/Google.
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.
