@@ -15,8 +15,23 @@ var SHEET_NAME = 'Reportes';
 var MAX_BYTES = 8192;
 var MAX_PER_MINUTE = 30;
 var COLUMNS = [
-  'id', 'kind', 'category', 'exerciseId', 'questionId', 'examVersion', 'contentVersion', 'appVersion',
-  'question', 'userAnswer', 'transcript', 'acceptedAnswers', 'outcome', 'language', 'createdAt', 'technical', 'comment'
+  'id',
+  'kind',
+  'category',
+  'exerciseId',
+  'questionId',
+  'examVersion',
+  'contentVersion',
+  'appVersion',
+  'question',
+  'userAnswer',
+  'transcript',
+  'acceptedAnswers',
+  'outcome',
+  'language',
+  'createdAt',
+  'technical',
+  'comment',
 ];
 var TEXT_MAX = 1000;
 
@@ -44,7 +59,11 @@ function doPost(e) {
     var sheet = sheet_();
     var duplicate = exists_(sheet, data.id);
     if (!duplicate) {
-      sheet.appendRow(COLUMNS.map(function (c) { return safeCell_(data[c]); }));
+      sheet.appendRow(
+        COLUMNS.map(function (c) {
+          return safeCell_(data[c]);
+        }),
+      );
       notify_(data);
     }
     return reply_({ ok: true, id: data.id, hash: sha256Hex_(body), duplicate: duplicate, receivedAt: Date.now() });
@@ -101,12 +120,20 @@ function safeCell_(v) {
 function notify_(d) {
   var to = PropertiesService.getScriptProperties().getProperty('ADMIN_EMAIL');
   if (!to) return;
-  MailApp.sendEmail(to, 'Nuevo reporte: ' + d.kind + ' / ' + d.category, 'ID: ' + d.id + '\nComentario: ' + (d.comment || '—'));
+  MailApp.sendEmail(
+    to,
+    'Nuevo reporte: ' + d.kind + ' / ' + d.category,
+    'ID: ' + d.id + '\nComentario: ' + (d.comment || '—'),
+  );
 }
 
 function sha256Hex_(text) {
   var bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8);
-  return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
+  return bytes
+    .map(function (b) {
+      return ('0' + (b & 0xff).toString(16)).slice(-2);
+    })
+    .join('');
 }
 
 function reply_(obj) {

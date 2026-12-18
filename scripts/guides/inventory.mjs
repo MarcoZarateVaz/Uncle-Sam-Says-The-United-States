@@ -10,7 +10,8 @@ function info(name) {
   const f = new URL(`node_modules/${name}/package.json`, root);
   if (!existsSync(f)) return { version: '(sin instalar)', license: '?' };
   const p = JSON.parse(readFileSync(f, 'utf8'));
-  const lic = typeof p.license === 'string' ? p.license : (p.license?.type ?? p.licenses?.map((l) => l.type).join(' OR ') ?? '?');
+  const lic =
+    typeof p.license === 'string' ? p.license : (p.license?.type ?? p.licenses?.map((l) => l.type).join(' OR ') ?? '?');
   return { version: p.version, license: lic };
 }
 const table = (deps) =>

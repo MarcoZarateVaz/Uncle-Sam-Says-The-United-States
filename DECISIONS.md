@@ -170,3 +170,13 @@ Registro exigido por [S54](docs/01-ARCHITECTURE.md#s54) y [S57](docs/14-ROADMAP.
 - **Idempotencia**: el servidor busca el `id` en la hoja y devuelve `duplicate: true` sin duplicar fila ni correo; la app lo trata como recibido.
 - **Pendiente**: probar con un despliegue real de Apps Script (hasta ahora el contrato se prueba con dobles de los servicios de Google) y el gesto de agitar.
 
+
+## ADR-031 · Cuentas opcionales con Supabase y sincronización por unión
+
+- **Contexto**: Joker decidió (18 dic 2026) seguir como PWA, con cuentas opcionales (Google y enlace por correo) y datos de estudio en servidor. Sin cuenta la app debe funcionar exactamente igual.
+- **Decisión**: Supabase (plan gratuito al inicio). Una tabla `user_rows (user_id, table_name, row_key, data jsonb)` con Row Level Security (cada persona solo ve y escribe lo suyo) y una lista cerrada de tablas permitidas. `delete_my_data()` y `delete_my_account()` (security definer) cubren el borrado. El cliente `@supabase/supabase-js` se carga de forma perezosa y solo si hay claves; sin `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` la cuenta queda apagada y la CSP no admite ningún destino nuevo. Una clave `service_role` o `sb_secret_` se rechaza al compilar.
+- **Unión** (funciones puras, `src/engines/sync/merge.ts`): ledgers, cofres, misiones y medallas se unen por clave de idempotencia (nunca se duplica un premio; la moneda y la experiencia siguen siendo la suma del ledger); el progreso toma el máximo; días de estudio, máximo por contador; repaso, vocabulario y perfil, la fila más reciente; un cofre abierto en cualquier dispositivo queda abierto. Las filas remotas se tratan como no confiables: se valida tabla, clave primaria y coincidencia de clave.
+- **Qué no se sincroniza**: preferencias y ajustes del dispositivo (voz, sonido, tema), reportes, audio y transcripciones. El servidor ni siquiera acepta esas tablas.
+- **Estado local**: `syncState` (esquema 7) guarda una huella por fila subida; solo se sube lo que cambió. Cambiar de cuenta o borrar los datos locales reinicia ese estado. Borrar los datos de este dispositivo desde «Gestión de datos» también cierra la sesión para que no se restauren al sincronizar.
+- **Sin borrados propagados**: borrar una fila local no la borra en el servidor; el borrado se hace con «Borrar mis datos del servidor» o «Borrar mi cuenta».
+- **Pendiente**: pruebas con un proyecto real de Supabase (hasta ahora el servidor se simula en memoria), edad mínima y consentimiento de la política de privacidad, Pro y correo propio antes de abrir al público.

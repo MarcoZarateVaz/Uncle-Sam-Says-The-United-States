@@ -4,6 +4,12 @@ Formato basado en Keep a Changelog. Versiones del proyecto nuevo, desde cero (S5
 
 ## [Sin publicar]
 
+### Añadido · Fase 7, parte 1: cuentas opcionales y sincronización (apagadas hasta configurar Supabase)
+
+- Pantalla «Cuenta» (Ajustes → Cuenta, solo visible con claves): entrar con Google o con enlace por correo, sincronizar, descargar los datos del servidor, borrar los datos del servidor, borrar la cuenta y salir. Resumen de privacidad en 5 idiomas (zh, tl y vi sin revisar).
+- Sincronización por unión entre dispositivos (sin perder progreso ni repetir premios), cola por huellas, esquema local v7. Preferencias, reportes, audio y transcripciones nunca se suben.
+- `supabase/migrations/0001_cuentas_y_sincronizacion.sql` (tabla con RLS, borrar datos y cuenta) y `guides/CUENTAS-SUPABASE.md` con los pasos del propietario. ADR-031.
+
 ### Añadido · reporte al agitar y auditoría de accesibilidad
 
 - Agitar el móvil pregunta si quieres reportar un problema (Ajustes → casilla, desactivada por defecto; pide el permiso de movimiento cuando el navegador lo exige; nunca envía nada sin tu confirmación). Detector puro con pruebas.

@@ -144,6 +144,8 @@ export async function deleteAllData(): Promise<void> {
       for (const name of USER_TABLES) await db.table(name).clear();
     },
   );
+  // Estado de sincronización de cuentas (F7): vive solo en este dispositivo y no es parte de los datos del usuario.
+  await db.syncState.clear();
   try {
     localStorage.removeItem('uss.locale');
   } catch {

@@ -8,7 +8,11 @@ import type { Plugin } from 'vite';
 const REPORTS = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{10,200}\/exec$/.test(
   process.env.VITE_REPORTS_ENDPOINT ?? '',
 )
-  ? " https://script.google.com https://script.googleusercontent.com"
+  ? ' https://script.google.com https://script.googleusercontent.com'
+  : '';
+/** Cuentas opcionales (ADR-031): si el propietario configura Supabase, la CSP permite solo ese proyecto. */
+const SUPABASE_URL = /^https:\/\/[a-z0-9]{10,40}\.supabase\.co$/.test(process.env.VITE_SUPABASE_URL ?? '')
+  ? ` ${process.env.VITE_SUPABASE_URL} ${(process.env.VITE_SUPABASE_URL ?? '').replace('https://', 'wss://')}`
   : '';
 const CSP = [
   "default-src 'self'",
@@ -16,7 +20,7 @@ const CSP = [
   "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${REPORTS}`,
+  `connect-src 'self'${REPORTS}${SUPABASE_URL}`,
   "manifest-src 'self'",
   "worker-src 'self'",
   "base-uri 'self'",
@@ -28,7 +32,11 @@ function cspPlugin(): Plugin {
   return {
     name: 'uss-csp',
     apply: 'build',
-    transformIndexHtml: (html) => html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
+    transformIndexHtml: (html) =>
+      html.replace(
+        '<meta charset="UTF-8" />',
+        `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+      ),
   };
 }
 

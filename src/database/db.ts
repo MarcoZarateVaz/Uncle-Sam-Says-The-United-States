@@ -247,7 +247,13 @@ export interface VocabularyEntry {
   savedAt: number;
 }
 
-export const SCHEMA_VERSION = 6;
+/** Estado local de sincronización: huella de cada fila ya subida. No forma parte de la copia de seguridad. */
+export interface SyncRecord {
+  rowId: string;
+  hash: string;
+}
+
+export const SCHEMA_VERSION = 7;
 
 export class UssDatabase extends Dexie {
   profiles!: EntityTable<Profile, 'id'>;
@@ -258,6 +264,7 @@ export class UssDatabase extends Dexie {
   exerciseAttempts!: EntityTable<ExerciseAttempt, 'id'>;
   studyDays!: EntityTable<StudyDay, 'localDate'>;
   settings!: EntityTable<Setting, 'key'>;
+  syncState!: EntityTable<SyncRecord, 'rowId'>;
   migrations!: EntityTable<MigrationRecord, 'id'>;
   xpLedger!: EntityTable<XpTransaction, 'id'>;
   coinLedger!: EntityTable<CoinTransaction, 'id'>;
@@ -331,6 +338,14 @@ export class UssDatabase extends Dexie {
           .table('migrations')
           .put({ id: 6, appliedAt: 0, description: 'Reportes de problemas y ejercicios (F6)' });
       });
+    // Versión 7 (F7): estado de sincronización de cuentas opcionales (solo local).
+    this.version(7)
+      .stores({ syncState: 'rowId' })
+      .upgrade(async (tx) => {
+        await tx
+          .table('migrations')
+          .put({ id: 7, appliedAt: 0, description: 'Cuentas opcionales: estado de sincronización (F7)' });
+      });
     this.on('populate', (tx) => {
       void tx.table('migrations').bulkAdd([
         { id: 1, appliedAt: 0, description: 'Esquema inicial F1' },
@@ -339,6 +354,7 @@ export class UssDatabase extends Dexie {
         { id: 4, appliedAt: 0, description: 'Aprendizaje F5: estadísticas por pregunta y simulacros' },
         { id: 5, appliedAt: 0, description: 'Historial de conversaciones y entrevistas (F5)' },
         { id: 6, appliedAt: 0, description: 'Reportes de problemas y ejercicios (F6)' },
+        { id: 7, appliedAt: 0, description: 'Cuentas opcionales: estado de sincronización (F7)' },
       ]);
     });
   }
