@@ -28,7 +28,18 @@ export default tseslint.config(
         'error',
         {
           patterns: [
-            { group: ['react', 'react-dom', 'dexie', '**/features/**', '**/components/**', '**/database/**', '**/services/**'], message: 'Los motores son TypeScript puro (ADR-004).' },
+            {
+              group: [
+                'react',
+                'react-dom',
+                'dexie',
+                '**/features/**',
+                '**/components/**',
+                '**/database/**',
+                '**/services/**',
+              ],
+              message: 'Los motores son TypeScript puro (ADR-004).',
+            },
           ],
         },
       ],
@@ -37,7 +48,10 @@ export default tseslint.config(
         { object: 'Math', property: 'random', message: 'Usa el Random con semilla (C05).' },
         { object: 'Date', property: 'now', message: 'Usa el Clock inyectado.' },
       ],
-      'no-restricted-syntax': ['error', { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: 'Usa el Clock inyectado.' }],
+      'no-restricted-syntax': [
+        'error',
+        { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: 'Usa el Clock inyectado.' },
+      ],
     },
   },
 );

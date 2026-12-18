@@ -133,8 +133,8 @@
    "extra": []
   },
   "counts": {
-   "nodes": 764,
-   "links": 2738,
+   "nodes": 773,
+   "links": 2768,
    "by_type": {
     "documento": 15,
     "apartado": 57,
@@ -148,21 +148,21 @@
     "requisito": 245,
     "evento": 12,
     "incidencia": 24,
-    "prueba": 46,
-    "archivo": 150
+    "prueba": 50,
+    "archivo": 155
    },
    "by_origin": {
-    "explícito": 1411,
-    "inferido": 837,
+    "explícito": 1432,
+    "inferido": 846,
     "derivado": 490
    },
    "requirements": 245
   },
   "code": {
-   "files": 196,
-   "tests": 46,
-   "imports": 658,
-   "loc": 44421,
+   "files": 205,
+   "tests": 50,
+   "imports": 679,
+   "loc": 45672,
    "implements": 168,
    "layer_violations": [],
    "cycles": [],
@@ -5511,6 +5511,15 @@
    "exports": []
   },
   {
+   "id": "F:e2e/account.spec.ts",
+   "type": "prueba",
+   "label": "account.spec.ts",
+   "file": "e2e/account.spec.ts",
+   "layer": "e2e",
+   "loc": 25,
+   "exports": []
+  },
+  {
    "id": "F:e2e/adaptive.spec.ts",
    "type": "prueba",
    "label": "adaptive.spec.ts",
@@ -5748,7 +5757,7 @@
    "label": "App.tsx",
    "file": "src/app/App.tsx",
    "layer": "app",
-   "loc": 282,
+   "loc": 299,
    "exports": [
     "AppRoutes",
     "App"
@@ -5978,6 +5987,30 @@
    "loc": 63,
    "exports": [
     "Sheet"
+   ]
+  },
+  {
+   "id": "F:src/config/account.test.ts",
+   "type": "prueba",
+   "label": "account.test.ts",
+   "file": "src/config/account.test.ts",
+   "layer": "config",
+   "loc": 24,
+   "exports": []
+  },
+  {
+   "id": "F:src/config/account.ts",
+   "type": "archivo",
+   "label": "account.ts",
+   "file": "src/config/account.ts",
+   "layer": "config",
+   "loc": 39,
+   "exports": [
+    "SUPABASE_URL_PATTERN",
+    "SUPABASE_KEY_PATTERN",
+    "validateSupabaseConfig",
+    "SUPABASE_CONFIG",
+    "ACCOUNTS_ENABLED"
    ]
   },
   {
@@ -6253,7 +6286,7 @@
    "label": "db.ts",
    "file": "src/database/db.ts",
    "layer": "database",
-   "loc": 374,
+   "loc": 390,
    "exports": [
     "Profile",
     "Preferences",
@@ -7122,6 +7155,45 @@
    "exports": []
   },
   {
+   "id": "F:src/engines/sync/merge.test.ts",
+   "type": "prueba",
+   "label": "merge.test.ts",
+   "file": "src/engines/sync/merge.test.ts",
+   "layer": "engines",
+   "loc": 72,
+   "exports": []
+  },
+  {
+   "id": "F:src/engines/sync/merge.ts",
+   "type": "archivo",
+   "label": "merge.ts",
+   "file": "src/engines/sync/merge.ts",
+   "layer": "engines",
+   "loc": 187,
+   "exports": [
+    "SYNCED_TABLES",
+    "SyncedTable",
+    "Row",
+    "rowKey",
+    "PRIMARY_FIELDS",
+    "stableStringify",
+    "hashRow",
+    "mergeRow",
+    "mergeKeepingKey"
+   ]
+  },
+  {
+   "id": "F:src/features/account/AccountScreen.tsx",
+   "type": "archivo",
+   "label": "AccountScreen.tsx",
+   "file": "src/features/account/AccountScreen.tsx",
+   "layer": "features",
+   "loc": 207,
+   "exports": [
+    "AccountScreen"
+   ]
+  },
+  {
    "id": "F:src/features/adaptive/QuestionPractice.tsx",
    "type": "archivo",
    "label": "QuestionPractice.tsx",
@@ -7327,7 +7399,7 @@
    "label": "ProfileScreen.tsx",
    "file": "src/features/profile/ProfileScreen.tsx",
    "layer": "features",
-   "loc": 73,
+   "loc": 75,
    "exports": [
     "ProfileScreen"
    ]
@@ -7338,7 +7410,7 @@
    "label": "SettingsScreen.tsx",
    "file": "src/features/profile/SettingsScreen.tsx",
    "layer": "features",
-   "loc": 203,
+   "loc": 208,
    "exports": [
     "SettingsScreen",
     "DataScreen"
@@ -7533,7 +7605,7 @@
    "label": "en.more.json",
    "file": "src/i18n/locales/en.more.json",
    "layer": "i18n",
-   "loc": 721,
+   "loc": 757,
    "exports": []
   },
   {
@@ -7551,7 +7623,7 @@
    "label": "es.more.json",
    "file": "src/i18n/locales/es.more.json",
    "layer": "i18n",
-   "loc": 721,
+   "loc": 757,
    "exports": []
   },
   {
@@ -7569,7 +7641,7 @@
    "label": "tl.more.json",
    "file": "src/i18n/locales/tl.more.json",
    "layer": "i18n",
-   "loc": 721,
+   "loc": 757,
    "exports": []
   },
   {
@@ -7587,7 +7659,7 @@
    "label": "vi.more.json",
    "file": "src/i18n/locales/vi.more.json",
    "layer": "i18n",
-   "loc": 721,
+   "loc": 757,
    "exports": []
   },
   {
@@ -7605,7 +7677,7 @@
    "label": "zh.more.json",
    "file": "src/i18n/locales/zh.more.json",
    "layer": "i18n",
-   "loc": 721,
+   "loc": 757,
    "exports": []
   },
   {
@@ -7616,6 +7688,29 @@
    "layer": "raíz",
    "loc": 21,
    "exports": []
+  },
+  {
+   "id": "F:src/services/account.ts",
+   "type": "archivo",
+   "label": "account.ts",
+   "file": "src/services/account.ts",
+   "layer": "services",
+   "loc": 194,
+   "exports": [
+    "AccountUser",
+    "AccountError",
+    "shouldInitAccount",
+    "currentUser",
+    "onAccountChange",
+    "signInWithGoogle",
+    "signInWithEmail",
+    "signOut",
+    "syncAccount",
+    "exportServerData",
+    "deleteServerData",
+    "deleteAccount",
+    "startAutoSync"
+   ]
   },
   {
    "id": "F:src/services/adaptive.test.ts",
@@ -7653,7 +7748,7 @@
    "label": "backup.ts",
    "file": "src/services/backup.ts",
    "layer": "services",
-   "loc": 157,
+   "loc": 159,
    "exports": [
     "BACKUP_FORMAT",
     "APP_VERSION",
@@ -7929,6 +8024,32 @@
     "saveAvatar",
     "resetAvatar",
     "acquisitions"
+   ]
+  },
+  {
+   "id": "F:src/services/sync.test.ts",
+   "type": "prueba",
+   "label": "sync.test.ts",
+   "file": "src/services/sync.test.ts",
+   "layer": "services",
+   "loc": 123,
+   "exports": []
+  },
+  {
+   "id": "F:src/services/sync.ts",
+   "type": "archivo",
+   "label": "sync.ts",
+   "file": "src/services/sync.ts",
+   "layer": "services",
+   "loc": 158,
+   "exports": [
+    "RemoteRow",
+    "OutgoingRow",
+    "SyncTransport",
+    "SyncResult",
+    "syncNow",
+    "lastSyncAt",
+    "resetSyncState"
    ]
   },
   {
@@ -19753,6 +19874,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:e2e/account.spec.ts",
+   "target": "M-qa",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:e2e/adaptive.spec.ts",
    "target": "M-qa",
    "rel": "pertenece a",
@@ -20021,6 +20149,20 @@
   {
    "source": "F:src/components/Sheet.tsx",
    "target": "M-design-system",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/config/account.test.ts",
+   "target": "M-config",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/config/account.ts",
+   "target": "M-config",
    "rel": "pertenece a",
    "origin": "inferido",
    "evidence": "code_layer.MODULE_MAP"
@@ -20572,6 +20714,27 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/engines/sync/merge.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/engines/sync/merge.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/features/account/AccountScreen.tsx",
+   "target": "M-navigation",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/features/adaptive/QuestionPractice.tsx",
    "target": "M-navigation",
    "rel": "pertenece a",
@@ -20873,6 +21036,13 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/account.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/adaptive.test.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
@@ -21034,6 +21204,20 @@
    "evidence": "code_layer.MODULE_MAP"
   },
   {
+   "source": "F:src/services/sync.test.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
+   "source": "F:src/services/sync.ts",
+   "target": "M-architecture",
+   "rel": "pertenece a",
+   "origin": "inferido",
+   "evidence": "code_layer.MODULE_MAP"
+  },
+  {
    "source": "F:src/services/testHelpers.ts",
    "target": "M-architecture",
    "rel": "pertenece a",
@@ -21116,6 +21300,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "e2e/a11y-audit.spec.ts"
+  },
+  {
+   "source": "F:e2e/account.spec.ts",
+   "target": "F:e2e/helpers.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "e2e/account.spec.ts"
   },
   {
    "source": "F:e2e/adaptive.spec.ts",
@@ -21301,6 +21492,13 @@
   },
   {
    "source": "F:src/app/App.tsx",
+   "target": "F:src/config/account.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
    "target": "F:src/config/reports.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -21309,6 +21507,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/content/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/features/account/AccountScreen.tsx",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -21470,6 +21675,13 @@
   {
    "source": "F:src/app/App.tsx",
    "target": "F:src/i18n/index.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/app/App.tsx"
+  },
+  {
+   "source": "F:src/app/App.tsx",
+   "target": "F:src/services/account.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/app/App.tsx"
@@ -21858,6 +22070,13 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/components/Sheet.tsx"
+  },
+  {
+   "source": "F:src/config/account.test.ts",
+   "target": "F:src/config/account.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/config/account.test.ts"
   },
   {
    "source": "F:src/config/gamification.ts",
@@ -22861,6 +23080,41 @@
    "evidence": "src/engines/store/store.test.ts"
   },
   {
+   "source": "F:src/engines/sync/merge.test.ts",
+   "target": "F:src/engines/sync/merge.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/engines/sync/merge.test.ts"
+  },
+  {
+   "source": "F:src/features/account/AccountScreen.tsx",
+   "target": "F:src/components/Sheet.tsx",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/account/AccountScreen.tsx"
+  },
+  {
+   "source": "F:src/features/account/AccountScreen.tsx",
+   "target": "F:src/config/account.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/account/AccountScreen.tsx"
+  },
+  {
+   "source": "F:src/features/account/AccountScreen.tsx",
+   "target": "F:src/services/account.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/account/AccountScreen.tsx"
+  },
+  {
+   "source": "F:src/features/account/AccountScreen.tsx",
+   "target": "F:src/services/sync.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/account/AccountScreen.tsx"
+  },
+  {
    "source": "F:src/features/adaptive/QuestionPractice.tsx",
    "target": "F:src/app/data.ts",
    "rel": "importa",
@@ -23779,6 +24033,13 @@
   },
   {
    "source": "F:src/features/profile/ProfileScreen.tsx",
+   "target": "F:src/config/account.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/ProfileScreen.tsx"
+  },
+  {
+   "source": "F:src/features/profile/ProfileScreen.tsx",
    "target": "F:src/content/index.ts",
    "rel": "importa",
    "origin": "explícito",
@@ -23821,7 +24082,21 @@
   },
   {
    "source": "F:src/features/profile/SettingsScreen.tsx",
+   "target": "F:src/config/account.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/SettingsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/profile/SettingsScreen.tsx",
    "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/features/profile/SettingsScreen.tsx"
+  },
+  {
+   "source": "F:src/features/profile/SettingsScreen.tsx",
+   "target": "F:src/services/account.ts",
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/features/profile/SettingsScreen.tsx"
@@ -24490,6 +24765,27 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/main.tsx"
+  },
+  {
+   "source": "F:src/services/account.ts",
+   "target": "F:src/config/account.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/account.ts"
+  },
+  {
+   "source": "F:src/services/account.ts",
+   "target": "F:src/engines/sync/merge.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/account.ts"
+  },
+  {
+   "source": "F:src/services/account.ts",
+   "target": "F:src/services/sync.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/account.ts"
   },
   {
    "source": "F:src/services/adaptive.test.ts",
@@ -25477,6 +25773,41 @@
    "rel": "importa",
    "origin": "explícito",
    "evidence": "src/services/store.ts"
+  },
+  {
+   "source": "F:src/services/sync.test.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/sync.test.ts"
+  },
+  {
+   "source": "F:src/services/sync.test.ts",
+   "target": "F:src/services/backup.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/sync.test.ts"
+  },
+  {
+   "source": "F:src/services/sync.test.ts",
+   "target": "F:src/services/sync.ts",
+   "rel": "prueba",
+   "origin": "explícito",
+   "evidence": "src/services/sync.test.ts"
+  },
+  {
+   "source": "F:src/services/sync.ts",
+   "target": "F:src/database/db.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/sync.ts"
+  },
+  {
+   "source": "F:src/services/sync.ts",
+   "target": "F:src/engines/sync/merge.ts",
+   "rel": "importa",
+   "origin": "explícito",
+   "evidence": "src/services/sync.ts"
   },
   {
    "source": "F:src/services/testHelpers.ts",

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { examVersionForProfile } from '../../content/index.ts';
 import { ExamVersionPicker } from '../../components/ExamVersionPicker.tsx';
+import { ACCOUNTS_ENABLED } from '../../config/account.ts';
 import { saveProfile } from '../../services/profile.ts';
 import { useProfile, useProgress, useStudyDayCount } from '../../app/data.ts';
 import { MyAvatar } from '../../components/Avatar.tsx';
@@ -17,6 +18,7 @@ const LINKS = [
   { to: '/inventory', key: 'profile.inventory' },
   { to: '/settings', key: 'profile.settings' },
   { to: '/settings/data', key: 'profile.data' },
+  ...(ACCOUNTS_ENABLED ? [{ to: '/settings/account', key: 'account.title' }] : []),
   { to: '/sources', key: 'profile.sources' },
   { to: '/install', key: 'profile.install' },
 ];

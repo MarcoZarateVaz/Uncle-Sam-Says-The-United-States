@@ -37,6 +37,8 @@ jobs:
         env:
           # Opcional (S45-R06): variable del repositorio con la URL /exec de Apps Script. Vacía = sin envío.
           VITE_REPORTS_ENDPOINT: ${{ vars.REPORTS_ENDPOINT }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - name: Presupuesto de JS inicial (170 KB gzip)
         run: npm run budget
       - run: npx playwright install --with-deps chromium

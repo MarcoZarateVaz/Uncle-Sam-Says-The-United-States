@@ -1,6 +1,6 @@
 # Fase 7 · Parte 1: cuentas opcionales y sincronización (plan para aprobar)
 
-Estado: **propuesta, sin código**. Nada se construye hasta que Joker la apruebe.
+Estado: **construido y apagado** (PR de implementación). Faltan los pasos de Joker en `guides/CUENTAS-SUPABASE.md`.
 
 ## Decisiones ya tomadas (Joker, 18 dic 2026)
 - Se queda como **PWA**; sin tiendas por ahora.

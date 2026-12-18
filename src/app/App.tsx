@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { AppShell } from '../components/AppShell.tsx';
 import { PathScreen } from '../features/path/PathScreen.tsx';
 import { REPORTS_ENDPOINT } from '../config/reports.ts';
+import { ACCOUNTS_ENABLED } from '../config/account.ts';
 import { ComingSoon } from '../features/coming/ComingSoon.tsx';
 
 // Carga diferida por pantalla: el arranque solo trae la estructura y la ruta (PLAN § 5).
@@ -27,6 +28,7 @@ const ProfileScreen = named(() => import('../features/profile/ProfileScreen.tsx'
 const MyStateScreen = named(() => import('../features/profile/MyStateScreen.tsx'), 'MyStateScreen');
 const SettingsScreen = named(() => import('../features/profile/SettingsScreen.tsx'), 'SettingsScreen');
 const DataScreen = named(() => import('../features/profile/SettingsScreen.tsx'), 'DataScreen');
+const AccountScreen = named(() => import('../features/account/AccountScreen.tsx'), 'AccountScreen');
 const SourcesScreen = named(() => import('../features/profile/InfoScreens.tsx'), 'SourcesScreen');
 const InstallScreen = named(() => import('../features/profile/InfoScreens.tsx'), 'InstallScreen');
 const rewards = () => import('../features/rewards/RewardScreens.tsx');
@@ -155,6 +157,20 @@ export function AppRoutes() {
     window.addEventListener('online', run);
     return () => window.removeEventListener('online', run);
   }, []);
+  // Cuenta opcional (F7): solo si hay claves y ya había sesión o se vuelve de Google / del enlace del correo.
+  useEffect(() => {
+    if (!ACCOUNTS_ENABLED) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    void import('../services/account.ts').then((m) => {
+      if (cancelled || !m.shouldInitAccount()) return;
+      stop = m.startAutoSync();
+    });
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, []);
   return (
     <Routes>
       <Route path="/welcome" element={<Onboarding />} />
@@ -189,6 +205,7 @@ export function AppRoutes() {
         <Route path="/settings" element={<SettingsScreen />} />
         <Route path="/settings/accessibility" element={<SettingsScreen />} />
         <Route path="/settings/data" element={<DataScreen />} />
+        <Route path="/settings/account" element={<AccountScreen />} />
         <Route path="/settings/voice" element={<VoiceSettingsScreen />} />
         <Route path="/settings/notifications" element={<NotificationsScreen />} />
         <Route path="/settings/audio" element={<AudioSettingsScreen />} />

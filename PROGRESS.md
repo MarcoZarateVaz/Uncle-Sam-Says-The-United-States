@@ -285,6 +285,10 @@ Hecho: `shake.ts` (detector puro), `services/shake.ts`, `ShakeWatcher` (perezoso
 
 Joker decidió (18 dic): se queda como PWA; orden cuentas/sincronización, push, y al final voz avanzada, tutor y ligas; acceso con Google y enlace por correo; Supabase gratis al inicio; unión automática entre dispositivos; correo de Supabase para pruebas. Hecho: `PLAN-FASE7.md` (decisiones, qué se sincroniza, costes, pasos de Joker en Supabase y Google, riesgos). NO se hizo: código, proyecto Supabase, ADR (se escribirá al aprobar el plan). Graphify tenía la sesión caducada; se buscó en el repo directamente. Siguiente: Joker aprueba el plan y crea Supabase/Google.
 
+## Sesión 23 · Fase 7, parte 1: cuentas y sincronización construidas (apagadas)
+
+Joker pidió hacer todo lo pendiente antes de publicar en Supabase. Hecho: SQL con RLS (`supabase/migrations/0001_…sql`), esquema local v7 (`syncState`), motor de unión puro (`src/engines/sync/merge.ts`), servicio de sincronización con transporte inyectable (`src/services/sync.ts`), cliente Supabase perezoso (`src/services/account.ts`), pantalla `/settings/account` (visible solo con claves), CSP condicionada, variables de CI `SUPABASE_URL` y `SUPABASE_ANON_KEY`, textos en 5 idiomas (`scripts/i18n/add-f7c.py`), ADR-031, `guides/CUENTAS-SUPABASE.md`, CHANGELOG. Pruebas ejecutadas: `npm run check` (298 pruebas de Vitest, lint, tipos, i18n, contenido), `npm run build`, `npm run budget` (168 978 B de 170 000 B: queda poco margen), `npm run graph` y e2e de cuenta sin claves y con claves falsas (accesibilidad AA). NO se hizo: probar con un Supabase real (el servidor se simula en memoria), pantalla con sesión iniciada en un navegador (necesita servidor real), push, tutor, ligas y voz avanzada. Siguiente: Joker sigue la guía, prueba en su móvil y confirma; después, notificaciones push.
+
 ## Bloqueos
 
 1. Verificación oficial del banco 2025, reglas del examen y datos gubernamentales (CONTENT_SOURCES.md). Sin esto el contenido sigue siendo demostración.

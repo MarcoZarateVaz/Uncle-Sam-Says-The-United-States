@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { savePreferences, requestPersistence } from '../../services/profile.ts';
 import { backupFileName, deleteAllData, exportBackup, importBackup } from '../../services/backup.ts';
+import { ACCOUNTS_ENABLED } from '../../config/account.ts';
 import { useLocale, usePreferences } from '../../app/data.ts';
 import { LanguageList } from '../../components/LanguageSwitcher.tsx';
 import { Sheet } from '../../components/Sheet.tsx';
@@ -187,7 +188,13 @@ export function DataScreen() {
             type="button"
             className="btn btn--bad btn--block"
             onClick={() => {
-              void deleteAllData().then(() => navigate('/welcome', { replace: true }));
+              // Con cuenta, borrar solo este dispositivo y seguir conectado lo traería de vuelta: se sale de la cuenta.
+              void deleteAllData()
+                .then(() =>
+                  ACCOUNTS_ENABLED ? import('../../services/account.ts').then((m) => m.signOut()) : undefined,
+                )
+                .catch(() => undefined)
+                .then(() => navigate('/welcome', { replace: true }));
             }}
           >
             {t('settings.delete')}
